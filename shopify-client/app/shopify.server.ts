@@ -163,12 +163,20 @@ export const apiVersion = ApiVersion.July26;
 export const addDocumentResponseHeaders = shopify.addDocumentResponseHeaders;
 export const authenticate = {
   ...shopify.authenticate,
-  admin: ((request: Request) => {
-    const existing = requestAdminAuth.get(request);
-    if (existing) return existing;
-    const pending = shopify.authenticate.admin(request);
-    requestAdminAuth.set(request, pending);
-    return pending;
+  admin: (async (request: Request) => {
+    let pending = requestAdminAuth.get(request);
+    if (!pending) {
+      pending = shopify.authenticate.admin(request);
+      requestAdminAuth.set(request, pending);
+    }
+    try {
+      return await pending;
+    } catch (error) {
+      if (error instanceof Response) {
+        throw error.clone();
+      }
+      throw error;
+    }
   }) as typeof shopify.authenticate.admin,
 };
 export const unauthenticated = shopify.unauthenticated;

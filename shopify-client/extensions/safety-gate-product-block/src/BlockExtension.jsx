@@ -35,9 +35,12 @@ function Extension() {
         `/api/product-safety-status?productId=${encodeURIComponent(productId)}`,
         token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
       );
-      const payload = await response.json().catch(() => ({}));
+      const contentType = response.headers.get("content-type") || "";
+      const payload = contentType.includes("application/json")
+        ? await response.json().catch(() => null)
+        : null;
 
-      if (!response.ok) {
+      if (!response.ok || !payload || typeof payload.state !== "string") {
         throw new Error(translate("loadFailed"));
       }
 

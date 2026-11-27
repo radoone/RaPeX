@@ -81,7 +81,15 @@ describe("Built for Shopify & UX improvements", () => {
     expect(i18n.t("pendingCoverage.title", { count: 2 })).toBe("2 products are waiting for a check");
   });
 
-  it("handles minified Shopify bounce ErrorResponses without throwing [object Object]", () => {
+  it("loads App Bridge script in root head and clones rejected auth responses in shopify.server", () => {
+    const rootSrc = readFileSync(path.join(ROOT, "app/root.tsx"), "utf8");
+    expect(rootSrc).toContain('<script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"');
+
+    const serverSrc = readFileSync(path.join(ROOT, "app/shopify.server.ts"), "utf8");
+    expect(serverSrc).toContain("error.clone()");
+  });
+
+  it("handles minified Shopify bounce ErrorResponses with visible recovery UI instead of [object Object]", () => {
     class MinifiedErrorResponse {
       status = 200;
       statusText = "";

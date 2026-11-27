@@ -58,17 +58,24 @@ function Extension() {
         },
         body: JSON.stringify({ productId }),
       });
-      const payload = await response.json().catch(() => ({}));
+      const contentType = response.headers.get("content-type") || "";
+      const payload = contentType.includes("application/json")
+        ? await response.json().catch(() => null)
+        : null;
 
       if (!response.ok) {
-        if (payload.excluded) {
+        if (payload?.excluded) {
           setExcluded(true);
           return;
         }
-        if (payload.pricingPlansUrl) {
+        if (payload?.pricingPlansUrl) {
           setPricingUrl(payload.pricingPlansUrl);
           return;
         }
+        throw new Error(translate("checkFailed"));
+      }
+
+      if (!payload || !payload.status) {
         throw new Error(translate("checkFailed"));
       }
 
