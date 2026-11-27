@@ -81,9 +81,10 @@ describe("Built for Shopify & UX improvements", () => {
     expect(i18n.t("pendingCoverage.title", { count: 2 })).toBe("2 products are waiting for a check");
   });
 
-  it("loads App Bridge script in root head and clones rejected auth responses in shopify.server", () => {
+  it("preloads App Bridge cleanly without duplicating script in root head and clones rejected auth responses", () => {
     const rootSrc = readFileSync(path.join(ROOT, "app/root.tsx"), "utf8");
-    expect(rootSrc).toContain('<script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"');
+    expect(rootSrc).toContain('<link rel="preload" as="script" href="https://cdn.shopify.com/shopifycloud/app-bridge.js"');
+    expect(rootSrc).not.toContain('<script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"');
 
     const serverSrc = readFileSync(path.join(ROOT, "app/shopify.server.ts"), "utf8");
     expect(serverSrc).toContain("error.clone()");

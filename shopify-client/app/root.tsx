@@ -62,8 +62,8 @@ export default function App() {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="shopify-api-key" content={apiKey} />
-        <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js" />
         <link rel="preconnect" href="https://cdn.shopify.com/" />
+        <link rel="preload" as="script" href="https://cdn.shopify.com/shopifycloud/app-bridge.js" />
         <link rel="preload" as="script" href={POLARIS_URL} />
         <link rel="stylesheet" href="https://cdn.shopify.com/static/fonts/inter/v4/styles.css" />
         <link rel="stylesheet" href={themeStyles} />
