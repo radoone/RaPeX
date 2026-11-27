@@ -13,7 +13,9 @@ import {
 import { data as json } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useAppBridge } from "@shopify/app-bridge-react";
+import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import db from "../merchant-db.server";
 import { withOfficialReferences } from "../services/review-evidence.server";
 import { normalizeInterfaceLanguage, interfaceLanguageFromCookie } from "../services/interface-language";
@@ -174,13 +176,18 @@ async function loadCoverage(shop: string, products: DashboardCatalogProduct[], o
   return { checks, productStates, pending, unconfirmed, automaticProductIds, manualCandidates, manualExcludedProductIds };
 }
 
+export const headers = (headersArgs: any) => {
+  return boundary.headers(headersArgs);
+};
+
 export const loader = async ({ request, url }: LoaderFunctionArgs) => {
+  const requestUrl = url ?? new URL(request.url);
   const context = await authenticate.admin(request);
   const shopifyLocale =
     interfaceLanguageFromCookie(request.headers.get("Cookie")) ||
-    normalizeInterfaceLanguage(url.searchParams.get("locale"));
+    normalizeInterfaceLanguage(requestUrl.searchParams.get("locale"));
   return {
-    data: loadManualCheckPage(context, url),
+    data: loadManualCheckPage(context, requestUrl),
     shopifyLocale,
   };
 };
@@ -501,15 +508,20 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 export function ErrorBoundary() {
-  useRouteError();
+  const error = useRouteError();
   const { t } = useTranslation();
+
+  const handled = renderShopifyBoundaryError(error);
+  if (handled) return handled;
+
+  const message = formatRouteErrorMessage(error, t("errors.apiError"));
 
   return (
     <s-page suppressHydrationWarning heading={t("manualCheck.title")}>
 
       <div className="admin-stack" style={{ marginTop: "var(--s-space-400)" }}>
         <s-banner tone="critical" heading={t("errors.pageLoadFailed")}>
-          <s-text>{t("errors.apiError")}</s-text>
+          <s-text>{message}</s-text>
           <div style={{ marginTop: "var(--s-space-200)" }}>
             <s-button
               onClick={() => window.location.reload()}
@@ -1037,8 +1049,9 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
               )}
             </div>
           ) : (
-            <s-table
-              accessibilityLabel={t("manualCheck.catalogue.accessibilityLabel")}
+            <div className="audit-report-table-wrap">
+              <s-table
+                accessibilityLabel={t("manualCheck.catalogue.accessibilityLabel")}
               paginate={pagination.hasPreviousPage || pagination.hasNextPage}
               hasPreviousPage={pagination.hasPreviousPage}
               hasNextPage={pagination.hasNextPage}
@@ -1234,7 +1247,8 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
                   );
                 })}
               </s-table-body>
-            </s-table>
+              </s-table>
+            </div>
           )}
         </AdminCard>
       </div>

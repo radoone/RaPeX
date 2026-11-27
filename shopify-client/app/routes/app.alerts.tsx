@@ -8,13 +8,13 @@ import {
   useFetcher,
   useNavigate,
   useRouteError,
-  isRouteErrorResponse,
 } from "react-router";
 import { data as json } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import db from "../merchant-db.server";
 import { withOfficialReferences } from "../services/review-evidence.server";
 import { isWaitingForSupplier } from "../services/review-evidence";
@@ -34,12 +34,13 @@ const riskFilterAliases = new Map([
 export const headers = boundary.headers;
 
 export const loader = async ({ request, url }: LoaderFunctionArgs) => {
+  const requestUrl = url ?? new URL(request.url);
   const { session, admin } = await authenticate.admin(request);
   const shopifyLocale =
     interfaceLanguageFromCookie(request.headers.get("Cookie")) ||
-    normalizeInterfaceLanguage(url.searchParams.get("locale"));
+    normalizeInterfaceLanguage(requestUrl.searchParams.get("locale"));
   return {
-    data: loadAlertsPage(session.shop, admin, url),
+    data: loadAlertsPage(session.shop, admin, requestUrl),
     shopifyLocale,
   };
 };
@@ -354,13 +355,10 @@ export function ErrorBoundary() {
   const error = useRouteError();
   const { t } = useTranslation();
 
-  if (isRouteErrorResponse(error) && error.status === 200) return boundary.error(error);
+  const handled = renderShopifyBoundaryError(error);
+  if (handled) return handled;
 
-  const title = isRouteErrorResponse(error)
-    ? `${error.status} ${error.statusText}`
-    : error instanceof Error
-      ? error.message
-      : t("common.unknown");
+  const title = formatRouteErrorMessage(error, t("common.unknown"));
 
   return (
     <s-page suppressHydrationWarning heading={t("redesign.potentialMatches")}>
@@ -644,14 +642,6 @@ function AlertsContent({ data }: { data: Awaited<ReturnType<typeof loadAlertsPag
           {t("nav.catalogCoverage")}
         </s-button>
       )}
-      <s-button
-        slot="secondary-actions"
-        variant="secondary"
-        onClick={() => navigate("/app/audit-report")}
-        suppressHydrationWarning
-      >
-        {t("workspace.reportTitle")}
-      </s-button>
       <s-button
         slot="secondary-actions"
         variant="secondary"

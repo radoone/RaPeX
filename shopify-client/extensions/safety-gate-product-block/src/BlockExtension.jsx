@@ -17,18 +17,25 @@ function Extension() {
   const { data, navigation } = shopify;
   const productId = data?.selected?.[0]?.id;
   const [status, setStatus] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const loadStatus = useCallback(async (isCancelled) => {
     try {
-      if (!productId) return;
-      setError("");
+      if (!productId) {
+        if (!isCancelled?.()) setLoading(false);
+        return;
+      }
+      if (!isCancelled?.()) {
+        setLoading(true);
+        setError("");
+      }
       const token = await shopify.auth?.idToken?.();
       const response = await fetch(
         `/api/product-safety-status?productId=${encodeURIComponent(productId)}`,
         token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
       );
-      const payload = await response.json();
+      const payload = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(translate("loadFailed"));
@@ -40,6 +47,10 @@ function Extension() {
     } catch {
       if (!isCancelled?.()) {
         setError(translate("loadFailed"));
+      }
+    } finally {
+      if (!isCancelled?.()) {
+        setLoading(false);
       }
     }
   }, [productId]);
@@ -105,6 +116,16 @@ function Extension() {
             </>
           ) : <s-text>{translate("loading")}</s-text>}
           <s-stack direction="inline" gap="base">
+            {error ? (
+              <s-button
+                variant="secondary"
+                disabled={!productId || loading}
+                loading={loading}
+                onClick={() => loadStatus()}
+              >
+                {translate("retry")}
+              </s-button>
+            ) : null}
             {reviewHref ? (
               <s-button
                 variant="primary"

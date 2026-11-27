@@ -21,5 +21,6 @@
   "name": "ZeroRecall · Safety Gate",
   "noMatchHelp": "A Safety Gate check cannot certify product safety.",
   "waiting": "Waiting for supplier",
-  "changed": "Changed since last check"
+  "changed": "Changed since last check",
+  "retry": "Retry check"
 }

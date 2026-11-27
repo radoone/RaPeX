@@ -21,5 +21,6 @@
   "name": "ZeroRecall · Safety Gate",
   "noMatchHelp": "Kontrola v Safety Gate nepotvrdzuje bezpečnosť produktu.",
   "waiting": "Čaká na dodávateľa",
-  "changed": "Zmenené od poslednej kontroly"
+  "changed": "Zmenené od poslednej kontroly",
+  "retry": "Zopakovať kontrolu"
 }

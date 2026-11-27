@@ -4,13 +4,13 @@ import type { LoaderFunctionArgs } from "react-router";
 import {
   Form,
   data as json,
-  isRouteErrorResponse,
   useLoaderData,
   useRouteError,
 } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import { authenticate } from "../shopify.server";
 import {
   reviewRecords,
@@ -311,17 +311,9 @@ export default function AuditReportPage() {
 export function ErrorBoundary() {
   const { t } = useTranslation();
   const error = useRouteError();
-  if (
-    isRouteErrorResponse(error) &&
-    (error.status === 200 || !error.statusText)
-  ) {
-    return boundary.error(error);
-  }
-  const message = isRouteErrorResponse(error)
-    ? error.statusText || t("errors.unknown")
-    : error instanceof Error
-      ? error.message
-      : t("errors.unknown");
+  const handled = renderShopifyBoundaryError(error);
+  if (handled) return handled;
+  const message = formatRouteErrorMessage(error, t("errors.unknown"));
   return (
     <s-page inlineSize="large" heading={t("workspace.reportTitle")}>
 

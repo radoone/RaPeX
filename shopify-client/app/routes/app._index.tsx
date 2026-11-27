@@ -9,11 +9,14 @@ import {
   useFetcher,
   useLoaderData,
   useRevalidator,
+  useRouteError,
 } from "react-router";
 import { data as json } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
 import { useAppBridge } from "@shopify/app-bridge-react";
+import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import db, { safetySettingFromSnapshot, type SafetySettingRecord } from "../merchant-db.server";
 import { firestore } from "../firestore.server";
 import { AlertBadge } from "../components/AlertBadge";
@@ -81,6 +84,10 @@ const reviewPreviewLimit = 3;
 
 type DashboardContext = Awaited<ReturnType<typeof authenticate.admin>>;
 type DashboardChecks = Promise<Parameters<typeof catalogCheckStates>[1]>;
+
+export const headers = (headersArgs: any) => {
+  return boundary.headers(headersArgs);
+};
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const context = await authenticate.admin(request);
@@ -536,14 +543,20 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 export function ErrorBoundary() {
+  const error = useRouteError();
   const { t } = useTranslation();
 
+  const handled = renderShopifyBoundaryError(error);
+  if (handled) return handled;
+
+  const message = formatRouteErrorMessage(error, t("errors.unknown"));
 
   return (
     <s-page suppressHydrationWarning heading={t("nav.dashboard")}>
 
       <div className="admin-stack" style={{ marginTop: "var(--s-space-400)" }}>
         <s-banner tone="critical" heading={t("errors.pageLoadFailed")}>
+          <s-text>{message}</s-text>
           <div style={{ marginTop: "var(--s-space-200)" }}>
             <s-button
               onClick={() => window.location.reload()}

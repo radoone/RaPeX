@@ -86,8 +86,10 @@ export function ErrorBoundary() {
   let errorMessage = "An unexpected error occurred.";
 
   if (isRouteErrorResponse(error)) {
-    errorMessage = `${error.status} ${error.statusText || ""}`.trim();
-  } else if (error instanceof Error) {
+    errorMessage = `${error.status} ${error.statusText || ""}`.trim() || errorMessage;
+  } else if (error instanceof Response) {
+    errorMessage = `${error.status} ${error.statusText || ""}`.trim() || errorMessage;
+  } else if (error instanceof Error && error.message.trim()) {
     errorMessage = error.message;
   }
 

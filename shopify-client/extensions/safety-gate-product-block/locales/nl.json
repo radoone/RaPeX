@@ -21,5 +21,6 @@
   "name": "ZeroRecall · Safety Gate",
   "noMatchHelp": "Een Safety Gate-controle certificeert geen productveiligheid.",
   "waiting": "Wachten op leverancier",
-  "changed": "Gewijzigd sinds laatste controle"
+  "changed": "Gewijzigd sinds laatste controle",
+  "retry": "Controle opnieuw proberen"
 }

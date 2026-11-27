@@ -12,12 +12,13 @@ import {
   useRevalidator,
   Form,
   useRouteError,
-  isRouteErrorResponse,
 } from "react-router";
 import { Suspense, useState, useEffect, useRef } from "react";
 import { SaveBar, useAppBridge } from "@shopify/app-bridge-react";
 import { useTranslation } from "react-i18next";
+import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import db, { safetySettingFromSnapshot } from "../merchant-db.server";
 import { LanguageSwitcher } from "../components";
 import { MonitoringStatus } from "../components/MonitoringStatus";
@@ -37,13 +38,18 @@ import { displayShopifyPlan } from "../services/partner-entitlement";
 
 import { getShopifyNotificationEmail, notificationEmailPattern } from "../services/shopify-notification-email.server";
 
+export const headers = (headersArgs: any) => {
+  return boundary.headers(headersArgs);
+};
+
 export const loader = async ({ request, url }: LoaderFunctionArgs) => {
+  const requestUrl = url ?? new URL(request.url);
   const context = await authenticate.admin(request);
   const shopifyLocale =
     interfaceLanguageFromCookie(request.headers.get("Cookie")) ||
-    normalizeInterfaceLanguage(url.searchParams.get("locale"));
+    normalizeInterfaceLanguage(requestUrl.searchParams.get("locale"));
   return {
-    data: loadSettingsPage(context, url),
+    data: loadSettingsPage(context, requestUrl),
     shopifyLocale,
   };
 };
@@ -238,11 +244,10 @@ export function ErrorBoundary() {
   const error = useRouteError();
   const { t } = useTranslation();
 
-  const title = isRouteErrorResponse(error)
-    ? `${error.status} ${error.statusText}`
-    : error instanceof Error
-      ? error.message
-      : t("common.unknown");
+  const handled = renderShopifyBoundaryError(error);
+  if (handled) return handled;
+
+  const title = formatRouteErrorMessage(error, t("common.unknown"));
 
   return (
     <s-page suppressHydrationWarning heading={t("settings.title")}>
@@ -649,7 +654,6 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
           </s-section>
           <s-section heading={t("redesign.matching")}>
               <div className="admin-stack">
-                <p className="admin-helper">{t("workspace.balancedHelp")}</p>
                 <s-choice-list
                   label={t("settings.threshold.title")}
                   name="monitoringModeChoice"

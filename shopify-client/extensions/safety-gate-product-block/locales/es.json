@@ -21,5 +21,6 @@
   "name": "ZeroRecall · Safety Gate",
   "noMatchHelp": "Una comprobación de Safety Gate no certifica la seguridad del producto.",
   "waiting": "Esperando al proveedor",
-  "changed": "Modificado desde la última comprobación"
+  "changed": "Modificado desde la última comprobación",
+  "retry": "Reintentar comprobación"
 }

@@ -1,9 +1,10 @@
-import { Await, Link, Outlet, isRouteErrorResponse, useLoaderData, useNavigation, useRouteError } from "react-router";
+import { Await, Link, Outlet, useLoaderData, useNavigation, useRouteError } from "react-router";
 import { NavMenu, useAppBridge } from "@shopify/app-bridge-react";
 import { useTranslation } from "react-i18next";
 import { Suspense, useEffect, useState } from "react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import { firestore } from "../firestore.server";
 import db from "../merchant-db.server";
 import { getBillingStatus } from "../services/billing.server";
@@ -138,17 +139,10 @@ export function ErrorBoundary() {
   const error = useRouteError();
   const { t } = useTranslation();
 
-  if (isRouteErrorResponse(error) && (error.status === 200 || !error.statusText)) {
-    return boundary.error(error);
-  }
+  const handled = renderShopifyBoundaryError(error);
+  if (handled) return handled;
 
-  const message = isRouteErrorResponse(error)
-    ? typeof error.data === "string"
-      ? error.data
-      : error.statusText || "Request failed."
-    : error instanceof Error
-      ? error.message
-      : t("errors.unknown");
+  const message = formatRouteErrorMessage(error, t("errors.unknown"));
 
   return (
     <s-page suppressHydrationWarning>

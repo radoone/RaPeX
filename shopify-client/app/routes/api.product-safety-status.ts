@@ -3,6 +3,11 @@ import { getProductSafetyStatus, productSafetyReviewUrl } from "../services/prod
 import { authenticate, SHOPIFY_APP_HANDLE } from "../shopify.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
+  if (request.method === "OPTIONS") {
+    await authenticate.admin(request);
+    return new Response(null, { status: 204 });
+  }
+
   const { admin, session, cors } = await authenticate.admin(request);
   const url = new URL(request.url);
   const productId = url.searchParams.get("productId");

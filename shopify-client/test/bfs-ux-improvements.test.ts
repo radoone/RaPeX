@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import enCatalog from "../app/locales/complete/en.json";
 import { POLARIS_URL } from "../app/polaris";
 import { interfaceLanguageFromCookie } from "../app/services/interface-language";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../app/utils/shopify-boundary";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -76,6 +77,36 @@ describe("Built for Shopify & UX improvements", () => {
     expect(i18n.t("workspace.oldest", { count: 5 })).toBe("Open for 5 days");
     expect(i18n.t("workspace.eventCount", { count: 1 })).toBe("1 decision event");
     expect(i18n.t("workspace.eventCount", { count: 2 })).toBe("2 decision events");
+    expect(i18n.t("pendingCoverage.title", { count: 1 })).toBe("1 product is waiting for a check");
+    expect(i18n.t("pendingCoverage.title", { count: 2 })).toBe("2 products are waiting for a check");
+  });
+
+  it("handles minified Shopify bounce ErrorResponses without throwing [object Object]", () => {
+    class MinifiedErrorResponse {
+      status = 200;
+      statusText = "";
+      internal = false;
+      data = '<script data-api-key="test" src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>';
+    }
+    const rendered = renderShopifyBoundaryError(new MinifiedErrorResponse());
+    expect(rendered).toBeTruthy();
+    expect(formatRouteErrorMessage({ unexpected: true }, "Fallback error")).toBe("Fallback error");
+  });
+
+  it("wraps catalog table for horizontal scrolling, declutters alerts TitleBar, and avoids duplicate settings help", () => {
+    const manualCheckSrc = readFileSync(path.join(ROOT, "app/routes/app.manual-check.tsx"), "utf8");
+    expect(manualCheckSrc).toContain('<div className="audit-report-table-wrap">');
+    expect(manualCheckSrc).toContain("export const headers =");
+
+    const alertsSrc = readFileSync(path.join(ROOT, "app/routes/app.alerts.tsx"), "utf8");
+    expect(alertsSrc.match(/slot="secondary-actions"/g)).toHaveLength(1);
+
+    const settingsSrc = readFileSync(path.join(ROOT, "app/routes/app.settings.tsx"), "utf8");
+    expect(settingsSrc.match(/t\(["']workspace\.balancedHelp["']\)/g)).toBeNull();
+    expect(settingsSrc).toContain("export const headers =");
+
+    const indexSrc = readFileSync(path.join(ROOT, "app/routes/app._index.tsx"), "utf8");
+    expect(indexSrc).toContain("export const headers =");
   });
 
   it("keeps shopify.app.toml and shopify.app.safety-gate-monitor-eu.toml identical with 5 declarative webhooks", () => {

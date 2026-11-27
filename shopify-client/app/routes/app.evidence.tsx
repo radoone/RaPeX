@@ -4,7 +4,6 @@ import type { LoaderFunctionArgs } from "react-router";
 import {
   Await,
   Form,
-  isRouteErrorResponse,
   useLoaderData,
   useNavigate,
   useRevalidator,
@@ -13,6 +12,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Suspense, useEffect, useState } from "react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
+import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import { firestore } from "../firestore.server";
 import { getRecentMonitoringRuns } from "../services/monitoring-runs.server";
 import { summarizeMonitoringRun } from "../services/monitoring-runs";
@@ -32,13 +32,14 @@ import { HistoryNav } from "../components/HistoryNav";
 import { ReviewStatusSummary, reviewStatusOptions } from "../components/ReviewStatusSummary";
 export const headers = boundary.headers;
 export const loader = async ({ request, url }: LoaderFunctionArgs) => {
+  const requestUrl = url ?? new URL(request.url);
   const { session } = await authenticate.admin(request);
   const shopifyLocale =
     interfaceLanguageFromCookie(request.headers.get("Cookie")) ||
-    normalizeInterfaceLanguage(url.searchParams.get("locale"));
-  const requestedView = url.searchParams.get("view");
+    normalizeInterfaceLanguage(requestUrl.searchParams.get("locale"));
+  const requestedView = requestUrl.searchParams.get("view");
   return {
-    data: loadEvidencePage(session.shop, url, requestedView),
+    data: loadEvidencePage(session.shop, requestUrl, requestedView),
     requestedView,
     shopifyLocale,
   };
@@ -480,17 +481,9 @@ function EvidenceRecords({ data }: { data: Exclude<HistoryData, { view: "scans" 
 export function ErrorBoundary() {
   const { t } = useTranslation();
   const error = useRouteError();
-  if (
-    isRouteErrorResponse(error) &&
-    (error.status === 200 || !error.statusText)
-  ) {
-    return boundary.error(error);
-  }
-  const message = isRouteErrorResponse(error)
-    ? error.statusText || t("errors.unknown")
-    : error instanceof Error
-      ? error.message
-      : t("errors.unknown");
+  const handled = renderShopifyBoundaryError(error);
+  if (handled) return handled;
+  const message = formatRouteErrorMessage(error, t("errors.unknown"));
   return (
     <s-page inlineSize="large" heading={t("evidence.title")}>
 

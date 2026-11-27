@@ -58,7 +58,7 @@ function Extension() {
         },
         body: JSON.stringify({ productId }),
       });
-      const payload = await response.json();
+      const payload = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         if (payload.excluded) {

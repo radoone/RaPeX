@@ -18,6 +18,18 @@ vi.mock("../app/services/product-safety-admin.server", () => ({
 
 import { loader } from "../app/routes/api.product-safety-status";
 
+it("routes the native block OPTIONS preflight to the Shopify SDK before loading status", async () => {
+  authenticate.mockResolvedValueOnce({});
+  getStatus.mockClear();
+  const request = new Request("https://example.com/api/product-safety-status?productId=123", {
+    method: "OPTIONS",
+  });
+  const response = await loader({ request } as Parameters<typeof loader>[0]);
+  expect(response.status).toBe(204);
+  expect(authenticate).toHaveBeenCalledWith(request);
+  expect(getStatus).not.toHaveBeenCalled();
+});
+
 it("reads productId from request.url when React Router omits url from LoaderFunctionArgs", async () => {
   const graphql = vi.fn().mockResolvedValue(
     Response.json({ data: { product: { updatedAt: "2026-11-23T08:00:00Z" } } }),
