@@ -1476,7 +1476,6 @@
     "label": "Vöötkoodi täpne vaste",
     "help": "Variandi valideeritud vöötkood vastab Safety Gate’i kirjele. Enne otsustamist kontrollige mudelit ja mõjutatud partiid."
   },
-  "ownerTestAccess": "Omaniku lubatud testimine — hinnapaketti pole vaja",
   "catalogOverview": {
     "coverage": "{{checked}} / {{total}}",
     "coverageHelp": "Mõned tooted on uued või on muutunud pärast viimast kontrolli. Avage loend, et näha, mida on veel vaja kontrollida.",

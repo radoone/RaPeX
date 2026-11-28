@@ -1504,7 +1504,6 @@
     "label": "Qbil eżatt tal-barcode",
     "help": "Il-barcode ivvalidat ta’ varjant jaqbel mar-rekord ta’ Safety Gate. Ivverifika l-mudell u l-lott affettwat qabel tiddeċiedi."
   },
-  "ownerTestAccess": "Ittestjar awtorizzat mis-sid — mhu meħtieġ l-ebda pjan bi ħlas",
   "catalogOverview": {
     "coverage": "{{checked}} minn {{total}}",
     "coverageHelp": "Xi prodotti huma ġodda jew inbidlu mill-aħħar verifika tagħhom. Iftaħ il-lista biex tara x'għad irid jiġi vverifikat.",

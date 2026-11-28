@@ -72,7 +72,7 @@ async function loadSettingsPage(
   const observedAt = Date.now();
   const entitlementExpiry = toIsoString(monitor?.subscriptionValidUntil);
   const emailDelivery = !monitorSnapshot ? "unconfirmed" : monitor?.installationRetiredAt ? "paused" :
-    billingStatus.ownerTestAccess || (
+    (
       monitor?.subscriptionStatus === "active" &&
       monitor.monitoringEntitled === true &&
       entitlementExpiry && Date.parse(entitlementExpiry) > observedAt
@@ -390,13 +390,12 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
       : Number(values.threshold) <= 75
         ? "balanced"
         : "strict";
-  const planVerified = billingStatus.billingVerified && !billingStatus.ownerTestAccess && !billingStatus.developmentBypass;
-  const planName = billingStatus.ownerTestAccess ? t("settingsOverview.testAccess")
-    : billingStatus.developmentBypass ? t("catalogOverview.monitoring.preview")
+  const planVerified = billingStatus.billingVerified && !billingStatus.developmentBypass;
+  const planName = billingStatus.developmentBypass ? t("catalogOverview.monitoring.preview")
     : !planVerified ? t("settingsOverview.planUnverified")
     : billingStatus.hasActivePayment ? displayShopifyPlan(billingStatus.planHandle) || t("settingsOverview.activePlan")
     : t("settingsOverview.noActivePlan");
-  const showLastPlan = !planVerified && !billingStatus.ownerTestAccess && !billingStatus.developmentBypass && lastVerifiedPlan;
+  const showLastPlan = !planVerified && !billingStatus.developmentBypass && lastVerifiedPlan;
   const sendsEmail = initial.immediate || initial.weekly;
   const emails = [
     ["settingsAdmin.notifications.immediateTitle", initial.immediate],

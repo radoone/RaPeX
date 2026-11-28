@@ -1476,7 +1476,6 @@
     "label": "Viivakoodin täsmällinen vastaavuus",
     "help": "Tuoteversion tarkistettu viivakoodi vastaa Safety Gate -tietuetta. Tarkista malli ja kyseinen erä ennen päätöstä."
   },
-  "ownerTestAccess": "Omistajan hyväksymä testaus — maksullista tilausta ei tarvita",
   "catalogOverview": {
     "coverage": "{{checked}} / {{total}}",
     "coverageHelp": "Jotkin tuotteet ovat uusia tai muuttuneet edellisen tarkistuksen jälkeen. Avaa luettelo nähdäksesi, mitä on vielä tarkistettava.",

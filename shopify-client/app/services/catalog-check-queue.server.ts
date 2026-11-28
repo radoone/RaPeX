@@ -10,17 +10,15 @@ const milliseconds = (value: unknown) => {
 export async function readAutomaticCatalogChecks(
   merchant: DocumentSnapshot,
   products: Array<{ id: string; updatedAt?: string | null }>,
-  ownerTestAccess: boolean,
 ) {
   if (products.length === 0 || merchant.get("installationRetiredAt")) return [];
   const now = Date.now();
   const merchantData = merchant.data() || {};
   const validUntil = milliseconds(merchantData.subscriptionValidUntil) ?? 0;
-  const entitled = ownerTestAccess || (
+  const entitled =
     merchantData.monitoringEntitled === true &&
     merchantData.subscriptionStatus === "active" &&
-    validUntil > now
-  );
+    validUntil > now;
 
   const auditProductIds: string[] = [];
   const runId = merchantData.initialScanRunId;

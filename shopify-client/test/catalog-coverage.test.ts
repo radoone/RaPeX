@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkCoversCurrentProductVersion } from "../app/services/catalog-coverage.server";
+import { checkCoversCurrentProductVersion } from "../app/services/catalog-coverage";
 
 describe("catalog check coverage", () => {
   const currentVersion = "2026-09-30T08:00:00.000Z";

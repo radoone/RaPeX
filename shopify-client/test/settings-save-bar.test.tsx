@@ -247,7 +247,6 @@ describe("native settings save bar", () => {
   it("renders native choice list, Help & support section, and stop-renewal modal for cancellable active plans", () => {
     state.loader.billingStatus = {
       developmentBypass: false,
-      ownerTestAccess: false,
       billingVerified: true,
       hasActivePayment: true,
       planHandle: "starter",

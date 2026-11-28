@@ -1476,7 +1476,6 @@
     "label": "Exacte barcode-overeenkomst",
     "help": "De gevalideerde barcode van een variant komt overeen met het Safety Gate-record. Controleer het model en de betrokken partij voordat u beslist."
   },
-  "ownerTestAccess": "Testen met toestemming van de eigenaar — geen abonnement vereist",
   "catalogOverview": {
     "coverage": "{{checked}} van {{total}}",
     "coverageHelp": "Sommige producten zijn nieuw of gewijzigd sinds de laatste controle. Open de lijst om te zien wat nog gecontroleerd moet worden.",

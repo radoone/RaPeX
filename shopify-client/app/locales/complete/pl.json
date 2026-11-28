@@ -1484,7 +1484,6 @@
     "label": "Dokładna zgodność kodu kreskowego",
     "help": "Zweryfikowany kod kreskowy wariantu odpowiada wpisowi Safety Gate. Przed podjęciem decyzji sprawdź model i partię objętą zgłoszeniem."
   },
-  "ownerTestAccess": "Testy zatwierdzone przez właściciela — plan cenowy nie jest wymagany",
   "catalogOverview": {
     "coverage": "{{checked}} z {{total}}",
     "coverageHelp": "Niektóre produkty są nowe lub zmieniły się od ostatniego sprawdzenia. Otwórz listę, aby zobaczyć, co jeszcze wymaga sprawdzenia.",

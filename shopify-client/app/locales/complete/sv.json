@@ -1476,7 +1476,6 @@
     "label": "Exakt streckkodsmatchning",
     "help": "En variants validerade streckkod matchar Safety Gate-posten. Kontrollera modellen och det berörda partiet innan du fattar beslut."
   },
-  "ownerTestAccess": "Test godkänt av ägaren — ingen prisplan krävs",
   "catalogOverview": {
     "coverage": "{{checked}} av {{total}}",
     "coverageHelp": "Vissa produkter är nya eller har ändrats sedan den senaste kontrollen. Öppna listan för att se vad som fortfarande behöver kontrolleras.",

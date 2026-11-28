@@ -1484,7 +1484,6 @@
     "label": "Tikslus brūkšninio kodo atitikmuo",
     "help": "Patikrintas varianto brūkšninis kodas atitinka Safety Gate įrašą. Prieš nuspręsdami patikrinkite modelį ir paveiktą partiją."
   },
-  "ownerTestAccess": "Savininko patvirtintas testavimas — mokamas planas nereikalingas",
   "catalogOverview": {
     "coverage": "{{checked}} iš {{total}}",
     "coverageHelp": "Kai kurie produktai yra nauji arba pasikeitė nuo paskutinio patikrinimo. Atidarykite sąrašą, kad pamatytumėte, ką dar reikia patikrinti.",

@@ -1476,7 +1476,6 @@
     "label": "Præcist stregkodematch",
     "help": "En variants validerede stregkode matcher Safety Gate-posten. Kontrollér modellen og det berørte parti, før du beslutter dig."
   },
-  "ownerTestAccess": "Test godkendt af ejeren — ingen prisplan påkrævet",
   "catalogOverview": {
     "coverage": "{{checked}} af {{total}}",
     "coverageHelp": "Nogle produkter er nye eller er blevet ændret siden deres sidste kontrol. Åbn listen for at se, hvad der stadig skal kontrolleres.",

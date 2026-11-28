@@ -7,7 +7,6 @@ import { POLARIS_URL } from "../app/polaris";
 import { interfaceLanguageFromCookie } from "../app/services/interface-language";
 import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../app/utils/shopify-boundary";
 import { loader as billingRedirectLoader } from "../app/routes/billing.redirect";
-import { hasOwnerTestAccess } from "../app/services/owner-test-access.server";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -176,7 +175,7 @@ describe("Built for Shopify & UX improvements", () => {
     }
   });
 
-  it("returns 400 on missing or invalid billing redirect targets and keeps owner test access disabled", async () => {
+  it("returns 400 on missing or invalid billing redirect targets", async () => {
     await expect(
       billingRedirectLoader({
         request: new Request("https://example.com/billing/redirect"),
@@ -190,7 +189,5 @@ describe("Built for Shopify & UX improvements", () => {
         url: new URL("https://example.com/billing/redirect?to=https%3A%2F%2Fevil.example%2F"),
       } as Parameters<typeof billingRedirectLoader>[0]),
     ).rejects.toMatchObject({ status: 400 });
-
-    await expect(hasOwnerTestAccess("rozlicnytovar.myshopify.com")).resolves.toBe(false);
   });
 });

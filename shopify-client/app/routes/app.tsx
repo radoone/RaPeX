@@ -1,13 +1,12 @@
-import { Await, Link, Outlet, useLoaderData, useNavigation, useRouteError } from "react-router";
+import { Link, Outlet, useLoaderData, useNavigation, useRouteError } from "react-router";
 import { NavMenu, useAppBridge } from "@shopify/app-bridge-react";
 import { useTranslation } from "react-i18next";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import { firestore } from "../firestore.server";
 import db from "../merchant-db.server";
-import { getBillingStatus } from "../services/billing.server";
 import { isWaitingForSupplier } from "../services/review-evidence";
 import { interfaceLanguageFromCookie, normalizeInterfaceLanguage, preferredInterfaceLanguage } from "../services/interface-language";
 import { notificationLanguageSelection } from "../services/notification-language";
@@ -17,12 +16,11 @@ export const headers = (headersArgs: any) => {
 };
 
 export const loader = async ({ request }: { request: Request }) => {
-  const { billing, session, admin } = await authenticate.admin(request);
+  const { session } = await authenticate.admin(request);
   const shopifyLocale =
     interfaceLanguageFromCookie(request.headers.get("Cookie")) ||
     new URL(request.url).searchParams.get("locale") ||
     undefined;
-  const billingStatus = getBillingStatus(billing, session.shop, admin);
   const activeAlertsCount = db.safetyAlert.findMany({
     where: { shop: session.shop, status: "active" },
     select: { status: true, reviewState: true, resolutionType: true },
@@ -47,12 +45,11 @@ export const loader = async ({ request }: { request: Request }) => {
     activeAlertsCount,
     notificationLanguage,
     shopifyLocale,
-    ready: billingStatus,
   };
 };
 
 export default function App() {
-  const { activeAlertsCount, notificationLanguage, ready, shopifyLocale } = useLoaderData<typeof loader>();
+  const { activeAlertsCount, notificationLanguage, shopifyLocale } = useLoaderData<typeof loader>();
   const { t, i18n } = useTranslation();
   const navigation = useNavigation();
   const shopify = useAppBridge();
@@ -123,12 +120,6 @@ export default function App() {
         <Link to="/app/evidence?view=scans">{t("redesign.scanHistory")}</Link>
         <Link to="/app/settings">{t('nav.settings')}</Link>
       </NavMenu>
-      <Suspense fallback={null}>
-        <Await resolve={ready}>
-          {(billingStatus: Awaited<ReturnType<typeof getBillingStatus>>) =>
-            billingStatus.ownerTestAccess ? <s-banner tone="info" heading={t("ownerTestAccess")} /> : null}
-        </Await>
-      </Suspense>
       <Outlet />
     </>
   );

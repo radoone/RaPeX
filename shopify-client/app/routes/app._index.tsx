@@ -378,7 +378,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       const freeScanAlreadyUsed =
         settings.freeScanUsed === true &&
         !currentBillingStatus.hasActivePayment &&
-        !currentBillingStatus.developmentBypass && !currentBillingStatus.ownerTestAccess;
+        !currentBillingStatus.developmentBypass;
       if (reservationIsLive || freeScanAlreadyUsed) return false;
       transaction.set(
         merchantRef,
@@ -719,7 +719,7 @@ function Overview({ data, sections, shopifyLocale }: {
     timeZone: monitoringTimeZone,
   });
   const canRetryAudit = Boolean(billingStatus && (
-    billingStatus.ownerTestAccess || billingStatus.developmentBypass ||
+    billingStatus.developmentBypass ||
     (billingStatus.billingVerified && (billingStatus.hasActivePayment || !settings?.freeScanUsed))
   ));
   const automaticChecksExpected = automaticStatus === "enabled" || automaticStatus === "processing" || automaticStatus === "starting";
@@ -937,13 +937,12 @@ function Overview({ data, sections, shopifyLocale }: {
     billingStatus &&
     billingStatus.billingVerified &&
     billingStatus.hasActivePayment &&
-    !billingStatus.ownerTestAccess &&
     !billingStatus.developmentBypass
       ? displayShopifyPlan(billingStatus.planHandle) || t("settingsOverview.activePlan")
       : null;
   const mayCheckManually = Boolean(billingStatus && (
     (billingStatus.hasActivePayment && billingStatus.billingVerified) ||
-    billingStatus.ownerTestAccess || billingStatus.developmentBypass
+    billingStatus.developmentBypass
   ));
   const runCheckAvailable = hasMonitoringBaseline && mayCheckManually;
 

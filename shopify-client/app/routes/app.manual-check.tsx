@@ -33,7 +33,6 @@ import {
 import { catalogCheckStates } from "../services/catalog-state";
 import { matchesCatalogFilters, type CatalogCheckFilter, type CatalogFindingFilter } from "../services/catalog-filters";
 import { readAutomaticCatalogChecks } from "../services/catalog-check-queue.server";
-import { hasOwnerTestAccess } from "../services/owner-test-access.server";
 import { isWaitingForSupplier } from "../services/review-evidence";
 import { ProductCheckExcludedError } from "../services/safety-gate-checker.server";
 import { exclusionPreview } from "../services/exclusion-preview";
@@ -138,7 +137,7 @@ async function fetchCatalogProductsByIds(
   return (jsonResponse.data?.nodes || []).filter((node: any) => Boolean(node?.id));
 }
 
-async function loadCoverage(shop: string, products: DashboardCatalogProduct[], ownerTestAccess: boolean, strict = false) {
+async function loadCoverage(shop: string, products: DashboardCatalogProduct[], strict = false) {
   const [checks, merchant] = await Promise.all([
     db.safetyCheck.findMany({
       where: { shop },
@@ -151,7 +150,7 @@ async function loadCoverage(shop: string, products: DashboardCatalogProduct[], o
   const pending = products.filter(product =>
     productStates[product.id.replace("gid://shopify/Product/", "")].state !== "current"
   );
-  const automaticProductIds = await readAutomaticCatalogChecks(merchant, pending, ownerTestAccess).catch(error => {
+  const automaticProductIds = await readAutomaticCatalogChecks(merchant, pending).catch(error => {
     if (strict) throw error;
     console.error("Could not read automatic catalog check receipts", { shop, error });
     return [];
@@ -207,7 +206,7 @@ async function loadManualCheckPage(
   const cachedCatalogProducts = await getCachedCatalogProducts(session.shop, admin);
   const totalProducts = cachedCatalogProducts.length;
   const { checks: productChecks, productStates, pending, unconfirmed, automaticProductIds, manualCandidates, manualExcludedProductIds } = await loadCoverage(
-    session.shop, cachedCatalogProducts, Boolean(billingStatus.ownerTestAccess),
+    session.shop, cachedCatalogProducts,
   );
 
   let products: ShopifyCatalogProduct[];
@@ -414,11 +413,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   if (action === "checkPendingProducts") {
     try {
-      const [products, ownerTestAccess] = await Promise.all([
-        getCachedCatalogProducts(session.shop, admin),
-        hasOwnerTestAccess(session.shop),
-      ]);
-      const { manualCandidates } = await loadCoverage(session.shop, products, ownerTestAccess, true);
+      const products = await getCachedCatalogProducts(session.shop, admin);
+      const { manualCandidates } = await loadCoverage(session.shop, products, true);
       let checked = 0;
       let failed = 0;
       for (const product of manualCandidates.slice(0, manualBatchSize)) {
@@ -669,7 +665,7 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
     };
   }, [searchValue, search, navigateWithParams]);
 
-  const mayCheckManually = billingStatus.ownerTestAccess || billingStatus.developmentBypass ||
+  const mayCheckManually = billingStatus.developmentBypass ||
     (billingStatus.billingVerified && billingStatus.hasActivePayment);
   const manualCount = coverage.manualCandidateCount;
   const manualExcludedProductIds = new Set(coverage.manualExcludedProductIds);

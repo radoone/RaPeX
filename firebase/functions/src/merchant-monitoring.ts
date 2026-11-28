@@ -1,4 +1,3 @@
-import { ownerTestAccessGranted } from "./owner-test-access.js";
 import { FieldPath, FieldValue, Timestamp, type DocumentSnapshot, type DocumentReference } from "firebase-admin/firestore";
 import { getFunctions } from "firebase-admin/functions";
 import { createHash, randomUUID } from "node:crypto";
@@ -125,7 +124,6 @@ function monitoringRunRef(shop: string, runId: string, collection = MONITORING_R
 }
 
 export function currentEntitlement(data: Record<string, unknown>): boolean {
-  if (data.ownerTestAccess && ownerTestAccessGranted(data, String(data.shop || ""))) return true;
   if (data.installationRetiredAt || data.monitoringEntitled !== true || data.subscriptionStatus !== "active") return false;
   const validUntil = data.subscriptionValidUntil;
   return validUntil instanceof Timestamp && validUntil.toMillis() > Date.now();
@@ -1305,7 +1303,7 @@ export async function runDailyMerchantDeltaMonitoring(scheduleTime?: string): Pr
 }> {
   const merchantsSnapshot = await db
     .collection(FIRESTORE_COLLECTIONS.merchants)
-    .select("shop", "monitoringEntitled", "subscriptionStatus", "subscriptionValidUntil", "ownerTestAccess", "createdAt", "installationRetiredAt", "monitoringBaselineAt")
+    .select("shop", "monitoringEntitled", "subscriptionStatus", "subscriptionValidUntil", "createdAt", "installationRetiredAt", "monitoringBaselineAt")
     .get();
 
   const entitledShops = merchantsSnapshot.docs.filter((doc) => {

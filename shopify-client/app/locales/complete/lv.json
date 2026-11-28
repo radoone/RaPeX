@@ -1496,7 +1496,6 @@
     "label": "Precīza svītrkoda atbilstība",
     "help": "Varianta pārbaudītais svītrkods atbilst Safety Gate ierakstam. Pirms lēmuma pieņemšanas pārbaudiet modeli un skarto partiju."
   },
-  "ownerTestAccess": "Īpašnieka atļauta testēšana — maksas plāns nav nepieciešams",
   "catalogOverview": {
     "coverage": "{{checked}} no {{total}}",
     "coverageHelp": "Daži produkti ir jauni vai ir mainījušies kopš pēdējās pārbaudes. Atveriet sarakstu, lai redzētu, kas vēl jāpārbauda.",

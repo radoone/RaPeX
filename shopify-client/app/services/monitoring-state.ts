@@ -1,6 +1,5 @@
 type Billing = {
   developmentBypass: boolean;
-  ownerTestAccess?: boolean;
   billingVerified: boolean;
   hasActivePayment: boolean;
   subscriptionActivatedAt?: Date | string | null;
@@ -20,15 +19,13 @@ export function monitoringState(
   lastSuccess?: string | null,
   initialCheckAt?: string | null,
 ) {
-  if (!billing.ownerTestAccess) {
-    if (billing.developmentBypass) return "preview";
-    if (!billing.billingVerified) return "unverified";
-    if (
-      !billing.hasActivePayment ||
-      (billing.validUntil && new Date(billing.validUntil).getTime() <= now)
-    )
-      return "paused";
-  }
+  if (billing.developmentBypass) return "preview";
+  if (!billing.billingVerified) return "unverified";
+  if (
+    !billing.hasActivePayment ||
+    (billing.validUntil && new Date(billing.validUntil).getTime() <= now)
+  )
+    return "paused";
   if (
     status === "FAILURE" ||
     status === "failed" ||

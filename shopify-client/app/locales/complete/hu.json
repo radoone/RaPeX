@@ -1476,7 +1476,6 @@
     "label": "Pontos vonalkódegyezés",
     "help": "Egy változat ellenőrzött vonalkódja egyezik a Safety Gate bejegyzésével. Döntés előtt ellenőrizze a modellt és az érintett gyártási tételt."
   },
-  "ownerTestAccess": "A tulajdonos által engedélyezett tesztelés — nem szükséges díjcsomag",
   "catalogOverview": {
     "coverage": "{{checked}} / {{total}}",
     "coverageHelp": "Néhány termék új, vagy megváltozott az utolsó ellenőrzés óta. Nyissa meg a listát, hogy lássa, mit kell még ellenőrizni.",

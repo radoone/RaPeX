@@ -1476,7 +1476,6 @@
     "label": "Exakte Barcode-Übereinstimmung",
     "help": "Der validierte Barcode einer Variante stimmt mit dem Safety Gate-Eintrag überein. Prüfen Sie vor Ihrer Entscheidung das Modell und die betroffene Charge."
   },
-  "ownerTestAccess": "Vom Inhaber genehmigter Test — kein Tarif erforderlich",
   "catalogOverview": {
     "coverage": "{{checked}} von {{total}}",
     "coverageHelp": "Einige Produkte sind neu oder wurden seit der letzten Überprüfung geändert. Öffnen Sie die Liste, um zu sehen, was noch überprüft werden muss.",
