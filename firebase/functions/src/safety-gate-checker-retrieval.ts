@@ -15,8 +15,12 @@ import {
   prepareImageMedia,
 } from "./safety-gate-checker-media.js";
 import type { NormalizedAlert } from "./safety-gate-checker.types.js";
-import { buildEmbeddingText } from "./safety-gate-embeddings.js";
+import { buildEmbeddingText, embedImage, embedText } from "./safety-gate-embeddings.js";
 import { selectRagCandidates } from "./candidate-selection.js";
+import {
+  isVectorSnapshotEnabled,
+  searchSafetyGateSnapshot,
+} from "./safety-gate-vector-snapshot.js";
 
 export const ALERT_LOOKBACK_DAYS = 365;
 
@@ -98,41 +102,71 @@ async function retrieveAlertsFromCachedVectors(product: ProductInput, suppliedVe
   const seen = new Set<string>();
 
   if (cachedVectors.textVector?.length) {
-    const docs = (await db.collection(FIRESTORE_COLLECTIONS.alerts).findNearest({vectorField: VECTOR_TEXT_FIELD, queryVector: cachedVectors.textVector!, limit: RAG_TEXT_LIMIT, distanceMeasure: "COSINE", distanceResultField: "distance"}).get()).docs;
-for (const document of docs) {
-        const normalized = normalizeRetrieverDocument({
-          content: [],
-          metadata: {
-            id: document.id,
-            ...document.data(),
-            distance: document.get("distance"),
-          },
-        } as DocumentData, "text");
-        if (!normalized || seen.has(normalized.id) || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.textDistance)) {
-          continue;
-        }
-        seen.add(normalized.id);
-        candidates.push(normalized);
+    const snapHits = typeof searchSafetyGateSnapshot === "function"
+      ? await searchSafetyGateSnapshot("text", cachedVectors.textVector!, RAG_TEXT_LIMIT, MATCHING_THRESHOLDS.textDistance)
+      : null;
+    const textRows = snapHits !== null
+      ? snapHits.map((hit) => ({ id: hit.id, data: hit.data, distance: hit.distance }))
+      : (await db.collection(FIRESTORE_COLLECTIONS.alerts).findNearest({
+          vectorField: VECTOR_TEXT_FIELD,
+          queryVector: cachedVectors.textVector!,
+          limit: RAG_TEXT_LIMIT,
+          distanceMeasure: "COSINE",
+          distanceResultField: "distance",
+        }).get()).docs.map((document) => ({
+          id: document.id,
+          data: document.data() as Record<string, unknown>,
+          distance: document.get("distance"),
+        }));
+    for (const row of textRows) {
+      const normalized = normalizeRetrieverDocument({
+        content: [],
+        metadata: {
+          id: row.id,
+          ...row.data,
+          distance: row.distance,
+        },
+      } as DocumentData, "text");
+      if (!normalized || seen.has(normalized.id) || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.textDistance)) {
+        continue;
       }
+      seen.add(normalized.id);
+      candidates.push(normalized);
+    }
   }
 
   if (cachedVectors.imageVector?.length) {
-    const docs = (await db.collection(FIRESTORE_COLLECTIONS.alertImages).findNearest({vectorField: VECTOR_IMAGE_FIELD, queryVector: cachedVectors.imageVector!, limit: RAG_IMAGE_LIMIT, distanceMeasure: "COSINE", distanceResultField: "distance"}).get()).docs;
-for (const document of docs) {
-        const normalized = normalizeRetrieverDocument({
-          content: [],
-          metadata: {
-            id: document.id,
-            ...document.data(),
-            distance: document.get("distance"),
-          },
-        } as DocumentData, "image");
-        if (!normalized || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.imageDistance)) {
-          continue;
-        }
-        seen.add(normalized.id);
-        mergeImageRecall(candidates, normalized);
+    const snapHits = typeof searchSafetyGateSnapshot === "function"
+      ? await searchSafetyGateSnapshot("image", cachedVectors.imageVector!, RAG_IMAGE_LIMIT, MATCHING_THRESHOLDS.imageDistance)
+      : null;
+    const imageRows = snapHits !== null
+      ? snapHits.map((hit) => ({ id: hit.id, data: hit.data, distance: hit.distance }))
+      : (await db.collection(FIRESTORE_COLLECTIONS.alertImages).findNearest({
+          vectorField: VECTOR_IMAGE_FIELD,
+          queryVector: cachedVectors.imageVector!,
+          limit: RAG_IMAGE_LIMIT,
+          distanceMeasure: "COSINE",
+          distanceResultField: "distance",
+        }).get()).docs.map((document) => ({
+          id: document.id,
+          data: document.data() as Record<string, unknown>,
+          distance: document.get("distance"),
+        }));
+    for (const row of imageRows) {
+      const normalized = normalizeRetrieverDocument({
+        content: [],
+        metadata: {
+          id: row.id,
+          ...row.data,
+          distance: row.distance,
+        },
+      } as DocumentData, "image");
+      if (!normalized || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.imageDistance)) {
+        continue;
       }
+      seen.add(normalized.id);
+      mergeImageRecall(candidates, normalized);
+    }
   }
 
   candidates.sort((left, right) => {
@@ -361,45 +395,158 @@ export async function retrieveAlertsWithRag(product: ProductInput, suppliedVecto
 
   const candidates: NormalizedAlert[] = [...exactCandidates];
   const seen = new Set<string>(candidates.map((alert) => alert.id));
-  const activeTextRetriever = ensureTextRetriever();
-  const activeImageRetriever = ensureImageRetriever();
 
-  if (!activeTextRetriever && !activeImageRetriever) {
-    throw new Error("Safety Gate retrieval is unavailable");
-  }
+  const canUseSnapshot =
+    typeof searchSafetyGateSnapshot === "function" &&
+    typeof embedText === "function" &&
+    typeof isVectorSnapshotEnabled === "function" &&
+    isVectorSnapshotEnabled();
 
-  if (!activeTextRetriever) throw new Error("Safety Gate text retrieval is unavailable");
-
-  if (activeTextRetriever) {
+  let usedTextVectorPath = false;
+  if (canUseSnapshot) {
     const textQuery = buildEmbeddingText({
-        brand: product.brand,
-        model: product.model,
-        category: product.category,
-        title: product.name,
-        description: product.description,
-      });
-const result = await functionsAi.retrieve({retriever: activeTextRetriever, query: textQuery, options: {limit: RAG_TEXT_LIMIT}});
-for (const document of result || []) {
-        const normalized = normalizeRetrieverDocument(document, "text");
-        if (!normalized || seen.has(normalized.id) || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.textDistance)) {
-          continue;
+      brand: product.brand,
+      model: product.model,
+      category: product.category,
+      title: product.name,
+      description: product.description,
+    });
+    const textVector = await embedText(textQuery);
+    if (textVector?.length) {
+      const snapHits = await searchSafetyGateSnapshot(
+        "text",
+        textVector,
+        RAG_TEXT_LIMIT,
+        MATCHING_THRESHOLDS.textDistance,
+      );
+      const textRows = snapHits !== null
+        ? snapHits.map((hit) => ({ id: hit.id, data: hit.data, distance: hit.distance }))
+        : typeof getFirestore === "function"
+          ? (await getFirestore().collection(FIRESTORE_COLLECTIONS.alerts).findNearest({
+              vectorField: VECTOR_TEXT_FIELD,
+              queryVector: textVector,
+              limit: RAG_TEXT_LIMIT,
+              distanceMeasure: "COSINE",
+              distanceResultField: "distance",
+            }).get()).docs.map((document) => ({
+              id: document.id,
+              data: document.data() as Record<string, unknown>,
+              distance: document.get("distance"),
+            }))
+          : null;
+      if (textRows !== null) {
+        usedTextVectorPath = true;
+        for (const row of textRows) {
+          const normalized = normalizeRetrieverDocument({
+            content: [],
+            metadata: {
+              id: row.id,
+              ...row.data,
+              distance: row.distance,
+            },
+          } as DocumentData, "text");
+          if (!normalized || seen.has(normalized.id) || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.textDistance)) {
+            continue;
+          }
+          seen.add(normalized.id);
+          candidates.push(normalized);
         }
-
-        seen.add(normalized.id);
-        candidates.push(normalized);
       }
+    }
   }
 
-  if (activeImageRetriever) {
-    for (const imageUrl of getProductImageUrls(product)) {
-      const encodedImage = await prepareImageMedia(imageUrl);
-      if (!encodedImage) {
+  if (!usedTextVectorPath) {
+    const activeTextRetriever = ensureTextRetriever();
+    const activeImageRetriever = ensureImageRetriever();
+
+    if (!activeTextRetriever && !activeImageRetriever) {
+      throw new Error("Safety Gate retrieval is unavailable");
+    }
+
+    if (!activeTextRetriever) throw new Error("Safety Gate text retrieval is unavailable");
+
+    const textQuery = buildEmbeddingText({
+      brand: product.brand,
+      model: product.model,
+      category: product.category,
+      title: product.name,
+      description: product.description,
+    });
+    const result = await functionsAi.retrieve({ retriever: activeTextRetriever, query: textQuery, options: { limit: RAG_TEXT_LIMIT } });
+    for (const document of result || []) {
+      const normalized = normalizeRetrieverDocument(document, "text");
+      if (!normalized || seen.has(normalized.id) || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.textDistance)) {
         continue;
       }
-      const vertexInlineMedia = toVertexInlineMedia(encodedImage);
 
-      const result = await functionsAi.retrieve({retriever: activeImageRetriever, query: {content: [{media: vertexInlineMedia}]}, options: {limit: RAG_IMAGE_LIMIT}});
-for (const document of result || []) {
+      seen.add(normalized.id);
+      candidates.push(normalized);
+    }
+  }
+
+  const imageUrls = getProductImageUrls(product);
+  if (imageUrls.length > 0) {
+    const canUseImageSnapshot = canUseSnapshot && typeof embedImage === "function";
+    for (const imageUrl of imageUrls) {
+      let usedImageVectorPath = false;
+      if (canUseImageSnapshot) {
+        const imgVector = await embedImage(imageUrl);
+        if (imgVector?.length) {
+          const snapHits = await searchSafetyGateSnapshot(
+            "image",
+            imgVector,
+            RAG_IMAGE_LIMIT,
+            MATCHING_THRESHOLDS.imageDistance,
+          );
+          const imageRows = snapHits !== null
+            ? snapHits.map((hit) => ({ id: hit.id, data: hit.data, distance: hit.distance }))
+            : typeof getFirestore === "function"
+              ? (await getFirestore().collection(FIRESTORE_COLLECTIONS.alertImages).findNearest({
+                  vectorField: VECTOR_IMAGE_FIELD,
+                  queryVector: imgVector,
+                  limit: RAG_IMAGE_LIMIT,
+                  distanceMeasure: "COSINE",
+                  distanceResultField: "distance",
+                }).get()).docs.map((document) => ({
+                  id: document.id,
+                  data: document.data() as Record<string, unknown>,
+                  distance: document.get("distance"),
+                }))
+              : null;
+          if (imageRows !== null) {
+            usedImageVectorPath = true;
+            for (const row of imageRows) {
+              const normalized = normalizeRetrieverDocument({
+                content: [],
+                metadata: {
+                  id: row.id,
+                  ...row.data,
+                  distance: row.distance,
+                },
+              } as DocumentData, "image");
+              if (!normalized || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.imageDistance)) {
+                continue;
+              }
+              seen.add(normalized.id);
+              mergeImageRecall(candidates, normalized);
+            }
+          }
+        }
+      }
+
+      if (!usedImageVectorPath) {
+        const activeImageRetriever = ensureImageRetriever();
+        if (!activeImageRetriever) {
+          continue;
+        }
+        const encodedImage = await prepareImageMedia(imageUrl);
+        if (!encodedImage) {
+          continue;
+        }
+        const vertexInlineMedia = toVertexInlineMedia(encodedImage);
+
+        const result = await functionsAi.retrieve({ retriever: activeImageRetriever, query: { content: [{ media: vertexInlineMedia }] }, options: { limit: RAG_IMAGE_LIMIT } });
+        for (const document of result || []) {
           const normalized = normalizeRetrieverDocument(document, "image");
           if (!normalized || (normalized.distance != null && normalized.distance > MATCHING_THRESHOLDS.imageDistance)) {
             continue;
@@ -408,6 +555,7 @@ for (const document of result || []) {
           seen.add(normalized.id);
           mergeImageRecall(candidates, normalized);
         }
+      }
     }
   }
 
@@ -458,15 +606,30 @@ export async function retrieveAlertsForVector(
   const seen = new Set<string>();
 
   try {
-    const docs = (await db.collection(FIRESTORE_COLLECTIONS.alerts).findNearest({vectorField: VECTOR_TEXT_FIELD, queryVector, limit, distanceMeasure: "COSINE", distanceResultField: "distance"}).get()).docs;
+    const snapHits = typeof searchSafetyGateSnapshot === "function"
+      ? await searchSafetyGateSnapshot("text", queryVector, limit, maxDistance)
+      : null;
+    const textRows = snapHits !== null
+      ? snapHits.map((hit) => ({ id: hit.id, data: hit.data, distance: hit.distance }))
+      : (await db.collection(FIRESTORE_COLLECTIONS.alerts).findNearest({
+          vectorField: VECTOR_TEXT_FIELD,
+          queryVector,
+          limit,
+          distanceMeasure: "COSINE",
+          distanceResultField: "distance",
+        }).get()).docs.map((document) => ({
+          id: document.id,
+          data: document.data() as Record<string, unknown>,
+          distance: document.get("distance"),
+        }));
 
-    for (const document of docs) {
+    for (const row of textRows) {
       const normalized = normalizeRetrieverDocument({
         content: [],
         metadata: {
-          id: document.id,
-          ...document.data(),
-          distance: document.get("distance"),
+          id: row.id,
+          ...row.data,
+          distance: row.distance,
         },
       } as DocumentData, "text");
 

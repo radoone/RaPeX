@@ -76,7 +76,7 @@ const MAILTO_REGEX = /mailto:([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/gi
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function extractContactEmail(domain: string): Promise<string | null> {
+export async function extractContactEmail(domain: string): Promise<string | null> {
   const baseUrl = `https://${domain}`;
   const candidates = new Set<string>();
 
@@ -336,7 +336,7 @@ function shopifyRawToProductInput(raw: any, shop: string): ProductInput {
   };
 }
 
-async function fetchStoreCatalog(domain: string, maxProducts = 250): Promise<any[]> {
+export async function fetchStoreCatalog(domain: string, maxProducts = 250): Promise<any[]> {
   const products: any[] = [];
   let page = 1;
   const perPage = Math.min(maxProducts, 250);
