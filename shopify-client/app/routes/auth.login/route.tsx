@@ -39,19 +39,18 @@ export default function Auth() {
   const { errors } = actionData || loaderData;
 
   return (
-    <s-page size="small">
+    <s-page inlineSize="small" heading="ZeroRecall">
       <s-section padding="base">
         <s-box
           padding="large"
-          borderRadius="large"
-          background="bg-surface"
-          borderWidth="base"
-          borderColor="border"
+          borderRadius="base"
+          background="base"
+          border="base"
           style={{ maxWidth: "520px", margin: "0 auto" }}
         >
           <s-stack gap="base">
             <s-stack gap="small">
-              <s-heading size="medium">Log in</s-heading>
+              <s-heading>Sign in to ZeroRecall</s-heading>
               <s-text tone="subdued">Enter your shop domain to continue.</s-text>
             </s-stack>
 
@@ -99,18 +98,17 @@ export function ErrorBoundary() {
     "Something went wrong while loading the login screen.";
 
   return (
-    <s-page size="small">
+    <s-page inlineSize="small" heading="ZeroRecall">
       <s-section padding="base">
         <s-box
           padding="large"
-          borderRadius="large"
-          background="bg-surface"
-          borderWidth="base"
-          borderColor="border"
+          borderRadius="base"
+          background="base"
+          border="base"
           style={{ maxWidth: "520px", margin: "0 auto" }}
         >
           <s-stack gap="base">
-            <s-heading size="medium">Login error</s-heading>
+            <s-heading>Sign-in error</s-heading>
             <s-text tone="subdued">{message}</s-text>
             <Form method="get" action="/auth/login">
               <s-button type="submit" variant="primary">

@@ -4,12 +4,18 @@ import { useLoaderData } from "react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-export const loader = async ({ url }: LoaderFunctionArgs) => {
-  if (url.searchParams.get("billingError") === "1") {
+export const loader = async ({ request, url }: LoaderFunctionArgs) => {
+  const requestUrl = url ?? new URL(request.url);
+  if (requestUrl.searchParams.get("billingError") === "1") {
     return json({ target: null, verificationError: true });
   }
-  const target = url.searchParams.get("to") || "";
-  const parsedTarget = new URL(target);
+  const target = requestUrl.searchParams.get("to") || "";
+  let parsedTarget: URL;
+  try {
+    parsedTarget = new URL(target);
+  } catch {
+    throw new Response("Invalid billing redirect target.", { status: 400 });
+  }
 
   if (
     parsedTarget.protocol !== "https:" ||

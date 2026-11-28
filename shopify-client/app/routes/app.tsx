@@ -147,23 +147,14 @@ export function ErrorBoundary() {
   return (
     <s-page suppressHydrationWarning>
       <s-section padding="base">
-        <s-box
-          padding="large"
-          borderRadius="large"
-          background="bg-surface"
-          borderWidth="base"
-          borderColor="border"
-        >
-          <s-stack gap="medium">
-            <s-heading size="medium">{t("errors.pageLoadFailed")}</s-heading>
-            <s-text tone="subdued">{message}</s-text>
-            <div style={{ marginTop: "var(--s-space-200)" }}>
-              <s-button onClick={() => window.location.reload()} suppressHydrationWarning>
-                {t("actions.retry")}
-              </s-button>
-            </div>
-          </s-stack>
-        </s-box>
+        <s-banner tone="critical" heading={t("errors.pageLoadFailed")}>
+          <s-text>{message}</s-text>
+          <div style={{ marginTop: "var(--s-space-200)" }}>
+            <s-button onClick={() => window.location.reload()} suppressHydrationWarning>
+              {t("actions.retry")}
+            </s-button>
+          </div>
+        </s-banner>
       </s-section>
     </s-page>
   );

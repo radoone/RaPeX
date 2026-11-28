@@ -958,12 +958,12 @@ function WarningCard({
   const productDescription = fields.description || fields.product_description;
 
   // Determine card border color based on similarity
-  const borderColor =
+  const borderTone =
     warningOverallSimilarity >= 80
-      ? "border-critical"
+      ? "critical"
       : warningOverallSimilarity >= 60
-        ? "border-warning"
-        : "border";
+        ? "warning"
+        : "base";
 
   // Check matching fields with merchant product details for highlighting
   const merchantTitle = String(
@@ -981,10 +981,10 @@ function WarningCard({
   return (
     <s-box
       padding="large"
-      borderColor={borderColor}
-      borderWidth="base"
+      border="base"
       borderRadius="large"
-      background="bg-surface"
+      background="base"
+      data-risk-border={borderTone}
     >
       <s-stack gap="base">
         {/* HEADER: Risk badges + source link */}
@@ -1088,51 +1088,22 @@ function WarningCard({
           </div>
         </div>
 
-        {
-          <s-box
-            padding="base"
-            borderRadius="base"
-            background="bg-surface-info"
-          >
-            <s-stack gap="small-100">
-              <s-text fontWeight="bold" tone="info" size="small">
-                {t("analysis.whyThisMatched")}
-              </s-text>
-              <s-text>{t("workspace.matchNeedsVerification")}</s-text>
-            </s-stack>
-          </s-box>
-        }
+        <s-banner tone="info" heading={t("analysis.whyThisMatched")}>
+          <s-text>{t("workspace.matchNeedsVerification")}</s-text>
+        </s-banner>
 
         {/* RISK DESCRIPTION (if present) */}
         {dangerDescription && (
-          <s-box
-            padding="base"
-            borderRadius="base"
-            background="bg-surface-critical"
-          >
-            <s-stack gap="small-100">
-              <s-text fontWeight="bold" tone="critical" size="small">
-                {t("analysis.riskDescription")}
-              </s-text>
-              <s-text>{dangerDescription}</s-text>
-            </s-stack>
-          </s-box>
+          <s-banner tone="critical" heading={t("analysis.riskDescription")}>
+            <s-text>{dangerDescription}</s-text>
+          </s-banner>
         )}
 
         {/* Measures (if present) */}
         {measuresDescription && (
-          <s-box
-            padding="base"
-            borderRadius="base"
-            background="bg-surface-warning"
-          >
-            <s-stack gap="small-100">
-              <s-text fontWeight="bold" tone="warning" size="small">
-                {t("redesign.officialMeasures")}
-              </s-text>
-              <s-text size="small">{measuresDescription}</s-text>
-            </s-stack>
-          </s-box>
+          <s-banner tone="warning" heading={t("redesign.officialMeasures")}>
+            <s-text>{measuresDescription}</s-text>
+          </s-banner>
         )}
 
         {/* Product Description */}
@@ -1140,7 +1111,7 @@ function WarningCard({
           <s-box
             padding="base"
             borderRadius="base"
-            background="bg-surface-secondary"
+            background="subdued"
           >
             <s-stack gap="small-100">
               <s-text tone="subdued" size="small">
@@ -1154,18 +1125,9 @@ function WarningCard({
         {/* Legal Provision */}
         {fields.risk_legal_provision &&
           fields.risk_legal_provision !== dangerDescription && (
-            <s-box
-              padding="base"
-              borderRadius="base"
-              background="bg-surface-warning"
-            >
-              <s-stack gap="small-100">
-                <s-text fontWeight="bold" tone="warning" size="small">
-                  {t("analysis.legalProvision")}
-                </s-text>
-                <s-text size="small">{fields.risk_legal_provision}</s-text>
-              </s-stack>
-            </s-box>
+            <s-banner tone="warning" heading={t("analysis.legalProvision")}>
+              <s-text>{fields.risk_legal_provision}</s-text>
+            </s-banner>
           )}
       </s-stack>
     </s-box>

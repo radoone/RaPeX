@@ -185,7 +185,7 @@ function ResultDetails({ result }) {
 
 
   return (
-    <s-stack direction="block" gap="tight">
+    <s-stack direction="block" gap="small-200">
       <s-stack direction="inline" gap="small" blockAlign="center">
         <s-badge tone={stateTone}>{labelForState(status.state)}</s-badge>
         {riskLevel ? <s-badge tone={"warning"}>{`${translate("risk")}: ${riskLevel}`}</s-badge> : null}

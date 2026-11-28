@@ -6,6 +6,8 @@ import enCatalog from "../app/locales/complete/en.json";
 import { POLARIS_URL } from "../app/polaris";
 import { interfaceLanguageFromCookie } from "../app/services/interface-language";
 import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../app/utils/shopify-boundary";
+import { loader as billingRedirectLoader } from "../app/routes/billing.redirect";
+import { hasOwnerTestAccess } from "../app/services/owner-test-access.server";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -152,5 +154,43 @@ describe("Built for Shopify & UX improvements", () => {
     expect(decisionBlock).toContain("grid-template-columns: minmax(0, 1fr)");
     expect(decisionBlock).toContain("min-width: 0");
     expect(finalRowBlock).toContain("min-width: 0");
+  });
+
+  it("ships branded ZeroRecall landing page, scrubbed GDPR webhook logs, and Polaris 2 extension spacing", () => {
+    const landingSrc = readFileSync(path.join(ROOT, "app/routes/_index/route.tsx"), "utf8");
+    expect(landingSrc).toContain("ZeroRecall");
+    expect(landingSrc).not.toContain("[your app]");
+    expect(landingSrc).not.toContain("Product feature");
+
+    for (const file of ["app/routes/webhooks.customers.data_request.tsx", "app/routes/webhooks.customers.redact.tsx"]) {
+      const src = readFileSync(path.join(ROOT, file), "utf8");
+      expect(src).not.toContain("JSON.stringify(payload");
+    }
+
+    for (const ext of [
+      "extensions/safety-gate-product-block/src/BlockExtension.jsx",
+      "extensions/safety-gate-product-action/src/ActionExtension.jsx",
+    ]) {
+      const src = readFileSync(path.join(ROOT, ext), "utf8");
+      expect(src).not.toContain('gap="tight"');
+    }
+  });
+
+  it("returns 400 on missing or invalid billing redirect targets and keeps owner test access disabled", async () => {
+    await expect(
+      billingRedirectLoader({
+        request: new Request("https://example.com/billing/redirect"),
+        url: new URL("https://example.com/billing/redirect"),
+      } as Parameters<typeof billingRedirectLoader>[0]),
+    ).rejects.toMatchObject({ status: 400 });
+
+    await expect(
+      billingRedirectLoader({
+        request: new Request("https://example.com/billing/redirect?to=https%3A%2F%2Fevil.example%2F"),
+        url: new URL("https://example.com/billing/redirect?to=https%3A%2F%2Fevil.example%2F"),
+      } as Parameters<typeof billingRedirectLoader>[0]),
+    ).rejects.toMatchObject({ status: 400 });
+
+    await expect(hasOwnerTestAccess("rozlicnytovar.myshopify.com")).resolves.toBe(false);
   });
 });

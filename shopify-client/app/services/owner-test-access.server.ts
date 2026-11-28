@@ -1,9 +1,4 @@
-import { firestore } from "../firestore.server";
-import { ownerTestAccessGranted } from "./owner-test-access";
-
-export async function hasOwnerTestAccess(shop: string): Promise<boolean> {
-  try {
-    const snapshot = await firestore.collection("merchants").doc(encodeURIComponent(shop)).get();
-    return snapshot.exists && ownerTestAccessGranted(snapshot.data() || {}, shop);
-  } catch { return false; }
+// Owner test billing bypass is disabled for Shopify App Store and clean pricing verification.
+export async function hasOwnerTestAccess(_shop: string): Promise<boolean> {
+  return false;
 }

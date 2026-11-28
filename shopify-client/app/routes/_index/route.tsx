@@ -22,36 +22,51 @@ export default function App() {
   return (
     <div className={styles.index}>
       <div className={styles.content}>
-        <h1 className={styles.heading}>A short heading about [your app]</h1>
+        <h1 className={styles.heading}>ZeroRecall</h1>
         <p className={styles.text}>
-          A tagline about [your app] that describes your value proposition.
+          EU Safety Gate (RAPEX) monitoring for Shopify merchants.
         </p>
         {showForm && (
           <Form className={styles.form} method="post" action="/auth/login">
             <label className={styles.label}>
               <span>Shop domain</span>
-              <input className={styles.input} type="text" name="shop" />
-              <span>e.g: my-shop-domain.myshopify.com</span>
+              <input
+                className={styles.input}
+                type="text"
+                name="shop"
+                placeholder="your-store.myshopify.com"
+                required
+              />
+              <span>e.g. your-store.myshopify.com</span>
             </label>
             <button className={styles.button} type="submit">
-              Log in
+              Open in Shopify Admin
             </button>
           </Form>
         )}
         <ul className={styles.list}>
           <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+            <strong>Automatic EU Safety Gate monitoring</strong>. Continuously
+            compares your Shopify catalog against new and updated EU Safety Gate
+            alerts.
           </li>
           <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+            <strong>Native Shopify Admin review</strong>. Inspect product photos,
+            identifiers, and official alert details directly in Shopify Admin or
+            on any product page.
           </li>
           <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+            <strong>Audit-ready decision history</strong>. Record outcomes and
+            export CSV/PDF check and decision reports for compliance records.
           </li>
         </ul>
+        <p className={styles.text} style={{ fontSize: "0.95rem", paddingBottom: 0 }}>
+          <a href="https://zerorecall.online" target="_blank" rel="noreferrer">
+            zerorecall.online
+          </a>
+          {" · "}
+          <a href="mailto:info@zerorecall.online">info@zerorecall.online</a>
+        </p>
       </div>
     </div>
   );

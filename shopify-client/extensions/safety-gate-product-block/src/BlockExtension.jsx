@@ -160,7 +160,7 @@ function StatusBadge({ status }) {
 
 function StatusDetails({ status }) {
   return (
-    <s-stack direction="block" gap="tight">
+    <s-stack direction="block" gap="small-200">
       {status.checkedAt ? (
         <s-text>{translate("checked")}: {new Date(status.checkedAt).toLocaleString()}</s-text>
       ) : null}
