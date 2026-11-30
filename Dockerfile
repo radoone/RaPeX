@@ -45,7 +45,6 @@ COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=prod-deps /app/shopify-client/package.json ./shopify-client/package.json
 COPY --from=prod-deps /app/shopify-client/node_modules ./shopify-client/node_modules
 COPY --from=build /app/shopify-client/build ./shopify-client/build
-COPY --from=build /app/shopify-client/public ./shopify-client/public
 
 WORKDIR /app/shopify-client
 EXPOSE 8080
