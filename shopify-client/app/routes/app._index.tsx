@@ -794,8 +794,8 @@ function Overview({ data, sections, shopifyLocale }: {
   const refreshedAfterAudit = useRef(false);
   const [retryRequested, setRetryRequested] = useState(false);
   const loadAuditProgress = progressFetcher.load;
-  const startsFirstAudit = stats.totalProducts > 0 && stats.uncheckedProducts > 0 &&
-    canRetryAudit && !settings?.initialScanStatus && !fetcher.data;
+  const startsFirstAudit = stats.totalProducts > 0 && canRetryAudit &&
+    !hasMonitoringBaseline && !settings?.initialScanStatus && !fetcher.data;
   useEffect(() => {
     // Start first-run protection without asking the merchant to discover a
     // secondary dashboard action. Paid stores may retry an interrupted first
@@ -804,15 +804,12 @@ function Overview({ data, sections, shopifyLocale }: {
       settings?.initialScanStatus === "completed" &&
       stats.totalProducts > 0 &&
       stats.checkedProducts === 0;
-    const isScanNeeded =
+    const shouldRetryEmptyAudit =
       stats.totalProducts > 0 &&
       stats.uncheckedProducts > 0 &&
-      canRetryAudit &&
-      settings?.initialScanStatus !== "scanning" &&
-      settings?.initialScanStatus !== "failed" &&
-      (settings?.initialScanStatus !== "completed" || completedWithoutChecks);
+      canRetryAudit && completedWithoutChecks;
     if (
-      isScanNeeded &&
+      (startsFirstAudit || shouldRetryEmptyAudit) &&
       !hasAutoStartedScan.current &&
       fetcher.state === "idle" &&
       !fetcher.data
@@ -822,6 +819,7 @@ function Overview({ data, sections, shopifyLocale }: {
     }
   }, [
     canRetryAudit,
+    startsFirstAudit,
     settings?.initialScanStatus,
     stats.totalProducts,
     stats.checkedProducts,
