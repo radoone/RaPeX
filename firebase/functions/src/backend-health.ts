@@ -9,9 +9,19 @@ export function staleTimestamp(value: unknown, ageMs: number, now = Date.now()):
 const HOUR_MS = 3600_000;
 const FIRST_MONITOR_GRACE_MS = 36 * HOUR_MS;
 
-export function monitoringIsStale(lastRunEnd: unknown, firstVerifiedAt: unknown, verifiedAt: unknown, now: number): boolean {
+export function monitoringIsStale(
+  lastRunEnd: unknown,
+  firstVerifiedAt: unknown,
+  verifiedAt: unknown,
+  now: number,
+  baselineAt: unknown,
+): boolean {
+  if (!(baselineAt instanceof Timestamp)) return false;
   if (lastRunEnd instanceof Timestamp) return staleTimestamp(lastRunEnd, 36 * HOUR_MS, now);
-  if (firstVerifiedAt instanceof Timestamp) return staleTimestamp(firstVerifiedAt, FIRST_MONITOR_GRACE_MS, now);
+  if (firstVerifiedAt instanceof Timestamp) {
+    const eligibleAt = Math.max(baselineAt.toMillis(), firstVerifiedAt.toMillis());
+    return now - eligibleAt > FIRST_MONITOR_GRACE_MS;
+  }
   // Checkout can verify a plan before the hourly billing job records its first verification.
   return staleTimestamp(verifiedAt, 2 * HOUR_MS, now);
 }
@@ -26,9 +36,9 @@ export async function checkBackendHealth(): Promise<{ problems: string[] }> {
   const scans = await db.collection("free_scan_requests").where("status", "in", ["queued", "processing", "scanning", "reporting"]).limit(100).get();
   if (scans.size === 100) problems.push("free_scan_backlog_limit_reached");
   if (scans.docs.some((scan) => staleTimestamp(scan.get("updatedAt"), 2 * 3600_000))) problems.push("free_scan_stalled");
-  const merchants = await db.collection("merchants").select("monitoringEntitled", "subscriptionValidUntil", "lastMonitorStatus", "lastMonitorRunEnd", "lastMonitorRunStart", "billingMonitoringFirstVerifiedAt", "billingVerifiedAt").get();
+  const merchants = await db.collection("merchants").select("installationRetiredAt", "monitoringEntitled", "subscriptionValidUntil", "monitoringBaselineAt", "lastMonitorStatus", "lastMonitorRunEnd", "lastMonitorRunStart", "billingMonitoringFirstVerifiedAt", "billingVerifiedAt").get();
   for (const merchant of merchants.docs) {
-    if (merchant.get("monitoringEntitled") !== true) continue;
+    if (merchant.get("installationRetiredAt") || merchant.get("monitoringEntitled") !== true) continue;
     const validUntil = merchant.get("subscriptionValidUntil");
     if (!(validUntil instanceof Timestamp) || validUntil.toMillis() <= now) {
       problems.push("billing_entitlement_expired");
@@ -37,7 +47,7 @@ export async function checkBackendHealth(): Promise<{ problems: string[] }> {
     const status = merchant.get("lastMonitorStatus");
     if (status === "FAILURE") problems.push("merchant_monitoring_failed");
     if (status === "IN_PROGRESS" && staleTimestamp(merchant.get("lastMonitorRunStart"), 2 * 3600_000)) problems.push("merchant_monitoring_stalled");
-    if (status !== "IN_PROGRESS" && monitoringIsStale(merchant.get("lastMonitorRunEnd"), merchant.get("billingMonitoringFirstVerifiedAt"), merchant.get("billingVerifiedAt"), now)) {
+    if (status !== "IN_PROGRESS" && monitoringIsStale(merchant.get("lastMonitorRunEnd"), merchant.get("billingMonitoringFirstVerifiedAt"), merchant.get("billingVerifiedAt"), now, merchant.get("monitoringBaselineAt"))) {
       problems.push("merchant_monitoring_stale");
     }
     const mail = await merchant.ref.collection("email_notifications").where("status", "in", ["failed", "operator_review"]).limit(20).get();
