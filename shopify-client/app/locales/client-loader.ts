@@ -4,6 +4,22 @@ import { loadCompleteLocale } from "./complete-loader";
 
 const supported = new Set<string>(EU_LANGUAGES.map(language => language.code));
 const pendingBundles = new Map<string, Promise<Record<string, unknown> | null>>();
+const firstAuditCopy = {
+  en: {
+    exampleTitle: "Example match",
+    exampleProduct: "USB wall charger",
+    exampleEvidence: "ZeroRecall found the same barcode in an EU Safety Gate alert. Compare the model and affected batch before recording your decision.",
+    waitForImport: "Importing your Shopify products. Safety Gate checks start as soon as the import finishes.",
+    addProduct: "Add products in Shopify",
+  },
+  sk: {
+    exampleTitle: "Ukážka možnej zhody",
+    exampleProduct: "USB nabíjačka do zásuvky",
+    exampleEvidence: "ZeroRecall našiel rovnaký čiarový kód v hlásení EU Safety Gate. Pred zaznamenaním rozhodnutia porovnajte model a dotknutú šaržu.",
+    waitForImport: "Importujeme produkty zo Shopify. Hneď potom ich začneme porovnávať s hláseniami Safety Gate.",
+    addProduct: "Pridať produkty v Shopify",
+  },
+};
 
 function deepMerge<T extends Record<string, unknown>>(
   base: T,
@@ -30,7 +46,7 @@ function deepMerge<T extends Record<string, unknown>>(
 
 export const englishResources = {
   en: {
-    translation: enTranslation as Record<string, unknown>,
+    translation: { ...enTranslation, firstAudit: firstAuditCopy.en } as Record<string, unknown>,
   },
 };
 
@@ -44,7 +60,8 @@ export async function loadLocaleBundle(language: string): Promise<Record<string,
         loadCompleteLocale(code),
       ]);
       const base = (localizedResources[code]?.translation || enTranslation) as Record<string, unknown>;
-      return completeCatalog ? deepMerge(base, completeCatalog) : base;
+      const catalog = completeCatalog ? deepMerge(base, completeCatalog) : base;
+      return code === "sk" ? { ...catalog, firstAudit: firstAuditCopy.sk } : catalog;
     })().catch(error => {
       pendingBundles.delete(code);
       throw error;

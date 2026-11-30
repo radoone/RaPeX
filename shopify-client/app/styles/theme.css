@@ -475,57 +475,6 @@ body {
   animation: skeleton-pulse 1.5s ease-in-out infinite;
 }
 
-/* ===== Live Scan Card ===== */
-.live-scan-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  padding: 20px 24px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-}
-
-.live-scan-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-}
-
-.live-scan-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background: var(--surface-subdued);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.live-scan-retry {
-  display: grid;
-  gap: 4px;
-  margin-top: 16px;
-  padding: 12px 14px;
-  border: 1px solid #d9ad54;
-  border-radius: var(--radius);
-  background: #fff8e8;
-  color: #5e4200;
-  font-size: 13px;
-}
-
-.live-scan-progress {
-  margin-top: 18px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface-subdued);
-}
-
 .live-scan-progress-heading {
   display: flex;
   justify-content: space-between;
@@ -539,52 +488,6 @@ body {
   height: 10px;
   margin-top: 10px;
   accent-color: var(--primary);
-}
-
-.live-scan-progress-note {
-  margin: 8px 0 0;
-  color: var(--text-subdued);
-  font-size: 13px;
-}
-
-.live-scan-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-subdued);
-}
-
-.live-scan-step {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 13px;
-}
-
-.live-scan-step--active {
-  border-color: var(--text);
-  font-weight: 600;
-}
-
-.live-scan-step--done {
-  color: var(--text-subdued);
-}
-
-.live-scan-step-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  font-size: 11px;
-  font-weight: 700;
 }
 
 /* ===== Review Queue & Match Table ===== */

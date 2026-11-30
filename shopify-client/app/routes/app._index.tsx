@@ -895,10 +895,11 @@ function Overview({ data, sections, shopifyLocale }: {
 
   const auditProgress = progressFetcher.data;
   const auditIsChecking = auditProgress?.phase === "monitor";
-  const auditTotal = auditIsChecking ? auditProgress.productsImported : 0;
+  const auditImported = auditProgress?.productsImported ?? 0;
+  const auditTotal = auditIsChecking ? auditImported : Math.max(auditImported, stats.totalProducts);
   const auditChecked = Math.min(auditProgress?.productsScanned || 0, auditTotal);
   const showFirstAuditResult = catalog && scanStatus === "completed" && lastCheckWasAudit &&
-    firstAudit && stats.activeAlerts === 0;
+    firstAudit;
   const firstAuditClear = stats.uncheckedProducts === 0 && stats.waitingForSupplier === 0;
   const firstAuditIsSummary = showFirstAuditResult &&
     (dashboardState === "no-action-needed" || dashboardState === "monitoring-pending");
@@ -964,6 +965,63 @@ function Overview({ data, sections, shopifyLocale }: {
       {nextAutomaticCheckAt && <NextMonitoringCheck value={nextAutomaticCheckAt} />}
     </p>
   ) : null;
+
+  if (isScanning || needsFirstPlan || (showEmptyCatalogSetup && !hasMonitoringBaseline && scanStatus !== "failed")) {
+    const checkedLabel = t("dashboard.liveScan.checkingLabel");
+    const checkedCount = t("catalogOverview.coverage", {
+      checked: number.format(auditChecked), total: number.format(auditTotal),
+    });
+    return (
+      <s-page inlineSize="base" heading={t("redesign.overview")}>
+        <s-stack gap="base">
+          {isScanning ? (
+            <s-section heading={t("catalogOverview.auditTitle")}>
+              <s-stack gap="small">
+                <div role="status" className="live-scan-progress-heading">
+                  <span>{checkedLabel}</span>
+                  {auditTotal > 0 && <strong>{checkedCount}</strong>}
+                </div>
+                <progress className="live-scan-progress-bar" aria-label={checkedLabel}
+                  aria-valuetext={auditTotal > 0 ? checkedCount : undefined}
+                  max={auditTotal || undefined} value={auditTotal > 0 ? auditChecked : undefined} />
+                <s-text color="subdued">{auditIsChecking
+                  ? t("catalogOverview.auditBackground")
+                  : t("firstAudit.waitForImport")}</s-text>
+                {auditProgress?.runStatus === "retrying" && (
+                  <s-banner tone="warning" heading={t("dashboard.liveScan.retryingHeading")}>
+                    {t("dashboard.liveScan.retrying")}
+                  </s-banner>
+                )}
+              </s-stack>
+            </s-section>
+          ) : (
+            <s-section heading={needsFirstPlan
+              ? t("billingRedirect.openPricingPlans")
+              : t("dashboard.admin.status.noActionNeeded.emptyCatalogTitle")}>
+              <s-stack gap="base">
+                {purpose}
+                {!needsFirstPlan && <s-text>{t("dashboard.admin.status.noActionNeeded.emptyCatalogDescription")}</s-text>}
+                <div>
+                  {needsFirstPlan ? (
+                    <s-button variant="primary" href={pricingPlansUrl || "/app/settings#subscription"}
+                      target={pricingPlansUrl ? "_top" : undefined}>{monitoringActionLabel}</s-button>
+                  ) : (
+                    <s-button variant="primary" href="shopify:admin/products">{t("firstAudit.addProduct")}</s-button>
+                  )}
+                </div>
+              </s-stack>
+            </s-section>
+          )}
+          <s-section heading={t("firstAudit.exampleTitle")}>
+            <s-stack gap="small">
+              <s-text type="strong">{t("firstAudit.exampleProduct")}</s-text>
+              <s-text>{t("firstAudit.exampleEvidence")}</s-text>
+            </s-stack>
+          </s-section>
+        </s-stack>
+      </s-page>
+    );
+  }
 
   return (
     <s-page inlineSize="large" heading={t("redesign.overview")} className="overview-page" suppressHydrationWarning>
@@ -1046,11 +1104,8 @@ function Overview({ data, sections, shopifyLocale }: {
               aria-hidden="true"
             />
             <div className="overview-monitor__copy">
-              <h2>{needsFirstPlan ? t("billingRedirect.openPricingPlans")
-                : monitoringActive ? t("dashboard.admin.monitoringStatusAllClear") : monitorStatusText}</h2>
-              {needsFirstPlan ? (
-                <p>{t("experience.valueBody")}</p>
-              ) : monitoringActive ? (
+              <h2>{monitoringActive ? t("dashboard.admin.monitoringStatusAllClear") : monitorStatusText}</h2>
+              {monitoringActive ? (
                 monitorMetaLine
               ) : automaticStatus === "starting" ? (
                 <>
@@ -1157,9 +1212,11 @@ function Overview({ data, sections, shopifyLocale }: {
                 <s-text>{t("catalogOverview.firstResultTitle")}</s-text>
               )}
               <s-text>
-                {t("catalogOverview.currentProducts")} · <strong>{number.format(firstAudit.checked)}</strong>
+                {t("dashboard.liveScan.checkingLabel")} · <strong>{t("catalogOverview.coverage", {
+                  checked: number.format(firstAudit.checked), total: number.format(firstAudit.checked),
+                })}</strong>
               </s-text>
-              {firstAudit.noNewMatches && <s-badge tone="neutral">{t("workspace.noMatch")}</s-badge>}
+              {firstAudit.noNewMatches && stats.activeAlerts === 0 && <s-badge tone="neutral">{t("workspace.noMatch")}</s-badge>}
               {firstAuditClear && <s-badge tone="neutral">{t("dashboard.admin.status.noActionNeeded.title")}</s-badge>}
               <s-link href="/app/manual-check#product-catalogue">{t("nav.catalogCoverage")}</s-link>
             </s-stack>
@@ -1211,93 +1268,6 @@ function Overview({ data, sections, shopifyLocale }: {
             </s-stack>
           </s-banner>
         )}
-        {/* Live Scan Progress Card when scan is active */}
-        {isScanning && (
-          <section className="live-scan-card" aria-live="polite">
-            <div className="live-scan-header">
-              <div>
-                <h3
-                  style={{
-                    margin: 0,
-                    fontSize: "18px",
-                    fontWeight: 600,
-                  }}
-                >
-                  {t("catalogOverview.auditTitle")}
-                </h3>
-              </div>
-              <span className="live-scan-badge">
-                <s-spinner size="small" />
-                {t("dashboard.liveScan.inProgress")}
-              </span>
-            </div>
-            {purpose}
-            <p
-              style={{
-                margin: "6px 0 0",
-                fontSize: "13px",
-                color: "var(--text-subdued)",
-                maxWidth: "75ch",
-              }}
-            >
-              {t("catalogOverview.auditBackground")}
-            </p>
-            {auditProgress?.runStatus === "retrying" ? (
-              <div className="live-scan-retry" role="status">
-                <strong>{t("dashboard.liveScan.retryingHeading", { defaultValue: "The audit encountered a problem" })}</strong>
-                <span>{t("dashboard.liveScan.retrying", { defaultValue: "The check hit a problem and will retry. Completed work is retained." })}</span>
-              </div>
-            ) : null}
-            <div className="live-scan-progress">
-              <div className="live-scan-progress-heading">
-                <span>{auditIsChecking
-                  ? t("dashboard.liveScan.checkingLabel", { defaultValue: "Products checked" })
-                  : t("dashboard.liveScan.importingLabel", { defaultValue: "Products imported" })}</span>
-                <strong>{auditIsChecking
-                  ? `${auditChecked} / ${auditTotal}`
-                  : (auditProgress?.productsImported || 0)}</strong>
-              </div>
-              {auditIsChecking && auditTotal > 0 ? (
-                <progress className="live-scan-progress-bar" value={auditChecked} max={auditTotal}
-                  aria-label={t("dashboard.liveScan.checkingLabel", { defaultValue: "Products checked" })} />
-              ) : (
-                <progress className="live-scan-progress-bar" aria-label={t("dashboard.liveScan.importingLabel", { defaultValue: "Products imported" })} />
-              )}
-              <p className="live-scan-progress-note">
-                {auditIsChecking
-                    ? t("dashboard.liveScan.checkingNote", { defaultValue: "Checking the imported catalog against Safety Gate. Progress updates as batches finish." })
-                    : t("dashboard.liveScan.importingNote", { defaultValue: "Importing products from Shopify. The total will be known when import finishes." })}
-              </p>
-            </div>
-            <div className="live-scan-steps">
-              <div
-                className={`live-scan-step ${progressFetcher.data?.phase === "monitor" ? "live-scan-step--done" : "live-scan-step--active"}`}
-              >
-                <span className="live-scan-step-icon">
-                  {progressFetcher.data?.phase === "monitor" ? (
-                    "✓"
-                  ) : (
-                    <s-spinner size="small" />
-                  )}
-                </span>
-                <span>{t("dashboard.liveScan.importingLabel")}</span>
-              </div>
-              <div
-                className={`live-scan-step ${progressFetcher.data?.phase === "monitor" ? "live-scan-step--active" : ""}`}
-              >
-                <span className="live-scan-step-icon">
-                  {progressFetcher.data?.phase === "monitor" ? (
-                    <s-spinner size="small" />
-                  ) : (
-                    "2"
-                  )}
-                </span>
-                <span>{t("dashboard.liveScan.checkingLabel")}</span>
-              </div>
-            </div>
-          </section>
-        )}
-
         <section className="overview-findings" aria-labelledby="overview-findings-heading">
           <header className="overview-findings__header">
             <div>
