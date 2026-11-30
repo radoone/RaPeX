@@ -46,7 +46,7 @@ const en = {
       },
       workspace: workspaceCopy.en,
       settingsOverview: {
-        stopRenewal: "Turn off renewal",
+        stopRenewal: "Turn off automatic renewal",
         stopRenewalHelp: "The store owner can turn off renewal. Monitoring continues through {{date}}. Your saved results stay available.",
         endsOn: "Renewal is off. Monitoring ends on {{date}}.",
         cancellationPending: "Shopify accepted your request. Refresh this page to see the updated plan.",
@@ -442,7 +442,7 @@ const en = {
             },
             "noActionNeeded": {
               "eyebrow": "Current Safety Gate status",
-              "title": "No action needed",
+              "title": "No matches waiting for review",
               "description": "No products in your monitored catalog currently match EU Safety Gate alerts. Monitoring continues in the background and only new alerts or changed products need work.",
               "emptyCatalogTitle": "No products to monitor yet",
               "emptyCatalogDescription": "Add products to your Shopify catalog and ZeroRecall will be ready to cover them.",
@@ -619,7 +619,7 @@ const en = {
         "verifiedSafe": "Historical outcome: product verified safe",
         "removedFromSale": "Removed from sale",
         "modifiedProduct": "Product modified",
-        "contactedSupplier": "Contacted supplier (Pending response)",
+        "contactedSupplier": "I contacted the supplier",
         "contactPending": "Waiting for supplier response",
         "falsePositive": "False positive",
         "notMyProduct": "Not my product",

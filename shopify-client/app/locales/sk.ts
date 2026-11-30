@@ -46,7 +46,7 @@ const sk = {
       },
       workspace: workspaceCopy.sk,
       settingsOverview: {
-        stopRenewal: "Vypnúť obnovenie",
+        stopRenewal: "Vypnúť automatické obnovenie",
         stopRenewalHelp: "Obnovenie môže vypnúť vlastník obchodu. Monitoring bude pokračovať do {{date}}. Uložené výsledky zostanú dostupné.",
         endsOn: "Obnovenie je vypnuté. Monitoring sa skončí {{date}}.",
         cancellationPending: "Shopify prijal vašu požiadavku. Obnovte stránku a skontrolujte stav plánu.",
@@ -423,7 +423,7 @@ const sk = {
             },
             "noActionNeeded": {
               "eyebrow": "Aktuálny stav Safety Gate",
-              "title": "Akcia nie je potrebná",
+              "title": "Žiadna zhoda nečaká na preverenie",
               "description": "Žiadny produkt vo vašom monitorovanom katalógu momentálne nemá zhodu s alertmi EU Safety Gate. Monitoring pokračuje na pozadí a prácu vyžadujú iba nové alerty alebo zmenené produkty.",
               "emptyCatalogTitle": "Zatiaľ nie sú produkty na monitoring",
               "emptyCatalogDescription": "Pridajte produkty do Shopify katalógu a ZeroRecall bude pripravený ich pokryť.",
@@ -600,7 +600,7 @@ const sk = {
         "verifiedSafe": "Historický výsledok: produkt overený ako bezpečný",
         "removedFromSale": "Stiahnuté z predaja",
         "modifiedProduct": "Produkt upravený",
-        "contactedSupplier": "Kontaktovaný dodávateľ (Čaká na odpoveď)",
+        "contactedSupplier": "Kontaktoval som dodávateľa",
         "contactPending": "Čaká sa na odpoveď dodávateľa",
         "falsePositive": "Falošná zhoda",
         "notMyProduct": "Nie je môj produkt",

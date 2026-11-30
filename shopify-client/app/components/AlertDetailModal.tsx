@@ -15,7 +15,6 @@ import {
 import { compareProductIdentifiers } from "../services/product-identifiers";
 import { openReviewModalWhenReady } from "../services/review-modal";
 import { fetchReviewPhotos } from "../services/review-photos";
-import { normalizeInterfaceLanguage } from "../services/interface-language";
 
 interface AlertDetailModalProps {
   alert: any;
@@ -40,6 +39,7 @@ interface AlertDetailModalProps {
   onReactivate?: (alertId: string) => void;
   isLoading?: boolean;
   openOnMount?: boolean;
+  beforeOpen?: () => void;
   inline?: boolean;
   waitForDecisionSave?: boolean;
   decisionSaveFailed?: boolean;
@@ -54,6 +54,7 @@ export function AlertDetailModal({
   onReactivate,
   isLoading = false,
   openOnMount = false,
+  beforeOpen,
   inline = false,
   waitForDecisionSave = false,
   decisionSaveFailed = false,
@@ -117,8 +118,8 @@ export function AlertDetailModal({
 
   useEffect(() => {
     if (!isHydrated || !openOnMount || !hasResult) return;
-    return openReviewModalWhenReady(modalId, document, customElements);
-  }, [alert?.id, hasResult, isHydrated, modalId, openOnMount]);
+    return openReviewModalWhenReady(modalId, document, customElements, beforeOpen);
+  }, [alert?.id, beforeOpen, hasResult, isHydrated, modalId, openOnMount]);
 
   // Close lightbox
   const closeLightbox = useCallback(() => {
@@ -207,6 +208,7 @@ export function AlertDetailModal({
     primaryWarning?.scoreBreakdown?.scoringMode ?? parsed?.analysis?.scoringMode;
   const imageLed = scoringMode === "image-first" && imageSimilarity !== null;
   const textOnly = parsed?.analysis?.mode === "text-only";
+  const canExplainImageScoring = imageLed && !textOnly && merchantPictures.length > 0;
   const isActive = alert.status === "active";
   const isWaiting = isWaitingForSupplier(alert);
   const isDismissOutcome =
@@ -302,7 +304,6 @@ export function AlertDetailModal({
   const hasOfficialRisk = Boolean(officialRiskLevel || officialRiskTypes.length || officialDanger || measures);
   const closeWhenSubmitted = canRecordDecision && !waitForDecisionSave;
   const listFormat = new Intl.ListFormat(i18n.language);
-  const showOriginalReasonOnDemand = normalizeInterfaceLanguage(i18n.resolvedLanguage || i18n.language) === "sk";
 
   // A completed check without a finding has no source record or review decision.
   if (isSafe && warnings.length === 0 && !alert.id) {
@@ -473,36 +474,16 @@ export function AlertDetailModal({
             </div>
 
               </section>
-              {primaryWarning?.matchBasis !== "gtin" && (overallSimilarity !== null || imageSimilarity !== null) && (
-                <section className="review-score">
-                  <h3>{t("redesign.aiSimilarity")}</h3>
-                  <p>{t("workspace.scoreHelp")}</p>
-                  <div className="review-modal__points">
-                    {overallSimilarity !== null && (
-                      <strong>{t("analysis.overallMatchShort", { count: overallSimilarity })}</strong>
-                    )}
-                    {imageSimilarity !== null && (
-                      <span>{t("analysis.imageMatchShort", { count: imageSimilarity })}</span>
-                    )}
-                  </div>
-                  {primaryWarning?.reason && (showOriginalReasonOnDemand ? (
-                    <details className="review-evidence-risk-details">
-                      <summary>{t("analysis.originalReason")}</summary>
-                      <p>{primaryWarning.reason}</p>
-                    </details>
-                  ) : <p>{primaryWarning.reason}</p>)}
-                </section>
-              )}
               <div className="review-evidence-summary review-evidence-summary--compact">
             <section>
               <h3>{t("findingOverview.matches")}</h3>
               <div className="review-evidence-summary__content">
               <p>{matchingFields.length ? listFormat.format(matchingFields) : t("findingOverview.noConfirmedIdentifiers")}</p>
               {primaryWarning?.matchBasis === "gtin" && <p>{t("barcodeMatch.help")}</p>}
-              {primaryWarning?.matchBasis !== "gtin" && (imageLed || textOnly) && (
+              {primaryWarning?.matchBasis !== "gtin" && (canExplainImageScoring || textOnly) && (
                 <p>
                   <strong>{t("analysis.whyThisMatched")}</strong><br />
-                  {t(imageLed ? "analysis.imageDominated" : "manualCheck.banners.textOnlyDescription")}
+                  {t(canExplainImageScoring ? "analysis.imageDominated" : "manualCheck.banners.textOnlyDescription")}
                 </p>
               )}
               </div>
@@ -543,6 +524,29 @@ export function AlertDetailModal({
               </div>
             </section>
               </div>
+              {primaryWarning?.matchBasis !== "gtin" && (overallSimilarity !== null || imageSimilarity !== null) && (
+                <details className="review-score">
+                  <summary>{t("redesign.aiSimilarity")}</summary>
+                  <p>{t("workspace.scoreHelp")}</p>
+                  {!photoLoading && merchantPictures.length === 0 && (
+                    <p>{t("analysis.reviewLayout.identifiers.yourProduct")}: {t("analysis.reviewLayout.noImage")}</p>
+                  )}
+                  <div className="review-modal__points">
+                    {overallSimilarity !== null && (
+                      <strong>{t("analysis.overallMatchShort", { count: overallSimilarity })}</strong>
+                    )}
+                    {canExplainImageScoring && (
+                      <span>{t("analysis.imageMatchShort", { count: imageSimilarity })}</span>
+                    )}
+                  </div>
+                  {primaryWarning?.reason && (
+                    <details className="review-evidence-risk-details">
+                      <summary>{t("analysis.originalReason")}</summary>
+                      <p>{primaryWarning.reason}</p>
+                    </details>
+                  )}
+                </details>
+              )}
             <div style={{ marginTop: "16px" }}>
               <div
                 className="review-modal__section-heading"
@@ -639,14 +643,16 @@ export function AlertDetailModal({
                     setOutcomeGroup(group);
                     const directOutcomes: Record<string, ResolutionType> = {
                       other: "other", information: "contacted_supplier", confirm: "match_confirmed",
+                      unconfirmed: "match_not_confirmed", different: "not_my_product",
                     };
                     setSelectedOutcome(directOutcomes[group] || "");
                   }}
                 >
                   {[
                     ...(inline && !hasConfirmedMatch ? [["confirm", "confirmMatch"]] : []),
-                    ["information", "workspace.groupInformation"],
-                    ["different", "reviewUx.groupEvidence"],
+                    ["information", "resolveActions.contactedSupplier"],
+                    ["unconfirmed", "reviewUx.insufficientEvidence"],
+                    ["different", "reviewUx.confirmedDifferent"],
                     ["action", "workspace.groupAction"],
                     ["other", "resolveActions.other"],
                   ].map(([group, label]) => (
@@ -658,16 +664,13 @@ export function AlertDetailModal({
                       {t(label)}
                       <span slot="details">
                         {t(group === "confirm" ? "afterConfirmation"
-                          : group === "different" ? "workspace.matchNeedsVerification" : `analysis.reviewLayout.groupHelp.${group}`)}
+                          : group === "unconfirmed" ? "workspace.outcomeHelp.match_not_confirmed"
+                          : group === "different" ? "workspace.outcomeHelp.not_my_product" : `analysis.reviewLayout.groupHelp.${group}`)}
                       </span>
                     </s-choice>
                   ))}
                 </s-choice-list>
-                {outcomeGroup === "information" && (
-                  <strong>{t("resolveActions.contactedSupplier")}</strong>
-                )}
-                {(outcomeGroup === "action" ||
-                  outcomeGroup === "different") && (
+                {outcomeGroup === "action" && (
                   <s-select
                     label={t("workspace.chooseOutcomeLink")}
                     value={selectedOutcome}
@@ -686,16 +689,6 @@ export function AlertDetailModal({
                     {outcomeGroup === "action" && (
                       <s-option value="modified_product">
                         {t("resolveActions.modifiedProduct")}
-                      </s-option>
-                    )}
-                    {outcomeGroup === "different" && (
-                      <s-option value="match_not_confirmed">
-                        {t("reviewUx.insufficientEvidence")}
-                      </s-option>
-                    )}
-                    {outcomeGroup === "different" && (
-                      <s-option value="not_my_product">
-                        {t("reviewUx.confirmedDifferent")}
                       </s-option>
                     )}
                   </s-select>

@@ -6,7 +6,7 @@
   "done": "Hotovo",
   "checking": "Prebieha kontrola…",
   "needsReview": "Vyžaduje preverenie",
-  "noMatch": "Nenašla sa zhoda",
+  "noMatch": "Zhoda sa nenašla",
   "resolved": "Rozhodnutie zaznamenané",
   "unchecked": "Neskontrolované",
   "checkFailed": "Kontrola produktu zlyhala",

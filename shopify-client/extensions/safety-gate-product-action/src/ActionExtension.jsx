@@ -181,9 +181,6 @@ function ResultDetails({ result }) {
       ? "success"
       : "info";
 
-  const topReason = status.topReason || firstWarning?.reason;
-
-
   return (
     <s-stack direction="block" gap="small-200">
       <s-stack direction="inline" gap="small" blockAlign="center">
@@ -192,12 +189,7 @@ function ResultDetails({ result }) {
       </s-stack>
       {status.checkedAt ? (
         <s-text tone="subdued" size="small">
-          {translate("checked")}: {new Date(status.checkedAt).toLocaleString()}
-        </s-text>
-      ) : null}
-      {topReason ? (
-        <s-text>
-          <strong>{translate("reason")}:</strong> {topReason}
+          {translate("checked")}: {shopify.i18n.formatDate(new Date(status.checkedAt), { dateStyle: "medium", timeStyle: "short" })}
         </s-text>
       ) : null}
       {status.state === "safe" ? <s-text>{translate("noMatchHelp")}</s-text> : null}

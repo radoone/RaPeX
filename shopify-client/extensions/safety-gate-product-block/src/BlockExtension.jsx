@@ -162,10 +162,9 @@ function StatusDetails({ status }) {
   return (
     <s-stack direction="block" gap="small-200">
       {status.checkedAt ? (
-        <s-text>{translate("checked")}: {new Date(status.checkedAt).toLocaleString()}</s-text>
+        <s-text>{translate("checked")}: {shopify.i18n.formatDate(new Date(status.checkedAt), { dateStyle: "medium", timeStyle: "short" })}</s-text>
       ) : null}
       {status.state === "safe" ? <s-text>{translate("noMatchHelp")}</s-text> : null}
-      {status.topReason ? <s-paragraph lineClamp={2}>{translate("reason")}: {status.topReason}</s-paragraph> : null}
       {status.riskLevel ? <s-text>{translate("risk")}: {status.riskLevel}</s-text> : null}
     </s-stack>
   );

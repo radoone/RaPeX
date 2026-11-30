@@ -190,19 +190,32 @@ function getScoreBreakdown(
   };
 }
 
-function enrichReason(
-  originalReason: string | undefined,
-  scoringMode: "image-first" | "text-only",
+function describeMatchReason(
+  modelIdentity: ReturnType<typeof compareExplicitModels>,
+  sameBrand: boolean,
+  sameBrandedName: boolean,
   imageSimilarity: number | undefined,
-  overallSimilarity: number,
+  visualDetails: string[],
 ): string {
-  const baseReason = originalReason?.trim() || "Potential similarity detected";
-
-  if (scoringMode === "image-first" && imageSimilarity != null) {
-    return `${baseReason} Visual packaging similarity carried the final review score (${imageSimilarity}% image match, ${overallSimilarity}% overall match).`;
+  const evidence: string[] = [];
+  if (sameBrand && modelIdentity === "equal") {
+    evidence.push("The supplied brand and an explicit model identifier match the official alert.");
+  } else if (sameBrand && modelIdentity === "variant") {
+    evidence.push("The brand matches and the explicit model identifiers share a model family.");
+  } else if (sameBrandedName) {
+    evidence.push("The supplied brand and distinctive product name match the official alert.");
   }
 
-  return baseReason;
+  if (imageSimilarity !== undefined) {
+    evidence.push(`The model scored similarity between the supplied product and alert photographs at ${imageSimilarity}%.`);
+    if (visualDetails.length) {
+      evidence.push(`Model-reported details to verify in both photographs: ${visualDetails.join("; ")}.`);
+    }
+  } else {
+    evidence.push("This result is based on text only. No comparison of both photographs was used for this alert.");
+  }
+  evidence.push("Verify the actual product identifiers and affected batch against the official notice.");
+  return evidence.join(" ");
 }
 
 export function parseAnalysisMatches(
@@ -406,11 +419,17 @@ export function buildSafetyCheckResult(
 
       if (match.identityConflict === true) return null;
       const modelIdentity = product ? compareExplicitModels(product, alert) : "unknown";
-      const comparedPhoto = analysis.productImagesUsed > 0 &&
-        (analysis.comparedImageAlertIds?.includes(alert.id) ?? analysis.alertImagesUsed > 0);
-      const visualEvidence = new Set((match.visualEvidence || []).map(detail => detail.trim().toLocaleLowerCase("en")));
-      const distinctivePhoto = comparedPhoto && (match.imageSimilarity ?? 0) >= 90 && visualEvidence.size >= 2;
+      const comparedPhoto = analysis.scoringMode === "image-first" &&
+        analysis.comparedImageAlertIds?.includes(alert.id) === true &&
+        Number.isFinite(match.imageSimilarity);
+      const visualDetails = [...new Map((match.visualEvidence || [])
+        .map(detail => detail.trim())
+        .filter(Boolean)
+        .map(detail => [detail.toLocaleLowerCase("en"), detail])).values()];
+      const distinctivePhoto = comparedPhoto && (match.imageSimilarity ?? 0) >= 90 && visualDetails.length >= 2;
       const sameBrand = product ? sharesExplicitBrand(product, alert) : false;
+      const sameBrandedName = product ? sharesDistinctiveBrandedName(product, alert) : false;
+      const inferredModelFamily = modelFamilyIds.has(alert.id);
       // Local names and model codes may differ for an identical rebranded product.
       // Their mismatch needs actual distinctive visual evidence, not a generic shape.
       if (modelIdentity === "different" && !distinctivePhoto) return null;
@@ -430,16 +449,13 @@ export function buildSafetyCheckResult(
       // Validated GTIN matches are handled independently before this path.
       if (product && identityAssessment === "uncertain" && !distinctivePhoto &&
         !(sameBrand && (modelIdentity === "equal" || modelIdentity === "variant")) &&
-        !sharesDistinctiveBrandedName(product, alert)) return null;
+        !sameBrandedName) return null;
 
       const alertDetails = buildAlertDetails(alert);
       const alertType = alertDetails.fields.alert_type;
       const alertLevel = alertDetails.fields.alert_level;
       const riskLegalProvision = alertDetails.fields.risk_legal_provision;
-      const scoringMode =
-        analysis.scoringMode === "image-first" && comparedPhoto && Number.isFinite(match.imageSimilarity)
-          ? "image-first"
-          : "text-only";
+      const scoringMode = comparedPhoto ? "image-first" : "text-only";
       const textSimilarity = getTextSimilarity(match);
       const imageSimilarity = scoringMode === "image-first" ? getImageSimilarity(match) : undefined;
       const overallSimilarity = computeOverallSimilarity(
@@ -450,7 +466,7 @@ export function buildSafetyCheckResult(
 
       const warning: MatchResult = {
         alertId: alert.id,
-        matchBasis: modelFamilyIds.has(alert.id) ? "model_family" : "similarity",
+        matchBasis: inferredModelFamily ? "model_family" : "similarity",
         identityAssessment,
         overallSimilarity,
         imageSimilarity,
@@ -459,12 +475,12 @@ export function buildSafetyCheckResult(
         riskLevel: mapRiskLevel(alertDetails.fields.level || alertDetails.fields.risk_level || alertDetails.fields.alert_level || ""),
         alertType: alertDetails.fields.riskType || alertType || alertLevel || "Unknown",
         riskLegalProvision: riskLegalProvision || alertDetails.fields.danger || "",
-        reason: (identityAssessment === "uncertain"
-          ? "Identity not confirmed; verify the exact model, submodel and batch before deciding. " : "") +
-          enrichReason(match.reason, scoringMode, imageSimilarity, overallSimilarity),
+        reason: inferredModelFamily ? match.reason! :
+          (identityAssessment === "uncertain" ? "Identity not confirmed. " : "") +
+          describeMatchReason(modelIdentity, sameBrand, sameBrandedName, imageSimilarity, distinctivePhoto ? visualDetails : []),
         alertDetails,
       };
-      if (modelFamilyIds.has(alert.id)) {
+      if (inferredModelFamily) {
         delete warning.imageSimilarity;
         delete warning.textSimilarity;
         delete warning.scoreBreakdown;

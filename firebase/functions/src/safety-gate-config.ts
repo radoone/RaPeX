@@ -57,7 +57,7 @@ export const AI_CONFIG = {
 
 // One budget across every photo, not a new allowance for each image query.
 export const RAG_CANDIDATE_LIMITS = { text: 3, image: 3 } as const;
-export const MATCHER_POLICY_VERSION = 7;
+export const MATCHER_POLICY_VERSION = 8;
 
 export const SAFETY_GATE_HEADERS = {
   accept: "application/json",

@@ -53,6 +53,7 @@ interface AlertTableProps {
   searchValue?: string;
   onSearchChange?: (value: string) => void;
   statusFilter?: string[];
+  filtersPending?: boolean;
   onStatusChange?: (status: string) => void;
   sortBy?: string;
   sortOrder?: string;
@@ -85,6 +86,7 @@ export function AlertTable({
   searchValue = "",
   onSearchChange,
   statusFilter = [],
+  filtersPending = false,
   onStatusChange,
   sortBy = "created",
   sortOrder = "desc",
@@ -147,23 +149,23 @@ export function AlertTable({
     >
       <s-box padding="base">
         <s-stack gap="small">
-          <div className="review-status-filters" role="group" aria-label={t("workspace.currentFindingStatus")}>
+          <div className="review-status-filters" role="radiogroup" aria-label={t("workspace.currentFindingStatus")}>
             {[
               ["active", "status.needsReview", stats?.active],
               ["waiting_for_supplier", "workspace.waiting", stats?.waiting],
-              ["all", "alerts.table.tabs.all", stats?.total],
               ["resolved", "alerts.table.tabs.resolved", stats?.resolved],
               ["dismissed", "alerts.table.tabs.dismissed", stats?.dismissed],
+              ["all", "alerts.table.tabs.all", stats?.total],
             ].map(([value, label, count]) => (
-              <button
-                key={value}
-                type="button"
-                className="review-status-filter"
-                aria-pressed={activeTab === value}
-                onClick={() => onStatusChange?.(value === "all" ? "" : String(value))}
-              >
+              <label key={value} className="review-status-filter">
+                <input
+                  type="radio"
+                  name={`${modalIdPrefix}-finding-status`}
+                  checked={activeTab === value}
+                  onChange={() => onStatusChange?.(value === "all" ? "" : String(value))}
+                />
                 {t(String(label))}{typeof count === "number" ? ` (${count})` : ""}
-              </button>
+              </label>
             ))}
           </div>
 
@@ -260,7 +262,11 @@ export function AlertTable({
         </s-stack>
       </s-box>
 
-      {alerts.length === 0 ? (
+      {filtersPending ? (
+        <s-box padding="large">
+          <p role="status">{t("loadingPage")}</p>
+        </s-box>
+      ) : alerts.length === 0 ? (
         <s-box padding="large">
           <s-stack gap="small" alignItems="center">
             <s-text fontWeight="semibold">

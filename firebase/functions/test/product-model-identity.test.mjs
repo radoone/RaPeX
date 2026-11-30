@@ -129,3 +129,33 @@ test('the fifteen fixed regression pairs contain positives, hard negatives and a
     assert.equal(p.product.shop, undefined);
   }
 });
+
+test('merchant-facing reasons require candidate-specific photo provenance and an image score', () => {
+  const claimed = {
+    ...match,
+    reason: 'The photographs prove these are visually identical, with the same packaging.',
+    visualEvidence: ['Same chamfered housing', 'Same offset screw holes'],
+  };
+  const withoutPair = [
+    { ...visual, productImagesUsed: 0 },
+    { ...visual, alertImagesUsed: 0 },
+    { ...visual, comparedImageAlertIds: ['other'] },
+    { ...visual, comparedImageAlertIds: undefined },
+    { ...visual, scoringMode: 'text-only' },
+  ];
+  for (const analysis of withoutPair) {
+    const warning = buildSafetyCheckResult([claimed], [source('AK-ND-07')], analysis, product).warnings[0];
+    assert.match(warning.reason, /explicit model identifier match/);
+    assert.doesNotMatch(warning.reason, /visually identical|chamfered housing|scored similarity/);
+    assert.equal(warning.imageSimilarity, undefined);
+    assert.equal(warning.scoreBreakdown.scoringMode, 'text-only');
+  }
+  const scoreless = buildSafetyCheckResult([{ ...claimed, imageSimilarity: undefined }], [source('AK-ND-07')], visual, product).warnings[0];
+  assert.doesNotMatch(scoreless.reason, /visually identical|chamfered housing|scored similarity/);
+
+  const withPair = buildSafetyCheckResult([claimed], [source('AK-ND-07')], visual, product).warnings[0];
+  assert.match(withPair.reason, /scored similarity between the supplied product and alert photographs/);
+  assert.match(withPair.reason, /Model-reported details to verify.*Same chamfered housing/);
+  assert.doesNotMatch(withPair.reason, /photographs prove/);
+  assert.equal(withPair.imageSimilarity, 99);
+});

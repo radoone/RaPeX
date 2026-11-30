@@ -1,7 +1,7 @@
 {
   "createdOn": "2026-11-01T10:02:43.104Z",
   "model": "gemini-2.5-flash",
-  "sourceSha256": "4524e19235c5ccd233a40063136985c297795f43d9c8f851232854f4280d8d61",
+  "sourceSha256": "51303aa91b59834036f18e2cf84c97782188302583d31dca1e9f55b51479bdf1",
   "sourceKeys": 1362,
   "scope": "Complete Shopify merchant UI, excluding stored product facts, identifiers and original Safety Gate records; response guide translations updated with Gemini 2.5 Flash; response guide and monitoring evidence translations updated with Gemini 2.5 Flash",
   "nativeSpeakerReview": "Not performed for every language",

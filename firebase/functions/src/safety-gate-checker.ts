@@ -288,7 +288,9 @@ async function analyzeProductMatches(product: ProductInput, alerts: NormalizedAl
       productImagesUsed: input.productImages.length,
       alertImagesUsed: input.alertImages.length,
       candidateAlertsConsidered: alerts.length,
-      comparedImageAlertIds: [...new Set(input.alertImages.map(image => image.alertId))],
+      comparedImageAlertIds: input.productImages.length > 0
+        ? [...new Set(input.alertImages.map(image => image.alertId))]
+        : [],
     };
 
     // Vertex uses the project's existing IAM/billing, including for images;

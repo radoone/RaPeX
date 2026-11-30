@@ -709,6 +709,9 @@ function Overview({ data, sections, shopifyLocale }: {
   const nextAutomaticCheckAt = automaticStatus && plannedMonitoringAt(hasMonitoringBaseline, automaticStatus, observedAt);
   const monitoringNeedsRefresh = access === null || automaticStatus === "unknown" || automaticStatus === "unverified";
   const pricingPlansUrl = automaticStatus === "paused" ? billingStatus?.pricingPlansUrl : null;
+  const needsFirstPlan = automaticStatus === "paused" && !lastMonitoringAt && !lastAuditAt;
+  const emptyCatalog = catalog?.totalProducts === 0;
+  const showEmptyCatalogSetup = emptyCatalog && automaticStatus !== "paused" && automaticStatus !== "unverified";
   const number = new Intl.NumberFormat(language);
   const scanDateFormat = new Intl.DateTimeFormat(language, {
     day: "2-digit",
@@ -723,10 +726,6 @@ function Overview({ data, sections, shopifyLocale }: {
     (billingStatus.billingVerified && (billingStatus.hasActivePayment || !settings?.freeScanUsed))
   ));
   const automaticChecksExpected = automaticStatus === "enabled" || automaticStatus === "processing" || automaticStatus === "starting";
-  const monitoringActionHref =
-    automaticChecksExpected || monitoringNeedsRefresh
-      ? null
-      : pricingPlansUrl || "/app/settings";
   const monitoringActionLabel = t(pricingPlansUrl ? "billingRedirect.openPricingPlans" : "settings.title");
   const dashboardState =
     stats.activeAlerts > 0
@@ -768,13 +767,7 @@ function Overview({ data, sections, shopifyLocale }: {
       actionHref: null,
       actionLabel: t("alerts.title"),
     },
-    "monitoring-problem": {
-      tone: automaticStatus === "processing" ? "info" : "warning",
-      title: t(`catalogOverview.monitoring.${automaticStatus}`),
-      description: t(`catalogOverview.monitoringHelp.${automaticStatus}`),
-      actionHref: monitoringActionHref,
-      actionLabel: monitoringActionLabel,
-    },
+    "monitoring-problem": null,
     "waiting-for-supplier": {
       tone: "warning",
       title: `${t("workspace.waiting")} (${number.format(stats.waitingForSupplier)})`,
@@ -944,7 +937,7 @@ function Overview({ data, sections, shopifyLocale }: {
     (billingStatus.hasActivePayment && billingStatus.billingVerified) ||
     billingStatus.developmentBypass
   ));
-  const runCheckAvailable = hasMonitoringBaseline && mayCheckManually;
+  const runCheckAvailable = hasMonitoringBaseline && mayCheckManually && !emptyCatalog;
 
   const nextReviewHref = reviewPreview[0]
     ? `/app/alerts?status=active&open=${encodeURIComponent(reviewPreview[0].id)}`
@@ -986,7 +979,7 @@ function Overview({ data, sections, shopifyLocale }: {
       ) : (
         access !== undefined && (runCheckAvailable ? (
           runDeltaButton("primary-action", "primary")
-        ) : mayCheckManually ? (
+        ) : mayCheckManually && catalog && !emptyCatalog ? (
           <s-button slot="primary-action" variant="primary" icon="search" href="/app/manual-check">
             {t("actions.checkOneProduct")}
           </s-button>
@@ -1002,7 +995,10 @@ function Overview({ data, sections, shopifyLocale }: {
             <s-icon type="product" aria-hidden="true" />
             <div>
               {catalog ? (
-                <div className="overview-metric-value">{number.format(stats.checkedProducts)}</div>
+                <div className="overview-metric-value">{t("catalogOverview.coverage", {
+                  checked: number.format(stats.checkedProducts),
+                  total: number.format(stats.totalProducts),
+                })}</div>
               ) : catalog === null ? (
                 <div className="overview-metric-value">—</div>
               ) : (
@@ -1015,7 +1011,7 @@ function Overview({ data, sections, shopifyLocale }: {
             <s-icon type="alert-triangle" tone={stats.activeAlerts ? "warning" : "neutral"} aria-hidden="true" />
             <div>
               <div className="overview-metric-value">{number.format(stats.activeAlerts)}</div>
-              <div>{t("redesign.potentialMatches")}</div>
+              <div>{t("status.needsReview")}</div>
             </div>
           </div>
           <div className="overview-metric">
@@ -1031,7 +1027,7 @@ function Overview({ data, sections, shopifyLocale }: {
                   />
                 ) : "—"}
               </div>
-              <div>{t("redesign.lastScan")}</div>
+              <div>{t("catalogOverview.lastCheck")}</div>
             </div>
           </div>
         </div>
@@ -1044,7 +1040,7 @@ function Overview({ data, sections, shopifyLocale }: {
             </div>
           </section>
         )}
-        {!isScanning && automaticStatus && (
+        {!isScanning && automaticStatus && !showEmptyCatalogSetup && (
           <section className="overview-monitor" data-status={monitoringActive ? "active" : automaticChecksExpected ? "pending" : "warning"}>
             <s-icon
               type={monitoringActive ? "check-circle" : automaticChecksExpected ? "clock" : "alert-circle"}
@@ -1052,8 +1048,11 @@ function Overview({ data, sections, shopifyLocale }: {
               aria-hidden="true"
             />
             <div className="overview-monitor__copy">
-              <h2>{monitoringActive ? t("dashboard.admin.monitoringStatusAllClear") : monitorStatusText}</h2>
-              {monitoringActive ? (
+              <h2>{needsFirstPlan ? t("billingRedirect.openPricingPlans")
+                : monitoringActive ? t("dashboard.admin.monitoringStatusAllClear") : monitorStatusText}</h2>
+              {needsFirstPlan ? (
+                <p>{t("experience.valueBody")}</p>
+              ) : monitoringActive ? (
                 monitorMetaLine
               ) : automaticStatus === "starting" ? (
                 <>
@@ -1073,7 +1072,7 @@ function Overview({ data, sections, shopifyLocale }: {
                   {t("catalogOverview.refreshStatus")}
                 </s-button>
               )}
-              {pricingPlansUrl && <s-button variant="secondary" href={pricingPlansUrl} target="_top">{monitoringActionLabel}</s-button>}
+              {pricingPlansUrl && <s-button variant="primary" href={pricingPlansUrl} target="_top">{monitoringActionLabel}</s-button>}
               <s-button variant="secondary" href="/app/settings">{t("settings.title")}</s-button>
             </div>
           </section>
@@ -1178,16 +1177,8 @@ function Overview({ data, sections, shopifyLocale }: {
                   <s-button
                     variant="primary"
                     href={summary.actionHref}
-                    target={dashboardState === "monitoring-problem" && pricingPlansUrl ? "_top" : undefined}
                   >
                     {summary.actionLabel}
-                  </s-button>
-                </div>
-              )}
-              {dashboardState === "monitoring-problem" && monitoringNeedsRefresh && (
-                <div>
-                  <s-button variant="primary" loading={revalidator.state !== "idle"} onClick={() => revalidator.revalidate()}>
-                    {t("catalogOverview.refreshStatus")}
                   </s-button>
                 </div>
               )}

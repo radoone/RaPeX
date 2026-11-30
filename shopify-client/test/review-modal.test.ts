@@ -13,10 +13,12 @@ describe("opening a review from a deep link", () => {
   it("waits for the Polaris upgrade and never toggles the modal closed after opening", async () => {
     const modal = { showOverlay: vi.fn(), show: vi.fn() };
     const f = fixture(modal);
-    openReviewModalWhenReady("alert-detail-1", f.dom, f.registry);
+    const prepareFocus = vi.fn(() => expect(modal.showOverlay).not.toHaveBeenCalled());
+    openReviewModalWhenReady("alert-detail-1", f.dom, f.registry, prepareFocus);
     expect(modal.showOverlay).not.toHaveBeenCalled();
     f.ready();
     await Promise.resolve();
+    expect(prepareFocus).toHaveBeenCalledTimes(1);
     expect(modal.showOverlay).toHaveBeenCalledTimes(1);
     expect(modal.show).not.toHaveBeenCalled();
     expect(f.trigger.click).not.toHaveBeenCalled();

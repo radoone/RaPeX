@@ -396,11 +396,6 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
     : billingStatus.hasActivePayment ? displayShopifyPlan(billingStatus.planHandle) || t("settingsOverview.activePlan")
     : t("settingsOverview.noActivePlan");
   const showLastPlan = !planVerified && !billingStatus.developmentBypass && lastVerifiedPlan;
-  const sendsEmail = initial.immediate || initial.weekly;
-  const emails = [
-    ["settingsAdmin.notifications.immediateTitle", initial.immediate],
-    ["settingsOverview.mondayEmail", initial.weekly],
-  ] as const;
   const refreshStatusAvailable = automaticMonitoring === "unknown" || automaticMonitoring === "unverified";
   const planButtonLabel = planVerified && !billingStatus.hasActivePayment
     ? t("billingRedirect.openPricingPlans") : t("billing.managePlanButton");
@@ -508,32 +503,6 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
               initialAuditCompleted={initialAuditCompleted}
               nextCheck={nextCheck}
             />
-            <section className="settings-overview__panel">
-              <h2>{t("settingsAdmin.notifications.enabledTitle")}</h2>
-              <dl className="settings-overview__emails">
-                {emails.map(([label, enabled]) => (
-                  <div key={label}>
-                    <dt>{t(label)}</dt>
-                    <dd>
-                      <s-badge tone={enabled ? "success" : "subdued"}>
-                        {t(enabled ? "settingsOverview.on" : "settingsOverview.off")}
-                      </s-badge>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              {sendsEmail && initial.email.trim() && (
-                <p className="admin-helper">{t("settingsOverview.recipient", { email: initial.email })}</p>
-              )}
-              {sendsEmail && !initial.email.trim() && (
-                <s-banner tone="warning" heading={t("settingsAdmin.notifications.noRecipientHeading")}>
-                  <s-text>{t("settingsAdmin.notifications.noRecipientDescription")}</s-text>
-                </s-banner>
-              )}
-              {sendsEmail && initial.email.trim() && emailDelivery !== "eligible" && (
-                <p className="admin-helper">{t(`settingsOverview.delivery.${emailDelivery}`)}</p>
-              )}
-            </section>
           </div>
           {refreshStatusAvailable && (
             <s-button
@@ -617,6 +586,14 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
                   }
                   required={values.immediate || values.weekly}
                 />
+                {(values.immediate || values.weekly) && !values.email.trim() && (
+                  <s-banner tone="warning" heading={t("settingsAdmin.notifications.noRecipientHeading")}>
+                    <s-text>{t("settingsAdmin.notifications.noRecipientDescription")}</s-text>
+                  </s-banner>
+                )}
+                {(initial.immediate || initial.weekly) && initial.email.trim() && emailDelivery !== "eligible" && (
+                  <p className="admin-helper">{t(`settingsOverview.delivery.${emailDelivery}`)}</p>
+                )}
                 <s-select
                   label={t("workspace.notificationLanguage")}
                   value={values.language}

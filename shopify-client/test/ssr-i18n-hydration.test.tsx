@@ -10,7 +10,7 @@ describe("SSR i18n and hydration consistency", () => {
     const serverI18n = await createServerI18n("sk");
     expect(serverI18n.resolvedLanguage).toBe("sk");
     expect(serverI18n.t("redesign.overview")).toBe("Prehľad");
-    expect(serverI18n.t("dashboard.admin.status.noActionNeeded.title")).toBe("Akcia nie je potrebná");
+    expect(serverI18n.t("dashboard.admin.status.noActionNeeded.title")).toBe("Žiadna zhoda nečaká na preverenie");
   });
 
   it("keeps concurrent server i18n instances isolated per request without language leakage", async () => {

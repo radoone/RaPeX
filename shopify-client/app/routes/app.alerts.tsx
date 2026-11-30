@@ -7,6 +7,7 @@ import {
   useLocation,
   useFetcher,
   useNavigate,
+  useNavigation,
   useRouteError,
 } from "react-router";
 import { data as json } from "react-router";
@@ -421,6 +422,7 @@ function AlertsContent({ data }: { data: Awaited<ReturnType<typeof loadAlertsPag
   const fetcher = useFetcher<typeof action>();
   const navigate = useNavigate();
   const location = useLocation();
+  const navigation = useNavigation();
   const queueParams = new URLSearchParams();
   const locationParams = new URLSearchParams(location.search);
   for (const key of ["view", "status", "search", "riskLevel", "sortBy", "sortOrder", "page"]) {
@@ -693,7 +695,8 @@ function AlertsContent({ data }: { data: Awaited<ReturnType<typeof loadAlertsPag
             clearTimeout(searchTimeout.current);
             searchTimeout.current = setTimeout(() => applyFilters({ search: value }), 300);
           }}
-          statusFilter={statusFilter}
+          statusFilter={filters.status}
+          filtersPending={navigation.state === "loading" && navigation.location?.pathname === location.pathname}
           riskLevelFilter={riskLevelFilter}
           onRiskLevelChange={riskLevel => {
             setRiskLevelFilter(riskLevel);

@@ -280,6 +280,15 @@ it("keeps a legacy market withdrawal out of the official risk description", () =
     .toEqual({ danger: risk, measures: "Withdrawal" });
 });
 
+it("removes a legacy null prefix while retaining official risk text", () => {
+  const risk = "The product poses a chemical risk.";
+  expect(officialRiskDetails({ danger: `null ${risk}`, measures: "Withdrawal" }))
+    .toEqual({ danger: risk, measures: "Withdrawal" });
+  expect(officialRiskDetails({ danger: "null", alert_description: risk }).danger).toBe(risk);
+  expect(officialRiskDetails({ danger: "Nullification of the test result." }).danger)
+    .toBe("Nullification of the test result.");
+});
+
 it("recognizes only a live automatic job for the current product version and installation", () => {
   const now = Date.parse("2026-11-18T10:00:00Z");
   const version = "2026-11-18T09:30:00Z";

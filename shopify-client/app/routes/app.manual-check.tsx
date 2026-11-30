@@ -686,6 +686,14 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
     navigateWithParams({ search: value, coverage: null, after: null, before: null, page: null });
   }, [navigateWithParams, searchValue]);
 
+  const focusCheckTrigger = useCallback(() => {
+    const productId = selectedProduct?.id.replace("gid://shopify/Product/", "");
+    if (!productId) return;
+    const trigger = document.getElementById(`manual-check-product-${productId}`);
+    const target = trigger?.shadowRoot?.querySelector("button") ?? trigger
+      ?? document.getElementById("product-catalogue");
+    target?.focus();
+  }, [selectedProduct]);
   const handleProductCheck = useCallback(
     (product: any) => {
       fetcher.submit(
@@ -858,6 +866,9 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
                 <s-link href="/app/settings">{t("settingsAdmin.exclusions.title")}</s-link>
               )}
             </div>
+            {totalProducts === 0 && (
+              <s-button variant="primary" href="shopify:admin/products">{t("pendingCoverage.viewAll")}</s-button>
+            )}
             {manualBatchCount > 0 && mayCheckManually && (
               <s-button
                 variant="primary"
@@ -949,7 +960,7 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
           </s-banner>
         )}
 
-        <AdminCard className="admin-card" id="product-catalogue">
+        <AdminCard className="admin-card" id="product-catalogue" tabIndex={-1}>
           <details className="catalog-coverage__filters" open>
             <summary>{t("pendingCoverage.filters")}</summary>
             <div className="catalog-coverage__filter-fields">
@@ -1111,47 +1122,18 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
                     <s-table-row key={product.id}>
                       <s-table-cell>
                         <div className="admin-product-cell">
-                          {isProductLoading ? (
-                            <div
-                              className="pulsing-skeleton"
-                              style={{
-                                width: "40px",
-                                height: "40px",
-                                borderRadius: "var(--s-radius-100, 4px)",
-                              }}
-                            />
-                          ) : (
-                            <s-thumbnail
-                              src={product.featuredImage?.url}
-                              alt={product.title}
-                              size="small"
-                            />
-                          )}
+                          <s-thumbnail
+                            src={product.featuredImage?.url}
+                            alt={product.title}
+                            size="small"
+                          />
                           <div className="admin-product-cell__content">
-                            {isProductLoading ? (
-                              <>
-                                <div
-                                  className="pulsing-skeleton skeleton-row-bar"
-                                  style={{ width: "150px" }}
-                                />
-                                <div
-                                  className="pulsing-skeleton skeleton-row-bar"
-                                  style={{ width: "100px", height: "10px" }}
-                                />
-                              </>
-                            ) : (
-                              <>
-                                <strong>{product.title}</strong>
-                                <p>{t("workspace.productStatus")}: {t(product.status === "ACTIVE" ? "workspace.productStatusActive" : product.status === "DRAFT" ? "workspace.productStatusDraft" : product.status === "ARCHIVED" ? "workspace.productStatusArchived" : "workspace.productStatusUnknown")}</p>
-                                <p>
-                                  {product.vendor ||
-                                    t("manualCheck.catalogue.unknownVendor")}
-                                  {product.productType
-                                    ? ` • ${product.productType}`
-                                    : ""}
-                                </p>
-                              </>
-                            )}
+                            <strong>{product.title}</strong>
+                            <p>{t("workspace.productStatus")}: {t(product.status === "ACTIVE" ? "workspace.productStatusActive" : product.status === "DRAFT" ? "workspace.productStatusDraft" : product.status === "ARCHIVED" ? "workspace.productStatusArchived" : "workspace.productStatusUnknown")}</p>
+                            <p>
+                              {product.vendor || t("manualCheck.catalogue.unknownVendor")}
+                              {product.productType ? ` • ${product.productType}` : ""}
+                            </p>
                           </div>
                         </div>
                       </s-table-cell>
@@ -1159,14 +1141,7 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
                       <s-table-cell>
                         <div className="admin-status-stack">
                           {isProductLoading ? (
-                            <div
-                              className="pulsing-skeleton skeleton-row-bar"
-                              style={{
-                                width: "80px",
-                                height: "24px",
-                                borderRadius: "12px",
-                              }}
-                            />
+                            <span role="status">{t("actions.checking")}</span>
                           ) : (
                             <>
                               <s-badge tone={currentStatusTone}>
@@ -1215,6 +1190,7 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
                           )}
                           {mayCheckManually && !isAutomatic && !excludedFromManual && (
                             <s-button
+                              id={`manual-check-product-${productId}`}
                               size="small"
                               variant="secondary"
                               accessibilityLabel={
@@ -1306,6 +1282,7 @@ function ManualCheckContent({ data }: { data: Awaited<ReturnType<typeof loadManu
             <AlertDetailModal
               modalId="manual-check-result-modal"
               openOnMount={showResult}
+              beforeOpen={focusCheckTrigger}
               alert={newAlert}
               onResolve={currentAlertId ? handleResolve : undefined}
               onDismiss={currentAlertId ? handleDismiss : undefined}
