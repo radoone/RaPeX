@@ -1625,5 +1625,12 @@
   "scanScope": "Opseg",
   "scheduledMonitoring": "Automatski nadzor",
   "viewDecisionDestination": "Idi na {{status}}",
-  "viewExternalSource": "Otvori Safety Gate u novoj kartici"
+  "viewExternalSource": "Otvori Safety Gate u novoj kartici",
+  "firstAudit": {
+    "exampleTitle": "Primjer podudaranja",
+    "exampleProduct": "USB zidni punjač",
+    "exampleEvidence": "ZeroRecall je pronašao isti crtični kod u upozorenju EU Safety Gate. Usporedite model i pogođenu seriju prije donošenja odluke.",
+    "waitForImport": "Uvoz vaših Shopify proizvoda u tijeku. Provjere putem Safety Gate započinju čim uvoz završi.",
+    "addProduct": "Dodajte proizvode u Shopify"
+  }
 }

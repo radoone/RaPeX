@@ -1625,5 +1625,12 @@
   "scanScope": "Périmètre",
   "scheduledMonitoring": "Surveillance automatique",
   "viewDecisionDestination": "Accéder à {{status}}",
-  "viewExternalSource": "Ouvrir Safety Gate dans un nouvel onglet"
+  "viewExternalSource": "Ouvrir Safety Gate dans un nouvel onglet",
+  "firstAudit": {
+    "exampleTitle": "Exemple de correspondance",
+    "exampleProduct": "Chargeur mural USB",
+    "exampleEvidence": "ZeroRecall a trouvé le même code-barres dans une alerte du Safety Gate de l'UE. Comparez le modèle et le lot concerné avant d'enregistrer votre décision.",
+    "waitForImport": "Importation de vos produits Shopify en cours. Les vérifications Safety Gate commenceront dès la fin de l'importation.",
+    "addProduct": "Ajouter des produits dans Shopify"
+  }
 }

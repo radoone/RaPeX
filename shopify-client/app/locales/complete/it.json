@@ -1625,5 +1625,12 @@
   "scanScope": "Ambito",
   "scheduledMonitoring": "Monitoraggio automatico",
   "viewDecisionDestination": "Vai a {{status}}",
-  "viewExternalSource": "Apri Safety Gate in una nuova scheda"
+  "viewExternalSource": "Apri Safety Gate in una nuova scheda",
+  "firstAudit": {
+    "exampleTitle": "Esempio di corrispondenza",
+    "exampleProduct": "Caricabatterie da muro USB",
+    "exampleEvidence": "ZeroRecall ha trovato lo stesso codice a barre in un avviso del Safety Gate dell'UE. Confronta il modello e il lotto interessato prima di registrare la tua decisione.",
+    "waitForImport": "Importazione dei prodotti Shopify in corso. I controlli del Safety Gate inizieranno non appena l'importazione sarà completata.",
+    "addProduct": "Aggiungi prodotti in Shopify"
+  }
 }

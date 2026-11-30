@@ -1621,5 +1621,12 @@
   "scanScope": "Πεδίο εφαρμογής",
   "scheduledMonitoring": "Αυτόματη παρακολούθηση",
   "viewDecisionDestination": "Μετάβαση στο {{status}}",
-  "viewExternalSource": "Άνοιγμα του Safety Gate σε νέα καρτέλα"
+  "viewExternalSource": "Άνοιγμα του Safety Gate σε νέα καρτέλα",
+  "firstAudit": {
+    "exampleTitle": "Παράδειγμα αντιστοίχισης",
+    "exampleProduct": "Φορτιστής τοίχου USB",
+    "exampleEvidence": "Το ZeroRecall βρήκε τον ίδιο γραμμωτό κώδικα σε ειδοποίηση του Safety Gate της ΕΕ. Συγκρίνετε το μοντέλο και την επηρεαζόμενη παρτίδα πριν καταγράψετε την απόφασή σας. Μια αντιστοίχιση είναι πιθανή, όχι επιβεβαιωμένος κίνδυνος.",
+    "waitForImport": "Εισαγωγή των προϊόντων σας από το Shopify. Οι έλεγχοι του Safety Gate θα ξεκινήσουν μόλις ολοκληρωθεί η εισαγωγή.",
+    "addProduct": "Προσθήκη προϊόντων στο Shopify"
+  }
 }

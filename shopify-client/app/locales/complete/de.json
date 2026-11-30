@@ -1621,5 +1621,12 @@
   "scanScope": "Umfang",
   "scheduledMonitoring": "Automatische Überwachung",
   "viewDecisionDestination": "Zu {{status}} gehen",
-  "viewExternalSource": "Safety Gate in neuem Tab öffnen"
+  "viewExternalSource": "Safety Gate in neuem Tab öffnen",
+  "firstAudit": {
+    "exampleTitle": "Beispielhafter Treffer",
+    "exampleProduct": "USB-Wandladegerät",
+    "exampleEvidence": "ZeroRecall hat denselben Barcode in einer EU Safety Gate-Warnmeldung gefunden. Vergleichen Sie das Modell und die betroffene Charge, bevor Sie Ihre Entscheidung treffen.",
+    "waitForImport": "Ihre Shopify-Produkte werden importiert. Die Safety Gate-Prüfungen beginnen, sobald der Import abgeschlossen ist.",
+    "addProduct": "Produkte in Shopify hinzufügen"
+  }
 }

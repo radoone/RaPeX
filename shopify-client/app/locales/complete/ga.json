@@ -1652,5 +1652,12 @@
   "scanScope": "Scóip",
   "scheduledMonitoring": "Monatóireacht uathoibríoch",
   "viewDecisionDestination": "Téigh go {{status}}",
-  "viewExternalSource": "Oscail Safety Gate i gcluaisín nua"
+  "viewExternalSource": "Oscail Safety Gate i gcluaisín nua",
+  "firstAudit": {
+    "exampleTitle": "Sampla meaitseála",
+    "exampleProduct": "Luchtaire balla USB",
+    "exampleEvidence": "Fuair ZeroRecall an barrchód céanna i bhfoláireamh Safety Gate an AE. Déan comparáid idir an tsamhail agus an baisc lena mbaineann sula ndéanfaidh tú do chinneadh a thaifeadadh.",
+    "waitForImport": "Ag iompórtáil do tháirgí Shopify. Tosaíonn seiceálacha Safety Gate a luaithe a chríochnaíonn an t-iompórtáil.",
+    "addProduct": "Cuir táirgí le Shopify"
+  }
 }

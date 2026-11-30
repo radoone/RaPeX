@@ -1648,5 +1648,12 @@
   "scanScope": "Obseg",
   "scheduledMonitoring": "Samodejno spremljanje",
   "viewDecisionDestination": "Pojdi na {{status}}",
-  "viewExternalSource": "Odpri Safety Gate v novem zavihku"
+  "viewExternalSource": "Odpri Safety Gate v novem zavihku",
+  "firstAudit": {
+    "exampleTitle": "Primer ujemanja",
+    "exampleProduct": "USB stenski polnilnik",
+    "exampleEvidence": "ZeroRecall je našel isto črtno kodo v opozorilu EU Safety Gate. Preden zabeležite svojo odločitev, primerjajte model in prizadeto serijo.",
+    "waitForImport": "Uvažanje vaših izdelkov iz Shopify. Preverjanja Safety Gate se začnejo takoj, ko se uvoz konča.",
+    "addProduct": "Dodajte izdelke v Shopify"
+  }
 }

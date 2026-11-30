@@ -1621,5 +1621,12 @@
   "scanScope": "Omfattning",
   "scheduledMonitoring": "Automatisk övervakning",
   "viewDecisionDestination": "Gå till {{status}}",
-  "viewExternalSource": "Öppna Safety Gate i en ny flik"
+  "viewExternalSource": "Öppna Safety Gate i en ny flik",
+  "firstAudit": {
+    "exampleTitle": "Exempel på matchning",
+    "exampleProduct": "USB-väggladdare",
+    "exampleEvidence": "ZeroRecall hittade samma streckkod i en varning från EU Safety Gate. Jämför modell och berörd batch innan du fattar ditt beslut.",
+    "waitForImport": "Importerar dina Shopify-produkter. Safety Gate-kontroller startar så snart importen är klar.",
+    "addProduct": "Lägg till produkter i Shopify"
+  }
 }

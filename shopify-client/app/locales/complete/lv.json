@@ -1644,5 +1644,12 @@
   "scanScope": "Darbības joma",
   "scheduledMonitoring": "Automātiska uzraudzība",
   "viewDecisionDestination": "Doties uz {{status}}",
-  "viewExternalSource": "Atvērt Safety Gate jaunā cilnē"
+  "viewExternalSource": "Atvērt Safety Gate jaunā cilnē",
+  "firstAudit": {
+    "exampleTitle": "Piemēra atbilstība",
+    "exampleProduct": "USB sienas lādētājs",
+    "exampleEvidence": "ZeroRecall atrada to pašu svītrkodu EU Safety Gate brīdinājumā. Pirms lēmuma pieņemšanas salīdziniet modeli un skarto partiju.",
+    "waitForImport": "Notiek jūsu Shopify produktu importēšana. Safety Gate pārbaudes sāksies, tiklīdz imports būs pabeigts.",
+    "addProduct": "Pievienojiet produktus Shopify"
+  }
 }

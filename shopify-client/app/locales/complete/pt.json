@@ -1625,5 +1625,12 @@
   "scanScope": "Âmbito",
   "scheduledMonitoring": "Monitorização automática",
   "viewDecisionDestination": "Ir para {{status}}",
-  "viewExternalSource": "Abrir Safety Gate num novo separador"
+  "viewExternalSource": "Abrir Safety Gate num novo separador",
+  "firstAudit": {
+    "exampleTitle": "Exemplo de correspondência",
+    "exampleProduct": "Carregador de parede USB",
+    "exampleEvidence": "O ZeroRecall encontrou o mesmo código de barras em um alerta do Safety Gate da UE. Compare o modelo e o lote afetado antes de registrar sua decisão.",
+    "waitForImport": "Importando seus produtos do Shopify. As verificações do Safety Gate começarão assim que a importação for concluída.",
+    "addProduct": "Adicionar produtos no Shopify"
+  }
 }

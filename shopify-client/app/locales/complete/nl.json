@@ -1621,5 +1621,12 @@
   "scanScope": "Bereik",
   "scheduledMonitoring": "Automatische monitoring",
   "viewDecisionDestination": "Ga naar {{status}}",
-  "viewExternalSource": "Open Safety Gate in een nieuw tabblad"
+  "viewExternalSource": "Open Safety Gate in een nieuw tabblad",
+  "firstAudit": {
+    "exampleTitle": "Mogelijke match",
+    "exampleProduct": "USB-wandlader",
+    "exampleEvidence": "ZeroRecall heeft dezelfde barcode gevonden in een EU Safety Gate-melding. Vergelijk het model en de betreffende batch voordat je een beslissing neemt.",
+    "waitForImport": "Je Shopify-producten worden geïmporteerd. De Safety Gate-controles starten zodra het importeren is voltooid.",
+    "addProduct": "Producten toevoegen in Shopify"
+  }
 }

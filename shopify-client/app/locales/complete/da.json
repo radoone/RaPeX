@@ -1621,5 +1621,12 @@
   "scanScope": "Omfang",
   "scheduledMonitoring": "Automatisk overvågning",
   "viewDecisionDestination": "Gå til {{status}}",
-  "viewExternalSource": "Åbn Safety Gate i en ny fane"
+  "viewExternalSource": "Åbn Safety Gate i en ny fane",
+  "firstAudit": {
+    "exampleTitle": "Eksempel på match",
+    "exampleProduct": "USB-vægoplader",
+    "exampleEvidence": "ZeroRecall fandt samme stregkode i en EU Safety Gate-advarsel. Sammenlign model og berørt batch, før du træffer din beslutning.",
+    "waitForImport": "Importerer dine Shopify-produkter. Safety Gate-tjek starter, så snart importen er færdig.",
+    "addProduct": "Tilføj produkter i Shopify"
+  }
 }

@@ -1621,5 +1621,12 @@
   "scanScope": "Hatókör",
   "scheduledMonitoring": "Automatikus ellenőrzés",
   "viewDecisionDestination": "Ugrás ide: {{status}}",
-  "viewExternalSource": "Safety Gate megnyitása új lapon"
+  "viewExternalSource": "Safety Gate megnyitása új lapon",
+  "firstAudit": {
+    "exampleTitle": "Lehetséges egyezés",
+    "exampleProduct": "USB fali töltő",
+    "exampleEvidence": "A ZeroRecall ugyanazt a vonalkódot találta meg egy EU Safety Gate riasztásban. A döntésed rögzítése előtt hasonlítsd össze a modellt és az érintett tételt.",
+    "waitForImport": "Shopify termékeid importálása folyamatban. A Safety Gate ellenőrzések az importálás befejezése után kezdődnek.",
+    "addProduct": "Termékek hozzáadása a Shopify-ban"
+  }
 }

@@ -1629,5 +1629,12 @@
   "scanScope": "Apimtis",
   "scheduledMonitoring": "Automatinė stebėsena",
   "viewDecisionDestination": "Eiti į {{status}}",
-  "viewExternalSource": "Atidaryti Safety Gate naujame skirtuke"
+  "viewExternalSource": "Atidaryti Safety Gate naujame skirtuke",
+  "firstAudit": {
+    "exampleTitle": "Galimas atitikmuo",
+    "exampleProduct": "USB sieninis įkroviklis",
+    "exampleEvidence": "ZeroRecall rado tą patį brūkšninį kodą EU Safety Gate įspėjime. Prieš priimdami sprendimą, palyginkite modelį ir paveiktą partiją.",
+    "waitForImport": "Importuojami jūsų Shopify produktai. Safety Gate patikra prasidės iškart po importo.",
+    "addProduct": "Pridėkite produktus Shopify"
+  }
 }

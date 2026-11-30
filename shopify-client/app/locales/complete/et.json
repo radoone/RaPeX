@@ -1621,5 +1621,12 @@
   "scanScope": "Ulatus",
   "scheduledMonitoring": "Automaatne jälgimine",
   "viewDecisionDestination": "Ava {{status}}",
-  "viewExternalSource": "Ava Safety Gate uuel vahelehel"
+  "viewExternalSource": "Ava Safety Gate uuel vahelehel",
+  "firstAudit": {
+    "exampleTitle": "Võimalik vaste",
+    "exampleProduct": "USB-seinalaadija",
+    "exampleEvidence": "ZeroRecall leidis sama vöötkoodi EU Safety Gate'i hoiatuste hulgast. Enne otsuse tegemist võrrelge mudelit ja mõjutatud partiid.",
+    "waitForImport": "Impordime teie Shopify tooteid. Safety Gate'i kontrollid algavad kohe pärast impordi lõpetamist.",
+    "addProduct": "Lisa tooteid Shopify's"
+  }
 }

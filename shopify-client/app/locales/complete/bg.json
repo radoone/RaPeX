@@ -1621,5 +1621,12 @@
   "scanScope": "Обхват",
   "scheduledMonitoring": "Автоматично наблюдение",
   "viewDecisionDestination": "Към {{status}}",
-  "viewExternalSource": "Отвори Safety Gate в нов раздел"
+  "viewExternalSource": "Отвори Safety Gate в нов раздел",
+  "firstAudit": {
+    "exampleTitle": "Пример за съвпадение",
+    "exampleProduct": "USB зарядно за стена",
+    "exampleEvidence": "ZeroRecall откри същия баркод в сигнал на EU Safety Gate. Сравнете модела и засегнатата партида, преди да запишете решението си.",
+    "waitForImport": "Импортиране на вашите продукти от Shopify. Проверките на Safety Gate ще започнат веднага след приключване на импортирането.",
+    "addProduct": "Добавете продукти в Shopify"
+  }
 }

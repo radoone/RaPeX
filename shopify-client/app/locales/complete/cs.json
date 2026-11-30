@@ -1629,5 +1629,12 @@
   "scanScope": "Rozsah",
   "scheduledMonitoring": "Automatický monitoring",
   "viewDecisionDestination": "Přejít do {{status}}",
-  "viewExternalSource": "Otevřít Safety Gate na nové kartě"
+  "viewExternalSource": "Otevřít Safety Gate na nové kartě",
+  "firstAudit": {
+    "exampleTitle": "Příklad shody",
+    "exampleProduct": "USB nástěnná nabíječka",
+    "exampleEvidence": "ZeroRecall nalezl stejný čárový kód v upozornění EU Safety Gate. Před rozhodnutím porovnejte model a dotčenou šarži.",
+    "waitForImport": "Importuji vaše produkty ze Shopify. Kontroly Safety Gate začnou ihned po dokončení importu.",
+    "addProduct": "Přidat produkty v Shopify"
+  }
 }

@@ -1652,5 +1652,12 @@
   "scanScope": "Skop",
   "scheduledMonitoring": "Monitoraġġ awtomatiku",
   "viewDecisionDestination": "Mur fi {{status}}",
-  "viewExternalSource": "Iftaħ is-Safety Gate f'tab ġdida"
+  "viewExternalSource": "Iftaħ is-Safety Gate f'tab ġdida",
+  "firstAudit": {
+    "exampleTitle": "Esimene vaste",
+    "exampleProduct": "USB-seinalaadija",
+    "exampleEvidence": "ZeroRecall leidis sama vöötkoodi EU Safety Gate'i hoiatuste hulgast. Enne otsuse tegemist võrrelge mudelit ja mõjutatud partiid.",
+    "waitForImport": "Impordime teie Shopify tooteid. Safety Gate'i kontrollid algavad kohe pärast impordi lõpetamist.",
+    "addProduct": "Lisage tooteid Shopify kaudu"
+  }
 }
