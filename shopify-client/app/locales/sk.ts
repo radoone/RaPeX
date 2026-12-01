@@ -120,7 +120,7 @@ const sk = {
         saveFailed: "Rozhodnutie sa nepodarilo uložiť. Skúste to znova.",
       },
       catalogOverview: {
-        firstResultTitle: "Úvodná kontrola katalógu je dokončená",
+        firstResultTitle: "Úvodná kontrola dokončená",
         firstResultCount: "Počet produktov skontrolovaných v databáze EÚ Safety Gate: {{checked}}.",
         firstResultNoMatches: "Pri tejto kontrole sa nenašli nové možné zhody.",
         activityTitle: "Monitoring za posledných 30 dní",

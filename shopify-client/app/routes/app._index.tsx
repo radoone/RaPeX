@@ -276,7 +276,7 @@ async function loadOverviewHistory(
   const firstAudit = auditRun?.get("status") === "completed" &&
     Number.isSafeInteger(auditCheckedProducts) && auditCheckedProducts > 0 &&
     Number.isSafeInteger(auditImportedProducts) && auditCheckedProducts === auditImportedProducts
-    ? { checked: auditCheckedProducts as number, noNewMatches: auditRun.get("alertsCreated") === 0 }
+    ? { checked: auditCheckedProducts as number }
     : null;
 
   return {
@@ -898,11 +898,10 @@ function Overview({ data, sections, shopifyLocale }: {
   const auditImported = auditProgress?.productsImported ?? 0;
   const auditTotal = auditIsChecking ? auditImported : Math.max(auditImported, stats.totalProducts);
   const auditChecked = Math.min(auditProgress?.productsScanned || 0, auditTotal);
-  const showFirstAuditResult = catalog && scanStatus === "completed" && lastCheckWasAudit &&
-    firstAudit;
-  const firstAuditClear = stats.uncheckedProducts === 0 && stats.waitingForSupplier === 0;
+  const completedFirstAudit = scanStatus === "completed" ? firstAudit : null;
+  const showFirstAuditResult = Boolean(completedFirstAudit && lastCheckWasAudit);
   const firstAuditIsSummary = showFirstAuditResult &&
-    (dashboardState === "no-action-needed" || dashboardState === "monitoring-pending");
+    dashboardState === "no-action-needed";
 
   const purpose = (
     <p className="catalog-overview__purpose">
@@ -965,6 +964,19 @@ function Overview({ data, sections, shopifyLocale }: {
       {nextAutomaticCheckAt && <NextMonitoringCheck value={nextAutomaticCheckAt} />}
     </p>
   ) : null;
+
+  const firstAuditResult = completedFirstAudit && (
+    <s-banner tone="success" heading={t("catalogOverview.firstResultTitle")}>
+      <s-stack direction="inline" gap="small" alignItems="center" wrap>
+        <s-text>
+          {t("dashboard.liveScan.checkingLabel")} · <strong>{t("catalogOverview.coverage", {
+            checked: number.format(completedFirstAudit.checked), total: number.format(completedFirstAudit.checked),
+          })}</strong>
+        </s-text>
+        <s-link href="/app/manual-check#product-catalogue">{t("nav.catalogCoverage")}</s-link>
+      </s-stack>
+    </s-banner>
+  );
 
   if (isScanning || needsFirstPlan || (showEmptyCatalogSetup && !hasMonitoringBaseline && scanStatus !== "failed")) {
     const checkedLabel = t("dashboard.liveScan.checkingLabel");
@@ -1096,7 +1108,9 @@ function Overview({ data, sections, shopifyLocale }: {
             </div>
           </section>
         )}
-        {!isScanning && automaticStatus && !showEmptyCatalogSetup && (
+        {showFirstAuditResult && firstAuditResult}
+        {!isScanning && automaticStatus && !showEmptyCatalogSetup &&
+          !(showFirstAuditResult && automaticStatus === "starting") && (
           <section className="overview-monitor" data-status={monitoringActive ? "active" : automaticChecksExpected ? "pending" : "warning"}>
             <s-icon
               type={monitoringActive ? "check-circle" : automaticChecksExpected ? "clock" : "alert-circle"}
@@ -1191,6 +1205,7 @@ function Overview({ data, sections, shopifyLocale }: {
                       </div>
                     )}
                   </dl>
+                  {!showFirstAuditResult && firstAuditResult}
                   <div className="overview-activity__links">
                     <s-link href="/app/settings">{t("settingsAdmin.notifications.enabledTitle")}</s-link>
                     <s-badge tone={alertEmailEnabled ? "info" : "neutral"}>{t(alertEmailEnabled ? "settingsOverview.on" : "settingsOverview.off")}</s-badge>
@@ -1202,26 +1217,6 @@ function Overview({ data, sections, shopifyLocale }: {
           </s-section>
         )}
 
-        {!isScanning && showFirstAuditResult && firstAudit && summary && (
-          <s-banner
-            tone={firstAuditIsSummary ? summary.tone : "info"}
-            heading={firstAuditIsSummary && dashboardState === "monitoring-pending" ? summary.title : t("catalogOverview.firstResultTitle")}
-          >
-            <s-stack direction="inline" gap="small" alignItems="center" wrap>
-              {firstAuditIsSummary && dashboardState === "monitoring-pending" && (
-                <s-text>{t("catalogOverview.firstResultTitle")}</s-text>
-              )}
-              <s-text>
-                {t("dashboard.liveScan.checkingLabel")} · <strong>{t("catalogOverview.coverage", {
-                  checked: number.format(firstAudit.checked), total: number.format(firstAudit.checked),
-                })}</strong>
-              </s-text>
-              {firstAudit.noNewMatches && stats.activeAlerts === 0 && <s-badge tone="neutral">{t("workspace.noMatch")}</s-badge>}
-              {firstAuditClear && <s-badge tone="neutral">{t("dashboard.admin.status.noActionNeeded.title")}</s-badge>}
-              <s-link href="/app/manual-check#product-catalogue">{t("nav.catalogCoverage")}</s-link>
-            </s-stack>
-          </s-banner>
-        )}
         {!isScanning && dashboardState !== "review-needed" && dashboardState !== "monitoring-pending" && summary && (scanStatus !== "failed" || stats.activeAlerts > 0) &&
           !firstAuditIsSummary && (
           <s-banner tone={summary.tone} heading={summary.title}>
