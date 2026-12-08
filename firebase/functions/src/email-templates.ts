@@ -242,15 +242,16 @@ export function renderWeeklyEmail(language: string, shop: string, start: Date, e
 
 export function renderVerificationEmail(language: string, domain: string, url: string): EmailContent {
   language = normalizeEmailLanguage(language);
-  const title = emailText(language, "one_more_click_then_we_can_begin");
-  const intro = emailText(language, "you_requested_a_free_scan_of_a_public_shopify_catalog_confirm_");
+  const title = emailText(language, "confirm_email_and_start_scan");
+  const intro = emailText(language, "choose_start_on_confirmation_page");
+  const action = emailText(language, "go_to_confirmation");
   const rows: Array<[string, string]> = [[emailText(language, "store"), domain], [emailText(language, "scan_scope"), emailText(language, "entire_public_catalog")], [emailText(language, "link_expires"), emailText(language, "30_minutes_single_use")]];
   const next = emailText(language, "after_confirmation_and_start_we_will_check_the_available_publi");
   const ignore = emailText(language, "if_you_did_not_request_this_scan_ignore_this_email_the_scan_wi");
   return {
     subject: `ZeroRecall: ${emailText(language, "confirm_the_scan_for")} ${domain}`,
-    htmlContent: shell({ language, title, status: emailText(language, "email_confirmation"), preheader: emailText(language, "confirm_the_scan_for_value_link_expires_in_30_minutes", { value0: domain }), body: paragraph(intro) + facts(rows), action: emailText(language, "confirm_email_and_continue"), url, after: note(emailText(language, "what_happens_next"), next) + `<div style="margin-top:24px">${paragraph(ignore)}</div>` }),
-    textContent: `${title}\n\n${intro}\n\n${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\n${url}\n\n${next}\n\n${ignore}${plainFooter(language)}`,
+    htmlContent: shell({ language, title, status: emailText(language, "email_confirmation"), preheader: emailText(language, "confirm_the_scan_for_value_link_expires_in_30_minutes", { value0: domain }), body: paragraph(intro) + facts(rows), action, url, after: note(emailText(language, "what_happens_next"), next) + `<div style="margin-top:24px">${paragraph(ignore)}</div>` }),
+    textContent: `${title}\n\n${intro}\n\n${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\n${action}: ${url}\n\n${next}\n\n${ignore}${plainFooter(language)}`,
   };
 }
 

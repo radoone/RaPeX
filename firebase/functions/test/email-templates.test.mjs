@@ -55,8 +55,12 @@ test("confirmation preserves single-use token and explains start, expiry and ign
   const url = "https://zerorecall.online/index.html?lang=sk#verify=EXAMPLE.token_only_for_preview";
   for (const language of ["sk", "en"]) {
     const content = renderVerificationEmail(language, "example.myshopify.com", url);
+    const action = language === "sk" ? "Prejsť na potvrdenie" : "Go to confirmation";
+    const startButton = language === "sk" ? "Potvrdiť a spustiť sken" : "Confirm and start scan";
     assert.ok(content.htmlContent.includes(url));
-    assert.ok(content.textContent.includes(url));
+    assert.ok(content.htmlContent.includes(action));
+    assert.ok(content.textContent.includes(`${action}: ${url}`));
+    assert.ok(content.textContent.includes(startButton));
     assert.match(content.textContent, /30/);
     assert.match(content.textContent, language === "sk" ? /Bez potvrdenia sa sken nespustí/ : /will not start without confirmation/);
     assert.doesNotMatch(content.htmlContent, /Email preferences|Nastavenia e-mailov/);

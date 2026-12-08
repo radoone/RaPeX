@@ -192,8 +192,8 @@
               <label for="scan-email" data-i18n="scan.emailLabel">Email for the result</label>
               <input class="form-input" type="email" name="email" id="scan-email" autocomplete="email" placeholder="your-email@store.com" data-i18n="hero.emailPlaceholder" data-i18n-attr="placeholder" required />
               <div id="scan-turnstile" class="scan-turnstile"></div>
-              <button class="btn btn--primary btn--submit" type="submit" disabled data-i18n="hero.ctaButton">Free scan</button>
-              <p class="form-subtext" data-i18n="scan.privacyNote">The scan starts after email confirmation. The result goes to the same address.</p>
+              <p class="form-subtext" id="scan-confirmation-help" data-i18n="scan.privacyNote">Open the link in the confirmation email, then confirm on our website to start the scan. We’ll send the result to the same address.</p>
+              <button class="btn btn--primary btn--submit" type="submit" aria-describedby="scan-confirmation-help" disabled data-i18n="scan.ctaButton">Send confirmation email</button>
               <a href="./privacy.html" class="text-link scan-privacy-link" data-i18n="footer.privacy">Privacy &amp; data retention</a>
             </form>
             <div class="scan-confirmation" id="scan-confirmation" hidden>

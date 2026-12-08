@@ -34,7 +34,7 @@ test('all 24 EU languages have complete web/email catalogs and preserved interpo
     if (code !== 'en') {
       assert.notEqual(catalog.web.hero.title, source.web.hero.title, code);
       assert.notEqual(catalog.web.scan.requestErrorBody, source.web.scan.requestErrorBody, code);
-      assert.notEqual(catalog.email.confirm_email_and_continue, source.email.confirm_email_and_continue, code);
+      assert.notEqual(catalog.email.go_to_confirmation, source.email.go_to_confirmation, code);
     }
   }
 });
