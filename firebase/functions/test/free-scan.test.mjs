@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 
-const { freeScanTestUtils, sendFreeScanReport } = await import("../lib/free-scan.js");
+const { freeScanTestUtils, handleFreeScanRequest, sendFreeScanReport } = await import("../lib/free-scan.js");
 
 test("report submission retries accept only provider-confirmed idempotency duplicates", async () => {
   const originalFetch = global.fetch;
@@ -81,6 +81,45 @@ test("Turnstile checks hostname and action and rejects test credentials outside 
     else process.env.TURNSTILE_SECRET_KEY = originalSecret;
     if (originalEmulator === undefined) delete process.env.FUNCTIONS_EMULATOR;
     else process.env.FUNCTIONS_EMULATOR = originalEmulator;
+  }
+});
+
+test("email links cannot queue a scan without a confirmation challenge for the same request", async () => {
+  const requestId = "Abcdef12345678901234";
+  const confirmationToken = requestId + "." + "A".repeat(43);
+  const originalFetch = global.fetch;
+  const originalSecret = process.env.TURNSTILE_SECRET_KEY;
+  process.env.TURNSTILE_SECRET_KEY = "unit-test-placeholder";
+  let verificationCalls = 0;
+  let result = { success: true, hostname: new URL(process.env.MARKETING_SITE_URL || "https://rapex-99a2c.web.app").hostname, action: "free_scan", cdata: requestId };
+  global.fetch = async (url) => {
+    assert.equal(url, "https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    verificationCalls++;
+    return { ok: true, json: async () => result };
+  };
+  async function submit(turnstileToken) {
+    let code;
+    const response = {
+      set() {},
+      status(statusCode) { code = statusCode; return this; },
+      json(body) { assert.match(body.error, /Human verification failed/); },
+    };
+    await handleFreeScanRequest({ method: "POST", query: {}, body: { confirmationToken, turnstileToken } }, response);
+    return code;
+  }
+  try {
+    assert.equal(await submit(undefined), 403);
+    assert.equal(verificationCalls, 0);
+    assert.equal(await submit("intake-token"), 403);
+    result = { ...result, action: "free_scan_confirm", cdata: "OtherRequest12345678" };
+    assert.equal(await submit("other-request-token"), 403);
+    result = { ...result, cdata: requestId };
+    assert.equal(await freeScanTestUtils.verifyTurnstile("confirmation-token", undefined, requestId), true);
+    assert.equal(verificationCalls, 3);
+  } finally {
+    global.fetch = originalFetch;
+    if (originalSecret === undefined) delete process.env.TURNSTILE_SECRET_KEY;
+    else process.env.TURNSTILE_SECRET_KEY = originalSecret;
   }
 });
 
