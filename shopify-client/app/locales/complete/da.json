@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabel over sikkerhedsadvarsler",
       "empty": "Ingen advarsler matcher dine filtre",
       "emptyAllClearBody": "Der er ingen åbne forhandlerbeslutninger lige nu. Daglig overvågning kører stadig, og lukkede beslutninger forbliver i revisionssporet.",
-      "emptyAllClearTitle": "Alle aktive produktanmeldelser er behandlet",
+      "emptyAllClearTitle": "Ingen mulige match afventer gennemgang.",
       "emptyFilteredBody": "Juster filtrene, eller søg efter et andet produkt. Din aktive kø kan stadig være tom.",
       "emptyFilteredTitle": "Ingen gennemgangselementer matcher disse filtre",
       "headers": {
@@ -1477,6 +1477,7 @@
     "help": "En variants validerede stregkode matcher Safety Gate-posten. Kontrollér modellen og det berørte parti, før du beslutter dig."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Kontrollerede aktuelle versioner",
     "coverage": "{{checked}} af {{total}}",
     "coverageHelp": "Nogle produkter er nye eller er blevet ændret siden deres sidste kontrol. Åbn listen for at se, hvad der stadig skal kontrolleres.",
     "currentProducts": "Kontrollerede produkter",
@@ -1524,6 +1525,7 @@
     "resultBoundary": "En kontrol i Safety Gate dokumenterer ikke produktsikkerhed."
   },
   "findingOverview": {
+    "matchBasis": "Grundlag for match",
     "matches": "Hvad der matcher",
     "missing": "Manglende oplysninger: {{fields}}.",
     "noConfirmedIdentifiers": "Ingen matchende identifikatorer bekræftet.",

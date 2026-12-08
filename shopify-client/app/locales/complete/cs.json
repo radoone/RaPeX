@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabulka bezpečnostních upozornění",
       "empty": "Žádná upozornění neodpovídají vašim filtrům",
       "emptyAllClearBody": "Momentálně nejsou žádná otevřená obchodní rozhodnutí. Denní monitorování stále probíhá a uzavřená rozhodnutí zůstávají v záznamech auditu.",
-      "emptyAllClearTitle": "Všechny aktivní recenze produktů jsou vyřízeny",
+      "emptyAllClearTitle": "Žádná možná shoda nečeká na posouzení.",
       "emptyFilteredBody": "Upravte filtry nebo vyhledejte jiný produkt. Vaše aktivní fronta může být stále prázdná.",
       "emptyFilteredTitle": "Žádné položky k recenzi neodpovídají těmto filtrům",
       "headers": {
@@ -1485,6 +1485,7 @@
     "help": "Ověřený čárový kód varianty se shoduje se záznamem Safety Gate. Před rozhodnutím ověřte model a dotčenou šarži."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Zkontrolované aktuální verze",
     "coverage": "{{checked}} z {{total}}",
     "coverageHelp": "Některé produkty jsou nové nebo se změnily od poslední kontroly. Otevřete seznam a podívejte se, co ještě potřebuje zkontrolovat.",
     "currentProducts": "Zkontrolované produkty",
@@ -1532,6 +1533,7 @@
     "resultBoundary": "Kontrola v Safety Gate nepotvrzuje bezpečnost produktu."
   },
   "findingOverview": {
+    "matchBasis": "Důvod shody",
     "matches": "Co se shoduje",
     "missing": "Chybějící informace: {{fields}}.",
     "noConfirmedIdentifiers": "Nebyly potvrzeny žádné shodné identifikátory.",

@@ -113,7 +113,7 @@
       "accessibilityLabel": "Tabela varnostnih opozoril",
       "empty": "Ni opozoril, ki bi ustrezala vašim filtrom",
       "emptyAllClearBody": "Trenutno ni odprtih trgovskih odločitev. Dnevno spremljanje še vedno poteka, zaprte odločitve pa ostanejo v revizijski sledi.",
-      "emptyAllClearTitle": "Vsi aktivni pregledi izdelkov so obravnavani",
+      "emptyAllClearTitle": "Nobeno možno ujemanje ne čaka na pregled.",
       "emptyFilteredBody": "Prilagodite filtre ali poiščite drug izdelek. Vaša aktivna čakalna vrsta je morda še vedno prazna.",
       "emptyFilteredTitle": "Noben element pregleda se ne ujema s temi filtri",
       "headers": {
@@ -1501,6 +1501,7 @@
     "help": "Preverjena črtna koda različice se ujema z zapisom Safety Gate. Pred odločitvijo preverite model in zadevno serijo."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Preverjene trenutne različice",
     "coverage": "{{checked}} od {{total}}",
     "coverageHelp": "Nekateri izdelki so novi ali so se spremenili od zadnjega preverjanja. Odprite seznam, da vidite, kaj je še treba preveriti.",
     "currentProducts": "Preverjeni izdelki",
@@ -1548,6 +1549,7 @@
     "resultBoundary": "Preverjanje v Safety Gate ne potrjuje varnosti izdelka."
   },
   "findingOverview": {
+    "matchBasis": "Razlog za ujemanje",
     "matches": "Kaj se ujema",
     "missing": "Manjkajoče informacije: {{fields}}.",
     "noConfirmedIdentifiers": "Potrjenih ujemajočih se identifikatorjev ni.",

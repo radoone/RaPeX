@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabela de alertas de segurança",
       "empty": "Nenhum alerta corresponde aos seus filtros",
       "emptyAllClearBody": "Não há decisões de comerciante em aberto neste momento. A monitorização diária continua a ser executada e as decisões encerradas permanecem no registo de auditoria.",
-      "emptyAllClearTitle": "Todas as análises de produtos ativas foram tratadas",
+      "emptyAllClearTitle": "Não há correspondências possíveis a aguardar análise.",
       "emptyFilteredBody": "Ajuste os filtros ou pesquise outro produto. A sua fila ativa ainda pode estar limpa.",
       "emptyFilteredTitle": "Nenhum item de análise corresponde a estes filtros",
       "headers": {
@@ -1481,6 +1481,7 @@
     "help": "O código de barras validado de uma variante corresponde ao registo Safety Gate. Verifique o modelo e o lote afetado antes de decidir."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Versões atuais verificadas",
     "coverage": "{{checked}} de {{total}}",
     "coverageHelp": "Alguns produtos são novos ou foram alterados desde a última verificação. Abra a lista para ver o que ainda precisa de ser verificado.",
     "currentProducts": "Produtos verificados",
@@ -1528,6 +1529,7 @@
     "resultBoundary": "Uma verificação no Safety Gate não certifica a segurança do produto."
   },
   "findingOverview": {
+    "matchBasis": "Motivo da correspondência",
     "matches": "O que corresponde",
     "missing": "Informação em falta: {{fields}}.",
     "noConfirmedIdentifiers": "Nenhum identificador correspondente confirmado.",

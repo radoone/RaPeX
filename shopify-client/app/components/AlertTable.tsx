@@ -319,7 +319,7 @@ export function AlertTable({
             <s-table-header listSlot="inline">
               {t("alerts.table.headers.status")}
             </s-table-header>
-            <s-table-header listSlot="labeled">{t("redesign.aiSimilarity")}</s-table-header>
+            <s-table-header listSlot="labeled">{t("findingOverview.matchBasis")}</s-table-header>
             <s-table-header listSlot="labeled">
               {t("findingOverview.officialRisk")}
             </s-table-header>
@@ -479,7 +479,7 @@ function AlertRow({
         {alert.matchBasis === "gtin"
           ? <s-badge>{t("barcodeMatch.label")}</s-badge>
           : typeof alert.overallSimilarity === "number"
-            ? t("redesign.percent", { value: alert.overallSimilarity })
+            ? `${t("redesign.aiSimilarity")} · ${t("redesign.percent", { value: alert.overallSimilarity })}`
             : "—"}
       </s-table-cell>
       {/* Risk Cell */}

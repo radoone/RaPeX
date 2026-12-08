@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabella degli avvisi di sicurezza",
       "empty": "Nessun avviso corrispondente ai filtri",
       "emptyAllClearBody": "Al momento non ci sono decisioni aperte del commerciante. Il monitoraggio giornaliero è ancora in corso e le decisioni chiuse rimangono nella traccia di controllo.",
-      "emptyAllClearTitle": "Tutte le revisioni attive dei prodotti sono state gestite",
+      "emptyAllClearTitle": "Nessuna possibile corrispondenza è in attesa di verifica.",
       "emptyFilteredBody": "Modifica i filtri o cerca un altro prodotto. La tua coda attiva potrebbe essere ancora vuota.",
       "emptyFilteredTitle": "Nessun elemento di revisione corrisponde a questi filtri",
       "headers": {
@@ -1481,6 +1481,7 @@
     "help": "Il codice a barre convalidato di una variante corrisponde alla scheda Safety Gate. Verifica il modello e il lotto interessato prima di decidere."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Versioni attuali controllate",
     "coverage": "{{checked}} di {{total}}",
     "coverageHelp": "Alcuni prodotti sono nuovi o sono cambiati dall'ultimo controllo. Apri l'elenco per vedere cosa deve ancora essere controllato.",
     "currentProducts": "Prodotti verificati",
@@ -1528,6 +1529,7 @@
     "resultBoundary": "Un controllo in Safety Gate non certifica la sicurezza del prodotto."
   },
   "findingOverview": {
+    "matchBasis": "Motivo della corrispondenza",
     "matches": "Corrispondenze",
     "missing": "Informazioni mancanti: {{fields}}.",
     "noConfirmedIdentifiers": "Nessun identificatore corrispondente confermato.",

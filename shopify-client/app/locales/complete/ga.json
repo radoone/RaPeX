@@ -113,7 +113,7 @@
       "accessibilityLabel": "Tábla foláireamh sábháilteachta",
       "empty": "Níl aon fholáirimh ag teacht le do scagairí",
       "emptyAllClearBody": "Níl aon chinntí oscailte ag ceannaithe faoi láthair. Tá monatóireacht laethúil fós ar siúl agus fanann cinntí dúnta sa rian iniúchta.",
-      "emptyAllClearTitle": "Tá gach athbhreithniú táirge gníomhach láimhseáilte",
+      "emptyAllClearTitle": "Níl aon mheaitseáil fhéideartha ag fanacht le hathbhreithniú.",
       "emptyFilteredBody": "Coigeartaigh na scagairí nó cuardaigh táirge eile. D'fhéadfadh do scuaine gníomhach a bheith glan fós.",
       "emptyFilteredTitle": "Níl aon mhíreanna athbhreithnithe ag teacht leis na scagairí seo",
       "headers": {
@@ -1505,6 +1505,7 @@
     "help": "Meaitseálann barrachód bailíochtaithe leagain leis an taifead Safety Gate. Seiceáil an tsamhail agus an bhaisc lena mbaineann sula ndéanann tú cinneadh."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Leaganacha reatha seiceáilte",
     "coverage": "{{checked}} de {{total}}",
     "coverageHelp": "Tá roinnt táirgí nua nó athraithe ó seiceáladh iad go deireanach. Oscail an liosta chun a fheiceáil cad atá fós le seiceáil.",
     "currentProducts": "Táirgí seiceáilte",
@@ -1552,6 +1553,7 @@
     "resultBoundary": "Ní dheimhníonn seiceáil Safety Gate sábháilteacht táirge."
   },
   "findingOverview": {
+    "matchBasis": "Cúis an mheaitseála",
     "matches": "Cad a mheaitseálann",
     "missing": "Eolas in easnamh: {{fields}}.",
     "noConfirmedIdentifiers": "Níor deimhníodh aon aitheantóirí meaitseála.",

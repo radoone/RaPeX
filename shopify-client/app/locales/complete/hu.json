@@ -108,7 +108,7 @@
       "accessibilityLabel": "Biztonsági riasztások táblázata",
       "empty": "Nincsenek a szűrőknek megfelelő riasztások",
       "emptyAllClearBody": "Jelenleg nincsenek nyitott kereskedői döntések. A napi felügyelet továbbra is fut, és a lezárt döntések az ellenőrzési nyomvonalban maradnak.",
-      "emptyAllClearTitle": "Minden aktív termékfelülvizsgálat kezelve van",
+      "emptyAllClearTitle": "Nincs felülvizsgálatra váró lehetséges egyezés.",
       "emptyFilteredBody": "Módosítsa a szűrőket, vagy keressen másik terméket. Az aktív várólista még mindig üres lehet.",
       "emptyFilteredTitle": "Egyetlen felülvizsgálati elem sem felel meg ezeknek a szűrőknek",
       "headers": {
@@ -1477,6 +1477,7 @@
     "help": "Egy változat ellenőrzött vonalkódja egyezik a Safety Gate bejegyzésével. Döntés előtt ellenőrizze a modellt és az érintett gyártási tételt."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Ellenőrzött aktuális verziók",
     "coverage": "{{checked}} / {{total}}",
     "coverageHelp": "Néhány termék új, vagy megváltozott az utolsó ellenőrzés óta. Nyissa meg a listát, hogy lássa, mit kell még ellenőrizni.",
     "currentProducts": "Ellenőrzött termékek",
@@ -1524,6 +1525,7 @@
     "resultBoundary": "A Safety Gate-ellenőrzés nem igazolja a termék biztonságosságát."
   },
   "findingOverview": {
+    "matchBasis": "Az egyezés alapja",
     "matches": "Egyezések",
     "missing": "Hiányzó információ: {{fields}}.",
     "noConfirmedIdentifiers": "Nincs megerősített egyező azonosító.",

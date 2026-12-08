@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabela alertów bezpieczeństwa",
       "empty": "Brak alertów spełniających kryteria filtrowania",
       "emptyAllClearBody": "Obecnie nie ma otwartych decyzji sprzedawcy. Codzienne monitorowanie nadal działa, a zamknięte decyzje pozostają w ścieżce audytu.",
-      "emptyAllClearTitle": "Wszystkie aktywne recenzje produktów zostały obsłużone",
+      "emptyAllClearTitle": "Żadne możliwe dopasowanie nie czeka na ocenę.",
       "emptyFilteredBody": "Dostosuj filtry lub wyszukaj inny produkt. Twoja aktywna kolejka może być nadal pusta.",
       "emptyFilteredTitle": "Brak elementów do recenzji pasujących do tych filtrów",
       "headers": {
@@ -1485,6 +1485,7 @@
     "help": "Zweryfikowany kod kreskowy wariantu odpowiada wpisowi Safety Gate. Przed podjęciem decyzji sprawdź model i partię objętą zgłoszeniem."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Sprawdzone bieżące wersje",
     "coverage": "{{checked}} z {{total}}",
     "coverageHelp": "Niektóre produkty są nowe lub zmieniły się od ostatniego sprawdzenia. Otwórz listę, aby zobaczyć, co jeszcze wymaga sprawdzenia.",
     "currentProducts": "Sprawdzone produkty",
@@ -1532,6 +1533,7 @@
     "resultBoundary": "Kontrola w Safety Gate nie potwierdza bezpieczeństwa produktu."
   },
   "findingOverview": {
+    "matchBasis": "Powód dopasowania",
     "matches": "Co pasuje",
     "missing": "Brakujące informacje: {{fields}}.",
     "noConfirmedIdentifiers": "Brak potwierdzonych pasujących identyfikatorów.",

@@ -108,7 +108,7 @@
       "accessibilityLabel": "Ohutusteavituste tabel",
       "empty": "Filtreid vastavaid teavitusi ei leitud",
       "emptyAllClearBody": "Praegu pole ühtegi avatud kaupmehe otsust. Igapäevane jälgimine jätkub ja suletud otsused jäävad auditi logisse.",
-      "emptyAllClearTitle": "Kõik aktiivsed tooteülevaatused on käsitletud",
+      "emptyAllClearTitle": "Ükski võimalik vaste ei oota ülevaatamist.",
       "emptyFilteredBody": "Kohandage filtreid või otsige teist toodet. Teie aktiivne järjekord võib siiski olla tühi.",
       "emptyFilteredTitle": "Ülevaatuse üksused ei vasta nendele filtritele",
       "headers": {
@@ -1477,6 +1477,7 @@
     "help": "Variandi valideeritud vöötkood vastab Safety Gate’i kirjele. Enne otsustamist kontrollige mudelit ja mõjutatud partiid."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Kontrollitud praegused versioonid",
     "coverage": "{{checked}} / {{total}}",
     "coverageHelp": "Mõned tooted on uued või on muutunud pärast viimast kontrolli. Avage loend, et näha, mida on veel vaja kontrollida.",
     "currentProducts": "Kontrollitud tooted",
@@ -1524,6 +1525,7 @@
     "resultBoundary": "Safety Gate’i kontroll ei tõenda toote ohutust."
   },
   "findingOverview": {
+    "matchBasis": "Vaste põhjus",
     "matches": "Mis sobib",
     "missing": "Puuduv teave: {{fields}}.",
     "noConfirmedIdentifiers": "Vastendavaid identifikaatoreid pole kinnitatud.",

@@ -107,6 +107,7 @@ const en = {
         },
       },
       findingOverview: {
+        matchBasis: "Reason for the match",
         matches: "What matches",
         noConfirmedIdentifiers: "No matching identifiers confirmed.",
         verify: "What to verify",
@@ -117,6 +118,7 @@ const en = {
         saveFailed: "The decision could not be saved. Try again.",
       },
       catalogOverview: {
+        currentVersionsChecked: "Current versions checked",
         firstResultTitle: "Initial catalog check complete",
         firstResultCount: "Products checked against EU Safety Gate: {{checked}}.",
         firstResultNoMatches: "This check found no new possible matches.",
@@ -865,7 +867,7 @@ const en = {
             "actions": "Actions"
           },
           "empty": "No alerts matching your filters",
-          "emptyAllClearTitle": "All active product reviews are handled",
+          "emptyAllClearTitle": "No possible matches are waiting for review.",
           "emptyAllClearBody": "There are no open merchant decisions right now. Daily monitoring is still running and closed decisions stay in the audit trail.",
           "emptyFilteredTitle": "No review items match these filters",
           "emptyFilteredBody": "Adjust the filters or search another product. Your active queue may still be clear.",

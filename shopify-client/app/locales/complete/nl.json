@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabel met veiligheidswaarschuwingen",
       "empty": "Geen waarschuwingen die overeenkomen met uw filters",
       "emptyAllClearBody": "Er zijn momenteel geen openstaande beslissingen van verkopers. Dagelijkse monitoring wordt nog steeds uitgevoerd en gesloten beslissingen blijven in het auditspoor.",
-      "emptyAllClearTitle": "Alle actieve productbeoordelingen zijn afgehandeld",
+      "emptyAllClearTitle": "Er wachten geen mogelijke matches op beoordeling.",
       "emptyFilteredBody": "Pas de filters aan of zoek een ander product. Uw actieve wachtrij kan nog steeds leeg zijn.",
       "emptyFilteredTitle": "Geen beoordelingsitems komen overeen met deze filters",
       "headers": {
@@ -1477,6 +1477,7 @@
     "help": "De gevalideerde barcode van een variant komt overeen met het Safety Gate-record. Controleer het model en de betrokken partij voordat u beslist."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Gecontroleerde huidige versies",
     "coverage": "{{checked}} van {{total}}",
     "coverageHelp": "Sommige producten zijn nieuw of gewijzigd sinds de laatste controle. Open de lijst om te zien wat nog gecontroleerd moet worden.",
     "currentProducts": "Gecontroleerde producten",
@@ -1524,6 +1525,7 @@
     "resultBoundary": "Een controle in Safety Gate bevestigt de veiligheid van een product niet."
   },
   "findingOverview": {
+    "matchBasis": "Reden voor de match",
     "matches": "Wat overeenkomt",
     "missing": "Ontbrekende informatie: {{fields}}.",
     "noConfirmedIdentifiers": "Geen overeenkomende identificatiegegevens bevestigd.",

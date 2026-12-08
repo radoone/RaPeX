@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabel cu alerte de siguranță",
       "empty": "Nicio alertă nu corespunde filtrelor tale",
       "emptyAllClearBody": "Nu există decizii deschise ale comercianților în acest moment. Monitorizarea zilnică este încă în curs, iar deciziile închise rămân în istoricul de audit.",
-      "emptyAllClearTitle": "Toate recenziile active ale produselor sunt gestionate",
+      "emptyAllClearTitle": "Nicio potrivire posibilă nu așteaptă o evaluare.",
       "emptyFilteredBody": "Ajustează filtrele sau caută un alt produs. Este posibil ca lista ta activă să fie încă goală.",
       "emptyFilteredTitle": "Niciun articol de recenzie nu corespunde acestor filtre",
       "headers": {
@@ -1481,6 +1481,7 @@
     "help": "Codul de bare validat al unei variante corespunde înregistrării Safety Gate. Verificați modelul și lotul afectat înainte de a decide."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Versiuni actuale verificate",
     "coverage": "{{checked}} din {{total}}",
     "coverageHelp": "Unele produse sunt noi sau s-au modificat de la ultima verificare. Deschideți lista pentru a vedea ce mai trebuie verificat.",
     "currentProducts": "Produse verificate",
@@ -1528,6 +1529,7 @@
     "resultBoundary": "O verificare în Safety Gate nu certifică siguranța produsului."
   },
   "findingOverview": {
+    "matchBasis": "Motivul potrivirii",
     "matches": "Ce se potrivește",
     "missing": "Informații lipsă: {{fields}}.",
     "noConfirmedIdentifiers": "Nu au fost confirmați identificatori corespunzători.",

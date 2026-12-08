@@ -108,7 +108,7 @@
       "accessibilityLabel": "Saugos įspėjimų lentelė",
       "empty": "Nėra įspėjimų, atitinkančių jūsų filtrus",
       "emptyAllClearBody": "Šiuo metu nėra atvirų prekybininko sprendimų. Kasdienis stebėjimas vis dar vykdomas, o uždaryti sprendimai lieka audito sekoje.",
-      "emptyAllClearTitle": "Visi aktyvūs produktų peržiūros atvejai yra apdoroti",
+      "emptyAllClearTitle": "Nėra galimų atitikčių, laukiančių peržiūros.",
       "emptyFilteredBody": "Koreguokite filtrus arba ieškokite kito produkto. Jūsų aktyvi eilė vis dar gali būti tuščia.",
       "emptyFilteredTitle": "Nėra peržiūros elementų, atitinkančių šiuos filtrus",
       "headers": {
@@ -1485,6 +1485,7 @@
     "help": "Patikrintas varianto brūkšninis kodas atitinka Safety Gate įrašą. Prieš nuspręsdami patikrinkite modelį ir paveiktą partiją."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Patikrintos dabartinės versijos",
     "coverage": "{{checked}} iš {{total}}",
     "coverageHelp": "Kai kurie produktai yra nauji arba pasikeitė nuo paskutinio patikrinimo. Atidarykite sąrašą, kad pamatytumėte, ką dar reikia patikrinti.",
     "currentProducts": "Patikrinti produktai",
@@ -1532,6 +1533,7 @@
     "resultBoundary": "Patikra „Safety Gate“ nepatvirtina gaminio saugos."
   },
   "findingOverview": {
+    "matchBasis": "Atitikties pagrindas",
     "matches": "Kas atitinka",
     "missing": "Trūksta informacijos: {{fields}}.",
     "noConfirmedIdentifiers": "Nėra patvirtintų atitinkančių identifikatorių.",

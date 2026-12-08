@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tableau des alertes de sécurité",
       "empty": "Aucune alerte ne correspond à vos filtres",
       "emptyAllClearBody": "Il n’y a aucune décision de marchand en attente pour le moment. La surveillance quotidienne est toujours active et les décisions clôturées restent dans le journal d’audit.",
-      "emptyAllClearTitle": "Toutes les évaluations de produits actives ont été traitées",
+      "emptyAllClearTitle": "Aucune correspondance potentielle n’attend d’examen.",
       "emptyFilteredBody": "Ajustez les filtres ou recherchez un autre produit. Votre file d’attente active peut toujours être vide.",
       "emptyFilteredTitle": "Aucun article à examiner ne correspond à ces filtres",
       "headers": {
@@ -1481,6 +1481,7 @@
     "help": "Le code-barres validé d’une variante correspond à la fiche Safety Gate. Vérifiez le modèle et le lot concerné avant de décider."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Versions actuelles contrôlées",
     "coverage": "{{checked}} sur {{total}}",
     "coverageHelp": "Certains produits sont nouveaux ou ont changé depuis leur dernière vérification. Ouvrez la liste pour voir ce qui doit encore être vérifié.",
     "currentProducts": "Produits vérifiés",
@@ -1528,6 +1529,7 @@
     "resultBoundary": "Une vérification dans Safety Gate ne certifie pas la sécurité du produit."
   },
   "findingOverview": {
+    "matchBasis": "Motif de la correspondance",
     "matches": "Correspondances",
     "missing": "Informations manquantes: {{fields}}.",
     "noConfirmedIdentifiers": "Aucun identifiant correspondant confirmé.",

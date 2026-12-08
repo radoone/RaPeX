@@ -113,7 +113,7 @@
       "accessibilityLabel": "Drošības brīdinājumu tabula",
       "empty": "Nav brīdinājumu, kas atbilst jūsu filtriem",
       "emptyAllClearBody": "Pašlaik nav atvērtu tirgotāja lēmumu. Ikdienas uzraudzība joprojām darbojas, un slēgtie lēmumi paliek audita pierakstos.",
-      "emptyAllClearTitle": "Visi aktīvie produktu pārskati ir apstrādāti",
+      "emptyAllClearTitle": "Nav iespējamu atbilstību, kas gaida pārskatīšanu.",
       "emptyFilteredBody": "Pielāgojiet filtrus vai meklējiet citu produktu. Jūsu aktīvā rinda joprojām var būt tukša.",
       "emptyFilteredTitle": "Šiem filtriem neatbilst neviens pārskatīšanas vienums",
       "headers": {
@@ -1497,6 +1497,7 @@
     "help": "Varianta pārbaudītais svītrkods atbilst Safety Gate ierakstam. Pirms lēmuma pieņemšanas pārbaudiet modeli un skarto partiju."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Pārbaudītās pašreizējās versijas",
     "coverage": "{{checked}} no {{total}}",
     "coverageHelp": "Daži produkti ir jauni vai ir mainījušies kopš pēdējās pārbaudes. Atveriet sarakstu, lai redzētu, kas vēl jāpārbauda.",
     "currentProducts": "Pārbaudītie produkti",
@@ -1544,6 +1545,7 @@
     "resultBoundary": "Pārbaude Safety Gate neapliecina preces drošumu."
   },
   "findingOverview": {
+    "matchBasis": "Atbilstības pamatojums",
     "matches": "Kas atbilst",
     "missing": "Trūkst informācijas: {{fields}}.",
     "noConfirmedIdentifiers": "Nav apstiprinātu atbilstošu identifikatoru.",

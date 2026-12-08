@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabell över säkerhetsvarningar",
       "empty": "Inga varningar matchar dina filter",
       "emptyAllClearBody": "Det finns inga öppna beslut från handlare just nu. Daglig övervakning pågår fortfarande och stängda beslut finns kvar i granskningsloggen.",
-      "emptyAllClearTitle": "Alla aktiva produktgranskningar är hanterade",
+      "emptyAllClearTitle": "Inga möjliga matchningar väntar på granskning.",
       "emptyFilteredBody": "Justera filtren eller sök efter en annan produkt. Din aktiva kö kan fortfarande vara tom.",
       "emptyFilteredTitle": "Inga granskningsobjekt matchar dessa filter",
       "headers": {
@@ -1477,6 +1477,7 @@
     "help": "En variants validerade streckkod matchar Safety Gate-posten. Kontrollera modellen och det berörda partiet innan du fattar beslut."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Kontrollerade aktuella versioner",
     "coverage": "{{checked}} av {{total}}",
     "coverageHelp": "Vissa produkter är nya eller har ändrats sedan den senaste kontrollen. Öppna listan för att se vad som fortfarande behöver kontrolleras.",
     "currentProducts": "Kontrollerade produkter",
@@ -1524,6 +1525,7 @@
     "resultBoundary": "En kontroll i Safety Gate intygar inte produktsäkerhet."
   },
   "findingOverview": {
+    "matchBasis": "Orsak till matchningen",
     "matches": "Vad som matchar",
     "missing": "Saknad information: {{fields}}.",
     "noConfirmedIdentifiers": "Inga matchande identifierare bekräftade.",

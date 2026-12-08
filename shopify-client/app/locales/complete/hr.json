@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tablica sigurnosnih upozorenja",
       "empty": "Nema upozorenja koja odgovaraju vašim filtrima",
       "emptyAllClearBody": "Trenutačno nema otvorenih odluka trgovca. Svakodnevno praćenje i dalje je aktivno, a zatvorene odluke ostaju u revizijskom tragu.",
-      "emptyAllClearTitle": "Sve aktivne recenzije proizvoda su obrađene",
+      "emptyAllClearTitle": "Nema mogućih podudaranja koja čekaju pregled.",
       "emptyFilteredBody": "Prilagodite filtre ili pretražite drugi proizvod. Vaš aktivni red čekanja i dalje može biti prazan.",
       "emptyFilteredTitle": "Nijedna stavka za pregled ne odgovara ovim filtrima",
       "headers": {
@@ -1481,6 +1481,7 @@
     "help": "Potvrđeni crtični kod varijante podudara se sa zapisom Safety Gate. Provjerite model i zahvaćenu seriju prije odluke."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Provjerene trenutačne verzije",
     "coverage": "{{checked}} od {{total}}",
     "coverageHelp": "Neki su proizvodi novi ili su se promijenili od posljednje provjere. Otvorite popis da biste vidjeli što još treba provjeriti.",
     "currentProducts": "Provjereni proizvodi",
@@ -1528,6 +1529,7 @@
     "resultBoundary": "Provjera u sustavu Safety Gate ne potvrđuje sigurnost proizvoda."
   },
   "findingOverview": {
+    "matchBasis": "Razlog podudaranja",
     "matches": "Što se podudara",
     "missing": "Nedostaju podaci: {{fields}}.",
     "noConfirmedIdentifiers": "Nema potvrđenih podudarnih identifikatora.",

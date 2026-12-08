@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabelle der Sicherheitswarnungen",
       "empty": "Keine Warnungen, die Ihren Filtern entsprechen",
       "emptyAllClearBody": "Es gibt derzeit keine offenen Händlerentscheidungen. Die tägliche Überwachung läuft weiterhin und geschlossene Entscheidungen bleiben im Audit-Trail.",
-      "emptyAllClearTitle": "Alle aktiven Produktprüfungen sind abgeschlossen",
+      "emptyAllClearTitle": "Keine möglichen Übereinstimmungen warten auf eine Prüfung.",
       "emptyFilteredBody": "Passen Sie die Filter an oder suchen Sie nach einem anderen Produkt. Ihre aktive Warteschlange kann weiterhin leer sein.",
       "emptyFilteredTitle": "Keine Prüfelemente entsprechen diesen Filtern",
       "headers": {
@@ -1477,6 +1477,7 @@
     "help": "Der validierte Barcode einer Variante stimmt mit dem Safety Gate-Eintrag überein. Prüfen Sie vor Ihrer Entscheidung das Modell und die betroffene Charge."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Geprüfte aktuelle Versionen",
     "coverage": "{{checked}} von {{total}}",
     "coverageHelp": "Einige Produkte sind neu oder wurden seit der letzten Überprüfung geändert. Öffnen Sie die Liste, um zu sehen, was noch überprüft werden muss.",
     "currentProducts": "Geprüfte Produkte",
@@ -1524,6 +1525,7 @@
     "resultBoundary": "Eine Prüfung in Safety Gate bestätigt nicht die Sicherheit eines Produkts."
   },
   "findingOverview": {
+    "matchBasis": "Grund für die Übereinstimmung",
     "matches": "Was übereinstimmt",
     "missing": "Fehlende Informationen: {{fields}}.",
     "noConfirmedIdentifiers": "Keine übereinstimmenden Identifikatoren bestätigt.",

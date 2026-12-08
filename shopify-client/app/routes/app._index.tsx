@@ -1072,7 +1072,12 @@ function Overview({ data, sections, shopifyLocale }: {
               ) : (
                 <div className="overview-loading__lines" role="status" aria-label={t("loadingOverview")}><span /></div>
               )}
-              <div>{t("redesign.productsScanned")}</div>
+              <div>{t("catalogOverview.currentVersionsChecked")}</div>
+              {stats.uncheckedProducts > 0 && (
+                <Link className="overview-inline-link" to={remainingCatalogHref}>
+                  {t("workspace.viewRemainingProducts", { count: stats.uncheckedProducts })}
+                </Link>
+              )}
             </div>
           </div>
           <div className="overview-metric">
@@ -1278,7 +1283,7 @@ function Overview({ data, sections, shopifyLocale }: {
               <s-table accessibilityLabel={t("redesign.potentialMatches")}>
                 <s-table-header-row>
                   <s-table-header listSlot="primary">{t("alerts.table.headers.product")}</s-table-header>
-                  <s-table-header listSlot="labeled">{t("redesign.aiSimilarity")}</s-table-header>
+                  <s-table-header listSlot="labeled">{t("findingOverview.matchBasis")}</s-table-header>
                   <s-table-header listSlot="labeled">{t("findingOverview.officialRisk")}</s-table-header>
                   <s-table-header listSlot="labeled">{t("redesign.safetyGateReference")}</s-table-header>
                   <s-table-header listSlot="inline">{t("alerts.table.headers.status")}</s-table-header>
@@ -1307,7 +1312,7 @@ function Overview({ data, sections, shopifyLocale }: {
                           {finding.matchBasis === "gtin" ? <s-badge tone="info">{t("barcodeMatch.label")}</s-badge>
                             : finding.similarity == null ? "—" : (
                               <s-badge tone="neutral">
-                                {t("redesign.percent", { value: finding.similarity })}
+                                {t("redesign.aiSimilarity")} · {t("redesign.percent", { value: finding.similarity })}
                               </s-badge>
                             )}
                         </s-table-cell>

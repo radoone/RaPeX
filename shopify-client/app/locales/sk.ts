@@ -110,6 +110,7 @@ const sk = {
         },
       },
       findingOverview: {
+        matchBasis: "Dôvod zhody",
         matches: "Čo sa zhoduje",
         noConfirmedIdentifiers: "Zhodné identifikátory sa nepotvrdili.",
         verify: "Čo treba overiť",
@@ -120,6 +121,7 @@ const sk = {
         saveFailed: "Rozhodnutie sa nepodarilo uložiť. Skúste to znova.",
       },
       catalogOverview: {
+        currentVersionsChecked: "Skontrolované aktuálne verzie",
         firstResultTitle: "Úvodná kontrola dokončená",
         firstResultCount: "Počet produktov skontrolovaných v databáze EÚ Safety Gate: {{checked}}.",
         firstResultNoMatches: "Pri tejto kontrole sa nenašli nové možné zhody.",
@@ -846,7 +848,7 @@ const sk = {
             "actions": "Akcie"
           },
           "empty": "Žiadne upozornenia pre zvolené filtre",
-          "emptyAllClearTitle": "Všetky aktívne produktové kontroly sú vybavené",
+          "emptyAllClearTitle": "Žiadna možná zhoda momentálne nečaká na preverenie.",
           "emptyAllClearBody": "Momentálne nie sú otvorené žiadne rozhodnutia obchodníkaa. Denný monitoring stále beží a uzavreté rozhodnutia ostávajú v auditnej stope.",
           "emptyFilteredTitle": "Žiadne položky na kontrolu nezodpovedajú týmto filtrom",
           "emptyFilteredBody": "Upravte filtre alebo vyhľadajte iný produkt. Aktívny zoznam môže byť stále čistý.",

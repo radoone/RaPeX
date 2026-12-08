@@ -108,7 +108,7 @@
       "accessibilityLabel": "Tabla de alertas de seguridad",
       "empty": "No hay alertas que coincidan con tus filtros",
       "emptyAllClearBody": "No hay decisiones de comerciante abiertas en este momento. El monitoreo diario sigue en curso y las decisiones cerradas permanecen en el registro de auditoría.",
-      "emptyAllClearTitle": "Todas las revisiones de productos activas han sido gestionadas",
+      "emptyAllClearTitle": "No hay posibles coincidencias pendientes de revisión.",
       "emptyFilteredBody": "Ajusta los filtros o busca otro producto. Tu cola activa aún puede estar vacía.",
       "emptyFilteredTitle": "Ningún elemento de revisión coincide con estos filtros",
       "headers": {
@@ -1481,6 +1481,7 @@
     "help": "El código de barras validado de una variante coincide con el registro de Safety Gate. Verifique el modelo y el lote afectado antes de decidir."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Versiones actuales comprobadas",
     "coverage": "{{checked}} de {{total}}",
     "coverageHelp": "Algunos productos son nuevos o han cambiado desde su última verificación. Abre la lista para ver qué falta por verificar.",
     "currentProducts": "Productos comprobados",
@@ -1528,6 +1529,7 @@
     "resultBoundary": "Una comprobación en Safety Gate no certifica la seguridad del producto."
   },
   "findingOverview": {
+    "matchBasis": "Motivo de la coincidencia",
     "matches": "Coincidencias",
     "missing": "Información faltante: {{fields}}.",
     "noConfirmedIdentifiers": "No se confirmaron identificadores coincidentes.",

@@ -108,7 +108,7 @@
       "accessibilityLabel": "Turvallisuusvaroitusten taulukko",
       "empty": "Ei suodattimia vastaavia varoituksia",
       "emptyAllClearBody": "Avoimia kauppiaan päätöksiä ei ole tällä hetkellä. Päivittäinen seuranta on edelleen käynnissä ja suljetut päätökset pysyvät tarkastusketjussa.",
-      "emptyAllClearTitle": "Kaikki aktiiviset tuotearvostelut on käsitelty",
+      "emptyAllClearTitle": "Yksikään mahdollinen vastaavuus ei odota arviointia.",
       "emptyFilteredBody": "Säädä suodattimia tai etsi toista tuotetta. Aktiivinen jonosi voi silti olla tyhjä.",
       "emptyFilteredTitle": "Nämä suodattimet eivät vastaa yhtään tarkistettavaa kohdetta",
       "headers": {
@@ -1477,6 +1477,7 @@
     "help": "Tuoteversion tarkistettu viivakoodi vastaa Safety Gate -tietuetta. Tarkista malli ja kyseinen erä ennen päätöstä."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Tarkistetut nykyiset versiot",
     "coverage": "{{checked}} / {{total}}",
     "coverageHelp": "Jotkin tuotteet ovat uusia tai muuttuneet edellisen tarkistuksen jälkeen. Avaa luettelo nähdäksesi, mitä on vielä tarkistettava.",
     "currentProducts": "Tarkistetut tuotteet",
@@ -1524,6 +1525,7 @@
     "resultBoundary": "Safety Gate -tarkistus ei todista tuotteen turvallisuutta."
   },
   "findingOverview": {
+    "matchBasis": "Vastaavuuden peruste",
     "matches": "Mitkä täsmäävät",
     "missing": "Puuttuvat tiedot: {{fields}}.",
     "noConfirmedIdentifiers": "Vastaavia tunnisteita ei vahvistettu.",

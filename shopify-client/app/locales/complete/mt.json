@@ -113,7 +113,7 @@
       "accessibilityLabel": "Tabella ta' twissijiet ta' sigurtà",
       "empty": "L-ebda twissija li taqbel mal-filtri tiegħek",
       "emptyAllClearBody": "Bħalissa m'hemm l-ebda deċiżjoni miftuħa tal-merkant. Il-monitoraġġ ta' kuljum għadu għaddej u d-deċiżjonijiet magħluqa jibqgħu fir-reġistru tal-verifika.",
-      "emptyAllClearTitle": "Ir-reviżjonijiet attivi kollha tal-prodotti ġew ittrattati",
+      "emptyAllClearTitle": "L-ebda taqbila possibbli ma qed tistenna rieżami.",
       "emptyFilteredBody": "Aġġusta l-filtri jew fittex prodott ieħor. Il-kju attiv tiegħek jista' jkun għadu vojt.",
       "emptyFilteredTitle": "L-ebda oġġett ta' reviżjoni ma jaqbel ma' dawn il-filtri",
       "headers": {
@@ -1505,6 +1505,7 @@
     "help": "Il-barcode ivvalidat ta’ varjant jaqbel mar-rekord ta’ Safety Gate. Ivverifika l-mudell u l-lott affettwat qabel tiddeċiedi."
   },
   "catalogOverview": {
+    "currentVersionsChecked": "Verżjonijiet attwali ċċekkjati",
     "coverage": "{{checked}} minn {{total}}",
     "coverageHelp": "Xi prodotti huma ġodda jew inbidlu mill-aħħar verifika tagħhom. Iftaħ il-lista biex tara x'għad irid jiġi vverifikat.",
     "currentProducts": "Prodotti ċċekkjati",
@@ -1552,6 +1553,7 @@
     "resultBoundary": "Verifika f’Safety Gate ma tiċċertifikax is-sikurezza tal-prodott."
   },
   "findingOverview": {
+    "matchBasis": "Raġuni għat-taqbila",
     "matches": "X'jaqbel",
     "missing": "Informazzjoni nieqsa: {{fields}}.",
     "noConfirmedIdentifiers": "L-ebda identifikatur li jaqbel ma ġie kkonfermat.",

@@ -178,7 +178,7 @@ export function buildCoreLocale(input: CoreLocaleInput) {
           actions: "Actions",
         },
         empty: "No alerts matching your filters",
-        emptyAllClearTitle: "All active product reviews are handled",
+        emptyAllClearTitle: "No possible matches are waiting for review.",
         emptyAllClearBody: "There are no open merchant decisions right now. Daily monitoring is still running and closed decisions stay in the audit trail.",
         emptyFilteredTitle: "No review items match these filters",
         emptyFilteredBody: "Adjust the filters or search another product. Your active queue may still be clear.",

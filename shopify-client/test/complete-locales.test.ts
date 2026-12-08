@@ -34,7 +34,15 @@ describe("complete merchant UI catalogs", () => {
         }
       }
       if (language !== "en") {
-        for (const key of ["workspace.decisionFrom", "workspace.noFilteredDecisions", "workspace.reviewNext", "dashboard.admin.status.reviewNeeded.description"]) {
+        for (const key of [
+          "workspace.decisionFrom",
+          "workspace.noFilteredDecisions",
+          "workspace.reviewNext",
+          "dashboard.admin.status.reviewNeeded.description",
+          "catalogOverview.currentVersionsChecked",
+          "findingOverview.matchBasis",
+          "alerts.table.emptyAllClearTitle",
+        ]) {
           expect(i18n.getResource(language, "translation", key), `${language}:${key}`).not.toBe(source[key]);
         }
       }
