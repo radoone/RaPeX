@@ -2,9 +2,10 @@ import type { LoaderFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 
 export const loader = async ({ request, url }: LoaderFunctionArgs) => {
-  
+  const requestUrl = url ?? new URL(request.url);
+
   // Skip authentication for login path - it's handled by auth.login route
-  if (url.pathname === "/auth/login") {
+  if (requestUrl.pathname === "/auth/login") {
     return null;
   }
   
@@ -15,7 +16,7 @@ export const loader = async ({ request, url }: LoaderFunctionArgs) => {
     if (!(response instanceof Response) || response.status !== 200 ||
         !response.headers.get("content-type")?.startsWith("text/html")) throw response;
 
-    const slovak = /^sk(?:-|$)/i.test(url.searchParams.get("locale") || "");
+    const slovak = /^sk(?:-|$)/i.test(requestUrl.searchParams.get("locale") || "");
     const label = slovak ? "Otvára sa ZeroRecall…" : "Opening ZeroRecall…";
     const bootstrap = await response.text();
     const headers = new Headers(response.headers);

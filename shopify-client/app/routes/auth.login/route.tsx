@@ -1,43 +1,32 @@
-import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { Form, useActionData, useLoaderData, useRouteError } from "react-router";
+import { data, redirect, useRouteError } from "react-router";
 
-import { login } from "../../shopify.server";
-
-import { loginErrorMessage } from "./error.server";
+import { hasShopifyLaunchParams } from "../../utils/shopify-entry.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  try {
-    const errors = loginErrorMessage(await login(request));
-    return { errors };
-  } catch (error) {
-    if (error instanceof Response) throw error;
-    console.error("Auth login loader failed", error);
-    return {
-      errors: { shop: "Authentication failed. Please re-enter your shop domain." },
-    };
+  const url = new URL(request.url);
+
+  if (hasShopifyLaunchParams(url)) {
+    throw redirect(`/app?${url.searchParams.toString()}`);
   }
+
+  return { shopifyManagedOnly: true };
 };
 
-export const action = async ({ request }: ActionFunctionArgs) => {
-  try {
-    const errors = loginErrorMessage(await login(request));
-    return { errors };
-  } catch (error) {
-    if (error instanceof Response) throw error;
-    console.error("Auth login action failed", error);
-    return {
-      errors: { shop: "Authentication failed. Please try again." },
-    };
-  }
+export const action = async (_args: ActionFunctionArgs) => {
+  return data(
+    {
+      error:
+        "ZeroRecall cannot be installed or signed into by entering a shop domain. Open ZeroRecall from Shopify Admin or install it from an official Shopify surface.",
+    },
+    {
+      status: 405,
+      headers: { Allow: "GET" },
+    },
+  );
 };
 
 export default function Auth() {
-  const loaderData = useLoaderData<typeof loader>();
-  const actionData = useActionData<typeof action>();
-  const [shop, setShop] = useState("");
-  const { errors } = actionData || loaderData;
-
   return (
     <s-page inlineSize="small" heading="ZeroRecall">
       <s-section padding="base">
@@ -50,39 +39,36 @@ export default function Auth() {
         >
           <s-stack gap="base">
             <s-stack gap="small">
-              <s-heading>Sign in to ZeroRecall</s-heading>
-              <s-text tone="subdued">Enter your shop domain to continue.</s-text>
+              <s-heading>Open ZeroRecall from Shopify Admin</s-heading>
+              <s-text tone="subdued">
+                ZeroRecall uses Shopify-managed installation and authentication
+                and cannot be opened or installed by entering a shop domain.
+              </s-text>
             </s-stack>
 
-            {errors?.shop && (
-              <s-banner tone="critical" heading="Authentication failed">
-                <s-text>{errors.shop}</s-text>
-              </s-banner>
-            )}
+            <s-stack gap="small">
+              <s-text>
+                <strong>Already installed:</strong> Open{" "}
+                <strong>Shopify Admin → Apps → ZeroRecall</strong>.
+              </s-text>
+              <s-text>
+                <strong>New installation:</strong> Install ZeroRecall directly
+                from an official Shopify surface (Shopify Admin or the Shopify
+                App Store).
+              </s-text>
+            </s-stack>
 
-            <Form method="post">
-              <s-stack gap="base">
-                <s-text-field
-                  name="shop"
-                  label="Shop domain"
-                  labelAccessibilityVisibility="visible"
-                  placeholder="example.myshopify.com"
-                  value={shop}
-                  onInput={(event: any) => {
-                    const value =
-                      event?.detail?.value ??
-                      event?.target?.value ??
-                      "";
-                    setShop(value);
-                  }}
-                  autoComplete="on"
-                  required
-                />
-                <s-button type="submit" variant="primary" style={{ width: "100%" }}>
-                  Log in
-                </s-button>
-              </s-stack>
-            </Form>
+            <s-text tone="subdued">
+              <a
+                href="https://zerorecall.online"
+                target="_blank"
+                rel="noreferrer"
+              >
+                zerorecall.online
+              </a>
+              {" · "}
+              <a href="mailto:info@zerorecall.online">info@zerorecall.online</a>
+            </s-text>
           </s-stack>
         </s-box>
       </s-section>
@@ -95,7 +81,7 @@ export function ErrorBoundary() {
   const message =
     (error as any)?.data?.message ||
     (error as any)?.message ||
-    "Something went wrong while loading the login screen.";
+    "Something went wrong while opening ZeroRecall.";
 
   return (
     <s-page inlineSize="small" heading="ZeroRecall">
@@ -108,13 +94,15 @@ export function ErrorBoundary() {
           style={{ maxWidth: "520px", margin: "0 auto" }}
         >
           <s-stack gap="base">
-            <s-heading>Sign-in error</s-heading>
+            <s-heading>Unable to open ZeroRecall</s-heading>
             <s-text tone="subdued">{message}</s-text>
-            <Form method="get" action="/auth/login">
-              <s-button type="submit" variant="primary">
-                Try again
-              </s-button>
-            </Form>
+            <s-text>
+              Reopen ZeroRecall from{" "}
+              <strong>Shopify Admin → Apps → ZeroRecall</strong>. If the issue
+              persists, contact{" "}
+              <a href="mailto:info@zerorecall.online">info@zerorecall.online</a>
+              .
+            </s-text>
           </s-stack>
         </s-box>
       </s-section>

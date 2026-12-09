@@ -24,28 +24,29 @@
   gap: 2rem;
 }
 
-.form {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+.guidance {
+  max-width: 38rem;
   margin: 0 auto;
-  gap: 1rem;
-}
-
-.label {
-  display: grid;
-  gap: 0.2rem;
-  max-width: 20rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #ffffff;
   text-align: left;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.guidanceTitle {
+  margin: 0;
   font-size: 1rem;
+  font-weight: 600;
 }
 
-.input {
-  padding: 0.4rem;
-}
-
-.button {
-  padding: 0.4rem;
+.guidanceText {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #4a4a4a;
 }
 
 .list {
