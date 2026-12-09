@@ -31,9 +31,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cpath d='M32 12 16 19v12c0 11.5 6.9 22 16 25 9.1-3 16-13.5 16-25V19Z' fill='none' stroke='%23008060' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='m26 31 4 4 8-9' fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="./styles.css" />
 
     <!-- Schema.org JSON-LD Structured Data for SEO -->
+    <link rel="stylesheet" href="./styles.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -101,7 +101,7 @@
             <span class="lang-divider">/</span>
             <button class="lang-btn" type="button" data-locale="sk">SK</button>
           </div>
-          <a href="https://apps.shopify.com/safety-gate-checker" class="btn btn--small btn--primary" target="_blank" rel="noopener noreferrer" data-i18n="nav.installApp">Install App</a>
+          <a href="mailto:info@zerorecall.online" class="btn btn--small btn--primary" data-i18n="scan.contactLink">Contact us</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n="nav.menu" data-i18n-attr="aria-label">Menu</button>
         </div>
       </header>
@@ -112,8 +112,8 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <span class="section-eyebrow" data-i18n="hero.badge">FOR SHOPIFY STORES SELLING IN THE EU</span>
-              <h1 class="hero-title" data-i18n="hero.title">Get alerted to possible matches with dangerous products.</h1>
-              <p class="hero-subtitle" data-i18n="hero.subtitle">AI compares your Shopify products with EU Safety Gate alerts using product details and photos. It can surface possible matches even when names differ or an EAN is missing, so you know what to review.</p>
+              <h1 class="hero-title" data-i18n="hero.title">Find possible matches with EU alerts even without an EAN.</h1>
+              <p class="hero-subtitle" data-i18n="hero.subtitle">We compare photos and details from your Shopify catalog with EU Safety Gate alerts, even when product names differ. For each possible match, see what looks similar and which model details to verify.</p>
               <ol class="hero-summary" aria-label="How the service works" data-i18n="hero.flowLabel" data-i18n-attr="aria-label">
                 <li data-i18n="hero.flowCatalog">Your Shopify catalog</li>
                 <li data-i18n="hero.flowCompare">Compare with EU alerts</li>
@@ -121,13 +121,12 @@
               </ol>
               <div class="hero-actions">
                 <a href="#free-scan" class="btn btn--primary" data-i18n="hero.scanLink">Check my store for free</a>
-                <a href="https://apps.shopify.com/safety-gate-checker" class="btn btn--secondary" target="_blank" rel="noopener noreferrer" data-i18n="hero.installCta">Install from Shopify App Store</a>
+                <a href="#match-example" class="btn btn--secondary" data-i18n="hero.exampleCta">Explore an illustrative match</a>
               </div>
               <p class="hero-reassurance" data-i18n="hero.reassurance">One-off check. No installation or payment card. Results by email.</p>
-              <a href="#match-example" class="text-link hero-example-link" data-i18n="hero.exampleCta">See an example result</a>
               <a href="#inside-shopify" class="text-link hero-app-link" data-i18n="showcase.title">See ZeroRecall inside Shopify</a>
             </div>
-            <figure class="hero-visual" id="example" aria-labelledby="example-caption">
+            <figure class="hero-visual hero-visual--desktop" id="example" aria-labelledby="example-caption">
               <div class="mock-app">
                 <div class="mock-app__topbar">
                   <span class="mock-app__mark"></span>
@@ -171,9 +170,13 @@
           <div class="scan-section__copy">
             <span class="section-eyebrow" data-i18n="scan.eyebrow">ONE-OFF CHECK · NO INSTALLATION</span>
             <h2 class="section-title" id="scan-title" data-i18n="scan.title">Free check of your entire public catalog</h2>
-            <p class="scan-description-mobile" data-i18n="scan.privacyNote">The scan starts after email confirmation. The result goes to the same address.</p>
-            <p class="scan-description-desktop" data-i18n="scan.description">Enter your Shopify domain and email. Confirm your email to start a one-off check of all available public products. We will email the result when it is ready.</p>
+            <p class="scan-description" data-i18n="scan.description">Enter your Shopify domain and email. Confirm your email to start a one-off check of all available public products. We will email the result when it is ready.</p>
 
+            <ul class="scan-benefits">
+              <li data-i18n="scan.benefit1">Public products only</li>
+              <li data-i18n="scan.benefit2">Possible matches to review</li>
+              <li data-i18n="scan.benefit3">Your products stay unchanged</li>
+            </ul>
           </div>
           <div class="scan-box">
             <div class="scan-feedback" id="scan-feedback" role="status" aria-live="polite" hidden>
@@ -181,13 +184,13 @@
               <p id="scan-feedback-body"></p>
             </div>
             <div class="scan-unavailable-actions" id="scan-unavailable-actions" hidden>
-              <a href="#example" class="btn btn--primary" data-i18n="hero.exampleCta">See an example result</a>
+              <a href="#match-example" class="btn btn--primary" data-i18n="hero.exampleCta">Explore an illustrative match</a>
               <a href="mailto:info@zerorecall.online" class="text-link" data-i18n="scan.contactLink">Contact us</a>
             </div>
             <form class="scan-form" id="scan-form">
               <label for="scan-domain" data-i18n="scan.domainLabel">Your store address</label>
-              <input class="form-input" type="text" name="shop" id="scan-domain" aria-describedby="scan-domain-help" inputmode="url" autocomplete="url" placeholder="your-store.myshopify.com" data-i18n="hero.inputPlaceholder" data-i18n-attr="placeholder" required />
-              <p class="domain-help" id="scan-domain-help" data-i18n="scan.domainHelp">In Shopify Admin, open Settings → Domains and copy the address ending in .myshopify.com. Use that address instead of your custom domain.</p>
+              <input class="form-input" type="text" name="shop" id="scan-domain" aria-describedby="scan-domain-help" inputmode="url" autocomplete="url" placeholder="https://example.com" data-i18n="hero.inputPlaceholder" data-i18n-attr="placeholder" required />
+              <p class="domain-help" id="scan-domain-help" data-i18n="scan.domainHelp">Enter your store website, Shopify Admin URL, or myshopify.com address. If we cannot identify it, find the myshopify.com address in Shopify Admin → Settings → Domains.</p>
               <a class="text-link domain-help-link" href="https://help.shopify.com/en/manual/domains" target="_blank" rel="noopener noreferrer">Shopify ↗</a>
               <label for="scan-email" data-i18n="scan.emailLabel">Email for the result</label>
               <input class="form-input" type="email" name="email" id="scan-email" autocomplete="email" placeholder="your-email@store.com" data-i18n="hero.emailPlaceholder" data-i18n-attr="placeholder" required />
@@ -204,11 +207,6 @@
 
             <details class="legal-details scan-details">
               <summary data-i18n="scan.detailsSummary">What happens during the scan and how does matching work?</summary>
-            <ul class="scan-benefits">
-              <li data-i18n="scan.benefit1">Public products only</li>
-              <li data-i18n="scan.benefit2">Possible matches to review</li>
-              <li data-i18n="scan.benefit3">Your products stay unchanged</li>
-            </ul>
               <ol class="scan-details__steps">
                 <li data-i18n="scan.detailsStep1" data-i18n-html="true">After you confirm the single-use email link (valid for 30 minutes), we read only your store's publicly available products (titles, brands, models, categories and photos).</li>
                 <li data-i18n="scan.detailsStep2" data-i18n-html="true">We compare product text and photos against 35,000+ official EU Safety Gate (RAPEX) records using multimodal vector and visual similarity — spotting identical products even under a different name or language.</li>
@@ -217,6 +215,46 @@
             </details>
           </div>
         </section>
+
+        <div class="mobile-example">
+            <figure class="hero-visual hero-visual--mobile" id="example-mobile" aria-labelledby="example-caption-mobile">
+              <div class="mock-app">
+                <div class="mock-app__topbar">
+                  <span class="mock-app__mark"></span>
+                  <span class="mock-app__brand">ZeroRecall</span>
+                  <span class="mock-app__demo" data-i18n="hero.mockDemo">ILLUSTRATIVE PREVIEW</span>
+                </div>
+                <div class="mock-app__content">
+                  <div class="mock-app__header">
+                    <div>
+                      <span class="mock-app__eyebrow" data-i18n="hero.mockEyebrow">Product check</span>
+                      <strong data-i18n="hero.mockTitle">Possible match</strong>
+                    </div>
+                    <span class="mock-app__badge" data-i18n="hero.mockStatus">Needs review</span>
+                  </div>
+                  <div class="mock-app__comparison">
+                    <div class="mock-app__product">
+                      <div class="mock-app__product-art"><img src="/images/product-comparison-illustration.jpg" width="1536" height="1024" alt="" loading="lazy" /></div>
+                      <span data-i18n="hero.mockYourProduct">Your product</span>
+                      <strong data-i18n="hero.mockProductName">Children's balance bike</strong>
+                    </div>
+                    <span class="mock-app__compare" aria-hidden="true">↔</span>
+                    <div class="mock-app__product mock-app__product--alert">
+                      <div class="mock-app__product-art mock-app__product-art--alert"><img src="/images/product-comparison-illustration.jpg" width="1536" height="1024" alt="" loading="lazy" /></div>
+                      <span data-i18n="hero.mockAlert">Safety Gate alert</span>
+                      <strong data-i18n="hero.mockAlertName">Similar product in an EU alert</strong>
+                    </div>
+                  </div>
+                  <p class="mock-app__reason" data-i18n="example.findingReason">Illustrative reason: similar frame construction and steering joint despite a different listing name. The model still needs verification.</p>
+                  <div class="mock-app__insight">
+                    <span class="mock-app__insight-icon" aria-hidden="true">i</span>
+                    <div><strong data-i18n="example.decisionTitle">Your next step</strong><span data-i18n="hero.mockReason">Compare the model before deciding.</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption id="example-caption-mobile" data-i18n="hero.visualCaption">Illustration, not a real result.</figcaption>
+            </figure>
+        </div>
 
         <section class="section email-explainer" id="email-alert" aria-labelledby="notice-title">
           <div class="email-explainer__copy">
@@ -347,9 +385,7 @@
             <p class="section-intro" data-i18n="features.body">The installed app brings catalog checks, ongoing monitoring and documented decisions into one Shopify workflow. An active plan enables ongoing monitoring; the public free scan is a separate one-off check.</p>
           </div>
           <dl class="merchant-features__list">
-            <div><dt data-i18n="features.catalogTitle">A first check across your catalog</dt><dd data-i18n="features.catalogBody">Import your Shopify catalog and compare it with indexed Safety Gate history. Follow progress and see which current product versions have a saved check.</dd></div>
             <div><dt data-i18n="features.monitorTitle">Monitoring that keeps working in the background</dt><dd data-i18n="features.monitorBody">New Safety Gate alerts and Shopify product changes trigger background checks, even when Shopify Admin is closed.</dd></div>
-            <div><dt data-i18n="features.aiTitle">EAN, product details and photo comparison</dt><dd data-i18n="features.aiBody">Prioritize exact EAN / GTIN matches. Use AI to assess likely matches from brands, models, descriptions and photos when identifiers are incomplete.</dd></div>
             <div><dt data-i18n="features.productTitle">Checks where you manage products</dt><dd data-i18n="features.productBody">Search for one product, run a manual check or view its latest Safety Gate status and request a check directly from the Shopify product page.</dd></div>
             <div><dt data-i18n="features.reviewTitle">A review queue with clear outcomes</dt><dd data-i18n="features.reviewBody">Compare the evidence, dismiss a different product, record action taken or keep a finding open while waiting for your supplier. Review photo galleries and links to official alerts.</dd></div>
             <div><dt data-i18n="features.bulkTitle">Bulk decisions for a busy catalog</dt><dd data-i18n="features.bulkBody">Resolve or dismiss multiple findings together. Keep notes and decision history without repeating the same review action for every row.</dd></div>
@@ -383,7 +419,7 @@
             <h3 data-i18n="start.audienceTitle">For stores selling physical products in the EU</h3>
             <p data-i18n="start.audienceBody">Especially useful for toys, baby products, electronics, cosmetics, home goods and imported or white-label products. AI photo comparison can help when supplier listings have incomplete identifiers. Safety Gate covers dangerous non-food products.</p>
           </div>
-          <a href="https://apps.shopify.com/safety-gate-checker" class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-i18n="hero.installCta">Install from Shopify App Store</a>
+          <a href="mailto:info@zerorecall.online" class="btn btn--primary" data-i18n="about.contactLink">Email info@zerorecall.online</a>
         </section>
 
         <section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
@@ -392,16 +428,15 @@
             <h2 class="section-title" id="pricing-title" data-i18n="pricing.title">Keep checking after your first scan</h2>
             <p data-i18n="pricing.body">A free check covers your public catalog once. The paid Shopify app keeps monitoring new Safety Gate alerts and changed products, emails you about new possible matches and keeps your review decisions.</p>
             <ul class="monitoring-benefits">
-              <li data-i18n="facts.updates.detail">We monitor new Safety Gate alerts.</li>
               <li data-i18n="quiet.body">After installation, new possible matches trigger an immediate email; no new findings mean a weekly update.</li>
               <li data-i18n="about.principle3Body">We keep check results and your review decisions.</li>
             </ul>
           </div>
           <div class="price-display">
             <div class="price-display__amount"><strong>9,90 €</strong><span data-i18n="pricing.period">/ month</span></div>
-            <p data-i18n="pricing.scope">Per store. Billed through Shopify after choosing a plan.</p>
+            <p data-i18n="pricing.scope">Per store. Email us to request access. Billing starts through Shopify after you choose a plan.</p>
             <div class="pricing-actions">
-              <a href="https://apps.shopify.com/safety-gate-checker" class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-i18n="pricing.installCta">Install from Shopify App Store</a>
+              <a href="mailto:info@zerorecall.online" class="btn btn--primary" data-i18n="about.contactLink">Email info@zerorecall.online</a>
               <a href="#free-scan" class="text-link" data-i18n="pricing.cta">See the one-off free scan</a>
             </div>
           </div>
@@ -487,7 +522,7 @@
             <p class="cta-subtitle" data-i18n="cta.subtitle">Check public products. Receive the result by email.</p>
             <div class="cta-action">
               <a href="#free-scan" class="btn btn--primary btn--large" data-i18n="hero.scanLink">Check my store for free</a>
-              <a href="https://apps.shopify.com/safety-gate-checker" class="btn btn--secondary btn--large" target="_blank" rel="noopener noreferrer" data-i18n="hero.installCta">Install from Shopify App Store</a>
+              <a href="mailto:info@zerorecall.online" class="btn btn--secondary btn--large" data-i18n="about.contactLink">Email info@zerorecall.online</a>
             </div>
           </div>
         </section>

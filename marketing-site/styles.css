@@ -1433,3 +1433,17 @@ a {
  .install-journey__outcomes { grid-template-columns: 1fr; padding: 23px; gap: 25px; }
  .install-journey > .btn { width: 100%; line-height: 1.4; }
 }
+
+.scan-section { align-items: start; }
+.scan-section__copy { padding-top: 12px; }
+.scan-section__copy .scan-benefits { display: grid; gap: 7px; margin: 22px 0 0; line-height: 1.5; }
+.mobile-example { display: none; }
+@media (max-width: 650px) {
+  .hero-visual--desktop { display: none; }
+  .mobile-example { display: block; padding-bottom: 32px; }
+  .mobile-example .hero-visual { max-width: 680px; margin: 0; }
+}
+@media (max-width: 640px) {
+  .scan-section__copy { padding-top: 0; }
+  .scan-section__copy .scan-benefits { margin-top: 14px; }
+}
