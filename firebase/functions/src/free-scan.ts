@@ -128,7 +128,7 @@ function tokenMatches(secret: string, storedHash: unknown): boolean {
   return timingSafeEqual(Buffer.from(hash(secret), "hex"), Buffer.from(storedHash, "hex"));
 }
 
-async function verifyTurnstile(token: unknown, ip: string | undefined): Promise<boolean> {
+async function verifyTurnstile(token: unknown, ip: string | undefined, confirmationRequestId?: string): Promise<boolean> {
   const secret = (process.env.TURNSTILE_SECRET_KEY || "").trim();
   if (!secret || typeof token !== "string" || !token || token.length > 2048) return false;
   if (secret === TEST_TURNSTILE_SECRET && process.env.FUNCTIONS_EMULATOR !== "true") return false;
@@ -141,11 +141,13 @@ async function verifyTurnstile(token: unknown, ip: string | undefined): Promise<
     signal: globalThis.AbortSignal.timeout(8000),
   });
   if (!response.ok) return false;
-  const result = await response.json() as { success?: boolean; hostname?: string; action?: string };
+  const result = await response.json() as { success?: boolean; hostname?: string; action?: string; cdata?: string };
   const expectedHost = new URL(MARKETING_SITE_URL).hostname;
   const testKey = secret === TEST_TURNSTILE_SECRET;
   const hostnameValid = result.hostname === expectedHost || (testKey && ["localhost", "127.0.0.1"].includes(result.hostname || ""));
-  return result.success === true && hostnameValid && result.action === "free_scan";
+  const action = confirmationRequestId ? "free_scan_confirm" : "free_scan";
+  return result.success === true && hostnameValid && result.action === action &&
+    (!confirmationRequestId || result.cdata === confirmationRequestId);
 }
 
 async function preflightStore(domain: string): Promise<boolean> {
@@ -209,6 +211,20 @@ export async function handleFreeScanRequest(request: HttpRequest, response: Http
 
   const confirmation = parseConfirmationToken(request.body?.confirmationToken);
   if (confirmation) {
+    let confirmationPassed = false;
+    try {
+      confirmationPassed = await verifyTurnstile(
+        request.body?.turnstileToken,
+        extractClientIp(request),
+        confirmation.requestId,
+      );
+    } catch (error) {
+      logger.warn("Free scan confirmation challenge could not be verified", error);
+    }
+    if (!confirmationPassed) {
+      response.status(403).json({ error: "Human verification failed. Please try again." });
+      return;
+    }
     await confirmFreeScan(confirmation, response);
     return;
   }

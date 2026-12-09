@@ -116,6 +116,66 @@ function initMenu() {
   });
 }
 
+const TEST_TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
+const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY ||
+  (import.meta.env.DEV ? TEST_TURNSTILE_SITE_KEY : "");
+
+function loadTurnstile() {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    const timeout = window.setTimeout(() => fail(), 15_000);
+    function fail() {
+      window.clearTimeout(timeout);
+      script.remove();
+      reject(new Error("Could not load Turnstile"));
+    }
+    script.onload = () => {
+      window.clearTimeout(timeout);
+      resolve(window.turnstile);
+    };
+    script.onerror = fail;
+    document.head.appendChild(script);
+  });
+}
+
+async function verifyScanConfirmation(requestId) {
+  if (!turnstileSiteKey || (import.meta.env.PROD && turnstileSiteKey === TEST_TURNSTILE_SITE_KEY)) {
+    throw new Error("Missing Turnstile site key");
+  }
+  const turnstile = await loadTurnstile();
+  const holder = document.getElementById("scan-confirm-turnstile");
+  let widget;
+  holder.hidden = false;
+  try {
+    return await new Promise((resolve, reject) => {
+      const fail = () => reject(new Error("Confirmation challenge was unsuccessful"));
+      widget = turnstile.render(holder, {
+        sitekey: turnstileSiteKey,
+        action: "free_scan_confirm",
+        cData: requestId,
+        execution: "execute",
+        appearance: "interaction-only",
+        retry: "never",
+        size: "flexible",
+        language: i18next.resolvedLanguage === "sk" ? "sk" : "en",
+        callback: resolve,
+        "error-callback": fail,
+        "expired-callback": fail,
+        "timeout-callback": fail,
+        "unsupported-callback": fail,
+      });
+      if (!widget) throw new Error("Could not render confirmation challenge");
+      turnstile.execute(holder);
+    });
+  } finally {
+    if (widget) turnstile.remove(widget);
+    holder.hidden = true;
+  }
+}
+
 function initFormHandler() {
   const form = document.getElementById("scan-form");
   const feedback = document.getElementById("scan-feedback");
@@ -151,8 +211,7 @@ function initFormHandler() {
 
   async function loadChallenge() {
     submitBtn.disabled = true;
-    const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? "1x00000000000000000000AA" : "");
-    if (!sitekey || (import.meta.env.PROD && sitekey === "1x00000000000000000000AA")) {
+    if (!turnstileSiteKey || (import.meta.env.PROD && turnstileSiteKey === TEST_TURNSTILE_SITE_KEY)) {
       submitBtn.disabled = true;
       form.hidden = true;
       const alternatives = document.getElementById("scan-unavailable-actions");
@@ -161,16 +220,9 @@ function initFormHandler() {
       return;
     }
     try {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-        script.async = true;
-        script.onload = resolve;
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
-      widgetId = window.turnstile.render("#scan-turnstile", {
-        sitekey,
+      const turnstile = await loadTurnstile();
+      widgetId = turnstile.render("#scan-turnstile", {
+        sitekey: turnstileSiteKey,
         action: "free_scan",
         size: "flexible",
         language: i18next.resolvedLanguage === "sk" ? "sk" : "en",
@@ -287,18 +339,29 @@ function initFormHandler() {
     form.hidden = true;
     confirmation.hidden = false;
     document.getElementById("scan-title")?.scrollIntoView();
-    confirmBtn.addEventListener("click", async () => {
+    confirmBtn.addEventListener("click", async (event) => {
+      if (!event.isTrusted || confirmBtn.disabled) return;
       requestAttempted = true;
       confirmBtn.disabled = true;
       showFeedback("pending", "scan.confirmingTitle", "scan.confirmingBody");
+      const turnstileToken = await verifyScanConfirmation(confirmationToken.split(".")[0]).catch(() => null);
+      if (!turnstileToken) {
+        showFeedback("error", "scan.confirmErrorTitle", "scan.challengeUnavailable");
+        confirmBtn.disabled = false;
+        return;
+      }
       try {
         const response = await fetch("/api/free-scan", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ confirmationToken }),
+          body: JSON.stringify({ confirmationToken, turnstileToken }),
         });
         if (!response.ok) {
-          showFeedback("error", "scan.confirmErrorTitle", response.status === 422 ? "scan.noCatalogBody" : "scan.confirmErrorBody");
+          const errorKey = {
+            403: "scan.challengeRequired",
+            422: "scan.noCatalogBody",
+          }[response.status] || "scan.confirmErrorBody";
+          showFeedback("error", "scan.confirmErrorTitle", errorKey);
           confirmBtn.disabled = false;
           return;
         }
