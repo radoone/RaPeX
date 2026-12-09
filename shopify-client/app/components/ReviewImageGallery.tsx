@@ -27,12 +27,15 @@ export function ReviewImageGallery({ images, title, onOpen }: {
   const [selected, setSelected] = useState(0);
   const imageKey = images.join("\n");
   useEffect(() => { setSelected(0); }, [imageKey]);
-  const index = Math.min(selected, Math.max(0, images.length - 1));
+  if (images.length === 0) {
+    return <p className="admin-helper">{t("analysis.reviewLayout.noImage")}</p>;
+  }
+  const index = Math.min(selected, images.length - 1);
   return <div className="review-gallery" aria-label={title}>
     <button type="button" className="review-modal__image-button"
-      disabled={!images.length} aria-label={t("analysis.openProductImage", { title })}
+      aria-label={t("analysis.openProductImage", { title })}
       onClick={() => onOpen(images, index, title)}>
-      {images[index] ? <img src={images[index]} alt={title} loading="lazy" /> : <span>{t("analysis.reviewLayout.noImage")}</span>}
+      <img src={images[index]} alt={title} loading="lazy" />
     </button>
     {images.length > 1 && <>
       <GalleryNavigation index={index} count={images.length}

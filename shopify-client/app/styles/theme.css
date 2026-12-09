@@ -756,10 +756,6 @@ body {
   min-height: 0;
 }
 
-.review-modal__image-button:disabled {
-  cursor: default;
-}
-
 .review-modal__image-button:focus-visible {
   outline: var(--focus);
 }

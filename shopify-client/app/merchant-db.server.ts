@@ -1013,55 +1013,37 @@ const activityLog = {
 };
 
 // ============================================================================
-// 6. Purge Merchant Shop Data (Atomic recursive deletion)
+// 6. Purge Merchant Shop Data
 // ============================================================================
-export async function purgeMerchantShopData(shop: string): Promise<{
-  alerts: number;
-  checks: number;
-  webhookErrors: number;
-  settings: number;
-  products: number;
-  monitorState: number;
-  activityLogs: number;
-}> {
+export async function purgeMerchantShopData(shop: string): Promise<void> {
   const cleanShop = shop.trim();
   const shopRef = getMerchantDocRef(cleanShop);
-  // Retire the installation before enumerating/deleting descendants so in-flight
-  // Firebase workers cannot repopulate a subtree while recursiveDelete runs.
+  // Retire the installation first so background workers stop writing while it is purged.
   await firestore.runTransaction(async transaction => {
     const current = await transaction.get(shopRef);
-    if (current.exists) transaction.update(shopRef, {
-      installationRetiredAt: FieldValue.serverTimestamp(), monitoringEntitled: false, subscriptionStatus: "inactive",
-    });
+    if (current.exists && !current.get("installationRetiredAt")) {
+      transaction.update(shopRef, {
+        installationRetiredAt: FieldValue.serverTimestamp(),
+        monitoringEntitled: false,
+        subscriptionStatus: "inactive",
+      });
+    }
   });
-  await firestore.recursiveDelete(shopRef);
 
-  // Also purge any global cross-collection documents tied to this shop for GDPR compliance.
-  for (const collectionName of ["merchant_match_cache", "email_notification_index"]) {
-    const snapshot = await withCredentialFallback(
-      () => firestore.collection(collectionName).where("shop", "==", cleanShop).get(),
-      null as any,
-    );
-    if (snapshot && !snapshot.empty) {
-      for (let start = 0; start < snapshot.docs.length; start += 450) {
-        const batch = firestore.batch();
-        for (const doc of snapshot.docs.slice(start, start + 450)) {
-          batch.delete(doc.ref);
-        }
-        await withCredentialFallback(() => batch.commit(), undefined);
+  // Keep the retired merchant in place until the shared records are removed.
+  // A failure leaves it retired and Shopify can safely retry the webhook.
+  for (const collectionName of ["shopify_sessions", "merchant_match_cache", "email_notification_index"]) {
+    const snapshot = await firestore.collection(collectionName).where("shop", "==", cleanShop).get();
+    for (let start = 0; start < snapshot.docs.length; start += 450) {
+      const batch = firestore.batch();
+      for (const doc of snapshot.docs.slice(start, start + 450)) {
+        batch.delete(doc.ref);
       }
+      await batch.commit();
     }
   }
 
-  return {
-    alerts: 0,
-    checks: 0,
-    webhookErrors: 0,
-    settings: 1,
-    products: 0,
-    monitorState: 1,
-    activityLogs: 0,
-  };
+  await firestore.recursiveDelete(shopRef);
 }
 
 const merchantDb = {
