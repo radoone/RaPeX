@@ -289,7 +289,7 @@
       "reviewRecommended": "Priporočen pregled"
     },
     "supplierFollowUp": {
-      "copy": "Kopiraj nadaljnje ukrepanje dobavitelja",
+      "copy": "Kopiraj sporočilo za dobavitelja",
       "template": "Pozdravljeni, pregledujemo {{product}}, ker se morda ujema z opozorilom Safety Gate {{alert}} (tveganje: {{risk}}). Prosimo, potrdite, ali gre za isti model/serijo, predložite dokumentacijo o varnosti izdelka in pojasnite morebitne razlike. Razlog za ujemanje: {{reason}}"
     },
     "technicalDetails": {
@@ -467,7 +467,7 @@
       "monitoringStatusNeedsReview_one": "{{count}} izdelek potrebuje odločitev trgovca",
       "monitoringStatusNeedsReview_other": "{{count}} izdelkov potrebuje odločitve trgovca",
       "monitoringStatusNeedsReview_plural": "{{count}} izdelkov potrebuje odločitve trgovca",
-      "monitoringStatusNeedsReview_two": "{{count}} izdelkov potrebuje odločitve trgovca",
+      "monitoringStatusNeedsReview_two": "{{count}} izdelka potrebujeta odločitev trgovca",
       "needsReviewTitle": "Izdelki, ki potrebujejo pregled",
       "nextAutomaticCheck": "Naslednji samodejni pregled",
       "noActiveAlertsDescription": "Vaši zadnji pregledi trenutno ne zahtevajo ukrepanja. Nadaljujte s skeniranjem novo dodanih izdelkov, da ohranite pokritost.",
@@ -534,7 +534,7 @@
           "emptyCatalogDescription": "Dodajte izdelke v svoj katalog Shopify in ZeroRecall jih bo pripravljen pokriti.",
           "emptyCatalogTitle": "Še ni izdelkov za spremljanje",
           "eyebrow": "Trenutni status Safety Gate",
-          "title": "Ni potrebno ukrepanje"
+          "title": "Nobeno ujemanje ne čaka na pregled"
         },
         "none": "Noben",
         "reviewNeeded": {
@@ -903,7 +903,7 @@
   "news": {
     "items": {
       "databaseUpdate": {
-        "date": "Dec 2025",
+        "date": "dec. 2025",
         "description": "Baza podatkov Safety Gate se nenehno posodablja z novimi opozorili o izdelkih. Redno izvajajte preverjanja, da ostanete skladni.",
         "title": "Posodobljena baza podatkov EU Safety Gate"
       },
@@ -1428,7 +1428,7 @@
     "saveChanges": "Shrani spremembe",
     "scope": "Ugotovitve od {{from}} do {{to}}",
     "scoreDetails": "Podrobnosti podobnosti",
-    "scoreHelp": "To so ocene podobnosti, ki se uporabljajo za določanje prednosti pregleda, ne verjetnost, da je vaš izdelek nevaren.",
+    "scoreHelp": "To oceno uporabite za določanje prednosti pregledov. Izdelek in zadevno serijo preverite z zgornjimi dokazi. Shranjena razlaga umetne inteligence lahko vsebuje nepreverjene trditve.",
     "settingsAdvanced": "Napredno ujemanje in izključitve",
     "shop": "Trgovina",
     "showMore": "Pokaži več izdelkov",

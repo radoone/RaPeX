@@ -186,7 +186,7 @@
     "principle1Title": "Oficiālie dati",
     "principle1Body": "Mēs izmantojam Eiropas Komisijas brīdinājumus no Safety Gate.",
     "principle2Title": "Jūs izlemjat",
-    "principle2Body": "Mēs parādām iespējamās atbilstības un pierādījumus. Mēs automātiski neatpublicējam produktus.",
+    "principle2Body": "Mēs parādām iespējamās atbilstības un pierādījumus. Mēs automātiski neizņemam produktus no publicēšanas.",
     "principle3Title": "Izsekojamie lēmumi",
     "principle3Body": "Mēs saglabājam pārbaudes rezultātus un jūsu pārskatīšanas lēmumus.",
     "scopeEyebrow": "Skaidras robežas",
@@ -252,7 +252,7 @@
     "confirmErrorTitle": "Skenēšana nav sākta",
     "confirmErrorBody": "Saite ir nederīga vai beidzies tās derīguma termiņš, vai arī dienas limits ir pilns. Pieprasiet jaunu skenēšanu vēlāk.",
     "noCatalogBody": "Šim veikalam nav pieejamu publisku produktu. Skenēšana nav sākta.",
-    "invalidDomain": "Ievadiet derīgu myshopify.com domēnu, piemēram, jūsu-veikals.myshopify.com.",
+    "invalidDomain": "Nevarējām identificēt Shopify adresi. Shopify administrācijā atveriet Iestatījumi → Domēni un ievadiet adresi, kas beidzas ar myshopify.com.",
     "invalidEmail": "Ievadiet derīgu e-pasta adresi.",
     "submittingTitle": "Sūta jūsu pieprasījumu…",
     "submittingBody": "Pārbauda, vai mēs varam apstrādāt pieprasījumu.",
@@ -280,7 +280,7 @@
     "reportError": "Pārskats nav pieejams vai saites derīgums beidzies. Mēģiniet vēlreiz vai rakstiet info@zerorecall.online.",
     "detailsSummary": "Ko tieši mēs pārbaudām bezmaksas skenēšanas laikā?",
     "detailsStep1": "<strong>Publiskais Shopify katalogs:</strong> Mēs nolasām publiski pieejamos nosaukumus, aprakstus, zīmolus, kategorijas un produktu fotoattēlus no jūsu veikala (bez administratora piekļuves).",
-    "detailsStep2": "<strong>Teksta un attēlu salīdzināšana ar Safety Gate:</strong> Pārveidojam tekstu un attēlus meklēšanas vektoros un salīdzinām tos ar visu ES Safety Gate (agrāk RAPEX) datubāzi.",
+    "detailsStep2": "<strong>Teksta un attēlu salīdzināšana ar Safety Gate:</strong> Pārveidojam tekstu un attēlus meklēšanas vektoros un salīdzinām tos ar visu ES Safety Gate (agrāk RAPEX) datubāzi, tostarp precēm ar citu mazumtirdzniecības nosaukumu.",
     "detailsStep3": "<strong>E-pasta kopsavilkums un CSV eksports:</strong> Pēc pabeigšanas saņemsiet e-pastu ar iespējamajām atbilstībām, lietu numuriem, oficiālajām ES saitēm un CSV failu."
   },
   "quiet": {
@@ -316,7 +316,7 @@
     "content15": "Brīdinājumi nāk no Eiropas Komisijas publiskās Safety Gate sistēmas. Pakalpojumu sniedzēji apstrādā informāciju, kā nepieciešams, lai sniegtu šos pakalpojumus.",
     "content16": "Jūsu izvēles un pieprasījumi",
     "content17": "Sūtiet e-pastu uz <a href=\"mailto:info@zerorecall.online\">info@zerorecall.online</a>, lai pieprasītu piekļuvi, labošanu vai dzēšanu jūsu skenēšanas vai veikala datiem, vai iebilstu pret apstrādi.",
-    "content18": "Pēc atinstalēšanas Shopify nosūta shop/redact pieprasījumu, lai dzēstu veikala lietotnes datus. Mēs atzīstam Shopify klientu datu pieprasījumus; mēs neglabājam klientu kontus vai pasūtījumus.",
+    "content18": "Pēc atinstalēšanas Shopify nosūta shop/redact pieprasījumu, lai dzēstu veikala lietotnes datus. Mēs apstiprinām Shopify klientu datu pieprasījumu saņemšanu; mēs neglabājam klientu kontus vai pasūtījumus.",
     "content19": "Kontakti",
     "content20": "ZeroRecall privātuma kontaktpersona: <a href=\"mailto:info@zerorecall.online\">info@zerorecall.online</a>.",
     "metaTitle": "Privātums un datu glabāšana | ZeroRecall",
@@ -360,7 +360,7 @@
     "auditBody": "Saglabājiet pārskatīšanas rezultātus ar lietotāju, laika zīmogu un piezīmēm. Skatiet lēmumu vēsturi un eksportējiet pārbaudes un lēmumus CSV pārskatā.",
     "languageTitle": "Saskarne 24 ES valodās",
     "languageBody": "Izvēlieties savu darba valodu lietotnē un paziņojumu valodu e-pastam. Oriģinālie produktu identifikatori un oficiālie avota fakti paliek neskarti.",
-    "control": "Jūsu katalogs paliek jūsu kontrolē. Pārskatīšanas lēmuma ierakstīšana automātiski neatpublicē vai nemaina Shopify produktu."
+    "control": "Jūsu katalogs paliek jūsu kontrolē. Pārskatīšanas lēmuma ierakstīšana automātiski neizņem Shopify produktu no publicēšanas un nemaina to."
   },
   "notice": {
     "title": "Brīdinājums nonāk pie jums",

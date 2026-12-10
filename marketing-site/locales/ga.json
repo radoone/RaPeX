@@ -252,7 +252,7 @@
     "confirmErrorTitle": "Níor cuireadh tús leis an scanadh",
     "confirmErrorBody": "Tá an nasc neamhbhailí nó imithe in éag, nó tá an teorainn laethúil lán. Iarr scanadh nua níos déanaí.",
     "noCatalogBody": "Níl aon táirgí poiblí inrochtana ag an stór seo. Níl aon scanadh tosaithe.",
-    "invalidDomain": "Cuir isteach fearann bailí myshopify.com, mar shampla do-stor.myshopify.com.",
+    "invalidDomain": "Níorbh fhéidir linn seoladh Shopify a aithint. I Riarachán Shopify, oscail Socruithe → Fearainn agus cuir isteach an seoladh a chríochnaíonn le myshopify.com.",
     "invalidEmail": "Cuir isteach seoladh ríomhphoist bailí.",
     "submittingTitle": "Ag seoladh d'iarratais…",
     "submittingBody": "Ag seiceáil an féidir linn an t-iarratas a phróiseáil.",

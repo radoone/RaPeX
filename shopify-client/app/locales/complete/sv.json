@@ -77,11 +77,11 @@
       "dashboard": "Kontrollpanel"
     },
     "checklist": {
-      "items": {
-        "0": "Prioritera aktiva varningar",
-        "1": "Dokumentera åtgärder",
-        "2": "Verifiera innan du avfärdar"
-      },
+      "items": [
+        "Prioritera aktiva varningar",
+        "Dokumentera åtgärder",
+        "Verifiera innan du avfärdar"
+      ],
       "title": "Checklista för åtgärder"
     },
     "meta": {
@@ -1643,7 +1643,7 @@
     "groupEvidence": "Bedöm matchningen"
   },
   "settingsUx": {
-    "discard": "Ignorera",
+    "discard": "Kassera",
     "supportTitle": "Hjälp och support",
     "supportBody": "Har du frågor om Safety Gate-kontroller, fakturering eller varningar? Kontakta vårt supportteam eller öppna den officiella EU Safety Gate-portalen."
   },

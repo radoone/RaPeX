@@ -98,7 +98,7 @@
       "safetyGateMatchTitle": "Tilbagekaldelse #A12/00892/24",
       "safetyGateMatchOrigin": "Rapporteret af Tyskland (BAuA)",
       "matchScore": "Visuelt match",
-      "riskHeading": "Alvorlig risiko: Hjulafmontering og faldrisiko",
+      "riskHeading": "Alvorlig risiko: Løsrivelse af hjul og faldrisiko",
       "riskDescription": "Forakselstiften kan løsne sig under normal brug, hvilket udgør en risiko for fald og skader.",
       "actionAdvice": "Anbefalet handling: Sæt produktsalg på pause, og verificer certificering med leverandøren.",
       "btnReview": "Gennemgå i Admin",
@@ -308,7 +308,7 @@
       "content06": "<li><strong>Gratis scanningsanmodning:</strong> butiksdomæne, din e-mail, sprog, anmodningsstatus og rapport. Din e-mail bekræfter anmodningen og modtager rapporten.</li>\n<li><strong>Offentlig katalogscanning:</strong> offentlige produkttitler, beskrivelser, mærker, kategorier, billeder og URL'er. Vi kan også indsamle virksomhedens e-mail på offentlige kontaktsider. Produkttekst bliver søgevektorer til sammenligning med Safety Gate-advarsler.</li>\n<li><strong>Installeret Shopify-app:</strong> butiksdomæne, produktøjebliksbilleder og billeder, kontrolresultater, mulige matches, gennemgangsbeslutninger, indstillinger, notifikationspræferencer og nødvendige app-sessionsdata.</li>\n<li><strong>Tekniske optegnelser:</strong> sikkerheds- og servicelogfiler til drift, fejlfinding og beskyttelse.</li>",
       "content07": "Hvorfor og hvordan vi bruger det",
       "content08": "Vi verificerer og udfører scanninger, sammenligner offentlige produkter med Europa-Kommissionens Safety Gate-advarsler og sender rapporter. For installerede butikker udfører vi løbende kontroller og opbevarer gennemgangshistorik. Vi forhindrer også misbrug og opretholder en pålidelig service.",
-      "content09": "Vi kan gemme offentlige virksomheds-e-mails og scanningsresuméer på en intern leadliste for at vurdere og administrere potentielle app-kunder. Denne e-mail er ikke nødvendig for at sende din rapport. Mulige matches understøtter menneskelig gennemgang, ikke juridiske eller produktsikkerhedsbestemmelser.",
+      "content09": "Vi kan gemme offentlige virksomheds-e-mails og scanningsresuméer på en intern leadliste for at vurdere og administrere potentielle app-kunder. Denne e-mail er ikke nødvendig for at sende din rapport. Mulige matches understøtter menneskelig gennemgang, ikke juridiske vurderinger eller produktsikkerhedsafgørelser.",
       "content10": "Opbevaring og sletning",
       "content11": "<li><strong>Gratis scanningsanmodning og rapportregistrering:</strong> planlagt til sletning 30 dage efter anmodningen.</li>\n<li><strong>Hastighedsgrænse og daglige brugsregistreringer:</strong> planlagt til sletning efter 2 dage.</li>\n<li><strong>Offentlig scanningskatalogøjebliksbillede og søgevektorer:</strong> planlagt til sletning 90 dage efter lagring eller opdatering af hver registrering. Senere scanninger genstarter timeren for genbrugte registreringer.</li>\n<li><strong>Shopify sikkerhedstjekhistorik:</strong> opbevares i 90 dage. Advarsler, beslutninger og revisionshistorik forbliver, mens appen er installeret. Efter afinstallation udløser Shopifys shop/redact-anmodning sletning af appdata og gemte sessioner.</li>\n<li><strong>Servicelogfiler og e-mailudbyderregistreringer:</strong> opbevares i henhold til Google Cloud og Brevos opbevaringsindstillinger og -politikker.</li>",
       "content12": "Cloud-databasens udløbspolitikker håndterer sletning. Google Cloud kan fjerne udløbne registreringer efter den angivne frist.",
@@ -492,6 +492,6 @@
     "weekly_open_snapshot": "Åbne nu, inklusive tidligere perioder",
     "new_products_checked": "Nye kontrollerede produkter",
     "safety_gate_records_imported": "Nye RAPEX-poster importeret",
-    "weekly_new_products_explanation": "Nye kontrollerede produkter er tilføjet til overvågning og kontrolleret i denne periode. Hvert produkt tælles kun én gang."
+    "weekly_new_products_explanation": "Nye kontrollerede produkter tæller produkter, der er tilføjet til overvågning og kontrolleret med succes i denne periode, én gang pr. produkt."
   }
 }

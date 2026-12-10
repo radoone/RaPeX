@@ -360,7 +360,7 @@
     "auditBody": "Bewaar beoordelingsresultaten met een actor, tijdstempel en notities. Bekijk de beslissingsgeschiedenis en exporteer controles en beslissingen in een CSV-rapport.",
     "languageTitle": "Een interface in 24 EU-talen",
     "languageBody": "Kies uw werktaal in de app en uw meldingstaal voor e-mail. Originele productidentificatiegegevens en officiële bronfeiten blijven intact.",
-    "control": "Uw catalogus blijft onder uw controle. Het vastleggen van een beoordelingsbeslissing publiceert of wijzigt een Shopify-product niet automatisch."
+    "control": "Uw catalogus blijft onder uw controle. Het vastleggen van een beoordelingsbeslissing haalt een Shopify-product niet automatisch offline en wijzigt het niet."
   },
   "notice": {
     "title": "De melding komt naar u toe",

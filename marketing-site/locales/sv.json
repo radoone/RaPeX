@@ -360,7 +360,7 @@
     "auditBody": "Behåll granskningsresultat med aktör, tidsstämpel och anteckningar. Visa beslutshistorik och exportera kontroller och beslut i en CSV-rapport.",
     "languageTitle": "Ett gränssnitt på 24 EU-språk",
     "languageBody": "Välj ditt arbetsspråk i appen och ditt meddelandespråk för e-post. Ursprungliga produktidentifierare och officiella källfakta förblir intakta.",
-    "control": "Din katalog förblir under din kontroll. Att registrera ett granskningsbeslut publicerar eller ändrar inte automatiskt en Shopify-produkt."
+    "control": "Din katalog förblir under din kontroll. Att registrera ett granskningsbeslut avpublicerar eller ändrar inte automatiskt en Shopify-produkt."
   },
   "notice": {
     "title": "Varningen kommer till dig",

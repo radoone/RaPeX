@@ -160,7 +160,7 @@
       "notePlaceholder": "Pridėkite, ką patikrinote, tiekėjo įrodymus arba kodėl tai buvo atmesta."
     },
     "candidateAlerts": "Kandidatų įspėjimai: {{count}}",
-    "decisionContextDesc": "Sprendimo įrašymas dokumentuoja, kad šis saugos atitikimas buvo peržiūrėtas ir išsaugo jūsų audito seką. Tai automatiškai nekeičia jūsų Shopify produkto ir nepanaikina jo iš jūsų parduotuvės.",
+    "decisionContextDesc": "Sprendimo įrašymas dokumentuoja, kad šis saugos atitikimas buvo peržiūrėtas, ir išsaugo jūsų audito seką. Tai automatiškai nekeičia jūsų „Shopify“ produkto ir nepanaikina jo publikavimo jūsų parduotuvėje.",
     "decisionContextTitle": "Atitikties sprendimų įrašymas",
     "decisionRecorded": "Sprendimas įrašytas",
     "editInShopify": "Redaguoti produktą Shopify",
@@ -523,7 +523,7 @@
           "emptyCatalogDescription": "Pridėkite produktų į savo „Shopify“ katalogą, ir „ZeroRecall“ bus pasirengusi juos apimti.",
           "emptyCatalogTitle": "Dar nėra produktų, kuriuos būtų galima stebėti",
           "eyebrow": "Dabartinė „Safety Gate“ būsena",
-          "title": "Veiksmų nereikia"
+          "title": "Nėra peržiūros laukiančių atitikmenų"
         },
         "none": "Nėra",
         "reviewNeeded": {

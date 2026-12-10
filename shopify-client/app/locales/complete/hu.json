@@ -160,7 +160,7 @@
       "notePlaceholder": "Adja hozzá, mit ellenőrzött, a beszállítói bizonyítékokat, vagy miért lett elutasítva."
     },
     "candidateAlerts": "Jelölt riasztások: {{count}}",
-    "decisionContextDesc": "A döntés rögzítése dokumentálja, hogy ezt a biztonsági egyezést felülvizsgálták, és megőrzi az ellenőrzési nyomvonalat. Nem módosítja automatikusan a Shopify termékét, és nem teszi közzé az áruházában.",
+    "decisionContextDesc": "A döntés rögzítése dokumentálja, hogy ezt a biztonsági egyezést felülvizsgálták, és megőrzi az ellenőrzési nyomvonalat. Nem módosítja automatikusan a Shopify termékét, és nem vonja vissza a közzétételét az áruházában.",
     "decisionContextTitle": "Megfelelőségi döntések rögzítése",
     "decisionRecorded": "Döntés rögzítve",
     "editInShopify": "Termék szerkesztése a Shopify-ban",
@@ -327,7 +327,7 @@
     "freeScanAvailableHeading": "Ingyenes kezdeti katalógus szkennelés aktív",
     "managePlanButton": "Előfizetés kezelése",
     "planActiveDescription": "A felügyelet engedélyezve van ehhez a Shopify üzlethez. Tekintse át a legutóbbi futtatást és azokat a termékeket, amelyek figyelmet igényelnek.",
-    "planEyebrow": "Terv és lefedettség",
+    "planEyebrow": "Csomag és lefedettség",
     "planFreeAvailableDescription": "Egy ingyenes kezdeti Safety Gate katalógus-ellenőrzés áll rendelkezésre.",
     "planFreeUsedDescription": "Az ingyenes kezdeti ellenőrzés befejeződött. Válasszon egy csomagot a folyamatos felügyelet megkezdéséhez és az auditnapló exportálásának folytatásához.",
     "planTitle": "Előfizetés és biztonsági felügyelet",
@@ -338,13 +338,13 @@
     "statusFreeUsed": "Ingyenes ellenőrzés felhasználva",
     "statusLabel": "Jelenlegi csomag",
     "statusUnverified": "Az előfizetés nem ellenőrizhető",
-    "upgradePlanButton": "Frissítés Pro-ra",
+    "upgradePlanButton": "Váltás Pro csomagra",
     "upgradeRequiredDescription": "Az ingyenes kezdeti ellenőrzés befejeződött. Válasszon egy Shopify csomagot az új Safety Gate riasztások figyeléséhez és a megváltozott termékek ellenőrzéséhez.",
     "upgradeRequiredHeading": "Folytassa a Safety Gate felügyeletét",
-    "verificationError": "Az új ellenőrzések szünetelnek, amíg a Shopify számlázása ellenőrizhető. A meglévő megállapítások és döntések továbbra is elérhetők."
+    "verificationError": "Az új ellenőrzések szünetelnek, amíg a Shopify-számlázás nem ellenőrizhető. A meglévő megállapítások és döntések továbbra is elérhetők."
   },
   "billingRedirect": {
-    "opening": "Shopify árazási tervek megnyitása...",
+    "opening": "Shopify árazási csomagok megnyitása...",
     "openPricingPlans": "Árazási tervek megnyitása"
   },
   "common": {
@@ -1004,8 +1004,8 @@
   },
   "resolveActions": {
     "actionTaken": "Megtett intézkedés",
-    "contactedSupplier": "Kapcsolatba lépett a beszállítóval (válaszra vár)",
-    "contactPending": "Várja a beszállító válaszát",
+    "contactedSupplier": "Felvettem a kapcsolatot a beszállítóval",
+    "contactPending": "Várakozás a beszállító válaszára",
     "falsePositive": "Téves riasztás",
     "menuLabel": "Feloldási műveletek",
     "modifiedProduct": "Termék módosítva",
@@ -1491,7 +1491,7 @@
       "preview": "Fejlesztői előnézet",
       "processing": "Ellenőrzés folyamatban",
       "unknown": "Tevékenység meg nem erősítve",
-      "unverified": "Terv ellenőrzése nem elérhető",
+      "unverified": "Csomag ellenőrzése nem elérhető",
       "starting": "Az első automatikus ellenőrzésre vár"
     },
     "monitoringHelp": {

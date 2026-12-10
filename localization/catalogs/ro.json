@@ -98,7 +98,7 @@
       "safetyGateMatchTitle": "Retragere #A12/00892/24",
       "safetyGateMatchOrigin": "Raportat de Germania (BAuA)",
       "matchScore": "Potrivire vizuală",
-      "riskHeading": "Risc serios: Detașarea roții și pericol de cădere",
+      "riskHeading": "Risc grav: Detașarea roții și pericol de cădere",
       "riskDescription": "Axul frontal se poate slăbi în timpul utilizării normale, prezentând risc de cădere și rănire.",
       "actionAdvice": "Acțiune recomandată: Suspendați vânzările produsului și verificați certificarea cu furnizorul.",
       "btnReview": "Revizuiți în Admin",
@@ -278,7 +278,7 @@
       "reportDownload": "Descărcați toate rezultatele (CSV)",
       "reportBody": "Include toate produsele cu posibile potriviri. Verificare unică. Linkul privat expiră după 30 de zile.",
       "reportLoading": "Se pregătește raportul complet…",
-      "reportError": "Raport indisponibil sau link expirat. Încearcați din nou sau scrieți la info@zerorecall.online.",
+      "reportError": "Raport indisponibil sau link expirat. Încercați din nou sau scrieți la info@zerorecall.online.",
       "detailsSummary": "Ce verificăm exact în timpul scanării gratuite?",
       "detailsStep1": "<strong>Catalogul public Shopify:</strong> Citim titlurile, descrierile, mărcile, categoriile și fotografiile produselor disponibile public în magazin (fără acces la administrare).",
       "detailsStep2": "<strong>Comparare text și imagine cu Safety Gate:</strong> Transformăm textele și imaginile în vectori de căutare și le comparăm cu întreaga bază de date UE Safety Gate (fostul RAPEX), inclusiv articolele listate sub un alt nume comercial.",
@@ -401,7 +401,7 @@
     }
   },
   "email": {
-    "serious": "Serios",
+    "serious": "Grav",
     "high": "Ridicat",
     "not_available": "Indisponibil",
     "if_the_button_does_not_work_open_this_link": "Dacă butonul nu funcționează, deschideți acest link:",

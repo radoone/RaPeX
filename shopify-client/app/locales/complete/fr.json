@@ -699,7 +699,7 @@
       "actionNeeded": "Action requise",
       "activeAlerts": "Alertes actives",
       "alertsLogged": "Alertes enregistrées",
-      "allClear": "Tout est clair",
+      "allClear": "Aucune alerte",
       "autoMonitoring": "Surveillance automatique",
       "descriptions": {
         "activeAlerts": "Examinez ces produits aujourd'hui pour rester conforme.",
@@ -1196,7 +1196,7 @@
   },
   "status": {
     "actionRequired": "Action requise",
-    "allClear": "Tout est clair",
+    "allClear": "Aucune alerte",
     "archived": "Archivé",
     "dismissed": "Rejeté",
     "flagged": "signalé",
@@ -1262,7 +1262,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Conforme",
+      "scoreLabel": "Aucune alerte",
       "subtitle": "Part des produits vérifiés sans éléments d'examen ouverts",
       "title": "État du catalogue surveillé"
     }
@@ -1584,12 +1584,12 @@
   },
   "reviewOverview": {
     "closed": "Fermé (résolu ou ignoré)",
-    "current": "Découvertes actuelles",
+    "current": "Signalements actuels",
     "decisions": "Décisions enregistrées",
     "emptyDecisions": "Aucune décision enregistrée pour le moment.",
     "filters": "Filtres",
-    "open": "Découvertes ouvertes",
-    "report": "Découvertes dans ce rapport"
+    "open": "Signalements ouverts",
+    "report": "Signalements dans ce rapport"
   },
   "settingsOverview": {
     "active": "Actif",

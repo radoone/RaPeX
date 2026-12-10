@@ -41,7 +41,7 @@ const sk = {
         notifications: "E-mailové upozornenia",
         matching: "Zhody a výnimky",
         recentScans: "Nedávne kontroly",
-        runDelta: "Skontrolovať nové hlásenia Safety Gate",
+        runDelta: "Skontrolovať nové hlásenia",
         percent: "{{value}}%",
       },
       workspace: workspaceCopy.sk,
@@ -534,7 +534,7 @@ const sk = {
           "title": "Režim monitoringu",
           "howItWorks": "Ako to funguje",
           "description": "Vyberte, koľko možných zhôd zo Safety Gate má tím kontrolovať. Vyvážený monitoring je odporúčaný pre väčšinu Shopify katalógov.",
-          "currentDefault": "Aktuálne predvolené prostredie",
+          "currentDefault": "Predvolená hodnota prostredia",
           "label": "Pokročilý prah zhody (%)",
           "save": "Uložiť",
           "resetToDefault": "Obnoviť predvolené"

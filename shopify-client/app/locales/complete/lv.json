@@ -165,7 +165,7 @@
       "notePlaceholder": "Pievienojiet, ko pārbaudījāt, piegādātāja pierādījumus vai iemeslu, kāpēc tas tika noraidīts."
     },
     "candidateAlerts": "Kandidātu brīdinājumi: {{count}}",
-    "decisionContextDesc": "Lēmuma ierakstīšana dokumentē, ka šī drošības atbilstība tika pārskatīta un saglabā jūsu audita pierakstus. Tas automātiski nemodificē jūsu Shopify produktu vai neatpublicē to no jūsu veikala.",
+    "decisionContextDesc": "Lēmuma ierakstīšana dokumentē, ka šī drošības atbilstība tika pārskatīta, un saglabā jūsu audita pierakstus. Tas automātiski nemaina jūsu Shopify produktu un neizņem to no publicēšanas jūsu veikalā.",
     "decisionContextTitle": "Atbilstības lēmumu ierakstīšana",
     "decisionRecorded": "Lēmums ierakstīts",
     "editInShopify": "Rediģēt produktu Shopify",
@@ -956,7 +956,7 @@
           "balancedTitle": "Līdzsvarots noteikšanas režīms",
           "broadDesc": "Augsta jutība. Uztver brīvi saistītas atbilstības. Ieteicams, ja pārdodat augsta riska produktu kategorijas (rotaļlietas, elektronika) un vēlaties pilnīgu pārklājumu, taču sagaidiet dažus viltus pozitīvus rezultātus.",
           "broadTitle": "Plaša noteikšanas režīms",
-          "strictDesc": "Augsta precizitāte. Filtrē mazas līdzības. Brīdinājumi tiks aktivizēti tikai ļoti skaidriem zīmolu/modeļu nosaukumu atbilstībām. Zems viltus brīdinājumu līmenis.",
+          "strictDesc": "Augsta precizitāte. Filtrē mazas līdzības. Brīdinājumi tiks aktivizēti tikai ļoti skaidrām zīmolu/modeļu nosaukumu atbilstībām. Zems viltus brīdinājumu līmenis.",
           "strictTitle": "Stingrs noteikšanas režīms"
         },
         "description": "Izvēlieties, cik cieši produktam jāatbilst Safety Gate ierakstam, pirms tas ir jāpārskata.",
@@ -1019,7 +1019,7 @@
   },
   "resolveActions": {
     "actionTaken": "Veiktā darbība",
-    "contactedSupplier": "Sazinājās ar piegādātāju (gaida atbildi)",
+    "contactedSupplier": "Sazinājos ar piegādātāju",
     "contactPending": "Gaida piegādātāja atbildi",
     "falsePositive": "Viltus pozitīvs",
     "menuLabel": "Izšķiršanas darbības",

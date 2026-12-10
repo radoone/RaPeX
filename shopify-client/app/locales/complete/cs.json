@@ -1,7 +1,7 @@
 {
   "actions": {
     "auditReport": "Zpráva o auditu",
-    "clear": "Vymazat",
+    "clear": "Vyčistit",
     "dashboard": "Přehled",
     "downloadAuditReport": "Stáhnout zprávu o auditu",
     "checkAll": "Zkontrolovat všechny produkty",
@@ -1269,7 +1269,7 @@
     "cannotCompare": "Nelze porovnat",
     "catalogGlobalAction": "Zkontrolovat {{count}} produktů v katalogu",
     "catalogScopeHelp": "Pokrytí zahrnuje všechny produkty katalogu Shopify, včetně aktivních, konceptů a archivovaných položek. Filtry mění pouze tento seznam, nikoli pokrytí nebo rozsah monitorování.",
-    "clearFilters": "Vymazat filtry",
+    "clearFilters": "Vyčistit filtry",
     "compare": "Porovnat produkty",
     "compareProduct": "Porovnat produkty: {{title}}",
     "coverageFiltersHelp": "Pokrytí a otevřené nálezy jsou oddělené: změněný produkt může mít také nález čekající na kontrolu.",
@@ -1345,8 +1345,8 @@
     "neverRun": "Nezaznamenáno žádné dokončené spuštění monitorování",
     "noCurrentResult": "Je potřeba aktuální výsledek",
     "noDecisions": "Zatím nebyla zaznamenána žádná rozhodnutí. Otevřete nález, porovnejte produkty a zaznamenejte, co jste zkontrolovali.",
-    "noFilteredDecisions": "Žádné události rozhodnutí neodpovídají těmto filtrům. Vymažte filtry pro zobrazení celé historie.",
-    "noFilteredFindings": "Žádné nálezy neodpovídají těmto filtrům. Vymažte filtry pro zobrazení celého seznamu.",
+    "noFilteredDecisions": "Žádné události rozhodnutí neodpovídají těmto filtrům. Vyčistěte filtry pro zobrazení celé historie.",
+    "noFilteredFindings": "Žádné nálezy neodpovídají těmto filtrům. Vyčistěte filtry pro zobrazení celého seznamu.",
     "noMatch": "Nenalezena žádná shoda",
     "noMatchAtCheck": "Při této kontrole nebyla nalezena žádná shoda.",
     "notes": "Poznámky ke kontrole",
@@ -1602,7 +1602,7 @@
     "planUnverified": "Plán neověřen",
     "previousPlan": "Poslední ověřený plán: {{plan}}",
     "recipient": "Odesláno na {{email}}",
-    "testAccess": "Přístup k testování vlastníka",
+    "testAccess": "Testovací přístup vlastníka",
     "weeklyHelp": "Odesíláno v pondělí se stavem monitorování a otevřenými zjištěními.",
     "cancelError": {
       "failed": "Změnu se nepodařilo potvrdit u Shopify. Obnovte stránku a zkontrolujte svůj plán.",

@@ -26,7 +26,7 @@
     "hero": {
       "badge": "PER I NEGOZI SHOPIFY CHE VENDONO NELL’UE",
       "title": "Trova possibili corrispondenze con gli avvisi UE anche senza un EAN.",
-      "subtitle": "L'IA confronta i tuoi prodotti Shopify con gli avvisi EU Safety Gate utilizzando i dettagli e le foto dei prodotti. Può individuare possibili corrispondenze anche quando i nomi differiscono o manca un EAN, così sai cosa controllare.",
+      "subtitle": "Confrontiamo le foto e i dettagli del tuo catalogo Shopify con gli avvisi EU Safety Gate, anche quando i nomi dei prodotti differiscono. Per ogni possibile corrispondenza, vedi cosa appare simile e quali dettagli del modello verificare.",
       "inputPlaceholder": "https://esempio.it",
       "emailPlaceholder": "la-tua-email@negozio.com",
       "ctaButton": "Scansione gratuita",

@@ -1425,7 +1425,7 @@
     "saveChanges": "Guardar alterações",
     "scope": "Ocorrências de {{from}} a {{to}}",
     "scoreDetails": "Detalhes de similaridade",
-    "scoreHelp": "Estas são pontuações de similaridade usadas para priorizar a análise, não uma probabilidade de o seu produto ser perigoso.",
+    "scoreHelp": "Utilize esta pontuação para priorizar as análises. Verifique o produto e o lote afetado através das provas acima. A explicação da IA guardada pode conter afirmações não verificadas.",
     "settingsAdvanced": "Correspondência avançada e exclusões",
     "shop": "Loja",
     "showMore": "Mostrar mais produtos",

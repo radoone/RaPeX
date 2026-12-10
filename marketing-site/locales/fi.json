@@ -24,7 +24,7 @@
   },
   "hero": {
     "badge": "EU:SSA MYYVILLE SHOPIFY-KAUPOILLE",
-    "title": "Saat ilmoituksen mahdollisista vastaavuuksista vaarallisten tuotteiden kanssa.",
+    "title": "Löydä mahdolliset osumat EU-hälytysten kanssa jopa ilman EAN-koodia.",
     "subtitle": "Tekoäly vertaa Shopify-tuotteitasi EU:n Safety Gate -hälytyksiin tuotetietojen ja kuvien perusteella. Se voi löytää mahdollisia vastaavuuksia, vaikka nimet eroaisivat tai EAN-koodi puuttuisi, jotta tiedät, mitä tarkistaa.",
     "inputPlaceholder": "https://example.com",
     "emailPlaceholder": "sähköpostisi@kauppa.com",

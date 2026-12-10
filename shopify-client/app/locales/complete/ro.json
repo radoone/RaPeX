@@ -50,12 +50,12 @@
       "actionNeededTitle_one": "{{count}} alertă activă încă necesită o decizie",
       "actionNeededTitle_other": "{{count}} de alerte active încă necesită o decizie",
       "actionNeededTitle_plural": "{{count}} alerte active încă necesită o decizie",
-      "criticalBannerDescription": "{{count}} potrivire activă este marcată cu risc ridicat sau grav în Safety Gate. Rezolvă mai întâi acele potriviri.",
-      "criticalBannerDescription_few": "{{count}} potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvă mai întâi acele potriviri.",
-      "criticalBannerDescription_many": "{{count}} de potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvă mai întâi acele potriviri.",
-      "criticalBannerDescription_one": "{{count}} potrivire activă este marcată cu risc ridicat sau grav în Safety Gate. Rezolvă mai întâi acele potriviri.",
-      "criticalBannerDescription_other": "{{count}} de potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvă mai întâi acele potriviri.",
-      "criticalBannerDescription_plural": "{{count}} potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvă mai întâi acele potriviri.",
+      "criticalBannerDescription": "{{count}} potrivire activă este marcată cu risc ridicat sau grav în Safety Gate. Rezolvați mai întâi acele potriviri.",
+      "criticalBannerDescription_few": "{{count}} potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvați mai întâi acele potriviri.",
+      "criticalBannerDescription_many": "{{count}} de potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvați mai întâi acele potriviri.",
+      "criticalBannerDescription_one": "{{count}} potrivire activă este marcată cu risc ridicat sau grav în Safety Gate. Rezolvați mai întâi acele potriviri.",
+      "criticalBannerDescription_other": "{{count}} de potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvați mai întâi acele potriviri.",
+      "criticalBannerDescription_plural": "{{count}} potriviri active sunt marcate cu risc ridicat sau grav în Safety Gate. Rezolvați mai întâi acele potriviri.",
       "criticalBannerTitle": "{{count}} potrivire cu risc ridicat necesită examinare",
       "criticalBannerTitle_few": "{{count}} potriviri cu risc ridicat necesită examinare",
       "criticalBannerTitle_many": "{{count}} de potriviri cu risc ridicat necesită examinare",
@@ -109,7 +109,7 @@
       "empty": "Nicio alertă nu corespunde filtrelor tale",
       "emptyAllClearBody": "Nu există decizii deschise ale comercianților în acest moment. Monitorizarea zilnică este încă în curs, iar deciziile închise rămân în istoricul de audit.",
       "emptyAllClearTitle": "Nicio potrivire posibilă nu așteaptă o evaluare.",
-      "emptyFilteredBody": "Ajustează filtrele sau caută un alt produs. Este posibil ca lista ta activă să fie încă goală.",
+      "emptyFilteredBody": "Ajustați filtrele sau căutați un alt produs. Este posibil ca lista dvs. activă să fie încă goală.",
       "emptyFilteredTitle": "Niciun element de revizuit nu corespunde acestor filtre",
       "headers": {
         "actions": "Acțiuni",
@@ -181,7 +181,7 @@
     "focus": {
       "criticalLead": "Acest produs are o potrivire cu încredere ridicată. Înregistrează o decizie numai după revizuire.",
       "criticalStepCompare": "Compară fotografia produsului tău cu prima potrivire Safety Gate de mai jos.",
-      "criticalStepDecide": "Alege un rezultat din meniul Înregistrează decizia pe baza revizuirii tale.",
+      "criticalStepDecide": "Alegeți un rezultat din meniul Înregistrați decizia pe baza revizuirii dvs.",
       "criticalStepDocument": "Adaugă note interne pentru trasabilitate și urmărire cu furnizorul.",
       "criticalTitle": "Acțiune necesară acum",
       "recordedOutcome": "Rezultat înregistrat: {{outcome}}",
@@ -719,7 +719,7 @@
     "yesterday": "Ieri"
   },
   "errors": {
-    "apiError": "Serviciul extern de siguranță este temporar indisponibil. Te rugăm să încerci din nou mai târziu.",
+    "apiError": "Serviciul extern de siguranță este temporar indisponibil. Vă rugăm să încercați din nou mai târziu.",
     "pageLoadFailed": "Încărcarea paginii a eșuat",
     "unknown": "Ceva nu a mers bine"
   },
@@ -912,7 +912,7 @@
         "quarantine": {
           "desc": "Marchează automat produsele pentru revizuire prioritară atunci când se potrivesc cu alertele Safety Gate cu risc serios (prag >= 95%).",
           "label": "Activează revizuirea priorității",
-          "title": "Prioritizează riscurile serioase"
+          "title": "Prioritizați riscurile grave"
         },
         "title": "Pasul 3: Monitorizare automată și alerte",
         "webhooks": {
@@ -1404,7 +1404,7 @@
       "injuries": "Leziuni",
       "low": "Risc scăzut",
       "medium": "Risc mediu",
-      "serious": "Risc serios",
+      "serious": "Risc grav",
       "unknown": "Risc în alerta Safety Gate"
     },
     "runScope": "Verificări produse: {{products}} · Înregistrări Safety Gate considerate: {{records}} · Constatări noi: {{findings}}",

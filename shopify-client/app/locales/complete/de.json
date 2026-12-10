@@ -186,7 +186,7 @@
       "criticalLead": "Dieses Produkt hat eine Übereinstimmung mit hoher Konfidenz. Zeichnen Sie eine Entscheidung erst nach der Prüfung auf.",
       "criticalStepCompare": "Vergleichen Sie Ihr Produktfoto mit der ersten Safety-Gate-Übereinstimmung unten.",
       "criticalStepDecide": "Wählen Sie ein Ergebnis im Menü „Entscheidung aufzeichnen“ basierend auf Ihrer Prüfung.",
-      "criticalStepDocument": "Fügen Sie interne Notizen für die Rückverfolgbarkeit und die Nachverfolgung durch den Lieferanten hinzu.",
+      "criticalStepDocument": "Fügen Sie interne Notizen für die Rückverfolgbarkeit und die Rücksprache mit dem Lieferanten hinzu.",
       "criticalTitle": "Sofortige Aktion erforderlich",
       "recordedOutcome": "Aufgezeichnetes Ergebnis: {{outcome}}",
       "reviewedLead": "Diese Warnung ist nicht aktiv. Halten Sie Aufzeichnungen für Audits klar.",

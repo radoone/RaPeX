@@ -44,7 +44,7 @@
   "alerts": {
     "admin": {
       "actionNeeded": "Azzjoni meħtieġa",
-      "actionNeededDescription": "Irrevedi t-taqbiliet, ċaħħad il-pożittivi foloz, jew issolvi r-riskji kkonfermati sabiex il-kju tat-twissijiet jibqa' azzjonabbli.",
+      "actionNeededDescription": "Irrevedi t-taqbiliet, iċħad il-pożittivi foloz, jew issolvi r-riskji kkonfermati sabiex il-kju tat-twissijiet jibqa' azzjonabbli.",
       "actionNeededTitle": "{{count}} twissija attiva għad trid deċiżjoni",
       "actionNeededTitle_few": "{{count}} twissijiet attivi għadhom jeħtieġu deċiżjoni",
       "actionNeededTitle_many": "{{count}} twissijiet attivi għadhom jeħtieġu deċiżjoni",
@@ -67,8 +67,8 @@
       "criticalBannerTitle_plural": "{{count}} taqbiliet b'riskju għoli jeħtieġu reviżjoni",
       "criticalBannerTitle_two": "{{count}} taqbiliet b'riskju għoli jeħtieġu reviżjoni",
       "queue": "Kju tad-deċiżjonijiet tal-prodott",
-      "queueDescription": "Ikkonferma taqbiliet probabbli, ċaħħad pożittivi foloz, jew irreġistra liema azzjoni ttieħdet.",
-      "warningBannerDescription": "Uża dan il-kju għal deċiżjonijiet reali biss: issolvi r-riskji kkonfermati u ċaħħad il-pożittivi foloz malajr.",
+      "queueDescription": "Ikkonferma taqbiliet probabbli, iċħad pożittivi foloz, jew irreġistra liema azzjoni ttieħdet.",
+      "warningBannerDescription": "Uża dan il-kju għal deċiżjonijiet reali biss: issolvi r-riskji kkonfermati u iċħad il-pożittivi foloz malajr.",
       "warningBannerTitle": "{{count}} twissija attiva għad trid reviżjoni",
       "warningBannerTitle_few": "{{count}} twissijiet attivi għadhom jeħtieġu reviżjoni",
       "warningBannerTitle_many": "{{count}} twissijiet attivi għadhom jeħtieġu reviżjoni",
@@ -100,8 +100,8 @@
       "dismissedDescriptionZero": "Għad m'hemmx twissijiet miċħuda",
       "dismissedHeading": "Miċħuda",
       "resolutionHeading": "Rata ta' Riżoluzzjoni",
-      "resolved": "{{count}} issoluti",
-      "resolvedAndDismissed": "{{resolved}} issoluti • {{dismissed}} miċħuda",
+      "resolved": "{{count}} issolvuti",
+      "resolvedAndDismissed": "{{resolved}} issolvuti • {{dismissed}} miċħuda",
       "totalRecorded": "{{count}} irreġistrati total"
     },
     "pagination": {
@@ -290,7 +290,7 @@
     },
     "supplierFollowUp": {
       "copy": "Ikkopja s-segwitu tal-fornitur",
-      "template": "Hello, qed nirrevedu {{product}} minħabba li jista' jaqbel mal-allert ta' Safety Gate {{alert}} (riskju: {{risk}}). Jekk jogħġbok ikkonferma jekk dan huwiex l-istess mudell/lott, ipprovdi dokumentazzjoni tas-sigurtà tal-prodott, u spjega kwalunkwe differenza. Raġuni tat-tqabbil: {{reason}}"
+      "template": "Bonġu, qed nirrevedu {{product}} minħabba li jista' jaqbel mal-allert ta' Safety Gate {{alert}} (riskju: {{risk}}). Jekk jogħġbok ikkonferma jekk dan huwiex l-istess mudell/lott, ipprovdi dokumentazzjoni tas-sigurtà tal-prodott, u spjega kwalunkwe differenza. Raġuni tat-tqabbil: {{reason}}"
     },
     "technicalDetails": {
       "description": "Il-punteġġi u l-għadd ta' rkupri jinżammu hawn għal reviżjoni aktar profonda. Ibda bir-ritratti tal-prodott, il-marka, il-mudell, u l-azzjoni rakkomandata hawn fuq.",
@@ -639,8 +639,8 @@
       "activeAlertsHeading": "Twissijiet Attivi",
       "productsCheckedHeading": "Prodotti Iċċekkjati",
       "resolutionHeading": "Rata ta' Riżoluzzjoni",
-      "resolved": "{{count}} issoluti",
-      "resolvedAndDismissed": "{{resolved}} issoluti • {{dismissed}} miċħuda",
+      "resolved": "{{count}} issolvuti",
+      "resolvedAndDismissed": "{{resolved}} issolvuti • {{dismissed}} miċħuda",
       "scans": "Skannjarji ta' Safety Gate",
       "totalRecorded": "{{count}} irreġistrati total"
     },
@@ -723,7 +723,7 @@
       "newSetup": "Setup ġdid",
       "open": "{{count}} miftuħa",
       "productsChecked": "Prodotti kkontrollati",
-      "resolved": "{{count}} issoluti"
+      "resolved": "{{count}} issolvuti"
     },
     "title": "ZeroRecall"
   },
@@ -1270,7 +1270,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Ikklerja",
+      "scoreLabel": "Kollox ċar",
       "subtitle": "Sehem ta' prodotti ċċekkjati mingħajr oġġetti ta' reviżjoni miftuħa",
       "title": "Saħħa tal-katalgu monitorjat"
     }
@@ -1459,7 +1459,7 @@
     "coverageIncomplete_many": "{{count}} prodott jeħtieġ verifika kurrenti",
     "coverageIncomplete_other": "{{count}} prodott jeħtieġ verifika kurrenti",
     "oldest_one": "Miftuħ għal {{count}} jum",
-    "oldest_two": "Miftuħ għal {{count}} jumejn",
+    "oldest_two": "Miftuħ għal jumejn",
     "oldest_few": "Miftuħ għal {{count}} ijiem",
     "oldest_many": "Miftuħ għal {{count}} jum",
     "oldest_other": "Miftuħ għal {{count}} jum",
