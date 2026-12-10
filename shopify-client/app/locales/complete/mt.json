@@ -51,7 +51,7 @@
       "actionNeededTitle_one": "{{count}} twissija attiva għad trid deċiżjoni",
       "actionNeededTitle_other": "{{count}} twissijiet attivi għadhom jeħtieġu deċiżjoni",
       "actionNeededTitle_plural": "{{count}} twissijiet attivi għadhom jeħtieġu deċiżjoni",
-      "actionNeededTitle_two": "{{count}} allerti attivi għadhom jeħtieġu deċiżjoni",
+      "actionNeededTitle_two": "{{count}} twissijiet attivi għadhom jeħtieġu deċiżjoni",
       "criticalBannerDescription": "{{count}} taqbila attiva hija mmarkata b'riskju għoli jew serju f'Safety Gate. Issolvi dawk it-taqbiliet l-ewwel.",
       "criticalBannerDescription_few": "{{count}} taqbiliet attivi huma mmarkati b'riskju għoli jew serju f'Safety Gate. Issolvi dawk it-taqbiliet l-ewwel.",
       "criticalBannerDescription_many": "{{count}} taqbiliet attivi huma mmarkati b'riskju għoli jew serju f'Safety Gate. Issolvi dawk it-taqbiliet l-ewwel.",
@@ -75,7 +75,7 @@
       "warningBannerTitle_one": "{{count}} twissija attiva għad trid reviżjoni",
       "warningBannerTitle_other": "{{count}} twissijiet attivi għadhom jeħtieġu reviżjoni",
       "warningBannerTitle_plural": "{{count}} twissijiet attivi għadhom jeħtieġu reviżjoni",
-      "warningBannerTitle_two": "{{count}} allerti attivi għadhom jeħtieġu reviżjoni"
+      "warningBannerTitle_two": "{{count}} twissijiet attivi għadhom jeħtieġu reviżjoni"
     },
     "breadcrumbs": {
       "current": "Kju tar-reviżjoni",
@@ -328,7 +328,7 @@
     "viewHistory": "Ara t-traċċa tal-awditjar"
   },
   "billing": {
-    "freeScanAvailableDescription": "Għandek skan tal-katalgu b'xejn disponibbli. Mexxi l-ewwel awditjar tiegħek biex tiċċekkja l-prodotti tal-ħanut tiegħek kontra d-database tal-UE Safety Gate għal prodotti perikolużi mhux tal-ikel.",
+    "freeScanAvailableDescription": "Għandek skannjar tal-katalgu b'xejn disponibbli. Mexxi l-ewwel awditjar tiegħek biex tiċċekkja l-prodotti tal-ħanut tiegħek kontra d-database tal-UE Safety Gate għal prodotti perikolużi mhux tal-ikel.",
     "freeScanAvailableHeading": "Skan Inizjali tal-Katalgu B'xejn Attiv",
     "managePlanButton": "Immaniġġja l-abbonament",
     "planActiveDescription": "Il-monitoraġġ huwa attivat għal dan il-ħanut Shopify. Irrevedi l-aħħar tħaddim u kwalunkwe prodott li jeħtieġ attenzjoni.",
@@ -369,21 +369,21 @@
       "content_one": "Issolvi {{count}} twissija attiva biex iżżomm il-prodotti affettwati disponibbli fil-ħanut tiegħek.",
       "content_other": "Issolvi {{count}} twissijiet attivi biex iżżomm il-prodotti affettwati disponibbli fil-ħanut tiegħek.",
       "content_plural": "Issolvi {{count}} twissijiet attivi biex iżżomm il-prodotti affettwati disponibbli fil-ħanut tiegħek.",
-      "content_two": "Issolvi {{count}} allerti attivi biex iżżomm il-prodotti affettwati disponibbli fil-ħanut tiegħek.",
+      "content_two": "Issolvi {{count}} twissijiet attivi biex iżżomm il-prodotti affettwati disponibbli fil-ħanut tiegħek.",
       "manualCheckAction": "Verifika manwali",
       "reviewAction": "Irrevedi l-ewwel twissija",
       "title": "Twissijiet ta' sigurtà attivi jeħtieġu attenzjoni"
     },
     "admin": {
       "actionNeeded": "Azzjoni meħtieġa",
-      "actionNeededDescription": "Irrevedi l-prodotti mmarkati l-ewwel sabiex tkun tista' tiddeċiedi jekk iżżommhomx għall-bejgħ, tiċħadx il-logħba, jew issolvix it-twissija.",
+      "actionNeededDescription": "Irrevedi l-prodotti mmarkati l-ewwel sabiex tkun tista' tiddeċiedi jekk iżżommhomx għall-bejgħ, tiċħadx it-taqbila, jew issolvix it-twissija.",
       "actionNeededTitle": "{{count}} twissija attiva teħtieġ reviżjoni",
       "actionNeededTitle_few": "{{count}} twissijiet attivi jeħtieġu reviżjoni",
       "actionNeededTitle_many": "{{count}} twissijiet attivi jeħtieġu reviżjoni",
       "actionNeededTitle_one": "{{count}} twissija attiva teħtieġ reviżjoni",
       "actionNeededTitle_other": "{{count}} twissijiet attivi jeħtieġu reviżjoni",
       "actionNeededTitle_plural": "{{count}} twissijiet attivi jeħtieġu reviżjoni",
-      "actionNeededTitle_two": "{{count}} allerti attivi jeħtieġu reviżjoni",
+      "actionNeededTitle_two": "{{count}} twissijiet attivi jeħtieġu reviżjoni",
       "activeAlertsDescription": "Prodotti li għadhom jeħtieġu deċiżjoni tal-merkant qabel ma l-kju jkun ċar.",
       "auditHistoryKept": "Storja tal-verifika miżmuma",
       "auditReady": "Rapport lest",
@@ -401,20 +401,20 @@
       "catalogCoverageTitle": "Kopertura tal-katalogu",
       "coverage": "Kopertura",
       "coveragePercent": "Katalogu b'verifiki ssejvjati",
-      "criticalBannerDescription": "{{count}} logħba attiva hija mmarkata b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
-      "criticalBannerDescription_few": "{{count}} logħbiet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
-      "criticalBannerDescription_many": "{{count}} logħbiet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
-      "criticalBannerDescription_one": "{{count}} logħba attiva hija mmarkata b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
-      "criticalBannerDescription_other": "{{count}} logħbiet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
-      "criticalBannerDescription_plural": "{{count}} logħbiet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
+      "criticalBannerDescription": "{{count}} taqbila attiva hija mmarkata b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
+      "criticalBannerDescription_few": "{{count}} taqbiliet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
+      "criticalBannerDescription_many": "{{count}} taqbiliet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
+      "criticalBannerDescription_one": "{{count}} taqbila attiva hija mmarkata b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
+      "criticalBannerDescription_other": "{{count}} taqbiliet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
+      "criticalBannerDescription_plural": "{{count}} taqbiliet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
       "criticalBannerDescription_two": "{{count}} taqbiliet attivi huma mmarkati b'riskju għoli jew serju. Ipprijoritizza dawn il-prodotti qabel ma jkomplu l-bejgħ ġdid.",
-      "criticalBannerTitle": "{{count}} twissija attiva tinkludi logħbiet b'riskju għoli",
-      "criticalBannerTitle_few": "{{count}} twissijiet attivi jinkludu logħbiet b'riskju għoli",
-      "criticalBannerTitle_many": "{{count}} twissijiet attivi jinkludu logħbiet b'riskju għoli",
-      "criticalBannerTitle_one": "{{count}} twissija attiva tinkludi logħbiet b'riskju għoli",
-      "criticalBannerTitle_other": "{{count}} twissijiet attivi jinkludu logħbiet b'riskju għoli",
-      "criticalBannerTitle_plural": "{{count}} twissijiet attivi jinkludu logħbiet b'riskju għoli",
-      "criticalBannerTitle_two": "{{count}} allerti attivi jinkludu taqbiliet b'riskju għoli",
+      "criticalBannerTitle": "{{count}} twissija attiva tinkludi taqbiliet b'riskju għoli",
+      "criticalBannerTitle_few": "{{count}} twissijiet attivi jinkludu taqbiliet b'riskju għoli",
+      "criticalBannerTitle_many": "{{count}} twissijiet attivi jinkludu taqbiliet b'riskju għoli",
+      "criticalBannerTitle_one": "{{count}} twissija attiva tinkludi taqbiliet b'riskju għoli",
+      "criticalBannerTitle_other": "{{count}} twissijiet attivi jinkludu taqbiliet b'riskju għoli",
+      "criticalBannerTitle_plural": "{{count}} twissijiet attivi jinkludu taqbiliet b'riskju għoli",
+      "criticalBannerTitle_two": "{{count}} twissijiet attivi jinkludu taqbiliet b'riskju għoli",
       "daily": "Kuljum",
       "dailyAtTime": "Kuljum fit-03:47 Europe/Bratislava",
       "dailyAtTimePlanned": "Skedat (kuljum fit-03:47)",
@@ -425,8 +425,8 @@
         "description": "L-app turi l-prodott Shopify, ir-rekord ta' Safety Gate, għaliex qabbel, u l-azzjoni li trid tirreġistra.",
         "evidence": "Żomm noti u esporta rapport ta' verifika",
         "reason": "Qabbel il-marka, il-mudell, il-kategorija, u r-ritratti tal-prodott",
-        "sample": "Dak li jaraw il-merkanti meta tidher logħba",
-        "title": "Logħba probabbli ta' Safety Gate misjuba"
+        "sample": "Dak li jaraw il-merkanti meta tidher taqbila",
+        "title": "Taqbila probabbli ta' Safety Gate misjuba"
       },
       "emptyProofCoverage": "{{count}} prodotti għandhom riżultat ta' verifika rreġistrat.",
       "emptyProofEvidence": "{{count}} deċiżjonijiet magħluqa jinżammu għall-istorja tal-verifika.",
@@ -434,8 +434,8 @@
       "exportProof": "Esporta prova",
       "fallbackAlertDescription": "Qabbel ma' twissija ta' Safety Gate.",
       "finishCoverage": "Lesta l-kopertura tal-katalogu",
-      "highRiskMatchesDescription": "Logħbiet ta' Safety Gate b'riskju serju jew għoli biex tirrevedi l-ewwel.",
-      "highRiskMatchesTitle": "Logħbiet b'riskju għoli",
+      "highRiskMatchesDescription": "Taqbiliet ta' Safety Gate b'riskju serju jew għoli biex tirrevedi l-ewwel.",
+      "highRiskMatchesTitle": "Taqbiliet b'riskju għoli",
       "checkChangedProducts": "Iċċekkja prodotti mibdula",
       "checksCompletedDescription": "Kontrolli awtomatiċi u manwali li jnaqqsu x-xogħol ta' reviżjoni manwali tal-katalgu.",
       "checksCompletedTitle": "Kontrolli kompluti",
@@ -467,7 +467,7 @@
       "monitoringStatusNeedsReview_one": "{{count}} prodott jeħtieġ deċiżjoni tal-merkant",
       "monitoringStatusNeedsReview_other": "{{count}} prodotti jeħtieġu deċiżjonijiet tal-merkant",
       "monitoringStatusNeedsReview_plural": "{{count}} prodotti jeħtieġu deċiżjonijiet tal-merkant",
-      "monitoringStatusNeedsReview_two": "{{count}} prodott jeħtieġ deċiżjonijiet tal-merkant",
+      "monitoringStatusNeedsReview_two": "{{count}} prodotti jeħtieġu deċiżjonijiet tal-merkant",
       "needsReviewTitle": "Prodotti li jeħtieġu reviżjoni",
       "nextAutomaticCheck": "Kontroll awtomatiku li jmiss",
       "noActiveAlertsDescription": "L-aħħar kontrolli tiegħek bħalissa ma jeħtiġux azzjoni. Kompli skennja prodotti miżjuda ġodda biex iżżomm il-kopertura.",
@@ -491,7 +491,7 @@
         "completed": "Kompluta",
         "error": "Żball",
         "checked": "Iċċekkjat",
-        "skipped": "Maqlugħ"
+        "skipped": "Maqbuż"
       },
       "reviewOneProduct": "Iċċekkja prodott wieħed",
       "riskInAlert": "Riskju deskritt fit-twissija ta' Safety Gate",
@@ -501,7 +501,7 @@
         "alreadyChecked": "Diġà ċċekkjat",
         "errors": "Żbalji",
         "checked": "Iċċekkjat",
-        "skipped": "Maqlugħ",
+        "skipped": "Maqbuż",
         "stillUnchecked": "Għadu mhux iċċekkjat",
         "totalProducts": "Prodotti totali"
       },
@@ -516,7 +516,7 @@
           "title_one": "{{count}} prodott għad għandu bżonn kopertura",
           "title_other": "{{count}} prodotti għad għandhom bżonn kopertura",
           "title_plural": "{{count}} prodotti għad għandhom bżonn kopertura",
-          "title_two": "{{count}} prodott għadhom jeħtieġu kopertura"
+          "title_two": "{{count}} prodotti għadhom jeħtieġu kopertura"
         },
         "deltaMonitoring": "Jiġu ċċekkjati biss twissijiet ġodda ta' Safety Gate",
         "factsLabel": "Fatti kurrenti ta' monitoraġġ",
@@ -534,7 +534,7 @@
           "emptyCatalogDescription": "Żid prodotti mal-katalgu Shopify tiegħek u ZeroRecall se jkun lest biex ikoprihom.",
           "emptyCatalogTitle": "Għad m'hemmx prodotti x'jiġu monitorjati",
           "eyebrow": "Status kurrenti ta' Safety Gate",
-          "title": "L-ebda azzjoni meħtieġa"
+          "title": "L-ebda taqbila ma qed tistenna reviżjoni"
         },
         "none": "Xejn",
         "reviewNeeded": {
@@ -567,7 +567,7 @@
         "openDecisions": "Deċiżjonijiet miftuħa",
         "productsCovered": "Prodotti kkontrollati"
       },
-      "valueProofDescription": "Uri lit-tim li l-abbonament mhuwiex skan ta' darba: il-kopertura tal-katalgu, il-kontrolli, id-deċiżjonijiet, u l-aċċess ta' Shopify b'qari biss jibqgħu attivi.",
+      "valueProofDescription": "Uri lit-tim li l-abbonament mhuwiex skannjar ta' darba: il-kopertura tal-katalgu, il-kontrolli, id-deċiżjonijiet, u l-aċċess ta' Shopify b'qari biss jibqgħu attivi.",
       "valueProofDescriptionComplete": "Dawn l-għadd juru attività ta' kontroll irreġistrata għall-katalgu attwali.",
       "valueProofDescriptionIncomplete": "Mexxi kontrolli għall-prodotti li fadal biex iżżid ir-riżultati mar-rekord tal-katalgu attwali.",
       "valueProofEyebrow": "Azzjoni ta' kopertura",
@@ -641,7 +641,7 @@
       "resolutionHeading": "Rata ta' Riżoluzzjoni",
       "resolved": "{{count}} issoluti",
       "resolvedAndDismissed": "{{resolved}} issoluti • {{dismissed}} miċħuda",
-      "scans": "Skans ta' Safety Gate",
+      "scans": "Skannjarji ta' Safety Gate",
       "totalRecorded": "{{count}} irreġistrati total"
     },
     "monitorCard": {
@@ -669,7 +669,7 @@
       "matchCount_one": "{{count}} taqbila misjuba",
       "matchCount_other": "{{count}} taqbiliet misjuba",
       "matchCount_plural": "{{count}} taqbiliet misjuba",
-      "matchCount_two": "Instabu {{count}} taqbila",
+      "matchCount_two": "Instabu {{count}} taqbiliet",
       "title": "Twissijiet ta' sigurtà reċenti"
     },
     "safetyBreakdown": {
@@ -772,7 +772,7 @@
   },
   "experience": {
     "delayed": "Il-monitoraġġ jeħtieġ attenzjoni — l-aħħar eżekuzzjoni kompluta għandha aktar minn 48 siegħa",
-    "pausedHelp": "Il-verifiki awtomatiċi huma waqfu. Agħżel pjan biex tiċċekkja allerti ġodda ta' Safety Gate u bidliet fil-prodotti waqt li Shopify tkun magħluqa.",
+    "pausedHelp": "Il-verifiki awtomatiċi waqfu. Agħżel pjan biex tiċċekkja allerti ġodda ta' Safety Gate u bidliet fil-prodotti waqt li Shopify tkun magħluqa.",
     "previewHelp": "Il-ftuħ ta' din il-preview tal-iżvilupp ma jattiva l-monitoraġġ fl-isfond. Il-verifiki skedati jeħtieġu pjan attiv verifikat ta' Shopify.",
     "reviewSteps": "1. Qabbel ritratti u identifikaturi → 2. Agħżel ir-riżultat tar-reviżjoni → 3. Irreġistra d-deċiżjoni tiegħek",
     "valueBody": "Verifiki ta' kuljum għal allerti ġodda ta' Safety Gate, verifiki meta l-prodotti jinbidlu, notifiki bl-email meta attivati, u deċiżjonijiet ta' reviżjoni ssejvjati.",
@@ -1119,7 +1119,7 @@
       "vendorsPlaceholder": "Fornitur A, Fornitur B, ...",
       "vendorsTitle": "Fornituri esklużi"
     },
-    "fallback": "Fallback",
+    "fallback": "Valur awtomatiku",
     "guidance": "Gwida",
     "guidanceItems": {
       "balancedDescription": "Rakkomandat għall-biċċa l-kbira tal-katalgi (65-70%). Jaqbad ir-riskji probabbli filwaqt li jżomm allerti foloz baxxi.",
@@ -1134,11 +1134,11 @@
       "evidenceDescription": "Deċiżjonijiet solvuti u miċħuda jżommu noti, raġunijiet, kuntest ta' riskju, u timestamps.",
       "evidenceTitle": "Prova esportabbli",
       "eyebrow": "Monitoraġġ kontinwu",
-      "monitoringDescription": "Rekords ġodda ta' Safety Gate jitqabblu ma' prodotti Shopify immonitorjati mingħajr skan manwali.",
+      "monitoringDescription": "Rekords ġodda ta' Safety Gate jitqabblu ma' prodotti Shopify immonitorjati mingħajr skannjar manwali.",
       "monitoringTitle": "Monitoraġġ kontinwu tal-UE",
       "teamDescription": "Reviżjoni prijoritarja, dokumentazzjoni tal-fornitur, u filtri jgħinu lit-tim tiegħek jimmaniġġja deċiżjonijiet reali aktar malajr.",
       "teamTitle": "Fluss tax-xogħol ta' reviżjoni",
-      "title": "X'tibqa' koperta mill-ħanut tiegħek"
+      "title": "X'jibqa' kopert fil-ħanut tiegħek"
     },
     "matchingStrictness": "Strettezza tat-tqabbil",
     "mode": {
@@ -1193,7 +1193,7 @@
     "valueItems": {
       "auditDescription": "Deċiżjonijiet solvuti u miċħuda jżommu noti, raġunijiet, u storja ta' reviżjoni għal rapporti esportabbli.",
       "auditTitle": "Evidenza lesta għall-verifika",
-      "dailyDescription": "Allerti ġodda ta' Safety Gate jiġu kkontrollati kontra prodotti mmonitorjati mingħajr ma l-merkant jibda skan manwali.",
+      "dailyDescription": "Allerti ġodda ta' Safety Gate jiġu kkontrollati kontra prodotti mmonitorjati mingħajr ma l-merkant jibda skannjar manwali.",
       "dailyTitle": "Monitoraġġ tal-katalogu ta' kuljum",
       "workflowDescription": "Il-merkanti jirrevedu biss prodotti li jeħtieġu deċiżjoni, imbagħad isolvu, jiċħdu, jew isegwu mal-fornituri.",
       "workflowTitle": "Fluss tax-xogħol ta' reviżjoni nattiv ta' Shopify"
@@ -1255,7 +1255,7 @@
         "selectedCount_one": "{{count}} twissija magħżula",
         "selectedCount_other": "{{count}} twissijiet magħżula",
         "selectedCount_plural": "{{count}} twissijiet magħżula",
-        "selectedCount_two": "{{count}} twissija magħżula"
+        "selectedCount_two": "{{count}} twissijiet magħżula"
       },
       "quickFilters": {
         "allAlerts": "Ir-rekords kollha",
@@ -1451,13 +1451,13 @@
     "viewRemainingProducts_one": "Ara {{count}} prodott li jeħtieġ verifika",
     "viewRemainingProducts_two": "Ara {{count}} prodotti li jeħtieġu verifika",
     "viewRemainingProducts_few": "Ara {{count}} prodotti li jeħtieġu verifika",
-    "viewRemainingProducts_many": "Ara {{count}} prodott li jeħtieġu verifika",
-    "viewRemainingProducts_other": "Ara {{count}} prodotti li jeħtieġu verifika",
+    "viewRemainingProducts_many": "Ara {{count}} prodott li jeħtieġ verifika",
+    "viewRemainingProducts_other": "Ara {{count}} prodott li jeħtieġ verifika",
     "coverageIncomplete_one": "{{count}} prodott jeħtieġ verifika kurrenti",
     "coverageIncomplete_two": "{{count}} prodotti jeħtieġu verifika kurrenti",
     "coverageIncomplete_few": "{{count}} prodotti jeħtieġu verifika kurrenti",
-    "coverageIncomplete_many": "{{count}} prodott jeħtieġu verifika kurrenti",
-    "coverageIncomplete_other": "{{count}} prodotti jeħtieġu verifika kurrenti",
+    "coverageIncomplete_many": "{{count}} prodott jeħtieġ verifika kurrenti",
+    "coverageIncomplete_other": "{{count}} prodott jeħtieġ verifika kurrenti",
     "oldest_one": "Miftuħ għal {{count}} jum",
     "oldest_two": "Miftuħ għal {{count}} jumejn",
     "oldest_few": "Miftuħ għal {{count}} ijiem",
@@ -1614,7 +1614,7 @@
     "active": "Attiv",
     "activePlan": "Pjan attiv ta' Shopify",
     "delivery": {
-      "paused": "Il-kunsinna hija waqfa sakemm l-aċċess għall-monitoraġġ ikun attiv.",
+      "paused": "Il-kunsinna hija mwaqqfa sakemm l-aċċess għall-monitoraġġ ikun attiv.",
       "unconfirmed": "L-istatus tal-kunsinna tal-email mhuwiex ikkonfermat."
     },
     "editEmail": "Editja l-preferenzi tal-email",
@@ -1656,10 +1656,10 @@
   "viewDecisionDestination": "Mur fi {{status}}",
   "viewExternalSource": "Iftaħ is-Safety Gate f'tab ġdida",
   "firstAudit": {
-    "exampleTitle": "Esimene vaste",
-    "exampleProduct": "USB-seinalaadija",
-    "exampleEvidence": "ZeroRecall leidis sama vöötkoodi EU Safety Gate'i hoiatuste hulgast. Enne otsuse tegemist võrrelge mudelit ja mõjutatud partiid.",
-    "waitForImport": "Impordime teie Shopify tooteid. Safety Gate'i kontrollid algavad kohe pärast impordi lõpetamist.",
-    "addProduct": "Lisage tooteid Shopify kaudu"
+    "exampleTitle": "Eżempju ta' taqbila",
+    "exampleProduct": "Ċarġer tal-ħajt USB",
+    "exampleEvidence": "ZeroRecall sab l-istess barcode f'twissija ta' Safety Gate tal-UE. Qabbel il-mudell u l-lott affettwat qabel ma tirreġistra d-deċiżjoni tiegħek.",
+    "waitForImport": "Qed nimportaw il-prodotti Shopify tiegħek. Il-kontrolli ta' Safety Gate jibdew hekk kif tintemm l-importazzjoni.",
+    "addProduct": "Żid prodotti f'Shopify"
   }
 }

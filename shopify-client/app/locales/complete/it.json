@@ -77,11 +77,11 @@
       "dashboard": "Dashboard"
     },
     "checklist": {
-      "items": {
-        "0": "Dai priorità agli avvisi attivi",
-        "1": "Documenta i passaggi di risoluzione",
-        "2": "Verifica prima di ignorare"
-      },
+      "items": [
+        "Dai priorità agli avvisi attivi",
+        "Documenta i passaggi di risoluzione",
+        "Verifica prima di ignorare"
+      ],
       "title": "Lista di controllo della risposta"
     },
     "meta": {
@@ -285,7 +285,7 @@
     },
     "supplierFollowUp": {
       "copy": "Copia follow-up fornitore",
-      "template": "Ciao, stiamo esaminando {{product}} perché potrebbe corrispondere all'avviso Safety Gate {{alert}} (rischio: {{risk}}). Ti preghiamo di confermare se si tratta dello stesso modello/lotto, di fornire la documentazione sulla sicurezza del prodotto e di spiegare eventuali differenze. Motivo della corrispondenza: {{reason}}"
+      "template": "Buongiorno, stiamo esaminando {{product}} perché potrebbe corrispondere all'avviso Safety Gate {{alert}} (rischio: {{risk}}). Vi preghiamo di confermare se si tratta dello stesso modello/lotto, di fornire la documentazione sulla sicurezza del prodotto e di spiegare eventuali differenze. Motivo della corrispondenza: {{reason}}"
     },
     "technicalDetails": {
       "description": "I punteggi e i conteggi di recupero sono conservati qui per una revisione più approfondita. Inizia con le foto del prodotto, il marchio, il modello e l'azione consigliata sopra.",
@@ -411,7 +411,7 @@
       "dailyAtTimePlanned": "Pianificato (giornaliero alle 03:47)",
       "decisionsClosed": "Decisioni chiuse",
       "demoAlert": {
-        "action": "Risolvi, ignora o segui con il fornitore",
+        "action": "Risolvi, ignora o contatta il fornitore",
         "badge": "Flusso di lavoro di esempio",
         "description": "L'app mostra il prodotto Shopify, il record di Safety Gate, il motivo della corrispondenza e l'azione da registrare.",
         "evidence": "Conserva le note ed esporta un report di controllo",
@@ -466,7 +466,7 @@
       "noAlertsTitle": "Nessun prodotto necessita di revisione",
       "priorityQueue": "Coda decisionale",
       "productsCoveredShort": "con un risultato di controllo registrato",
-      "productsMonitored": "Versioni attuali del prodotto controllate",
+      "productsMonitored": "Versioni attuali dei prodotti controllate",
       "proofGridLabel": "Attività di monitoraggio",
       "protectionDescription": "I conteggi descrivono i risultati registrati nell'app; non sono una certificazione di sicurezza del prodotto.",
       "protectionEyebrow": "Il tuo registro di monitoraggio",
@@ -523,7 +523,7 @@
           "emptyCatalogDescription": "Aggiungi prodotti al tuo catalogo Shopify e ZeroRecall sarà pronto a coprirli.",
           "emptyCatalogTitle": "Nessun prodotto da monitorare ancora",
           "eyebrow": "Stato attuale di Safety Gate",
-          "title": "Nessuna azione necessaria"
+          "title": "Nessuna corrispondenza in attesa di revisione"
         },
         "none": "Nessuno",
         "reviewNeeded": {
@@ -585,7 +585,7 @@
       "title": "Controllo di sicurezza in blocco",
       "totalProducts": "Prodotti totali",
       "willCheckAll": "Verranno controllati tutti i {{count}} prodotti",
-      "willCheckUnchecked": "Verranno controllati {{count}} prodotti non controllati (salta {{skip}} già controllati)"
+      "willCheckUnchecked": "Verranno controllati {{count}} prodotti non controllati (saltando {{skip}} già controllati)"
     },
     "bulkResults": {
       "success": "Controllo in blocco completato: {{processed}} elaborati, {{checked}} controllati, {{alertsCreated}} avvisi creati."
@@ -667,7 +667,7 @@
       "protectRemainingAction": "Controlla i rimanenti ({{count}})",
       "reviewAlertsAction": "Rivedi gli avvisi",
       "scanAllAction": "Esegui audit completo del catalogo",
-      "title": "Stato di sicurezza del prodotto",
+      "title": "Stato di sicurezza dei prodotti",
       "unprotectedAllCovered": "Ogni prodotto attuale ha un risultato di controllo registrato.",
       "unprotectedDesc": "Prodotti senza controllo Safety Gate registrato.",
       "unprotectedLabel": "Non ancora controllato"
@@ -1037,7 +1037,7 @@
     },
     "subtitle": "Controlla come ZeroRecall monitora il tuo catalogo Shopify.",
     "threshold": {
-      "currentDefault": "Impostazione predefinita dell'ambiente attuale",
+      "currentDefault": "Valore predefinito attuale del sistema",
       "description": "Scegli quante possibili corrispondenze Safety Gate il tuo team desidera revisionare. Il monitoraggio bilanciato è consigliato per la maggior parte dei cataloghi Shopify.",
       "howItWorks": "Come funziona",
       "label": "Soglia di corrispondenza avanzata (%)",
@@ -1104,7 +1104,7 @@
       "vendorsPlaceholder": "Fornitore A, Fornitore B, ...",
       "vendorsTitle": "Fornitori esclusi"
     },
-    "fallback": "Fallback",
+    "fallback": "Valore predefinito",
     "guidance": "Guida",
     "guidanceItems": {
       "balancedDescription": "Consigliato per la maggior parte dei cataloghi (65-70%). Rileva i rischi probabili mantenendo bassi i falsi allarmi.",
@@ -1180,7 +1180,7 @@
       "auditTitle": "Prove pronte per l'audit",
       "dailyDescription": "I nuovi avvisi Safety Gate vengono controllati rispetto ai prodotti monitorati senza che il commerciante avvii una scansione manuale.",
       "dailyTitle": "Monitoraggio giornaliero del catalogo",
-      "workflowDescription": "I commercianti esaminano solo i prodotti che necessitano di una decisione, quindi risolvono, ignorano o seguono con i fornitori.",
+      "workflowDescription": "I commercianti esaminano solo i prodotti che necessitano di una decisione, quindi risolvono, ignorano o contattano i fornitori.",
       "workflowTitle": "Flusso di lavoro di revisione nativo di Shopify"
     },
     "valueTitle": "Cosa rimane coperto",
@@ -1189,14 +1189,14 @@
   "status": {
     "actionRequired": "Azione richiesta",
     "allClear": "Tutto a posto",
-    "archived": "Archiviati",
-    "dismissed": "Ignorati",
+    "archived": "Archiviato",
+    "dismissed": "Ignorato",
     "flagged": "segnalato",
     "monitored": "Monitorato",
     "needsReview": "Da revisionare",
     "notChecked": "Non controllato",
     "protected": "Controllato",
-    "resolved": "Risolti",
+    "resolved": "Risolto",
     "runCheck": "Esegui controllo",
     "safe": "Nessuna corrispondenza trovata",
     "scanning": "Scansione in corso",
@@ -1254,7 +1254,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Cancella",
+      "scoreLabel": "Tutto a posto",
       "subtitle": "Percentuale di prodotti controllati senza elementi di revisione aperti",
       "title": "Stato del catalogo monitorato"
     }
@@ -1378,7 +1378,7 @@
     "possibleMatchAtCheck": "Questo controllo ha trovato una possibile corrispondenza Safety Gate.",
     "print": "Stampa / salva PDF",
     "priority": "Priorità di revisione",
-    "priorityHelp": "Prima le decisioni, poi la gravità dell'allerta ufficiale e i riscontri più vecchi. Seguono gli articoli in attesa dei fornitori.",
+    "priorityHelp": "Prima le decisioni, poi la gravità dell'avviso ufficiale e i riscontri più vecchi. Seguono gli articoli in attesa dei fornitori.",
     "productStatus": "Stato Shopify",
     "productStatusActive": "Attivo",
     "productStatusAll": "Tutti gli stati Shopify",
@@ -1405,20 +1405,20 @@
       "low": "Rischio basso",
       "medium": "Rischio medio",
       "serious": "Rischio grave",
-      "unknown": "Rischio nell'allerta Safety Gate"
+      "unknown": "Rischio nell'avviso Safety Gate"
     },
     "runScope": "Controlli prodotti: {{products}} · Registri Safety Gate considerati: {{records}} · Nuovi riscontri: {{findings}}",
     "saved": "Impostazioni salvate.",
     "saveChanges": "Salva modifiche",
     "scope": "Riscontri da {{from}} a {{to}}",
     "scoreDetails": "Dettagli di somiglianza",
-    "scoreHelp": "Questi sono punteggi di somiglianza utilizzati per dare priorità alla revisione, non una probabilità che il tuo prodotto sia pericoloso.",
+    "scoreHelp": "Usa questo punteggio per dare priorità alle revisioni. Verifica il prodotto e il lotto interessato utilizzando le prove sopra indicate. La spiegazione dell'IA salvata può contenere affermazioni non verificate.",
     "settingsAdvanced": "Corrispondenza avanzata ed esclusioni",
     "shop": "Negozio",
     "showMore": "Mostra più prodotti",
-    "scheduleHelp": "Le nuove allerte Safety Gate vengono controllate mentre il piano di monitoraggio è attivo. L'ora del prossimo controllo completato dipende dalla coda.",
+    "scheduleHelp": "I nuovi avvisi Safety Gate vengono controllati mentre il piano di monitoraggio è attivo. L'ora del prossimo controllo completato dipende dalla coda.",
     "sourceMissing": "Il link al record ufficiale non è disponibile per questo riscontro salvato.",
-    "sourceRisk": "Rischio nell'allerta ufficiale (record UE originale)",
+    "sourceRisk": "Rischio nell'avviso ufficiale (record UE originale)",
     "status": "Stato del riscontro",
     "strictHelp": "Mostra meno possibili corrispondenze e potrebbe perdere somiglianze meno ovvie.",
     "to": "Alla data",
@@ -1508,7 +1508,7 @@
       "unverified": "Aggiorna per verificare il tuo piano Shopify. Se lo stato persiste, contatta l'assistenza."
     },
     "monitoringRun": "Monitoraggio Safety Gate",
-    "noActionHelp": "Il tuo catalogo attuale è coperto e nessun possibile corrispondenza è in attesa della tua revisione.",
+    "noActionHelp": "Il tuo catalogo attuale è coperto e nessuna possibile corrispondenza è in attesa della tua revisione.",
     "noCompletedCheck": "Nessun controllo del catalogo completato registrato",
     "purpose": "ZeroRecall confronta il tuo catalogo Shopify con gli avvisi <portalLink>EU Safety Gate</portalLink> e ti mostra quali possibili corrispondenze richiedono una revisione.",
     "refreshStatus": "Aggiorna lo stato del monitoraggio",
@@ -1609,7 +1609,7 @@
     "stopRenewal": "Disattiva il rinnovo",
     "stopRenewalHelp": "Il titolare del negozio può disattivare il rinnovo. Il monitoraggio continua fino al {{date}}. I risultati salvati rimangono disponibili."
   },
-  "afterConfirmation": "Il rilievo rimane aperto finché non viene registrata un'azione.",
+  "afterConfirmation": "Il riscontro rimane aperto finché non viene registrata un'azione.",
   "caseNumberCopied": "Numero avviso copiato",
   "confirmMatch": "Confermo che si tratta dello stesso prodotto",
   "confirmationHelp": "Conferma la corrispondenza utilizzando un modello, un codice a barre, un numero di lotto o altre prove.",

@@ -25,8 +25,8 @@
     },
     "hero": {
       "badge": "AZ EU-BAN ÉRTÉKESÍTŐ SHOPIFY-ÁRUHÁZAKNAK",
-      "title": "Értesüljön a veszélyes termékekkel való lehetséges egyezésekről.",
-      "subtitle": "Az MI összehasonlítja az Ön Shopify termékeit az EU Safety Gate riasztásaival a termékadatok és fényképek alapján. Lehetséges egyezéseket találhat akkor is, ha a nevek eltérnek, vagy hiányzik az EAN, így Ön tudja, mit kell átnéznie.",
+      "title": "Találja meg az EU-s riasztásokkal való lehetséges egyezéseket EAN-kód nélkül is.",
+      "subtitle": "Összehasonlítjuk Shopify-katalógusa fotóit és adatait az EU Safety Gate riasztásaival, még akkor is, ha a terméknevek eltérnek. Minden lehetséges egyezésnél láthatja, mi hasonlít, és mely modelladatokat kell ellenőriznie.",
       "inputPlaceholder": "az-ön-áruháza.myshopify.com",
       "emailPlaceholder": "az-ön-e-mailje@áruház.com",
       "ctaButton": "Ingyenes ellenőrzés",
@@ -80,9 +80,9 @@
       "disclaimer": "Illusztrációk fiktív termékekkel és üzenetekkel. Ezek nem valós eredmények vagy elküldött e-mailek.",
       "body": "Tekintse át katalógusát, és hasonlítsa össze a lehetséges egyezéseket anélkül, hogy elhagyná a Shopify Admin felületét. Ezek valós képernyők az alkalmazásból.",
       "catalogTitle": "Tudja, mely termékeket kell még ellenőrizni",
-      "catalogBody": "Keresse meg katalógusát, tekintse meg a mentett eredményeket, és találja meg az új vagy megváltozott termékeket.",
+      "catalogBody": "Keressen a katalógusában, tekintse meg a mentett eredményeket, és találja meg az új vagy módosított termékeket.",
       "open": "Teljes méretű képernyőkép megnyitása",
-      "note": "Valós alkalmazás képernyőképek egy tesztboltból. Az interfész angol nyelven látható. A terméknevek, darabszámok és megállapítások tesztadatok, nem ügyfél esettanulmány. A képernyőképek az alkalmazásra vannak vágva; a megjelenített eredmények változatlanok."
+      "note": "Az alkalmazásból származó valós képernyőképek egy tesztüzletből. Az interfész angol nyelven látható. A terméknevek, darabszámok és megállapítások tesztadatok, nem ügyfél-esettanulmány. A képernyőképek az alkalmazásra vannak vágva; a megjelenített eredmények változatlanok."
     },
     "preview": {
       "adminStore": "az-ön-áruháza.myshopify.com",
@@ -123,7 +123,7 @@
       "automation": {
         "number": "Az Ön döntése",
         "label": "Az Ön döntési előzményei",
-        "detail": "Tekintse át minden egyezést, és rögzítse az eredményt."
+        "detail": "Tekintsen át minden egyezést, és rögzítse az eredményt."
       }
     },
     "workflow": {
@@ -147,7 +147,7 @@
       "linkAuthority": "Nemzeti hatóság ({{country}}): {{authority}} ↗",
       "linkAllAuthorities": "Minden EU-ország hatóságai ↗",
       "marketNote": "A nyelv nem határozza meg az alkalmazandó jogot. Ellenőrizze a hatóságot azon a piacon, ahol értékesít.",
-      "remedies": "Termékvisszahívás esetén a GPSR 37. cikke hatékony, ingyenes és időben történő jogorvoslatot ír elő, általában legalább két lehetőség közül választhat: javítás, csere vagy visszatérítés. A nemzeti szabályok határozzák meg a szankciókat; a követelmények termékenként és értékesítési piaconként eltérőek.",
+      "remedies": "Termékvisszahívás esetén a GPSR 37. cikke hatékony, ingyenes és időben történő orvoslást ír elő, általában legalább két lehetőség közötti választással: javítás, csere vagy visszatérítés. A nemzeti szabályok határozzák meg a szankciókat; a követelmények termékenként és értékesítési piaconként eltérőek.",
       "detailsLabel": "Jogi háttér és hivatalos források"
     },
     "faq": {
@@ -164,7 +164,7 @@
       "q5": "Mi történik, ha nincs lehetséges egyezés?",
       "a5": "A jelentés megmutatja az ellenőrzött termékek számát és azt, hogy ebben az ellenőrzésben nem találtunk lehetséges egyezést. Ez nem tanúsítja a termékek biztonságát. Később új riasztások jelenhetnek meg.",
       "q6": "Egy lehetséges egyezés bizonyítja, hogy a termékem veszélyes?",
-      "a6": "Nem. Az AI vagy egy azonosító összekapcsolhatja az Ön terméklistáját egy Safety Gate nyilvántartással, de továbbra is ellenőriznie kell a pontos terméket és modellt. A ZeroRecall támogatja az áttekintést; nem tanúsítja a biztonságot, és nem helyettesíti az Ön jogi kötelezettségeit."
+      "a6": "Nem. Az MI vagy egy azonosító összekapcsolhatja az Ön terméklistáját egy Safety Gate nyilvántartással, de továbbra is ellenőriznie kell a pontos terméket és modellt. A ZeroRecall támogatja az áttekintést; nem tanúsítja a biztonságot, és nem helyettesíti az Ön jogi kötelezettségeit."
     },
     "cta": {
       "title": "Kezdje egy ingyenes ellenőrzéssel",
@@ -187,7 +187,7 @@
       "principle1Title": "Hivatalos adatok",
       "principle1Body": "Az Európai Bizottság Safety Gate riasztásait használjuk.",
       "principle2Title": "Ön dönt",
-      "principle2Body": "Lehetséges egyezéseket és bizonyítékokat mutatunk. Nem vonunk vissza automatikusan termékeket.",
+      "principle2Body": "Lehetséges egyezéseket és bizonyítékokat mutatunk. Nem tesszük automatikusan láthatatlanná a termékeket (nem vonjuk vissza a közzétételüket).",
       "principle3Title": "Nyomon követhető döntések",
       "principle3Body": "Megőrizzük az ellenőrzési eredményeket és az Ön felülvizsgálati döntéseit.",
       "scopeEyebrow": "Világos határok",
@@ -253,7 +253,7 @@
       "confirmErrorTitle": "Az ellenőrzés nem indult el",
       "confirmErrorBody": "A link érvénytelen vagy lejárt, vagy a napi limit megtelt. Kérjen új ellenőrzést később.",
       "noCatalogBody": "Ez az áruház nem rendelkezik hozzáférhető nyilvános termékekkel. Nem indult ellenőrzés.",
-      "invalidDomain": "Adjon meg érvényes myshopify.com domaint, például: az-ön-áruháza.myshopify.com.",
+      "invalidDomain": "Nem tudtuk azonosítani a Shopify-címet. A Shopify Adminban nyissa meg a Beállítások → Domainek menüt, és adja meg a myshopify.com végződésű címet.",
       "invalidEmail": "Adjon meg érvényes e-mail címet.",
       "submittingTitle": "Kérés küldése…",
       "submittingBody": "Annak ellenőrzése, hogy feldolgozhatjuk-e a kérést.",
@@ -273,7 +273,7 @@
       "unavailableTitle": "Az ingyenes ellenőrzés jelenleg nem elérhető",
       "unavailableBody": "Jelenleg nem tudunk ellenőrzést indítani. Tekintsen meg egy példa eredményt, vagy lépjen kapcsolatba velünk.",
       "contactLink": "Lépjen kapcsolatba velünk",
-      "domainHelp": "A Shopify adminfelületén nyissa meg a Beállítások → Domainek menüt, és másolja ki a .myshopify.com végződésű címet. Ezt használja az egyéni domain helyett.",
+      "domainHelp": "Adja meg áruháza weboldalát, a Shopify Admin URL-címét vagy a myshopify.com címét. Ha nem tudjuk azonosítani, keresse meg a myshopify.com címet a Shopify Admin → Beállítások → Domainek menüpontban.",
       "reportTitle": "Teljes ellenőrzési jelentés",
       "reportDownload": "Összes találat letöltése (CSV)",
       "reportBody": "Minden lehetséges egyezést mutató terméket tartalmaz. Egyszeri ellenőrzés. A privát hivatkozás 30 nap után lejár.",
@@ -295,7 +295,7 @@
       "title": "Folytassa az ellenőrzést az első ellenőrzés után",
       "body": "Az ingyenes ellenőrzés egyszer vizsgálja át a nyilvános katalógust. A fizetős Shopify-alkalmazás ezután figyeli az új Safety Gate-riasztásokat és a módosított termékeket, e-mailt küld az új lehetséges egyezésekről, és megőrzi döntéseit.",
       "period": "/ hónap",
-      "scope": "Áruházanként. A Shopify-on keresztül számlázva a csomag kiválasztása után.",
+      "scope": "Áruházanként. Hozzáférés igényléséhez írjon nekünk e-mailt. A számlázás a Shopify-on keresztül indul a csomag kiválasztása után.",
       "installCta": "Telepítés a Shopify App Store-ból",
       "cta": "Tekintse meg az egyszeri ingyenes ellenőrzést"
     },
@@ -328,7 +328,7 @@
       "title": "Más név. Ismerős termék.",
       "body": "A beszállítók változtatják a címeket. A terméklisták elveszítik a modellszámokat. A ZeroRecall MI-t használ a termékadatok és fényképek összehasonlítására a hivatalos EU Safety Gate nyilvántartásokkal, segítve Önt abban, hogy észrevegye azokat a lehetséges egyezéseket, amelyeket egy pontos szöveges keresés kihagyhat.",
       "exactTitle": "Először az EAN. Több bizonyíték, ha hiányzik.",
-      "exactBody": "Az pontos EAN / GTIN egyezés a termékazonosítás legerősebb jele. Ha az azonosítók hiányosak, az MI együtt mérlegeli a márkát, a modellt, a leírást és a jellegzetes vizuális részleteket. Egyedül egy megosztott kategória nem elegendő.",
+      "exactBody": "A pontos EAN / GTIN egyezés a termékazonosítás legerősebb jele. Ha az azonosítók hiányosak, az MI együtt mérlegeli a márkát, a modellt, a leírást és a jellegzetes vizuális részleteket. Egyedül egy megosztott kategória nem elegendő.",
       "visualTitle": "A fotók olyan kontextust adnak, amit egy cím nem tud.",
       "visualBody": "Hasonló szerkezet, csomagolás vagy látható modelljelölések segíthetnek összekapcsolni a különböző nevű terméklistákat. Az ellentmondó azonosítók és a hiányzó bizonyítékok is számítanak: egy bizonytalan egyezés továbbra is kérdés marad felülvizsgálatra.",
       "exampleTitle": "Nézze meg, hogyan válik egy lehetséges egyezés döntéssé",
@@ -337,18 +337,18 @@
       "detailBody": "Ebben az illusztrációban: hasonló váz, kormánymű és kerékkialakítás. Ezek a részletek alátámasztják a lehetséges egyezést; nem erősítik meg a pontos modellt.",
       "reviewTitle": "Az Ön döntése, mellékelt bizonyítékokkal",
       "reviewBody": "Hasonlítsa össze a terméklistát és a hivatalos riasztást, majd ellenőrizze a modellt a beszállítójával. A telepített alkalmazásban rögzítsen egy megoldást, utasítson el egy másik terméket, vagy tartsa nyitva a megállapítást, amíg várja a beszállítót.",
-      "record": "A felülvizsgálati döntések az alkalmazásban szereplő szereplővel, idővel és megjegyzéssel kerülnek mentésre.",
-      "limit": "Az MI lehetséges egyezéseket javasol. Nem tanúsítja a biztonságot, és nem helyettesíti az Ön felülvizsgálatát. Ez a példa illusztratív; nem valós visszahívás vagy élő szkennelés."
+      "record": "A felülvizsgálati döntések az eljáró személlyel, időponttal és megjegyzéssel kerülnek mentésre az alkalmazásban.",
+      "limit": "Az MI lehetséges egyezéseket javasol. Nem tanúsítja a biztonságot, és nem helyettesíti az Ön felülvizsgálatát. Ez a példa illusztratív; nem valós visszahívás vagy élő ellenőrzés."
     },
     "features": {
       "title": "Amit az üzlete kap a ZeroRecall-lal",
-      "body": "A telepített alkalmazás a katalógusellenőrzéseket, a folyamatos felügyeletet és a dokumentált döntéseket egyetlen Shopify munkafolyamatba integrálja. Az aktív előfizetés lehetővé teszi a folyamatos felügyeletet; a nyilvános ingyenes szkennelés egy külön egyszeri ellenőrzés.",
+      "body": "A telepített alkalmazás a katalógusellenőrzéseket, a folyamatos felügyeletet és a dokumentált döntéseket egyetlen Shopify munkafolyamatba integrálja. Az aktív előfizetés lehetővé teszi a folyamatos felügyeletet; a nyilvános ingyenes ellenőrzés egy külön egyszeri ellenőrzés.",
       "catalogTitle": "Első ellenőrzés a katalógusában",
       "catalogBody": "Importálja Shopify katalógusát, és hasonlítsa össze az indexelt Safety Gate előzményekkel. Kövesse a folyamatot, és nézze meg, mely aktuális termékverziók rendelkeznek mentett ellenőrzéssel.",
       "monitorTitle": "Felügyelet, amely a háttérben is működik",
       "monitorBody": "Az új Safety Gate riasztások és a Shopify termékváltozások háttér-ellenőrzéseket indítanak, még akkor is, ha a Shopify Admin felület zárva van.",
       "aiTitle": "EAN, termékadatok és fotó összehasonlítás",
-      "aiBody": "Priorizálja a pontos EAN / GTIN egyezéseket. Használja az AI-t a valószínű egyezések felmérésére márkák, modellek, leírások és fotók alapján, ha az azonosítók hiányosak.",
+      "aiBody": "Priorizálja a pontos EAN / GTIN egyezéseket. Használja az MI-t a valószínű egyezések felmérésére márkák, modellek, leírások és fotók alapján, ha az azonosítók hiányosak.",
       "productTitle": "Ellenőrzések ott, ahol a termékeket kezeli",
       "productBody": "Keressen egy terméket, futtasson manuális ellenőrzést, vagy tekintse meg annak legújabb Safety Gate állapotát, és kérjen ellenőrzést közvetlenül a Shopify termékoldaláról.",
       "reviewTitle": "Áttekintési sor tiszta eredményekkel",
@@ -361,7 +361,7 @@
       "auditBody": "Őrizze meg az áttekintési eredményeket szereplővel, időbélyegzővel és jegyzetekkel. Tekintse meg a döntési előzményeket, és exportálja az ellenőrzéseket és döntéseket CSV jelentésbe.",
       "languageTitle": "Interfész 24 EU nyelven",
       "languageBody": "Válassza ki a munkanyelvét az alkalmazásban és az értesítési nyelvét az e-mailekhez. Az eredeti termékazonosítók és a hivatalos forrásadatok érintetlenek maradnak.",
-      "control": "Katalógusa az Ön ellenőrzése alatt marad. Az áttekintési döntés rögzítése nem teszi automatikusan közzé vagy módosítja a Shopify terméket."
+      "control": "Katalógusa az Ön ellenőrzése alatt marad. Az áttekintési döntés rögzítése nem vonja vissza automatikusan a termék közzétételét, és nem módosítja a Shopify terméket."
     },
     "notice": {
       "title": "Az értesítés megérkezik Önhöz",
@@ -395,7 +395,7 @@
       "clearTitle": "Nem található lehetséges egyezés",
       "clearBody": "A befejezett ellenőrzés nem talált lehetséges egyezést az ellenőrzött indexelt nyilvántartásokban. Ez nem biztonsági tanúsítvány. Új riasztások és termékváltozások később megváltoztathatják az eredményt.",
       "audienceTitle": "Fizikai termékeket értékesítő üzletek számára az EU-ban",
-      "audienceBody": "Különösen hasznos játékok, babatermékek, elektronikai cikkek, kozmetikumok, háztartási cikkek, valamint importált vagy saját márkás termékek esetében. Az AI fotóösszehasonlítás segíthet, ha a beszállítói listák hiányos azonosítókat tartalmaznak. A Safety Gate a veszélyes nem élelmiszeripari termékekre terjed ki.",
+      "audienceBody": "Különösen hasznos játékok, babatermékek, elektronikai cikkek, kozmetikumok, háztartási cikkek, valamint importált vagy saját márkás termékek esetében. Az MI fotóösszehasonlítás segíthet, ha a beszállítói listák hiányos azonosítókat tartalmaznak. A Safety Gate a veszélyes nem élelmiszeripari termékekre terjed ki.",
       "caseTitle": "Példa: megváltozott cím, majd beszállítói ellenőrzés",
       "caseBody": "Szemléltető forgatókönyv: egy beszállító más néven listáz egy futóbiciklit, és kihagyja a modellt. A vizuális részletek lehetséges egyezéshez vezetnek. A kereskedő összehasonlítja a riasztást, és bekéri a modellt a beszállítótól. Ha a bizonyítékok más terméket mutatnak, megjegyzéssel elutasítja a megállapítást; ha megerősítik az érintett terméket, megteszi a megfelelő intézkedéseket és rögzíti azokat. Ez egy munkafolyamat-példa, nem ügyfél eset vagy élő eredmény."
     }
@@ -421,7 +421,7 @@
     "risk_type": "Kockázat típusa",
     "product_from_the_safety_gate_record": "Termék a Safety Gate bejegyzésből",
     "photo_from_the_safety_gate_record": "Fotó a Safety Gate bejegyzésből",
-    "why_this_matched": "Miért egyezett meg",
+    "why_this_matched": "Az egyezés oka",
     "what_to_do_next": "Mi a következő lépés",
     "compare_the_model_brand_and_batch_with_the_official_record_sav": "Hasonlítsa össze a modellt, a márkát és a tételt a hivatalos bejegyzéssel. Mentse el döntését és egy megjegyzést az alkalmazásban.",
     "a_possible_match_does_not_confirm_that_your_product_is_dangero": "A lehetséges egyezés nem erősíti meg, hogy terméke veszélyes.",
@@ -432,7 +432,7 @@
     "attention_needed": "Figyelem szükséges",
     "new_findings": "Új eredmények",
     "no_new_findings": "Nincs új eredmény",
-    "a_completed_monitoring_run_could_not_be_confirmed_for_this_per": "A befejezett felügyeleti futtatást nem sikerült megerősíteni erre az időszakra. Nyissa meg az alkalmazást a felügyeleti állapot ellenőrzéséhez.",
+    "a_completed_monitoring_run_could_not_be_confirmed_for_this_per": "Nem sikerült megerősíteni befejezett felügyeleti futtatást erre az időszakra. Nyissa meg az alkalmazást a felügyeleti állapot ellenőrzéséhez.",
     "value_new_findings_were_created_during_this_period_check_the_a": "{{value0}} új eredmény jött létre ebben az időszakban. Ellenőrizze az alkalmazásban az aktuális felülvizsgálati állapotukat.",
     "no_new_finding_was_created_during_this_period": "Nem jött létre új eredmény ebben az időszakban.",
     "monitored_products": "Felügyelt termékek",
@@ -441,9 +441,9 @@
     "open_findings": "Nyitott eredmények",
     "last_successful_run": "Utolsó sikeres futtatás",
     "not_confirmed": "Nincs megerősítve",
-    "catalog_products_and_completed_checks_are_different_measures_z": "A katalógustermékek és a befejezett ellenőrzések különböző mérőszámok. A nulla új eredmény nem tanúsítja a teljes katalógus biztonságát, és nem zárja le a régebbi nyitott eredményeket.",
+    "catalog_products_and_completed_checks_are_different_measures_z": "A katalógustermékek és a befejezett ellenőrzések különböző mérőszámok (az ellenőrzések az ismételt és részleges futtatásokat is tartalmazzák). A nulla új eredmény nem tanúsítja a teljes katalógus biztonságát, és nem zárja le a régebbi nyitott eredményeket.",
     "selected_findings": "Kiválasztott eredmények",
-    "new_this_period": "ÚJ EBEN AZ IDŐSZAKBAN",
+    "new_this_period": "ÚJ EBBEN AZ IDŐSZAKBAN",
     "older_open_finding": "RÉGEBBI NYITOTT EREDMÉNY",
     "risk": "Kockázat",
     "open_match_details": "Egyezés részleteinek megnyitása",
@@ -478,7 +478,7 @@
     "this_scan_is_a_one_off_ongoing_monitoring_and_decision_history": "Ez az ellenőrzés egyszeri. A folyamatos felügyelet és a döntési előzmények az alkalmazás telepítése és egy csomag aktiválása után érhetők el.",
     "open_the_official_safety_gate_portal": "Nyissa meg a hivatalos Safety Gate portált",
     "catalog_scan_result": "Katalógus ellenőrzési eredmény",
-    "products_checked_2": "ellenőrzött termékek",
+    "products_checked_2": "ellenőrzött termék",
     "how_to_interpret_the_result": "Hogyan értelmezze az eredményt",
     "explore_ongoing_monitoring": "Fedezze fel a folyamatos felügyeletet",
     "what_comes_next": "Mi következik",
@@ -492,6 +492,6 @@
     "weekly_open_snapshot": "Jelenleg nyitott, korábbi időszakokból is",
     "new_products_checked": "Új ellenőrzött termékek",
     "safety_gate_records_imported": "Új importált RAPEX-rekordok",
-    "weekly_new_products_explanation": "Az új ellenőrzött termékeket ebben az időszakban adták a figyeléshez és sikeresen ellenőrizték. Minden termék csak egyszer számít."
+    "weekly_new_products_explanation": "Az „Új ellenőrzött termékek” száma az ebben az időszakban figyeléshez adott és sikeresen ellenőrzött termékeket jelenti, termékenként egyszer számolva."
   }
 }

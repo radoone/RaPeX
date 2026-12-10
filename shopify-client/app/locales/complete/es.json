@@ -43,19 +43,19 @@
   "alerts": {
     "admin": {
       "actionNeeded": "Acción necesaria",
-      "actionNeededDescription": "Revisa las coincidencias, descarta los falsos positivos o resuelve los riesgos confirmados para que la cola de alertas siga siendo procesable.",
+      "actionNeededDescription": "Revise las coincidencias, descarte los falsos positivos o resuelva los riesgos confirmados para que la cola de alertas siga siendo procesable.",
       "actionNeededTitle": "{{count}} alerta activa aún necesita una decisión",
       "actionNeededTitle_few": "{{count}} alertas activas aún necesitan una decisión",
       "actionNeededTitle_many": "{{count}} alertas activas aún necesitan una decisión",
       "actionNeededTitle_one": "{{count}} alerta activa aún necesita una decisión",
       "actionNeededTitle_other": "{{count}} alertas activas aún necesitan una decisión",
       "actionNeededTitle_plural": "{{count}} alertas activas aún necesitan una decisión",
-      "criticalBannerDescription": "{{count}} coincidencia activa está marcada como de riesgo alto o grave en Safety Gate. Resuelve esas coincidencias primero.",
-      "criticalBannerDescription_few": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelve esas coincidencias primero.",
-      "criticalBannerDescription_many": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelve esas coincidencias primero.",
-      "criticalBannerDescription_one": "{{count}} coincidencia activa está marcada como de riesgo alto o grave en Safety Gate. Resuelve esas coincidencias primero.",
-      "criticalBannerDescription_other": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelve esas coincidencias primero.",
-      "criticalBannerDescription_plural": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelve esas coincidencias primero.",
+      "criticalBannerDescription": "{{count}} coincidencia activa está marcada como de riesgo alto o grave en Safety Gate. Resuelva esas coincidencias primero.",
+      "criticalBannerDescription_few": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelva esas coincidencias primero.",
+      "criticalBannerDescription_many": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelva esas coincidencias primero.",
+      "criticalBannerDescription_one": "{{count}} coincidencia activa está marcada como de riesgo alto o grave en Safety Gate. Resuelva esas coincidencias primero.",
+      "criticalBannerDescription_other": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelva esas coincidencias primero.",
+      "criticalBannerDescription_plural": "{{count}} coincidencias activas están marcadas como de riesgo alto o grave en Safety Gate. Resuelva esas coincidencias primero.",
       "criticalBannerTitle": "{{count}} coincidencia de alto riesgo necesita revisión",
       "criticalBannerTitle_few": "{{count}} coincidencias de alto riesgo necesitan revisión",
       "criticalBannerTitle_many": "{{count}} coincidencias de alto riesgo necesitan revisión",
@@ -63,8 +63,8 @@
       "criticalBannerTitle_other": "{{count}} coincidencias de alto riesgo necesitan revisión",
       "criticalBannerTitle_plural": "{{count}} coincidencias de alto riesgo necesitan revisión",
       "queue": "Cola de decisiones de productos",
-      "queueDescription": "Confirma las coincidencias probables, descarta los falsos positivos o registra la acción tomada.",
-      "warningBannerDescription": "Usa esta cola solo para decisiones reales: resuelve los riesgos confirmados y descarta los falsos positivos rápidamente.",
+      "queueDescription": "Confirme las coincidencias probables, descarte los falsos positivos o registre la acción tomada.",
+      "warningBannerDescription": "Use esta cola solo para decisiones reales: resuelva los riesgos confirmados y descarte los falsos positivos rápidamente.",
       "warningBannerTitle": "{{count}} alerta activa aún necesita revisión",
       "warningBannerTitle_few": "{{count}} alertas activas aún necesitan revisión",
       "warningBannerTitle_many": "{{count}} alertas activas aún necesitan revisión",
@@ -93,10 +93,10 @@
       "archived": "Archivado",
       "dismissedDescription": "Mantener notas para auditoría",
       "dismissedDescriptionZero": "Aún no hay alertas descartadas",
-      "dismissedHeading": "Descartado",
+      "dismissedHeading": "Descartadas",
       "resolutionHeading": "Tasa de resolución",
-      "resolved": "{{count}} resueltos",
-      "resolvedAndDismissed": "{{resolved}} resueltos • {{dismissed}} descartados",
+      "resolved": "Resueltas: {{count}}",
+      "resolvedAndDismissed": "{{resolved}} resueltas • {{dismissed}} descartadas",
       "totalRecorded": "{{count}} registrados en total"
     },
     "pagination": {
@@ -106,10 +106,10 @@
     "subtitle": "Revisar productos que necesitan una decisión.",
     "table": {
       "accessibilityLabel": "Tabla de alertas de seguridad",
-      "empty": "No hay alertas que coincidan con tus filtros",
-      "emptyAllClearBody": "No hay decisiones de comerciante abiertas en este momento. El monitoreo diario sigue en curso y las decisiones cerradas permanecen en el registro de auditoría.",
+      "empty": "No hay alertas que coincidan con sus filtros",
+      "emptyAllClearBody": "No hay decisiones de comerciante abiertas en este momento. La monitorización diaria sigue en curso y las decisiones cerradas permanecen en el registro de auditoría.",
       "emptyAllClearTitle": "No hay posibles coincidencias pendientes de revisión.",
-      "emptyFilteredBody": "Ajusta los filtros o busca otro producto. Tu cola activa aún puede estar vacía.",
+      "emptyFilteredBody": "Ajuste los filtros o busque otro producto. Su cola activa aún puede estar vacía.",
       "emptyFilteredTitle": "Ningún elemento de revisión coincide con estos filtros",
       "headers": {
         "actions": "Acciones",
@@ -140,8 +140,8 @@
       "tabs": {
         "active": "Necesita revisión",
         "all": "Todos",
-        "dismissed": "Descartado",
-        "resolved": "Resueltos"
+        "dismissed": "Descartadas",
+        "resolved": "Resueltas"
       },
       "thumbnailLabel": "Miniatura de {{title}}",
       "viewProduct": "Ver hallazgo registrado para {{title}}"
@@ -157,10 +157,10 @@
     "audit": {
       "existingNotes": "Notas de auditoría",
       "noteLabel": "Nota de auditoría",
-      "notePlaceholder": "Añade lo que revisaste, la evidencia del proveedor o por qué se desestimó esto."
+      "notePlaceholder": "Añada lo que revisó, la evidencia del proveedor o por qué se descartó esto."
     },
     "candidateAlerts": "Alertas candidatas: {{count}}",
-    "decisionContextDesc": "Registrar una decisión documenta que esta coincidencia de seguridad fue revisada y preserva tu registro de auditoría. No modifica automáticamente tu producto de Shopify ni lo anula de tu tienda.",
+    "decisionContextDesc": "Registrar una decisión documenta que esta coincidencia de seguridad fue revisada y preserva su registro de auditoría. No modifica automáticamente su producto de Shopify ni lo despublica de su tienda.",
     "decisionContextTitle": "Registro de decisiones de cumplimiento",
     "decisionRecorded": "Decisión registrada",
     "editInShopify": "Editar producto en Shopify",
@@ -179,33 +179,33 @@
       "value": "Valor"
     },
     "focus": {
-      "criticalLead": "Este producto tiene una coincidencia de alta confianza. Registra una decisión solo después de la revisión.",
-      "criticalStepCompare": "Compara la foto de tu producto con la primera coincidencia de Safety Gate a continuación.",
-      "criticalStepDecide": "Elige un resultado en el menú 'Registrar decisión' basándote en tu revisión.",
-      "criticalStepDocument": "Añade notas internas para la trazabilidad y el seguimiento del proveedor.",
+      "criticalLead": "Este producto tiene una coincidencia de alta confianza. Registre una decisión solo después de la revisión.",
+      "criticalStepCompare": "Compare la foto de su producto con la primera coincidencia de Safety Gate a continuación.",
+      "criticalStepDecide": "Elija un resultado en el menú 'Registrar decisión' basándose en su revisión.",
+      "criticalStepDocument": "Añada notas internas para la trazabilidad y el seguimiento del proveedor.",
       "criticalTitle": "Acción requerida ahora",
       "recordedOutcome": "Resultado registrado: {{outcome}}",
-      "reviewedLead": "Esta alerta no está activa. Mantén los registros claros para las auditorías.",
-      "reviewedStepAudit": "Verifica la resolución y las notas seleccionadas.",
+      "reviewedLead": "Esta alerta no está activa. Mantenga los registros claros para las auditorías.",
+      "reviewedStepAudit": "Verifique la resolución y las notas seleccionadas.",
       "reviewedStepReactivate": "Reactivar solo si aparece nueva evidencia del producto.",
       "reviewedTitle": "Revisión ya completada",
-      "safeLead": "El resultado actual es seguro. Sigue monitoreando las actualizaciones del producto.",
-      "safeStepClose": "Cierra este detalle y continúa con otras alertas activas.",
-      "safeStepMonitor": "Mantén este producto en monitoreo automático.",
-      "safeStepRecheck": "Realiza una nueva verificación si las imágenes, el empaque o el proveedor cambian.",
+      "safeLead": "El resultado actual es seguro. Siga monitorizando las actualizaciones del producto.",
+      "safeStepClose": "Cierre este detalle y continúe con otras alertas activas.",
+      "safeStepMonitor": "Mantenga este producto en monitorización automática.",
+      "safeStepRecheck": "Realice una nueva comprobación si las imágenes, el embalaje o el proveedor cambian.",
       "safeTitle": "No se necesita acción urgente"
     },
     "hazardType": "Tipo de peligro",
-    "checkedAt": "Verificado: {{date}}",
-    "imageDominated": "Esta coincidencia se puntuó con una ponderación prioritaria de la imagen, por lo que la similitud visual del empaque tuvo más peso que la falta de coincidencia de texto.",
+    "checkedAt": "Comprobado: {{date}}",
+    "imageDominated": "Esta coincidencia se puntuó con una ponderación prioritaria de la imagen, por lo que la similitud visual del embalaje tuvo más peso que la falta de coincidencia de texto.",
     "imageMatch": "Coincidencia de imagen",
     "imageMatchShort": "{{count}}% imagen",
     "legalProvision": "Disposición legal",
-    "matchesHint": "Comienza con la tarjeta de coincidencia superior a continuación y confirma primero el empaque visual, luego los detalles del modelo y la marca.",
+    "matchesHint": "Comience con la tarjeta de coincidencia superior a continuación y confirme primero el embalaje visual, luego los detalles del modelo y la marca.",
     "merchantRecommendation": {
-      "active": "Compara las imágenes del producto y de Safety Gate, confirma la marca o el modelo, luego registra la acción que tomará tu tienda.",
-      "reviewed": "Este hallazgo está cerrado. Verifica el resultado registrado y la evidencia antes de reactivarlo.",
-      "safe": "No se requiere ninguna acción de la tienda ahora. Vuelve a verificar si el producto, el empaque, las imágenes o el proveedor cambian."
+      "active": "Compare las imágenes del producto y de Safety Gate, confirme la marca o el modelo, luego registre la acción que tomará su tienda.",
+      "reviewed": "Este hallazgo está cerrado. Verifique el resultado registrado y la evidencia antes de reactivarlo.",
+      "safe": "No se requiere ninguna acción de la tienda ahora. Vuelva a comprobar si el producto, el embalaje, las imágenes o el proveedor cambian."
     },
     "modalAccessibilityLabel": "Detalles de la coincidencia de Safety Gate para {{title}}",
     "modalHeading": "Revisar coincidencia de Safety Gate",
@@ -225,7 +225,7 @@
       "fullEvidence": "Evidencia completa de Safety Gate ({{count}})",
       "groupHelp": {
         "action": "Cierre el hallazgo después de retirar el producto de la venta o actualizarlo en Shopify.",
-        "different": "Cierre o desestime el hallazgo porque su producto es un modelo, marca o lote diferente.",
+        "different": "Cierre o descarte el hallazgo porque su producto es un modelo, marca o lote diferente.",
         "information": "Mantenga el hallazgo abierto mientras solicita a su proveedor documentos de lote, modelo o seguridad.",
         "other": "Registre otro resultado con una nota explicativa obligatoria para su registro de auditoría."
       },
@@ -259,12 +259,12 @@
     "riskLevel": "Nivel de riesgo",
     "riskSeverity": "Gravedad del riesgo",
     "safetyGateMatches": "Coincidencias de Safety Gate",
-    "scoreHelper": "La puntuación general es la puntuación final de la revisión. La coincidencia de imagen solo refleja la similitud del empaque.",
+    "scoreHelper": "La puntuación general es la puntuación final de la revisión. La coincidencia de imagen solo refleja la similitud del embalaje.",
     "sections": {
       "whatHappened": "¿Qué sucedió?",
       "whatHappenedReviewed": "Esta coincidencia ya ha sido revisada y registrada.",
       "whatHappenedRisk": "Este producto de Shopify se parece a un producto ya reportado en Safety Gate.",
-      "whatHappenedSafe": "La última verificación no encontró una coincidencia probable con Safety Gate.",
+      "whatHappenedSafe": "La última comprobación no encontró una coincidencia probable con Safety Gate.",
       "whatToDo": "¿Qué debo hacer?",
       "whyMatched": "Por qué coincidió"
     },
@@ -293,11 +293,11 @@
       "show": "Mostrar detalles",
       "title": "Detalles técnicos de la coincidencia"
     },
-    "textOnly": "Verificación solo de texto",
+    "textOnly": "Comprobación solo de texto",
     "viewOnSafetyGate": "Ver en Safety Gate",
     "originalReason": "Ver la explicación original de la IA",
     "whyThisMatched": "Por qué coincidió esto",
-    "withImage": "Verificado con imágenes",
+    "withImage": "Comprobado con imágenes",
     "yourProduct": "Su producto Shopify"
   },
   "auditReport": {
@@ -326,11 +326,11 @@
     "freeScanAvailableDescription": "Tiene 1 escaneo de catálogo gratuito disponible. Ejecute su primera auditoría para verificar los productos de su tienda con la base de datos Safety Gate de la UE para productos no alimentarios peligrosos.",
     "freeScanAvailableHeading": "Escaneo inicial de catálogo gratuito activo",
     "managePlanButton": "Administrar suscripción",
-    "planActiveDescription": "El monitoreo está habilitado para esta tienda Shopify. Revise la última ejecución y cualquier producto que necesite atención.",
+    "planActiveDescription": "La monitorización está habilitada para esta tienda Shopify. Revise la última ejecución y cualquier producto que necesite atención.",
     "planEyebrow": "Plan y cobertura",
     "planFreeAvailableDescription": "Hay disponible un escaneo inicial gratuito del catálogo de Safety Gate.",
-    "planFreeUsedDescription": "Su escaneo inicial gratuito ha finalizado. Elija un plan para iniciar el monitoreo continuo y seguir exportando el registro de auditoría.",
-    "planTitle": "Suscripción y monitoreo de seguridad",
+    "planFreeUsedDescription": "Su escaneo inicial gratuito ha finalizado. Elija un plan para iniciar la monitorización continua y seguir exportando el registro de auditoría.",
+    "planTitle": "Suscripción y monitorización de seguridad",
     "pricingUnavailable": "Los precios de Shopify no están configurados para esta aplicación.",
     "statusActivePro": "ZeroRecall Pro (Activo)",
     "statusDevelopmentBypass": "Vista previa de desarrollo (facturación omitida)",
@@ -339,8 +339,8 @@
     "statusLabel": "Plan actual",
     "statusUnverified": "No se pudo verificar la suscripción",
     "upgradePlanButton": "Actualizar a Pro",
-    "upgradeRequiredDescription": "Su escaneo inicial gratuito ha finalizado. Elija un plan de Shopify para monitorear nuevas alertas de Safety Gate y verificar productos modificados.",
-    "upgradeRequiredHeading": "Continuar monitoreo de Safety Gate",
+    "upgradeRequiredDescription": "Su escaneo inicial gratuito ha finalizado. Elija un plan de Shopify para monitorizar nuevas alertas de Safety Gate y comprobar productos modificados.",
+    "upgradeRequiredHeading": "Continuar monitorización de Safety Gate",
     "verificationError": "Los nuevos escaneos están en pausa hasta que se pueda verificar la facturación de Shopify. Sus hallazgos y decisiones existentes siguen disponibles."
   },
   "billingRedirect": {
@@ -364,7 +364,7 @@
       "content_one": "Resuelva {{count}} alerta activa para mantener los productos afectados disponibles en su tienda.",
       "content_other": "Resuelva {{count}} alertas activas para mantener los productos afectados disponibles en su tienda.",
       "content_plural": "Resuelva {{count}} alertas activas para mantener los productos afectados disponibles en su tienda.",
-      "manualCheckAction": "Verificación manual",
+      "manualCheckAction": "Comprobación manual",
       "reviewAction": "Revisar primera alerta",
       "title": "Las alertas de seguridad activas requieren atención"
     },
@@ -407,7 +407,7 @@
       "criticalBannerTitle_other": "{{count}} alertas activas incluyen coincidencias de alto riesgo",
       "criticalBannerTitle_plural": "{{count}} alertas activas incluyen coincidencias de alto riesgo",
       "daily": "Diario",
-      "dailyAtTime": "Diario a las 03:47 Europa/Bratislava",
+      "dailyAtTime": "Diario a las 03:47 (Europe/Bratislava)",
       "dailyAtTimePlanned": "Programado (diario a las 03:47)",
       "decisionsClosed": "Decisiones cerradas",
       "demoAlert": {
@@ -419,25 +419,25 @@
         "sample": "Lo que ven los comerciantes cuando aparece una coincidencia",
         "title": "Posible coincidencia de Safety Gate encontrada"
       },
-      "emptyProofCoverage": "{{count}} productos tienen un resultado de verificación registrado.",
+      "emptyProofCoverage": "{{count}} productos tienen un resultado de comprobación registrado.",
       "emptyProofEvidence": "{{count}} decisiones cerradas se conservan para el historial de auditoría.",
-      "emptyProofMonitoring": "El monitoreo diario de Safety Gate sigue en ejecución.",
+      "emptyProofMonitoring": "La monitorización diaria de Safety Gate sigue en ejecución.",
       "exportProof": "Exportar prueba",
       "fallbackAlertDescription": "Coincide con una alerta de Safety Gate.",
       "finishCoverage": "Finalizar cobertura del catálogo",
       "highRiskMatchesDescription": "Coincidencias de Safety Gate de riesgo grave o alto para revisar primero.",
       "highRiskMatchesTitle": "Coincidencias de alto riesgo",
-      "checkChangedProducts": "Verificar productos modificados",
-      "checksCompletedDescription": "Verificaciones automáticas y manuales que reducen el trabajo de revisión manual del catálogo.",
-      "checksCompletedTitle": "Verificaciones completadas",
-      "lastMonitoringRunDescription": "La verificación más reciente de Safety Gate, ya sea automática, manual o masiva.",
-      "lastMonitoringRunTitle": "Última ejecución de monitoreo",
-      "lastSafetyGateUpdateChecked": "Última actualización de Safety Gate verificada",
+      "checkChangedProducts": "Comprobar productos modificados",
+      "checksCompletedDescription": "Comprobaciones automáticas y manuales que reducen el trabajo de revisión manual del catálogo.",
+      "checksCompletedTitle": "Comprobaciones completadas",
+      "lastMonitoringRunDescription": "La comprobación más reciente de Safety Gate, ya sea automática, manual o masiva.",
+      "lastMonitoringRunTitle": "Última ejecución de monitorización",
+      "lastSafetyGateUpdateChecked": "Última actualización de Safety Gate comprobada",
       "latestRun": "Última ejecución",
       "monitoringRunDateUnknown": "Hora no disponible",
-      "monitoringRunHistoryEmpty": "Aún no se han registrado ejecuciones de monitoreo programadas.",
-      "monitoringRunHistoryTitle": "Ejecuciones de monitoreo recientes",
-      "monitoringRunProgress": "{{products}} productos verificados · {{alerts}} alertas nuevas",
+      "monitoringRunHistoryEmpty": "Aún no se han registrado ejecuciones de monitorización programadas.",
+      "monitoringRunHistoryTitle": "Ejecuciones de monitorización recientes",
+      "monitoringRunProgress": "{{products}} productos comprobados · {{alerts}} alertas nuevas",
       "monitoringRunStatus": {
         "completed": "Completado",
         "enqueue_failed": "No se pudo iniciar",
@@ -448,10 +448,10 @@
         "skipped_unentitled": "Plan inactivo",
         "unknown": "Estado no disponible"
       },
-      "monitoringRunsTitle": "Verificaciones de monitoreo",
-      "monitoringStatusAllClear": "El monitoreo del catálogo está en ejecución",
-      "monitoringStatusDescription": "ZeroRecall verifica tu catálogo con las nuevas actualizaciones de Safety Gate de la UE, destaca los productos que necesitan revisión y guarda pruebas para informes de auditoría.",
-      "monitoringStatusEyebrow": "Estado del monitoreo",
+      "monitoringRunsTitle": "Comprobaciones de monitorización",
+      "monitoringStatusAllClear": "La monitorización del catálogo está en ejecución",
+      "monitoringStatusDescription": "ZeroRecall comprueba su catálogo con las nuevas actualizaciones de Safety Gate de la UE, destaca los productos que necesitan revisión y guarda pruebas para informes de auditoría.",
+      "monitoringStatusEyebrow": "Estado de la monitorización",
       "monitoringStatusNeedsReview": "{{count}} producto necesita una decisión del comerciante",
       "monitoringStatusNeedsReview_few": "{{count}} productos necesitan decisiones del comerciante",
       "monitoringStatusNeedsReview_many": "{{count}} productos necesitan decisiones del comerciante",
@@ -459,46 +459,46 @@
       "monitoringStatusNeedsReview_other": "{{count}} productos necesitan decisiones del comerciante",
       "monitoringStatusNeedsReview_plural": "{{count}} productos necesitan decisiones del comerciante",
       "needsReviewTitle": "Productos que necesitan revisión",
-      "nextAutomaticCheck": "Próxima verificación automática",
-      "noActiveAlertsDescription": "Tus últimas verificaciones no requieren acción actualmente. Sigue escaneando los productos recién añadidos para mantener la cobertura.",
+      "nextAutomaticCheck": "Próxima comprobación automática",
+      "noActiveAlertsDescription": "Sus últimas comprobaciones no requieren acción actualmente. Siga escaneando los productos recién añadidos para mantener la cobertura.",
       "noActiveAlertsTitle": "No hay alertas de seguridad activas",
-      "noAlertsDescription": "No hay revisiones de productos abiertas en este momento. Esto sigue siendo útil: el monitoreo diario continúa en segundo plano y tus pruebas permanecen listas para exportar.",
+      "noAlertsDescription": "No hay revisiones de productos abiertas en este momento. Esto sigue siendo útil: la monitorización diaria continúa en segundo plano y sus pruebas permanecen listas para exportar.",
       "noAlertsTitle": "Ningún producto necesita revisión",
       "priorityQueue": "Cola de decisiones",
-      "productsCoveredShort": "con un resultado de verificación registrado",
-      "productsMonitored": "Versiones actuales de productos verificadas",
-      "proofGridLabel": "Actividad de monitoreo",
+      "productsCoveredShort": "con un resultado de comprobación registrado",
+      "productsMonitored": "Versiones actuales de productos comprobadas",
+      "proofGridLabel": "Actividad de monitorización",
       "protectionDescription": "Los recuentos describen los resultados registrados en la aplicación; no son una certificación de seguridad del producto.",
-      "protectionEyebrow": "Tu registro de monitoreo",
-      "protectionTitle": "Revisa las verificaciones recientes y las decisiones del comerciante.",
-      "recentAlertsDescription": "Revisa posibles coincidencias de Safety Gate, registra una decisión y guarda pruebas para auditorías.",
+      "protectionEyebrow": "Su registro de monitorización",
+      "protectionTitle": "Revise las comprobaciones recientes y las decisiones del comerciante.",
+      "recentAlertsDescription": "Revise posibles coincidencias de Safety Gate, registre una decisión y guarde pruebas para auditorías.",
       "recentAlertsTitle": "Productos que necesitan decisión del comerciante",
-      "recommendedAction": "Acción recomendada: revisa la coincidencia y registra una decisión.",
+      "recommendedAction": "Acción recomendada: revise la coincidencia y registre una decisión.",
       "resolvedRateDescription": "Cuánto de la actividad de alerta registrada ya se ha cerrado.",
       "resolvedRateTitle": "Tasa de resolución",
       "results": {
         "alertCreated": "Alerta creada",
         "completed": "Completado",
         "error": "Error",
-        "checked": "Verificado",
+        "checked": "Comprobado",
         "skipped": "Omitido"
       },
       "reviewOneProduct": "Revisar un producto",
       "riskInAlert": "Riesgo descrito en la alerta de Safety Gate",
-      "runBulkCheck": "Ejecutar verificación masiva",
+      "runBulkCheck": "Ejecutar comprobación masiva",
       "stats": {
         "alertsCreated": "Alertas creadas",
-        "alreadyChecked": "Ya verificado",
+        "alreadyChecked": "Ya comprobado",
         "errors": "Errores",
-        "checked": "Verificado",
+        "checked": "Comprobado",
         "skipped": "Omitido",
-        "stillUnchecked": "Aún sin verificar",
+        "stillUnchecked": "Aún sin comprobar",
         "totalProducts": "Productos totales"
       },
       "status": {
         "cachedEvidence": "Se reutiliza la evidencia en caché",
         "coverageIncomplete": {
-          "description": "Ninguna coincidencia de Safety Gate necesita revisión en los {{checked}} productos monitoreados. Finaliza la cobertura de todos los {{total}} productos actuales antes de confirmar todo el catálogo.",
+          "description": "Ninguna coincidencia de Safety Gate necesita revisión en los {{checked}} productos monitorizados. Finalice la cobertura de todos los {{total}} productos actuales antes de confirmar todo el catálogo.",
           "eyebrow": "Cobertura incompleta",
           "title": "{{count}} producto aún necesita cobertura",
           "title_few": "{{count}} productos aún necesitan cobertura",
@@ -507,27 +507,27 @@
           "title_other": "{{count}} productos aún necesitan cobertura",
           "title_plural": "{{count}} productos aún necesitan cobertura"
         },
-        "deltaMonitoring": "Solo se verifican las nuevas alertas de Safety Gate",
-        "factsLabel": "Datos actuales del monitoreo",
+        "deltaMonitoring": "Solo se comprueban las nuevas alertas de Safety Gate",
+        "factsLabel": "Datos actuales de la monitorización",
         "matchesNeedingReview": "Coincidencias que necesitan revisión",
-        "monitoringNotConfirmed": "Monitoreo aún no confirmado",
+        "monitoringNotConfirmed": "Monitorización aún no confirmada",
         "monitoringProblem": {
           "action": "Actualizar cobertura del catálogo",
-          "description": "Tus productos actuales tienen evidencia de cobertura, pero la aplicación no puede confirmar cuándo se completó el último monitoreo de Safety Gate. Actualiza la cobertura del catálogo para restaurar un estado confiable.",
-          "eyebrow": "El monitoreo necesita atención",
-          "title": "La cobertura del catálogo no tiene una ejecución de monitoreo registrada"
+          "description": "Sus productos actuales tienen evidencia de cobertura, pero la aplicación no puede confirmar cuándo se completó la última monitorización de Safety Gate. Actualice la cobertura del catálogo para restaurar un estado confiable.",
+          "eyebrow": "La monitorización necesita atención",
+          "title": "La cobertura del catálogo no tiene una ejecución de monitorización registrada"
         },
         "noActionNeeded": {
           "action": "Ver cobertura del catálogo",
-          "description": "Ningún producto de tu catálogo monitoreado coincide actualmente con las alertas de Safety Gate de la UE. El monitoreo continúa en segundo plano y solo las nuevas alertas o los productos modificados necesitan trabajo.",
-          "emptyCatalogDescription": "Agrega productos a tu catálogo de Shopify y ZeroRecall estará listo para cubrirlos.",
-          "emptyCatalogTitle": "Aún no hay productos para monitorear",
+          "description": "Ningún producto de su catálogo monitorizado coincide actualmente con las alertas de Safety Gate de la UE. La monitorización continúa en segundo plano y solo las nuevas alertas o los productos modificados necesitan trabajo.",
+          "emptyCatalogDescription": "Agregue productos a su catálogo de Shopify y ZeroRecall estará listo para cubrirlos.",
+          "emptyCatalogTitle": "Aún no hay productos para monitorizar",
           "eyebrow": "Estado actual de Safety Gate",
-          "title": "No se necesita ninguna acción"
+          "title": "No hay coincidencias pendientes de revisión"
         },
         "none": "Ninguno",
         "reviewNeeded": {
-          "criticalDescription": "Revisa estas posibles coincidencias antes de continuar con las ventas. Compara el producto y la evidencia de Safety Gate, luego registra tu decisión.",
+          "criticalDescription": "Revise estas posibles coincidencias antes de continuar con las ventas. Compare el producto y la evidencia de Safety Gate, luego registre su decisión.",
           "criticalEyebrow": "Revisión urgente",
           "criticalTitle": "{{count}} posible coincidencia con una alerta de riesgo grave necesita revisión",
           "criticalTitle_few": "{{count}} posibles coincidencias con una alerta de riesgo grave necesitan revisión",
@@ -535,7 +535,7 @@
           "criticalTitle_one": "{{count}} posible coincidencia con una alerta de riesgo grave necesita revisión",
           "criticalTitle_other": "{{count}} posibles coincidencias con una alerta de riesgo grave necesitan revisión",
           "criticalTitle_plural": "{{count}} posibles coincidencias con una alerta de riesgo grave necesitan revisión",
-          "description": "Las posibles coincidencias de Safety Gate requieren una decisión del comerciante. Revise primero las coincidencias; los resultados de la verificación de otros productos permanecen disponibles en el catálogo.",
+          "description": "Las posibles coincidencias de Safety Gate requieren una decisión del comerciante. Revise primero las coincidencias; los resultados de la comprobación de otros productos permanecen disponibles en el catálogo.",
           "eyebrow": "Revisión necesaria",
           "title": "{{count}} posible coincidencia necesita revisión",
           "title_few": "{{count}} posibles coincidencias necesitan revisión",
@@ -550,17 +550,17 @@
       "valueMetrics": {
         "decisionsRecorded": "Decisiones registradas",
         "evidenceRetained": "Decisiones con evidencia",
-        "checksRun": "Verificaciones realizadas",
+        "checksRun": "Comprobaciones realizadas",
         "openDecisions": "Decisiones abiertas",
-        "productsCovered": "Productos verificados"
+        "productsCovered": "Productos comprobados"
       },
-      "valueProofDescription": "Demuestre al equipo que la suscripción no es un escaneo único: la cobertura del catálogo, las verificaciones, las decisiones y el acceso de solo lectura a Shopify permanecen activos.",
-      "valueProofDescriptionComplete": "Estos recuentos muestran la actividad de verificación registrada para el catálogo actual.",
-      "valueProofDescriptionIncomplete": "Ejecute verificaciones para los productos restantes para agregar resultados al registro del catálogo actual.",
+      "valueProofDescription": "Demuestre al equipo que la suscripción no es un escaneo único: la cobertura del catálogo, las comprobaciones, las decisiones y el acceso de solo lectura a Shopify permanecen activos.",
+      "valueProofDescriptionComplete": "Estos recuentos muestran la actividad de comprobación registrada para el catálogo actual.",
+      "valueProofDescriptionIncomplete": "Ejecute comprobaciones para los productos restantes para agregar resultados al registro del catálogo actual.",
       "valueProofEyebrow": "Acción de cobertura",
       "valueProofTitle": "Lo que ZeroRecall sigue haciendo",
-      "valueProofTitleComplete": "Cada producto actual tiene una verificación registrada",
-      "valueProofTitleIncomplete": "{{count}} productos tienen una verificación registrada",
+      "valueProofTitleComplete": "Cada producto actual tiene una comprobación registrada",
+      "valueProofTitleIncomplete": "{{count}} productos tienen una comprobación registrada",
       "warningBannerDescription": "Revise estas coincidencias, descarte los falsos positivos o resuelva los problemas confirmados para que la cola siga siendo procesable.",
       "warningBannerTitle": "{{count}} alerta activa necesita una decisión del comerciante",
       "warningBannerTitle_few": "{{count}} alertas activas necesitan decisiones del comerciante",
@@ -573,22 +573,22 @@
     "bulkCheck": {
       "action": "Revisar todos los productos",
       "alerts": "Alertas {{count}}",
-      "alreadyChecked": "Ya verificado",
+      "alreadyChecked": "Ya comprobado",
       "completed": "Completado en {{seconds}} segundos",
       "description": "Escanee cada producto de su tienda en la base de datos de Safety Gate para detectar riesgos ocultos.",
       "errors": "Errores {{count}}",
-      "checked": "Verificados {{count}}",
-      "includeAlreadyChecked": "Incluir productos ya verificados",
-      "notYetChecked": "Aún no verificado",
+      "checked": "Comprobados {{count}}",
+      "includeAlreadyChecked": "Incluir productos ya comprobados",
+      "notYetChecked": "Aún no comprobado",
       "processed": "Procesados {{count}}",
       "started": "Iniciado el {{date}}",
-      "title": "Verificación de seguridad masiva",
+      "title": "Comprobación de seguridad masiva",
       "totalProducts": "Productos totales",
-      "willCheckAll": "Se verificarán los {{count}} productos",
-      "willCheckUnchecked": "Se verificarán {{count}} productos no verificados (se omitirán {{skip}} ya verificados)"
+      "willCheckAll": "Se comprobarán los {{count}} productos",
+      "willCheckUnchecked": "Se comprobarán {{count}} productos no comprobados (se omitirán {{skip}} ya comprobados)"
     },
     "bulkResults": {
-      "success": "Verificación masiva completada: {{processed}} procesados, {{checked}} verificados, {{alertsCreated}} alertas creadas."
+      "success": "Comprobación masiva completada: {{processed}} procesados, {{checked}} comprobados, {{alertsCreated}} alertas creadas."
     },
     "howItWorks": {
       "alertGeneration": {
@@ -596,8 +596,8 @@
         "title": "Generación de alertas"
       },
       "autoMonitoring": {
-        "description": "Los productos se verifican en la base de datos de la UE cada vez que se crean o actualizan.",
-        "title": "Monitoreo automático"
+        "description": "Los productos se comprueban en la base de datos de la UE cada vez que se crean o actualizan.",
+        "title": "Monitorización automática"
       },
       "title": "Cómo funciona"
     },
@@ -605,7 +605,7 @@
       "completed": "Listo",
       "description": "Importando su catálogo de Shopify y escaneando productos contra más de 35,000 registros en la base de datos oficial de Safety Gate (RAPEX) de la UE. Los resultados aparecerán a continuación en breve.",
       "eyebrow": "Auditoría de seguridad automatizada",
-      "failedDescription": "No pudimos finalizar esta auditoría. Su catálogo no se marcó como completamente verificado. Inicie el escaneo nuevamente o comuníquese con soporte si el problema persiste.",
+      "failedDescription": "No pudimos finalizar esta auditoría. Su catálogo no se marcó como completamente comprobado. Inicie el escaneo nuevamente o comuníquese con soporte si el problema persiste.",
       "failedHeading": "La auditoría del catálogo necesita otro intento",
       "heading": "Auditoría de seguridad del catálogo gratuita en curso...",
       "inProgress": "En curso...",
@@ -614,39 +614,39 @@
       "stepAudit": "3. Preparar el registro de auditoría GPSR y el estado de cumplimiento",
       "stepImport": "1. Importar productos de Shopify",
       "stepScan": "2. Comparar con la base de datos de Safety Gate (más de 35,000 registros)",
-      "checkingLabel": "Productos verificados",
-      "checkingNote": "Verificando el catálogo importado con Safety Gate. El progreso se actualiza a medida que se completan los lotes.",
+      "checkingLabel": "Productos comprobados",
+      "checkingNote": "Comprobando el catálogo importado con Safety Gate. El progreso se actualiza a medida que se completan los lotes.",
       "importingLabel": "Productos importados",
       "importingNote": "Importando productos de Shopify. El total se conocerá cuando finalice la importación.",
-      "retrying": "La verificación encontró un problema y se reintentará. El trabajo completado se conserva.",
+      "retrying": "La comprobación encontró un problema y se reintentará. El trabajo completado se conserva.",
       "retryingHeading": "La auditoría encontró un problema"
     },
     "metricsCard": {
       "activeAlertsHeading": "Alertas activas",
-      "productsCheckedHeading": "Productos verificados",
+      "productsCheckedHeading": "Productos comprobados",
       "resolutionHeading": "Tasa de resolución",
-      "resolved": "{{count}} resueltos",
-      "resolvedAndDismissed": "{{resolved}} resueltos • {{dismissed}} descartados",
+      "resolved": "Resueltas: {{count}}",
+      "resolvedAndDismissed": "{{resolved}} resueltas • {{dismissed}} descartadas",
       "scans": "Escaneos de Safety Gate",
       "totalRecorded": "{{count}} registrados en total"
     },
     "monitorCard": {
-      "description": "Realice un seguimiento de las alertas, ejecute verificaciones del catálogo y mantenga satisfechos a los reguladores.",
+      "description": "Realice un seguimiento de las alertas, ejecute comprobaciones del catálogo y mantenga satisfechos a los reguladores.",
       "reviewAction": "Revisar alertas",
       "title": "Supervise la seguridad del producto de un vistazo"
     },
     "quickActions": {
       "browsePortal": "Explorar el portal de Safety Gate",
-      "description": "Las verificaciones y la documentación regulares ayudan a demostrar la diligencia debida a los reguladores.",
-      "manualCheck": "Ejecutar una verificación manual",
+      "description": "Las comprobaciones y la documentación regulares ayudan a demostrar la diligencia debida a los reguladores.",
+      "manualCheck": "Ejecutar una comprobación manual",
       "title": "Acciones rápidas"
     },
     "recentAlerts": {
-      "active": "{{count}} activo",
+      "active": "Activas: {{count}}",
       "allResolved": "Todo resuelto",
-      "description": "Investigue las últimas coincidencias de Safety Gate antes de cumplir con los pedidos.",
+      "description": "Investigue las últimas coincidencias de Safety Gate antes de preparar los pedidos.",
       "emptyState": {
-        "content": "¡Buenas noticias! Ningún producto está marcado actualmente. Siga monitoreando para mantener el cumplimiento.",
+        "content": "¡Buenas noticias! Ningún producto está marcado actualmente. Siga monitorizando para mantener el cumplimiento.",
         "heading": "Aún no hay alertas de seguridad"
       },
       "matchCount": "Se encontró {{count}} coincidencia",
@@ -660,33 +660,33 @@
     "safetyBreakdown": {
       "actionDesc": "Coincidencias encontradas con informes de Safety Gate de la UE que requieren revisión y resolución.",
       "actionLabel": "Acción requerida",
-      "description": "Resumen de la verificación de su catálogo de productos contra las listas de seguridad europeas y la directiva GPSR.",
+      "description": "Resumen de la comprobación de su catálogo de productos con las listas de seguridad europeas y el Reglamento GPSR.",
       "eyebrow": "Estado de protección del catálogo",
-      "protectedDesc": "Productos cuya última verificación registrada no encontró ninguna coincidencia probable.",
-      "protectedLabel": "Productos verificados sin hallazgos abiertos",
-      "protectRemainingAction": "Verificar restantes ({{count}})",
+      "protectedDesc": "Productos cuya última comprobación registrada no encontró ninguna coincidencia probable.",
+      "protectedLabel": "Productos comprobados sin hallazgos abiertos",
+      "protectRemainingAction": "Comprobar restantes ({{count}})",
       "reviewAlertsAction": "Revisar alertas",
       "scanAllAction": "Ejecutar auditoría completa del catálogo",
       "title": "Estado de seguridad del producto",
-      "unprotectedAllCovered": "Cada producto actual tiene un resultado de verificación registrado.",
-      "unprotectedDesc": "Productos sin verificación registrada en Safety Gate.",
-      "unprotectedLabel": "Aún no verificado"
+      "unprotectedAllCovered": "Cada producto actual tiene un resultado de comprobación registrado.",
+      "unprotectedDesc": "Productos sin comprobación registrada en Safety Gate.",
+      "unprotectedLabel": "Aún no comprobado"
     },
     "setup": {
       "description": "Prepare su tienda para el cumplimiento de la seguridad de los productos de la UE.",
       "progress": "{{completed}} de {{total}} pasos completados",
       "steps": {
         "step1": {
-          "description": "Haga clic en \"Verificar todos los productos\" para escanear todo su catálogo contra la base de datos EU Safety Gate.",
-          "label": "Ejecute su primera verificación masiva de productos"
+          "description": "Haga clic en \"Comprobar todos los productos\" para escanear todo su catálogo contra la base de datos Safety Gate de la UE.",
+          "label": "Ejecute su primera comprobación masiva de productos"
         },
         "step2": {
           "description": "Consulte la página de alertas para revisar cualquier producto que coincida con las advertencias de Safety Gate.",
           "label": "Revise cualquier alerta de seguridad"
         },
         "step3": {
-          "description": "Habilite las verificaciones automáticas en Configuración para monitorear nuevos productos automáticamente.",
-          "label": "Configurar monitoreo automático"
+          "description": "Habilite las comprobaciones automáticas en Configuración para monitorizar nuevos productos automáticamente.",
+          "label": "Configurar monitorización automática"
         }
       },
       "title": "Guía de configuración"
@@ -696,19 +696,19 @@
       "activeAlerts": "Alertas activas",
       "alertsLogged": "Alertas registradas",
       "allClear": "Todo despejado",
-      "autoMonitoring": "Monitoreo automático",
+      "autoMonitoring": "Monitorización automática",
       "descriptions": {
         "activeAlerts": "Revise estos productos hoy para mantenerse en cumplimiento.",
         "activeAlertsZero": "Todos los problemas de seguridad están resueltos.",
-        "alertsLogged": "Incluye alertas resueltas y desestimadas para el registro de auditoría.",
-        "alertsLoggedZero": "No hay alertas históricas. Siga monitoreando nuevos productos.",
-        "productsChecked": "Los eventos automáticos de Shopify continúan monitoreando las actualizaciones.",
-        "productsCheckedZero": "Ejecute una verificación masiva para escanear su catálogo actual."
+        "alertsLogged": "Incluye alertas resueltas y descartadas para el registro de auditoría.",
+        "alertsLoggedZero": "No hay alertas históricas. Siga monitorizando nuevos productos.",
+        "productsChecked": "Los eventos automáticos de Shopify continúan monitorizando las actualizaciones.",
+        "productsCheckedZero": "Ejecute una comprobación masiva para escanear su catálogo actual."
       },
       "newSetup": "Nueva configuración",
-      "open": "{{count}} abierto",
-      "productsChecked": "Productos verificados",
-      "resolved": "{{count}} resueltos"
+      "open": "Abiertas: {{count}}",
+      "productsChecked": "Productos comprobados",
+      "resolved": "Resueltas: {{count}}"
     },
     "title": "ZeroRecall"
   },
@@ -756,31 +756,31 @@
     "title": "Registro de auditoría"
   },
   "experience": {
-    "delayed": "El monitoreo necesita atención: la última ejecución completada tiene más de 48 horas de antigüedad",
-    "pausedHelp": "Las verificaciones automáticas están en pausa. Elija un plan para verificar nuevas alertas de Safety Gate y cambios de productos mientras Shopify está cerrado.",
-    "previewHelp": "Abrir esta vista previa de desarrollo no activa el monitoreo en segundo plano. Las verificaciones programadas requieren un plan de Shopify activo y verificado.",
+    "delayed": "La monitorización necesita atención: la última ejecución completada tiene más de 48 horas de antigüedad",
+    "pausedHelp": "Las comprobaciones automáticas están en pausa. Elija un plan para comprobar nuevas alertas de Safety Gate y cambios de productos mientras Shopify está cerrado.",
+    "previewHelp": "Abrir esta vista previa de desarrollo no activa la monitorización en segundo plano. Las comprobaciones programadas requieren un plan de Shopify activo y verificado.",
     "reviewSteps": "1. Compare fotos e identificadores → 2. Elija el resultado de la revisión → 3. Registre su decisión",
-    "valueBody": "Verificaciones diarias de nuevas alertas de Safety Gate, verificaciones cuando los productos cambian, notificaciones por correo electrónico cuando están habilitadas y decisiones de revisión guardadas.",
-    "valueTitle": "Lo que añade el monitoreo continuo"
+    "valueBody": "Comprobaciones diarias de nuevas alertas de Safety Gate, comprobaciones cuando los productos cambian, notificaciones por correo electrónico cuando están habilitadas y decisiones de revisión guardadas.",
+    "valueTitle": "Lo que añade la monitorización continua"
   },
   "manualCheck": {
     "admin": {
       "catalog": "Catálogo",
-      "catalogDescription": "Los productos se ordenan por las últimas actualizaciones de Shopify para que los comerciantes puedan volver a verificar los cambios recientes primero.",
-      "checkFailed": "Verificación fallida",
+      "catalogDescription": "Los productos se ordenan por las últimas actualizaciones de Shopify para que los comerciantes puedan volver a comprobar los cambios recientes primero.",
+      "checkFailed": "Comprobación fallida",
       "manualReview": "Revisión bajo demanda",
-      "manualReviewDescription": "Elija cualquier producto de su catálogo y ejecute una verificación de Safety Gate dirigida cuando necesite una respuesta inmediata.",
+      "manualReviewDescription": "Elija cualquier producto de su catálogo y ejecute una comprobación de Safety Gate dirigida cuando necesite una respuesta inmediata.",
       "productFlagged": "Producto marcado"
     },
     "badges": {
-      "flagged": "{{count}} marcado",
-      "checks": "{{count}} verificaciones",
+      "flagged": "Marcados: {{count}}",
+      "checks": "{{count}} comprobaciones",
       "needsReview": "{{count}} necesitan revisión"
     },
     "banners": {
       "alertDescription": "Se encontró un posible problema de seguridad para este producto.",
       "alertHeading": "Alerta de seguridad creada",
-      "failedHeading": "Verificación fallida",
+      "failedHeading": "Comprobación fallida",
       "textOnlyDescription": "Este resultado utilizó solo campos de texto. Si el producto depende de diferencias visuales, revise la coincidencia con más cuidado.",
       "textOnlyHeading": "La comparación de imágenes no estaba disponible"
     },
@@ -789,17 +789,17 @@
       "dashboard": "Panel de control"
     },
     "bulk": {
-      "description": "Revise las verificaciones guardadas y ejecute una nueva comparación de Safety Gate para los productos de su catálogo actual.",
-      "checkAllProducts": "Verificar productos restantes",
-      "checkingAll": "Verificando catálogo...",
-      "title": "Verifique su catálogo"
+      "description": "Revise las comprobaciones guardadas y ejecute una nueva comparación de Safety Gate para los productos de su catálogo actual.",
+      "checkAllProducts": "Comprobar productos restantes",
+      "checkingAll": "Comprobando catálogo...",
+      "title": "Compruebe su catálogo"
     },
     "catalogue": {
       "accessibilityLabel": "Tabla del catálogo de productos",
       "actions": {
         "checkAgain": "Comprobar de nuevo",
         "checkAgainForProduct": "Comprobar {{title}} de nuevo",
-        "checkSafety": "Verificar producto",
+        "checkSafety": "Comprobar producto",
         "checkSafetyForProduct": "Comprobar seguridad de {{title}}",
         "viewForProduct": "Ver hallazgo registrado para {{title}}"
       },
@@ -811,7 +811,7 @@
       },
       "emptyBody": "No hay productos disponibles para comprobar.",
       "emptyHeading": "No se encontraron productos",
-      "firstCheck": "Ejecuta tu primera comprobación",
+      "firstCheck": "Ejecute su primera comprobación",
       "heading": "Catálogo de productos ({{count}})",
       "lastChecked": "Última comprobación: {{date}}",
       "noType": "Sin tipo",
@@ -830,7 +830,7 @@
       "completeDescription": "Cada producto actual de Shopify tiene un registro de comprobación de Safety Gate. Los productos nuevos o modificados aún necesitan una nueva comprobación.",
       "completeTitle": "Cada producto actual tiene un resultado de comprobación guardado",
       "eyebrow": "Estado de comprobación del catálogo",
-      "incompleteDescription": "Comprueba los productos restantes para guardar un resultado de Safety Gate para el catálogo actual.",
+      "incompleteDescription": "Compruebe los productos restantes para guardar un resultado de Safety Gate para el catálogo actual.",
       "incompleteTitle": "{{count}} productos aún no tienen una comprobación guardada",
       "lastProductNeedsReview": "La última comprobación de producto creó o actualizó un elemento de revisión.",
       "lastProductSafe": "La última comprobación de producto no encontró ninguna coincidencia probable en Safety Gate.",
@@ -839,10 +839,10 @@
       "noneRemaining": "Cada producto actual tiene un resultado de comprobación guardado.",
       "noRunYet": "Aún no se ha ejecutado ninguna comprobación de catálogo o producto.",
       "percent": "{{percent}}% con una comprobación actual",
-      "productsCovered": "Productos verificados",
+      "productsCovered": "Productos comprobados",
       "productsCoveredDescription": "Productos con un resultado guardado para su versión actual de Shopify.",
-      "remaining": "Aún no verificado",
-      "remainingDescription": "Ejecuta una comprobación para guardar un resultado de Safety Gate para estos productos."
+      "remaining": "Aún no comprobado",
+      "remainingDescription": "Ejecute una comprobación para guardar un resultado de Safety Gate para estos productos."
     },
     "filters": {
       "all": "Todos ({{count}})",
@@ -860,8 +860,8 @@
       "manualCompletedDescription": "{{checked}} de {{total}} productos comprobados",
       "noOpenReviews": "No hay decisiones de productos abiertas.",
       "noRisks": "No se han detectado riesgos aún.",
-      "prioritise": "Prioriza estos productos para la acción.",
-      "productsDescription": "Últimos productos de tu tienda.",
+      "prioritise": "Priorice estos productos para la acción.",
+      "productsDescription": "Últimos productos de su tienda.",
       "productsFlagged": "Productos marcados",
       "productsInScope": "Productos en alcance",
       "productsNeedingReview": "Productos que necesitan revisión",
@@ -870,7 +870,7 @@
     "quickActions": {
       "title": "Acciones rápidas"
     },
-    "subtitle": "Protege el resto de tu catálogo, actualiza la supervisión o comprueba un producto seleccionado.",
+    "subtitle": "Proteja el resto de su catálogo, actualice la monitorización o compruebe un producto seleccionado.",
     "title": "Cobertura del catálogo",
     "toasts": {
       "completed": "Comprobación de seguridad completada",
@@ -889,12 +889,12 @@
     "items": {
       "databaseUpdate": {
         "date": "Dic 2025",
-        "description": "La base de datos de Safety Gate se actualiza continuamente con nuevas alertas de productos. Realiza comprobaciones periódicas para mantener el cumplimiento.",
-        "title": "Base de datos EU Safety Gate actualizada"
+        "description": "La base de datos de Safety Gate se actualiza continuamente con nuevas alertas de productos. Realice comprobaciones periódicas para mantener el cumplimiento.",
+        "title": "Base de datos Safety Gate de la UE actualizada"
       },
       "gpsr": {
         "date": "GPSR 2024",
-        "description": "Obtén información sobre los requisitos de la GPSR y cómo asegurar que tus productos cumplan con los estándares de seguridad de la UE.",
+        "description": "Infórmese sobre los requisitos del GPSR y sobre cómo garantizar que sus productos cumplan con los estándares de seguridad de la UE.",
         "title": "Reglamento General de Seguridad de los Productos"
       }
     },
@@ -907,14 +907,14 @@
     "stepIndicator": "Paso {{current}} de {{total}}",
     "steps": {
       "automation": {
-        "description": "Configura la revisión prioritaria y las reglas de seguridad automáticas para tu tienda.",
+        "description": "Configure la revisión prioritaria y las reglas de seguridad automáticas para su tienda.",
         "label": "Automatización de seguridad",
         "quarantine": {
           "desc": "Marca automáticamente los productos para revisión prioritaria cuando coincidan con alertas de Safety Gate con riesgo grave (umbral >= 95%).",
           "label": "Habilitar revisión prioritaria",
           "title": "Priorizar riesgos graves"
         },
-        "title": "Paso 3: Supervisión automática y alertas",
+        "title": "Paso 3: Monitorización automática y alertas",
         "webhooks": {
           "desc": "Los productos se comprueban automáticamente con la base de datos de la UE cada vez que se crean o actualizan.",
           "title": "Escaneo de webhook en tiempo real"
@@ -922,16 +922,16 @@
       },
       "scan": {
         "alerts": "Alertas de riesgo creadas: {{count}}",
-        "complete": "El catálogo está ahora supervisado",
-        "description": "Importa tus productos actuales de Shopify a la supervisión de Safety Gate, luego compara el catálogo con las alertas recientes de Safety Gate.",
-        "imported": "Productos importados para supervisión: {{count}}",
+        "complete": "El catálogo está ahora monitorizado",
+        "description": "Importe sus productos actuales de Shopify a la monitorización de Safety Gate, luego compare el catálogo con las alertas recientes de Safety Gate.",
+        "imported": "Productos importados para monitorización: {{count}}",
         "label": "Importación de catálogo",
         "monitored": "Productos comparados con alertas de Safety Gate: {{count}}",
         "scanned": "Productos escaneados: {{count}}",
         "scanning": "Importando catálogo y comparando productos con alertas de Safety Gate...",
-        "startButton": "Importar y supervisar catálogo actual",
-        "title": "Paso 2: Importar y supervisar catálogo actual",
-        "toScan": "Productos a importar para supervisión: {{count}}"
+        "startButton": "Importar y monitorizar catálogo actual",
+        "title": "Paso 2: Importar y monitorizar catálogo actual",
+        "toScan": "Productos a importar para monitorización: {{count}}"
       },
       "sensitivity": {
         "balanced": "70% (Recomendado - Equilibrado)",
@@ -952,15 +952,15 @@
       }
     },
     "subtitle": "Encuentre posibles coincidencias de productos peligrosos, revíselas en Shopify y conserve la evidencia de auditoría para cada decisión.",
-    "title": "Supervise su catálogo con EU Safety Gate",
+    "title": "Monitorice su catálogo con Safety Gate de la UE",
     "value": {
       "audit": {
-        "description": "Las decisiones resueltas y desestimadas conservan notas para exportaciones y seguimiento con proveedores.",
+        "description": "Las decisiones resueltas y descartadas conservan notas para exportaciones y seguimiento con proveedores.",
         "title": "Evidencia lista para auditoría"
       },
       "monitor": {
         "description": "Las nuevas alertas de Safety Gate se cotejan con su catálogo de Shopify.",
-        "title": "Monitoreo diario de EU Safety Gate"
+        "title": "Monitorización diaria de Safety Gate de la UE"
       },
       "review": {
         "description": "Compare la coincidencia, decida qué hacer y mantenga la cola procesable.",
@@ -972,11 +972,11 @@
     "pageOf": "Página {{current}} de {{total}} ({{count}} alertas)"
   },
   "portal": {
-    "description": "Acceda a la base de datos oficial de European Safety Gate para buscar productos peligrosos y ver alertas de seguridad detalladas.",
+    "description": "Acceda a la base de datos oficial del portal europeo Safety Gate para buscar productos peligrosos y ver alertas de seguridad detalladas.",
     "home": "Inicio de Safety Gate",
     "homeDescription": "Acceda al portal oficial de la Comisión Europea",
     "searchDatabase": "Buscar en la base de datos",
-    "searchDescription": "Busque productos peligrosos en EU Safety Gate",
+    "searchDescription": "Busque productos peligrosos en Safety Gate de la UE",
     "title": "Portal de Safety Gate"
   },
   "redesign": {
@@ -1018,34 +1018,34 @@
   "settings": {
     "monitoring": {
       "automatic": {
-        "description": "Los productos se verifican automáticamente cuando se crean o actualizan a través de webhooks.",
+        "description": "Los productos se comprueban automáticamente cuando se crean o actualizan a través de webhooks.",
         "enabled": "Habilitado",
-        "title": "Verificación automática"
+        "title": "Comprobación automática"
       },
       "manual": {
-        "description": "Realice verificaciones de seguridad bajo demanda para cualquier producto de su catálogo.",
-        "goToManualCheck": "Ir a Verificación manual",
-        "title": "Verificaciones manuales"
+        "description": "Realice comprobaciones de seguridad bajo demanda para cualquier producto de su catálogo.",
+        "goToManualCheck": "Ir a Comprobación manual",
+        "title": "Comprobaciones manuales"
       },
-      "title": "Monitoreo"
+      "title": "Monitorización"
     },
     "navigation": {
       "dashboard": "Panel de control",
-      "manualCheck": "Verificación manual",
+      "manualCheck": "Comprobación manual",
       "title": "Navegación",
       "viewAlerts": "Ver alertas"
     },
-    "subtitle": "Controle cómo ZeroRecall supervisa su catálogo de Shopify.",
+    "subtitle": "Controle cómo ZeroRecall monitoriza su catálogo de Shopify.",
     "threshold": {
       "currentDefault": "Valor predeterminado del entorno actual",
-      "description": "Elija cuántas posibles coincidencias de Safety Gate desea revisar su equipo. Se recomienda el monitoreo equilibrado para la mayoría de los catálogos de Shopify.",
+      "description": "Elija cuántas posibles coincidencias de Safety Gate desea revisar su equipo. Se recomienda la monitorización equilibrada para la mayoría de los catálogos de Shopify.",
       "howItWorks": "Cómo funciona esto",
       "label": "Umbral de coincidencia avanzado (%)",
       "resetToDefault": "Restablecer a predeterminado",
       "save": "Guardar",
-      "title": "Modo de monitoreo"
+      "title": "Modo de monitorización"
     },
-    "title": "Configuración de monitoreo"
+    "title": "Configuración de monitorización"
   },
   "settingsAdmin": {
     "advancedMatchingSettings": "Configuración de coincidencia avanzada",
@@ -1059,17 +1059,17 @@
     "automationStatus": {
       "active": {
         "badge": "Plan activo",
-        "description": "La auditoría inicial del catálogo se completó y esta tienda tiene un plan de monitoreo activo.",
+        "description": "La auditoría inicial del catálogo se completó y esta tienda tiene un plan de monitorización activo.",
         "title": "Auditoría del catálogo completada"
       },
       "completedNoPlan": {
-        "badge": "Auditoría completa",
-        "description": "La auditoría inicial del catálogo está completa. El monitoreo automático continuo requiere un plan activo.",
+        "badge": "Auditoría completada",
+        "description": "La auditoría inicial del catálogo está completa. La monitorización automática continua requiere un plan activo.",
         "title": "Auditoría inicial del catálogo completada"
       },
       "failed": {
         "badge": "Necesita atención",
-        "description": "La última importación o auditoría no se completó. Vuelva a intentar la cobertura del catálogo antes de confiar en el estado de monitoreo.",
+        "description": "La última importación o auditoría no se completó. Vuelva a intentar la cobertura del catálogo antes de confiar en el estado de monitorización.",
         "title": "La auditoría inicial del catálogo necesita atención"
       },
       "notStarted": {
@@ -1084,17 +1084,17 @@
         "title": "Auditoría inicial del catálogo en curso"
       }
     },
-    "automationStatusDescription": "Las actualizaciones diarias de EU Safety Gate, los cambios de productos de Shopify y los registros de auditoría se manejan automáticamente. Utilice esta configuración solo para ajustar el volumen de revisión y las notificaciones.",
-    "automationStatusEyebrow": "Monitoreo automático",
-    "automationStatusTitle": "El monitoreo de Safety Gate está funcionando para esta tienda",
+    "automationStatusDescription": "Las actualizaciones diarias de Safety Gate de la UE, los cambios de productos de Shopify y los registros de auditoría se manejan automáticamente. Utilice esta configuración solo para ajustar el volumen de revisión y las notificaciones.",
+    "automationStatusEyebrow": "Monitorización automática",
+    "automationStatusTitle": "La monitorización de Safety Gate está funcionando para esta tienda",
     "configuration": "Configuración",
-    "configurationDescription": "Mantenga la página enfocada en una decisión del comerciante: qué tan estricto debe ser el verificador al comparar productos con las alertas de Safety Gate.",
+    "configurationDescription": "Mantenga la página enfocada en una decisión del comerciante: qué tan estricto debe ser el comprobador al comparar productos con las alertas de Safety Gate.",
     "currentThreshold": "Umbral actual",
     "currentThresholdDescription": "Valores más bajos detectan más posibles coincidencias. Valores más altos reducen los falsos positivos.",
     "environmentDefault": "Valor predeterminado del entorno",
     "environmentDefaultDescription": "Se utiliza cuando la tienda aún no tiene un umbral personalizado guardado.",
     "exclusions": {
-      "description": "Excluya proveedores o categorías de productos específicos de las verificaciones de Safety Gate para reducir los falsos positivos.",
+      "description": "Excluya proveedores o categorías de productos específicos de las comprobaciones de Safety Gate para reducir los falsos positivos.",
       "eyebrow": "Reglas de filtrado",
       "title": "Reglas de exclusión",
       "typesDescription": "Escriba una categoría o tipo de producto y presione Enter o coma para agregarlo.",
@@ -1110,17 +1110,17 @@
       "balancedDescription": "Recomendado para la mayoría de los catálogos (65-70%). Detecta riesgos probables manteniendo bajas las alertas falsas.",
       "balancedTitle": "Predeterminado equilibrado",
       "broadDescription": "Use alrededor del 50% cuando prefiera detectar más posibles coincidencias y se sienta cómodo revisando más alertas.",
-      "broadTitle": "Monitoreo amplio",
+      "broadTitle": "Monitorización amplia",
       "strictDescription": "Use 80%+ cuando su catálogo sea estable y desee menos revisiones manuales.",
       "strictTitle": "Coincidencia estricta"
     },
     "included": {
-      "description": "La aplicación monitorea continuamente su catálogo contra las alertas de Safety Gate, conserva la evidencia de cumplimiento y le avisa cuando los productos necesitan revisión.",
-      "evidenceDescription": "Las decisiones resueltas y desestimadas conservan notas, razones, contexto de riesgo y marcas de tiempo.",
+      "description": "La aplicación monitoriza continuamente su catálogo contra las alertas de Safety Gate, conserva la evidencia de cumplimiento y le avisa cuando los productos necesitan revisión.",
+      "evidenceDescription": "Las decisiones resueltas y descartadas conservan notas, razones, contexto de riesgo y marcas de tiempo.",
       "evidenceTitle": "Prueba exportable",
-      "eyebrow": "Monitoreo continuo",
-      "monitoringDescription": "Los nuevos registros de Safety Gate se comparan con los productos de Shopify monitoreados sin un escaneo manual.",
-      "monitoringTitle": "Monitoreo continuo de la UE",
+      "eyebrow": "Monitorización continua",
+      "monitoringDescription": "Los nuevos registros de Safety Gate se comparan con los productos de Shopify monitorizados sin un escaneo manual.",
+      "monitoringTitle": "Monitorización continua de la UE",
       "teamDescription": "La revisión prioritaria, la documentación del proveedor y los filtros ayudan a su equipo a manejar decisiones reales más rápido.",
       "teamTitle": "Flujo de trabajo de revisión",
       "title": "Lo que su tienda mantiene cubierto"
@@ -1131,32 +1131,32 @@
       "broad": "Más coincidencias",
       "strict": "Menos coincidencias"
     },
-    "monitoringModeEyebrow": "Modo de monitoreo",
+    "monitoringModeEyebrow": "Modo de monitorización",
     "notifications": {
       "emailHelp": "Tomado inicialmente de Shopify. Puede usar una dirección diferente.",
       "emailLabel": "Correo electrónico de notificación",
       "enabledDescription": "Elija si desea recibir hallazgos urgentes, un resumen semanal o ambos.",
       "enabledTitle": "Alertas de seguridad por correo electrónico",
-      "immediateDescription": "Envíame un correo electrónico tan pronto como un producto necesite revisión.",
+      "immediateDescription": "Envíeme un correo electrónico tan pronto como un producto necesite revisión.",
       "immediateTitle": "Nuevos hallazgos",
       "invalidEmail": "Ingrese una dirección de correo electrónico válida antes de habilitar las notificaciones por correo electrónico.",
       "languageLabel": "Idioma del correo electrónico",
       "noRecipientDescription": "Las notificaciones por correo electrónico están habilitadas, pero no se especifica ninguna dirección. No se entregarán mensajes hasta que se ingrese un correo electrónico.",
       "noRecipientHeading": "No se ha configurado ningún destinatario de correo electrónico",
       "useShopifyEmail": "Usar correo electrónico de contacto de la tienda ({{email}})",
-      "weeklyDescription": "Resumen de monitoreo del lunes: confirma cuando no hubo nuevos hallazgos o resume los casos abiertos que necesitan revisión.",
-      "weeklyTitle": "Resumen semanal de monitoreo"
+      "weeklyDescription": "Resumen de monitorización del lunes: confirma cuando no hubo nuevos hallazgos o resume los casos abiertos que necesitan revisión.",
+      "weeklyTitle": "Resumen semanal de monitorización"
     },
     "onDemand": "Bajo demanda",
     "plans": {
       "advancedDescription": "Agregue revisión prioritaria, seguimiento de proveedores y flujos de trabajo en idiomas de la UE.",
       "advancedTitle": "Avanzado: automatización y flujos de trabajo multilingües",
-      "description": "Características y capacidades incluidas en su plan de monitoreo de tienda.",
+      "description": "Características y capacidades incluidas en su plan de monitorización de tienda.",
       "eyebrow": "Valor de la suscripción",
-      "manualDescription": "Ejecute verificaciones de un producto a la vez y vea el estado más reciente del producto.",
-      "manualTitle": "Gratis: verificaciones manuales",
-      "monitorDescription": "Monitoree nuevas alertas de Safety Gate contra el catálogo, exporte informes de auditoría CSV y mantenga un registro de decisiones.",
-      "monitorTitle": "De pago: monitoreo diario e informes",
+      "manualDescription": "Ejecute comprobaciones de un producto a la vez y vea el estado más reciente del producto.",
+      "manualTitle": "Gratis: comprobaciones manuales",
+      "monitorDescription": "Monitorice nuevas alertas de Safety Gate contra el catálogo, exporte informes de auditoría CSV y mantenga un registro de decisiones.",
+      "monitorTitle": "De pago: monitorización diaria e informes",
       "title": "Capacidades del plan"
     },
     "recommendedSetup": "Configuración recomendada",
@@ -1173,14 +1173,14 @@
     },
     "storeSetting": "Configuración de la tienda",
     "strictnessHint": "40-60% es un escaneo más amplio. 70-85% es más estricto y generalmente produce menos falsos positivos.",
-    "valueDescription": "El monitoreo continuo compara los productos elegibles del catálogo con los registros de Safety Gate recién publicados.",
-    "valueEyebrow": "Monitoreo del catálogo",
+    "valueDescription": "La monitorización continua compara los productos elegibles del catálogo con los registros de Safety Gate recién publicados.",
+    "valueEyebrow": "Monitorización del catálogo",
     "valueItems": {
-      "auditDescription": "Las decisiones resueltas y desestimadas conservan notas, razones e historial de revisión para informes exportables.",
+      "auditDescription": "Las decisiones resueltas y descartadas conservan notas, razones e historial de revisión para informes exportables.",
       "auditTitle": "Evidencia lista para auditoría",
-      "dailyDescription": "Las nuevas alertas de Safety Gate se verifican contra los productos monitoreados sin que el comerciante inicie un escaneo manual.",
-      "dailyTitle": "Monitoreo diario del catálogo",
-      "workflowDescription": "Los comerciantes revisan solo los productos que necesitan una decisión, luego resuelven, desestiman o hacen seguimiento con los proveedores.",
+      "dailyDescription": "Las nuevas alertas de Safety Gate se comprueban contra los productos monitorizados sin que el comerciante inicie un escaneo manual.",
+      "dailyTitle": "Monitorización diaria del catálogo",
+      "workflowDescription": "Los comerciantes revisan solo los productos que necesitan una decisión, luego resuelven, descartan o hacen seguimiento con los proveedores.",
       "workflowTitle": "Flujo de trabajo de revisión nativo de Shopify"
     },
     "valueTitle": "Lo que permanece cubierto",
@@ -1192,12 +1192,12 @@
     "archived": "Archivado",
     "dismissed": "Descartado",
     "flagged": "marcado",
-    "monitored": "Monitoreado",
+    "monitored": "Monitorizado",
     "needsReview": "Necesita revisión",
     "notChecked": "No comprobado",
-    "protected": "Verificado",
-    "resolved": "Resueltos",
-    "runCheck": "Ejecutar verificación",
+    "protected": "Comprobado",
+    "resolved": "Resuelto",
+    "runCheck": "Ejecutar comprobación",
     "safe": "No se encontró ninguna coincidencia",
     "scanning": "Escaneo en curso",
     "unprotected": "No comprobado",
@@ -1207,22 +1207,22 @@
   "uxEnhancements": {
     "activityTimeline": {
       "actions": {
-        "dismiss": "Decisión registrada: desestimada",
-        "check": "Producto verificado",
+        "dismiss": "Decisión registrada: descartada",
+        "check": "Producto comprobado",
         "quarantine": "Producto marcado para revisión",
         "resolve": "Decisión registrada: resuelta"
       },
-      "description": "Verificaciones de seguridad registradas, decisiones de productos y evidencia conservada para informes de auditoría.",
+      "description": "Comprobaciones de seguridad registradas, decisiones de productos y evidencia conservada para informes de auditoría.",
       "details": {
         "autoDrafted": "Producto marcado para revisión prioritaria.",
         "bulkScanned": "Escaneo masivo del catálogo completado.",
-        "checkSafe": "No se encontró ninguna coincidencia en esta verificación.",
+        "checkSafe": "No se encontró ninguna coincidencia en esta comprobación.",
         "checkUnsafe": "El producto necesita revisión. Se creó un registro de decisión.",
         "noReason": "No se especificó ninguna razón.",
         "reason": "Motivo: {{reason}}"
       },
       "eyebrow": "Registro de auditoría",
-      "noActivity": "Aún no hay eventos de auditoría. Ejecute el monitoreo para comenzar a recopilar evidencia.",
+      "noActivity": "Aún no hay eventos de auditoría. Ejecute la monitorización para comenzar a recopilar evidencia.",
       "title": "Historial de decisiones y evidencia",
       "types": {
         "automatic": "Evento del sistema",
@@ -1248,15 +1248,15 @@
         "highRiskDesc": "Niveles de riesgo graves que requieren acción.",
         "needsReview": "Necesita revisión",
         "needsReviewDesc": "Alertas de seguridad pendientes.",
-        "resolved": "Resueltos/Descartados",
+        "resolved": "Resueltas/Descartadas",
         "resolvedDesc": "Alertas pasadas guardadas para auditoría.",
         "title": "Filtros rápidos"
       }
     },
     "complianceRing": {
-      "scoreLabel": "Borrar",
-      "subtitle": "Porcentaje de productos verificados sin elementos de revisión abiertos",
-      "title": "Estado del catálogo monitoreado"
+      "scoreLabel": "Sin incidencias",
+      "subtitle": "Porcentaje de productos comprobados sin elementos de revisión abiertos",
+      "title": "Estado del catálogo monitorizado"
     }
   },
   "workspace": {
@@ -1267,13 +1267,13 @@
     "balancedHelp": "La coincidencia equilibrada es el punto de partida recomendado. Cámbiela solo si desea revisar más o menos posibles coincidencias.",
     "broadHelp": "Incluye más posibles coincidencias y puede requerir más revisión manual.",
     "cannotCompare": "No se puede comparar",
-    "catalogGlobalAction": "Verificar {{count}} productos en el catálogo",
-    "catalogScopeHelp": "La cobertura incluye todos los productos del catálogo de Shopify, incluidos los artículos activos, en borrador y archivados. Los filtros solo cambian esta lista, no la cobertura ni el alcance del monitoreo.",
+    "catalogGlobalAction": "Comprobar {{count}} productos en el catálogo",
+    "catalogScopeHelp": "La cobertura incluye todos los productos del catálogo de Shopify, incluidos los artículos activos, en borrador y archivados. Los filtros solo cambian esta lista, no la cobertura ni el alcance de la monitorización.",
     "clearFilters": "Borrar filtros",
     "compare": "Comparar productos",
     "compareProduct": "Comparar productos: {{title}}",
     "coverageFiltersHelp": "La cobertura y los hallazgos abiertos son independientes: un producto cambiado también puede tener un hallazgo pendiente de revisión.",
-    "coverageIncomplete": "{{count}} productos necesitan una verificación actual",
+    "coverageIncomplete": "{{count}} productos necesitan una comprobación actual",
     "coverageScope": "Mostrando {{visible}} de {{total}} productos del catálogo.",
     "csv": {
       "action": "Acción de decisión",
@@ -1296,7 +1296,7 @@
     },
     "csvGuidance": "Posible coincidencia. Compare los identificadores del producto y el registro oficial antes de decidir.",
     "currentFindingStatus": "Estado actual del hallazgo",
-    "dateFilterTimezone": "Las fechas utilizan la zona horaria de monitoreo: {{timeZone}}. Aplique filtros para actualizar los resultados y exportar.",
+    "dateFilterTimezone": "Las fechas utilizan la zona horaria de monitorización: {{timeZone}}. Aplique filtros para actualizar los resultados y exportar.",
     "decisionAt": "Decisión registrada",
     "decisionExportHelp": "Esta vista y su exportación CSV utilizan las fechas de decisión. Incluyen eventos de revisión para hallazgos anteriores, incluidos casos reabiertos. Los nombres de los productos y los datos de la fuente oficial conservan su texto original.",
     "decisionFrom": "Fecha de decisión desde",
@@ -1306,11 +1306,11 @@
     "differentIdentifiers": "Identificadores diferentes: {{fields}}. Verifíquelos antes de decidir.",
     "documentedFindings": "Hallazgos actualmente resueltos o descartados",
     "download": "Descargar CSV",
-    "emptyHelp": "No se registran hallazgos abiertos. Esto no certifica que sus productos sean seguros. Verifique la cobertura del catálogo y la última ejecución de monitoreo.",
+    "emptyHelp": "No se registran hallazgos abiertos. Esto no certifica que sus productos sean seguros. Verifique la cobertura del catálogo y la última ejecución de monitorización.",
     "eventCount": "{{count}} eventos de decisión",
-    "excluded": "{{count}} de {{total}} productos del catálogo coinciden con estas reglas para verificaciones manuales. El monitoreo automático no utiliza estas exclusiones. Los hallazgos existentes permanecen disponibles.",
-    "excludeHelp": "Estas reglas se aplican a las verificaciones manuales. Verifique los productos afectados antes de guardar.",
-    "exportHelp": "El CSV contiene todos los hallazgos en el período y estado seleccionados, incluidas las referencias oficiales, las notas de revisión y los eventos de decisión registrados. Es un registro de verificaciones, no un certificado de seguridad.",
+    "excluded": "{{count}} de {{total}} productos del catálogo coinciden con estas reglas para comprobaciones manuales. La monitorización automática no utiliza estas exclusiones. Los hallazgos existentes permanecen disponibles.",
+    "excludeHelp": "Estas reglas se aplican a las comprobaciones manuales. Verifique los productos afectados antes de guardar.",
+    "exportHelp": "El CSV contiene todos los hallazgos en el período y estado seleccionados, incluidas las referencias oficiales, las notas de revisión y los eventos de decisión registrados. Es un registro de comprobaciones, no un certificado de seguridad.",
     "exportReady": "CSV preparado. Si la descarga no se inició, use este enlace:",
     "findingCount": "Hallazgos en este alcance: {{count}}.",
     "findingFrom": "Hallazgo detectado desde",
@@ -1323,46 +1323,46 @@
     "groupInformation": "Necesita más información",
     "history": "Historial de decisiones",
     "historyLimit": "Mostrando hasta {{count}} hallazgos recientes. Exporte el registro completo para todos los hallazgos.",
-    "changed": "Cambiado desde la última verificación",
+    "changed": "Cambiado desde la última comprobación",
     "chooseOutcomeHelp": "Elija un resultado para habilitar el registro de su decisión.",
     "chooseOutcomeLink": "Elegir resultado",
-    "lastSuccess": "Última ejecución de monitoreo exitosa",
+    "lastSuccess": "Última ejecución de monitorización exitosa",
     "matchingIdentifiers": "Identificadores coincidentes: {{fields}}.",
     "matchNeedsVerification": "Posible coincidencia. Compare las fotos y los identificadores con el registro oficial antes de decidir.",
     "matchNotConfirmed": "Coincidencia no confirmada después de revisar la evidencia",
     "missingIdentifiers": "Faltan algunos identificadores. Compare las fotos disponibles y solicite a su proveedor el modelo, el código de barras y el lote.",
     "monitoring": {
-      "enabled": "Habilitado — verificaciones diarias",
-      "failed": "La última verificación automática falló",
-      "paused": "En pausa: no hay un plan de monitoreo actual",
+      "enabled": "Habilitado — comprobaciones diarias",
+      "failed": "La última comprobación automática falló",
+      "paused": "En pausa: no hay un plan de monitorización actual",
       "preview": "Vista previa de desarrollo: facturación omitida",
-      "processing": "Verificación en cola o en curso",
-      "unknown": "Actividad de monitoreo no confirmada",
+      "processing": "Comprobación en cola o en curso",
+      "unknown": "Actividad de monitorización no confirmada",
       "unverified": "En pausa: no se pudo verificar la suscripción"
     },
-    "monitoringLabel": "Monitoreo automático",
-    "monitoringUnknownHelp": "No hay una ejecución de monitoreo exitosa disponible para confirmar la actividad reciente. Actualiza para verificar de nuevo.",
-    "neverRun": "No se registró ninguna ejecución de monitoreo completada",
+    "monitoringLabel": "Monitorización automática",
+    "monitoringUnknownHelp": "No hay una ejecución de monitorización exitosa disponible para confirmar la actividad reciente. Actualice para comprobar de nuevo.",
+    "neverRun": "No se registró ninguna ejecución de monitorización completada",
     "noCurrentResult": "Se necesita un resultado actual",
-    "noDecisions": "Aún no se han registrado decisiones. Abre un hallazgo, compara los productos y registra lo que revisaste.",
-    "noFilteredDecisions": "Ningún evento de decisión coincide con estos filtros. Borra los filtros para ver el historial completo.",
-    "noFilteredFindings": "Ningún hallazgo coincide con estos filtros. Borra los filtros para ver la lista completa.",
+    "noDecisions": "Aún no se han registrado decisiones. Abra un hallazgo, compare los productos y registre lo que revisó.",
+    "noFilteredDecisions": "Ningún evento de decisión coincide con estos filtros. Borre los filtros para ver el historial completo.",
+    "noFilteredFindings": "Ningún hallazgo coincide con estos filtros. Borre los filtros para ver la lista completa.",
     "noMatch": "No se encontró ninguna coincidencia",
-    "noMatchAtCheck": "No se encontró ninguna coincidencia en esta verificación.",
+    "noMatchAtCheck": "No se encontró ninguna coincidencia en esta comprobación.",
     "notes": "Notas de revisión",
     "notificationLanguage": "Idioma del correo electrónico",
     "notRecorded": "No hay un resultado de revisión actual",
-    "oldest": "Abierto por {{count}} días",
-    "onboarding": "Importar catálogo → verificar registros de Safety Gate → revisar resultados",
+    "oldest": "Abierto desde hace {{count}} días",
+    "onboarding": "Importar catálogo → comprobar registros de Safety Gate → revisar resultados",
     "outcome": "Resultado",
     "outcomeHelp": {
-      "contacted_supplier": "El hallazgo permanece abierto mientras esperas a tu proveedor.",
-      "false_positive": "Úsalo cuando la evidencia muestre que la alerta no aplica. El hallazgo será desestimado.",
-      "match_not_confirmed": "Úsalo cuando la evidencia que revisaste no confirme una coincidencia. El hallazgo será resuelto.",
-      "modified_product": "Primero, actualiza el producto en Shopify. Registrar este resultado no cambia el producto; el hallazgo será resuelto.",
-      "not_my_product": "Úsalo cuando la alerta se refiera a un producto diferente. El hallazgo será desestimado.",
-      "other": "Describe el resultado en la nota requerida. El hallazgo será resuelto.",
-      "removed_from_sale": "Primero, retira el producto de la venta en Shopify. Registrar este resultado no cambia el producto; el hallazgo será resuelto.",
+      "contacted_supplier": "El hallazgo permanece abierto mientras espera a su proveedor.",
+      "false_positive": "Úselo cuando la evidencia muestre que la alerta no aplica. El hallazgo será descartado.",
+      "match_not_confirmed": "Úselo cuando la evidencia que revisó no confirme una coincidencia. El hallazgo será resuelto.",
+      "modified_product": "Primero, actualice el producto en Shopify. Registrar este resultado no cambia el producto; el hallazgo será resuelto.",
+      "not_my_product": "Úselo cuando la alerta se refiera a un producto diferente. El hallazgo será descartado.",
+      "other": "Describa el resultado en la nota requerida. El hallazgo será resuelto.",
+      "removed_from_sale": "Primero, retire el producto de la venta en Shopify. Registrar este resultado no cambia el producto; el hallazgo será resuelto.",
       "verified_safe": "Este es un resultado histórico."
     },
     "outcomeLabels": {
@@ -1375,7 +1375,7 @@
       "verifiedSafe": "Histórico: verificado como seguro"
     },
     "possibleMatch": "Posible coincidencia",
-    "possibleMatchAtCheck": "Esta verificación encontró una posible coincidencia con Safety Gate.",
+    "possibleMatchAtCheck": "Esta comprobación encontró una posible coincidencia con Safety Gate.",
     "print": "Imprimir / guardar PDF",
     "priority": "Prioridad de revisión",
     "priorityHelp": "Primero las decisiones, luego la gravedad de la alerta oficial y los hallazgos más antiguos. Los artículos que esperan a los proveedores siguen.",
@@ -1390,10 +1390,10 @@
     "remaining": "Sin verificar o cambiado",
     "reopened": "Reabierto para revisión",
     "reportEmpty": "Ningún hallazgo coincide con estos filtros.",
-    "reportTitle": "Informe de verificaciones y decisiones",
-    "resultHelp": "Registrar un resultado documenta tu revisión en el registro de auditoría y no modifica el producto de Shopify.",
+    "reportTitle": "Informe de comprobaciones y decisiones",
+    "resultHelp": "Registrar un resultado documenta su revisión en el registro de auditoría y no modifica el producto de Shopify.",
     "reviewNext": "Revisar la siguiente coincidencia: {{title}}",
-    "reviewPrompt": "Compara la evidencia, elige el resultado y registra tus notas.",
+    "reviewPrompt": "Compare la evidencia, elija el resultado y registre sus notas.",
     "riskLabels": {
       "electric": "Descarga eléctrica",
       "fire": "Incendio",
@@ -1407,64 +1407,64 @@
       "serious": "Riesgo grave",
       "unknown": "Riesgo en la alerta de Safety Gate"
     },
-    "runScope": "Verificaciones de productos: {{products}} · Registros de Safety Gate considerados: {{records}} · Nuevos hallazgos: {{findings}}",
+    "runScope": "Comprobaciones de productos: {{products}} · Registros de Safety Gate considerados: {{records}} · Nuevos hallazgos: {{findings}}",
     "saved": "Configuración guardada.",
     "saveChanges": "Guardar cambios",
     "scope": "Hallazgos desde {{from}} hasta {{to}}",
     "scoreDetails": "Detalles de similitud",
-    "scoreHelp": "Estas son puntuaciones de similitud utilizadas para priorizar la revisión, no una probabilidad de que tu producto sea peligroso.",
+    "scoreHelp": "Utilice esta puntuación para priorizar las revisiones. Verifique el producto y el lote afectado con la evidencia anterior. La explicación de la IA guardada puede contener afirmaciones no verificadas.",
     "settingsAdvanced": "Coincidencia avanzada y exclusiones",
     "shop": "Tienda",
     "showMore": "Mostrar más productos",
-    "scheduleHelp": "Se verifican nuevas alertas de Safety Gate mientras el plan de monitoreo está activo. El momento de la próxima verificación completada depende de la cola.",
+    "scheduleHelp": "Se comprueban nuevas alertas de Safety Gate mientras el plan de monitorización está activo. El momento de la próxima comprobación completada depende de la cola.",
     "sourceMissing": "El enlace del registro oficial no está disponible para este hallazgo guardado.",
     "sourceRisk": "Riesgo en la alerta oficial (registro original de la UE)",
     "status": "Estado del hallazgo",
     "strictHelp": "Muestra menos posibles coincidencias y puede pasar por alto similitudes menos obvias.",
     "to": "Hasta la fecha",
-    "unconfirmedIdentifiers": "Los identificadores de catálogo disponibles no confirman esta coincidencia. Compara el empaque y pide a tu proveedor el modelo, código de barras y lote faltantes.",
-    "unchecked": "Aún no verificado",
-    "unsaved": "Tienes cambios sin guardar.",
-    "verifyScope": "Los resultados del catálogo se aplican a la versión del producto que se verificó. Los productos modificados necesitan una nueva verificación.",
-    "viewRemainingProducts": "Ver {{count}} productos que necesitan una verificación",
+    "unconfirmedIdentifiers": "Los identificadores de catálogo disponibles no confirman esta coincidencia. Compare el embalaje y pida a su proveedor el modelo, código de barras y lote faltantes.",
+    "unchecked": "Aún no comprobado",
+    "unsaved": "Tiene cambios sin guardar.",
+    "verifyScope": "Los resultados del catálogo se aplican a la versión del producto que se comprobó. Los productos modificados necesitan una nueva comprobación.",
+    "viewRemainingProducts": "Ver {{count}} productos que necesitan una comprobación",
     "viewShopify": "Abrir producto de Shopify",
     "waiting": "Esperando al proveedor",
-    "when": "Registrado en",
+    "when": "Registrado el",
     "who": "Registrado por",
     "whyMatch": "Por qué esto podría coincidir",
-    "viewRemainingProducts_one": "Ver {{count}} producto que necesita una verificación",
-    "viewRemainingProducts_many": "Ver {{count}} productos que necesitan una verificación",
-    "viewRemainingProducts_other": "Ver {{count}} productos que necesitan una verificación",
-    "coverageIncomplete_one": "{{count}} producto necesita una verificación actual",
-    "coverageIncomplete_many": "{{count}} productos necesitan una verificación actual",
-    "coverageIncomplete_other": "{{count}} productos necesitan una verificación actual",
-    "oldest_one": "Abierto por {{count}} día",
-    "oldest_many": "Abierto por {{count}} días",
-    "oldest_other": "Abierto por {{count}} días",
+    "viewRemainingProducts_one": "Ver {{count}} producto que necesita una comprobación",
+    "viewRemainingProducts_many": "Ver {{count}} productos que necesitan una comprobación",
+    "viewRemainingProducts_other": "Ver {{count}} productos que necesitan una comprobación",
+    "coverageIncomplete_one": "{{count}} producto necesita una comprobación actual",
+    "coverageIncomplete_many": "{{count}} productos necesitan una comprobación actual",
+    "coverageIncomplete_other": "{{count}} productos necesitan una comprobación actual",
+    "oldest_one": "Abierto desde hace {{count}} día",
+    "oldest_many": "Abierto desde hace {{count}} días",
+    "oldest_other": "Abierto desde hace {{count}} días",
     "eventCount_one": "{{count}} evento de decisión",
     "eventCount_many": "{{count}} eventos de decisión",
     "eventCount_other": "{{count}} eventos de decisión"
   },
   "responseGuide": {
     "title": "Guía: responder a una coincidencia confirmada",
-    "intro": "Confirma el producto, el modelo y el lote afectado con el aviso oficial y tu proveedor antes de registrar una decisión.",
-    "verify": "Compara los identificadores y los lotes afectados con el aviso oficial. Una imagen similar por sí sola no confirma una coincidencia.",
-    "contain": "Si el producto está afectado, considera pausar su venta mientras sigues el aviso oficial y tus propios procedimientos.",
-    "contact": "Contacta a tu proveedor y determina si los clientes o las autoridades deben ser informados. Sigue las instrucciones aplicables.",
-    "record": "Registra lo que verificaste, la acción tomada y las fechas relevantes en la nota de decisión a continuación. Actualiza la decisión a medida que llegue nueva información.",
+    "intro": "Confirme el producto, el modelo y el lote afectado con el aviso oficial y su proveedor antes de registrar una decisión.",
+    "verify": "Compare los identificadores y los lotes afectados con el aviso oficial. Una imagen similar por sí sola no confirma una coincidencia.",
+    "contain": "Si el producto está afectado, considere pausar su venta mientras sigue el aviso oficial y sus propios procedimientos.",
+    "contact": "Contacte a su proveedor y determine si los clientes o las autoridades deben ser informados. Siga las instrucciones aplicables.",
+    "record": "Registre lo que verificó, la acción tomada y las fechas relevantes en la nota de decisión a continuación. Actualice la decisión a medida que llegue nueva información.",
     "source": "Abrir el aviso oficial de Safety Gate"
   },
   "monitorEvidence": {
-    "title": "Estado de monitoreo al momento del informe",
+    "title": "Estado de monitorización al momento del informe",
     "explanation": "Estos valores operativos son una instantánea actual; los filtros de búsqueda a continuación no los modifican.",
     "initialStatus": "Auditoría inicial del catálogo",
     "imported": "Productos importados durante la auditoría inicial",
-    "monitorStatus": "Última ejecución de monitoreo",
-    "monitorEnded": "Última ejecución de monitoreo finalizada",
+    "monitorStatus": "Última ejecución de monitorización",
+    "monitorEnded": "Última ejecución de monitorización finalizada",
     "sourceStatus": "Última importación de Safety Gate",
     "sourceEnded": "Última importación de Safety Gate finalizada",
     "unknown": "No disponible",
-    "limit": "Importar un producto no es una verificación de seguridad completa. Una ejecución fallida, incompleta o no disponible no debe interpretarse como la ausencia de hallazgos.",
+    "limit": "Importar un producto no es una comprobación de seguridad completa. Una ejecución fallida, incompleta o no disponible no debe interpretarse como la ausencia de hallazgos.",
     "states": {
       "completed": "Completado",
       "scanning": "En curso",
@@ -1483,46 +1483,46 @@
   "catalogOverview": {
     "currentVersionsChecked": "Versiones actuales comprobadas",
     "coverage": "{{checked}} de {{total}}",
-    "coverageHelp": "Algunos productos son nuevos o han cambiado desde su última verificación. Abre la lista para ver qué falta por verificar.",
+    "coverageHelp": "Algunos productos son nuevos o han cambiado desde su última comprobación. Abra la lista para ver qué falta por comprobar.",
     "currentProducts": "Productos comprobados",
-    "initialAudit": "Verificación inicial del catálogo",
-    "lastCheck": "Última verificación exitosa del catálogo",
+    "initialAudit": "Comprobación inicial del catálogo",
+    "lastCheck": "Última comprobación exitosa del catálogo",
     "monitoring": {
-      "delayed": "Verificación atrasada",
+      "delayed": "Comprobación atrasada",
       "enabled": "Activado · esperando la próxima comprobación",
-      "failed": "La última verificación falló",
+      "failed": "La última comprobación falló",
       "paused": "En pausa",
       "preview": "Vista previa de desarrollo",
-      "processing": "Verificación en curso",
+      "processing": "Comprobación en curso",
       "unknown": "Actividad sin confirmar",
-      "unverified": "Verificación del plan no disponible",
+      "unverified": "Comprobación del plan no disponible",
       "starting": "Primera comprobación automática pendiente"
     },
     "monitoringHelp": {
-      "delayed": "La última verificación automática fue hace más de 48 horas. Si el estado persiste, contacta con soporte.",
-      "failed": "Tus últimos resultados exitosos siguen disponibles. Si la próxima verificación también falla, contacta con soporte.",
-      "paused": "Elige un plan de Shopify activo para reanudar las verificaciones automáticas.",
-      "preview": "Las verificaciones programadas requieren un plan de Shopify verificado.",
-      "processing": "La verificación está en cola o en ejecución. Los resultados aparecerán cuando se complete.",
-      "unknown": "No hay registro de verificaciones automáticas completadas. Si actualizar este estado no ayuda, contacta con soporte.",
-      "unverified": "Actualiza para verificar tu plan de Shopify. Si el estado persiste, contacta con soporte."
+      "delayed": "La última comprobación automática fue hace más de 48 horas. Si el estado persiste, contacte con soporte.",
+      "failed": "Sus últimos resultados exitosos siguen disponibles. Si la próxima comprobación también falla, contacte con soporte.",
+      "paused": "Elija un plan de Shopify activo para reanudar las comprobaciones automáticas.",
+      "preview": "Las comprobaciones programadas requieren un plan de Shopify verificado.",
+      "processing": "La comprobación está en cola o en ejecución. Los resultados aparecerán cuando se complete.",
+      "unknown": "No hay registro de comprobaciones automáticas completadas. Si actualizar este estado no ayuda, contacte con soporte.",
+      "unverified": "Actualice para verificar su plan de Shopify. Si el estado persiste, contacte con soporte."
     },
     "monitoringRun": "Monitorización de Safety Gate",
-    "noActionHelp": "Tu catálogo actual está cubierto y no hay posibles coincidencias esperando tu revisión.",
-    "noCompletedCheck": "No hay registro de verificaciones de catálogo completadas",
-    "purpose": "ZeroRecall verifica tu catálogo de Shopify con las alertas de <portalLink>Safety Gate</portalLink> de la UE y te muestra qué posibles coincidencias necesitan revisión.",
-    "refreshStatus": "Actualizar estado de monitoreo",
-    "reviewHelp": "Compara tu producto con la alerta oficial y luego registra tu decisión.",
+    "noActionHelp": "Su catálogo actual está cubierto y no hay posibles coincidencias esperando su revisión.",
+    "noCompletedCheck": "No hay registro de comprobaciones de catálogo completadas",
+    "purpose": "ZeroRecall comprueba su catálogo de Shopify con las alertas de <portalLink>Safety Gate</portalLink> de la UE y le muestra qué posibles coincidencias necesitan revisión.",
+    "refreshStatus": "Actualizar estado de monitorización",
+    "reviewHelp": "Compare su producto con la alerta oficial y luego registre su decisión.",
     "reviewNext": "Revisar siguiente coincidencia",
     "activityQuiet": "En estas comprobaciones no hubo registros nuevos ni actualizados de Safety Gate que comparar.",
     "activityRecords": "Registros de Safety Gate analizados",
     "recordsSinceCheck": "Nuevos registros de Safety Gate desde la última comprobación",
     "activityRuns": "Comprobaciones completadas",
     "activityTitle": "Monitorización en los últimos 30 días",
-    "auditBackground": "Puedes cerrar esta página. La comprobación continúa en segundo plano. Vuelve a ZeroRecall para ver los resultados cuando termine.",
+    "auditBackground": "Puede cerrar esta página. La comprobación continúa en segundo plano. Vuelva a ZeroRecall para ver los resultados cuando termine.",
     "auditTitle": "Comprobación inicial del catálogo en curso",
-    "emailDisabled": "El correo sobre nuevas posibles coincidencias está desactivado o no tiene destinatario. Puedes cambiarlo en Configuración.",
-    "emailEnabled": "El correo sobre nuevas posibles coincidencias está activado. Las comprobaciones continúan mientras no estás.",
+    "emailDisabled": "El correo sobre nuevas posibles coincidencias está desactivado o no tiene destinatario. Puede cambiarlo en Configuración.",
+    "emailEnabled": "El correo sobre nuevas posibles coincidencias está activado. Las comprobaciones continúan mientras no está.",
     "firstResultCount": "Productos cotejados con Safety Gate de la UE: {{checked}}.",
     "firstResultNoMatches": "Esta comprobación no encontró nuevas posibles coincidencias.",
     "firstResultTitle": "Comprobación inicial del catálogo completada",
@@ -1535,43 +1535,43 @@
     "noConfirmedIdentifiers": "No se confirmaron identificadores coincidentes.",
     "officialRisk": "Riesgo en la alerta de Safety Gate",
     "riskUnavailable": "Los detalles de riesgo no están disponibles en esta alerta guardada.",
-    "saveFailed": "No se pudo guardar la decisión. Inténtalo de nuevo.",
+    "saveFailed": "No se pudo guardar la decisión. Inténtelo de nuevo.",
     "verify": "Qué verificar",
-    "verifyApplicability": "Verifica que la alerta oficial se aplique a tu producto."
+    "verifyApplicability": "Verifique que la alerta oficial se aplique a su producto."
   },
   "pendingCoverage": {
-    "automaticCount_few": "{{count}} productos tienen verificaciones automáticas en la cola.",
-    "automaticCount_many": "{{count}} productos tienen verificaciones automáticas en la cola.",
-    "automaticCount_one": "{{count}} producto tiene una verificación automática en la cola.",
-    "automaticCount_other": "{{count}} productos tienen verificaciones automáticas en la cola.",
-    "automaticCount_plural": "{{count}} productos tienen verificaciones automáticas en la cola.",
-    "automaticOnly": "ZeroRecall está verificando estos productos automáticamente. No se requiere ninguna acción.",
-    "batchResult": "Verificaciones completadas: {{checked}}. Verificaciones fallidas: {{failed}}.",
-    "checkBatch_few": "Verificar {{count}} productos",
-    "checkBatch_many": "Verificar {{count}} productos",
-    "checkBatch_one": "Verificar {{count}} producto",
-    "checkBatch_other": "Verificar {{count}} productos",
-    "checkBatch_plural": "Verificar {{count}} productos",
+    "automaticCount_few": "{{count}} productos tienen comprobaciones automáticas en la cola.",
+    "automaticCount_many": "{{count}} productos tienen comprobaciones automáticas en la cola.",
+    "automaticCount_one": "{{count}} producto tiene una comprobación automática en la cola.",
+    "automaticCount_other": "{{count}} productos tienen comprobaciones automáticas en la cola.",
+    "automaticCount_plural": "{{count}} productos tienen comprobaciones automáticas en la cola.",
+    "automaticOnly": "ZeroRecall está comprobando estos productos automáticamente. No se requiere ninguna acción.",
+    "batchResult": "Comprobaciones completadas: {{checked}}. Comprobaciones fallidas: {{failed}}.",
+    "checkBatch_few": "Comprobar {{count}} productos",
+    "checkBatch_many": "Comprobar {{count}} productos",
+    "checkBatch_one": "Comprobar {{count}} producto",
+    "checkBatch_other": "Comprobar {{count}} productos",
+    "checkBatch_plural": "Comprobar {{count}} productos",
     "complete": "Cada versión actual de producto de Shopify tiene un resultado guardado.",
     "current": "Resultados actuales para {{checked}} de {{total}} productos.",
-    "empty": "Los productos aparecen aquí después de que los añades en Shopify.",
-    "emptyTitle": "Aún no hay productos para verificar",
+    "empty": "Los productos aparecen aquí después de que los añada en Shopify.",
+    "emptyTitle": "Aún no hay productos para comprobar",
     "filters": "Buscar y filtrar",
-    "manualHelp": "Verifica los productos ahora si ZeroRecall no tiene una verificación automática confirmada.",
-    "pendingTab": "Esperando una verificación",
-    "planRequired": "Se requiere un plan de Shopify activo para verificar los productos restantes.",
-    "planUnconfirmed": "Las verificaciones automáticas no están confirmadas para los productos restantes. Verifica el estado de tu plan en la configuración de monitoreo.",
+    "manualHelp": "Compruebe los productos ahora si ZeroRecall no tiene una comprobación automática confirmada.",
+    "pendingTab": "Esperando una comprobación",
+    "planRequired": "Se requiere un plan de Shopify activo para comprobar los productos restantes.",
+    "planUnconfirmed": "Las comprobaciones automáticas no están confirmadas para los productos restantes. Verifique el estado de su plan en la configuración de monitorización.",
     "row": {
-      "automatic": "Verificación automática en cola o en curso",
+      "automatic": "Comprobación automática en cola o en curso",
       "planRequired": "Se requiere un plan de Shopify activo",
-      "planUnconfirmed": "Verificación automática y estado del plan sin confirmar",
-      "unconfirmed": "No hay verificación automática confirmada"
+      "planUnconfirmed": "Comprobación automática y estado del plan sin confirmar",
+      "unconfirmed": "No hay comprobación automática confirmada"
     },
-    "title_few": "{{count}} productos están esperando una verificación",
-    "title_many": "{{count}} productos están esperando una verificación",
-    "title_one": "{{count}} producto está esperando una verificación",
-    "title_other": "{{count}} productos están esperando una verificación",
-    "title_plural": "{{count}} productos están esperando una verificación",
+    "title_few": "{{count}} productos están esperando una comprobación",
+    "title_many": "{{count}} productos están esperando una comprobación",
+    "title_one": "{{count}} producto está esperando una comprobación",
+    "title_other": "{{count}} productos están esperando una comprobación",
+    "title_plural": "{{count}} productos están esperando una comprobación",
     "viewAll": "Ver todos los productos"
   },
   "reviewOverview": {
@@ -1587,7 +1587,7 @@
     "active": "Activo",
     "activePlan": "Plan de Shopify activo",
     "delivery": {
-      "paused": "La entrega está en pausa hasta que el acceso de monitoreo esté activo.",
+      "paused": "La entrega está en pausa hasta que el acceso de monitorización esté activo.",
       "unconfirmed": "El estado de entrega del correo electrónico no está confirmado."
     },
     "editEmail": "Editar preferencias de correo electrónico",
@@ -1599,15 +1599,15 @@
     "previousPlan": "Último plan verificado: {{plan}}",
     "recipient": "Enviado a {{email}}",
     "testAccess": "Acceso de prueba del propietario",
-    "weeklyHelp": "Se envía los lunes con el estado de tu monitoreo y los hallazgos abiertos.",
+    "weeklyHelp": "Se envía los lunes con el estado de su monitorización y los hallazgos abiertos.",
     "cancelError": {
-      "failed": "No pudimos confirmar el cambio con Shopify. Actualiza la página y comprueba tu plan.",
-      "ownerRequired": "Pide al propietario de la tienda que desactive la renovación."
+      "failed": "No pudimos confirmar el cambio con Shopify. Actualice la página y compruebe su plan.",
+      "ownerRequired": "Pida al propietario de la tienda que desactive la renovación."
     },
-    "cancellationPending": "Shopify aceptó tu solicitud. Actualiza esta página para ver el plan actualizado.",
-    "endsOn": "La renovación está desactivada. La supervisión finaliza el {{date}}.",
+    "cancellationPending": "Shopify aceptó su solicitud. Actualice esta página para ver el plan actualizado.",
+    "endsOn": "La renovación está desactivada. La monitorización finaliza el {{date}}.",
     "stopRenewal": "Desactivar renovación",
-    "stopRenewalHelp": "El propietario de la tienda puede desactivar la renovación. La supervisión continúa hasta el {{date}}. Tus resultados guardados seguirán estando disponibles."
+    "stopRenewalHelp": "El propietario de la tienda puede desactivar la renovación. La monitorización continúa hasta el {{date}}. Sus resultados guardados seguirán estando disponibles."
   },
   "afterConfirmation": "El hallazgo permanecerá abierto hasta que registre una acción.",
   "caseNumberCopied": "Número de alerta copiado",
@@ -1621,18 +1621,18 @@
   "historicalMonitoringScope": "Alertas históricas de Safety Gate",
   "loadingOverview": "Cargando resumen…",
   "loadingPage": "Cargando página…",
-  "manualMonitoring": "Monitoreo manual",
+  "manualMonitoring": "Monitorización manual",
   "matchConfirmed": "Coincidencia de producto confirmada",
   "monitoringScope": "Alertas nuevas o modificadas de Safety Gate",
   "scanScope": "Alcance",
-  "scheduledMonitoring": "Monitoreo automático",
+  "scheduledMonitoring": "Monitorización automática",
   "viewDecisionDestination": "Ir a {{status}}",
   "viewExternalSource": "Abrir Safety Gate en una pestaña nueva",
   "firstAudit": {
     "exampleTitle": "Ejemplo de coincidencia",
     "exampleProduct": "Cargador de pared USB",
-    "exampleEvidence": "ZeroRecall encontró el mismo código de barras en una alerta de Safety Gate de la UE. Compara el modelo y el lote afectado antes de registrar tu decisión.",
-    "waitForImport": "Importando tus productos de Shopify. Las comprobaciones de Safety Gate comenzarán tan pronto como finalice la importación.",
+    "exampleEvidence": "ZeroRecall encontró el mismo código de barras en una alerta de Safety Gate de la UE. Compare el modelo y el lote afectado antes de registrar su decisión.",
+    "waitForImport": "Importando sus productos de Shopify. Las comprobaciones de Safety Gate comenzarán tan pronto como finalice la importación.",
     "addProduct": "Añadir productos en Shopify"
   }
 }

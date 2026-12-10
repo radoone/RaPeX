@@ -46,7 +46,7 @@
   },
   "settingsAdmin": {
     "included": {
-      "teamTitle": "Tok práce kontroly"
+      "teamTitle": "Postup preverovania"
     }
   },
   "responseGuide": {
@@ -83,5 +83,8 @@
   "barcodeMatch": {
     "label": "Presná zhoda čiarového kódu",
     "help": "Overený čiarový kód variantu sa zhoduje so záznamom Safety Gate. Pred rozhodnutím overte model a dotknutú šaržu."
+  },
+  "workspace": {
+    "priorityHelp": "Najprv potrebné rozhodnutia, potom závažnosť oficiálneho alertu a najstaršie nálezy. Nasledujú položky čakajúce na dodávateľa."
   }
 }

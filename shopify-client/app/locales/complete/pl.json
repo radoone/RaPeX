@@ -5,7 +5,12 @@
     "dashboard": "Panel",
     "downloadAuditReport": "Pobierz raport z audytu",
     "checkAll": "Sprawdź wszystkie produkty",
-    "checkAllProducts": "Sprawdź wszystkie {{count}} produkty",
+    "checkAllProducts": "Sprawdź wszystkie {{count}} produktów",
+    "checkAllProducts_few": "Sprawdź wszystkie {{count}} produkty",
+    "checkAllProducts_many": "Sprawdź wszystkie {{count}} produktów",
+    "checkAllProducts_one": "Sprawdź {{count}} produkt",
+    "checkAllProducts_other": "Sprawdź wszystkie {{count}} produktów",
+    "checkAllProducts_plural": "Sprawdź wszystkie {{count}} produktów",
     "checking": "Sprawdzanie...",
     "checkNewSafetyGateAlerts": "Sprawdź nowe alerty Safety Gate",
     "checkOneProduct": "Sprawdź jeden produkt",
@@ -18,7 +23,7 @@
     "protectRemainingProducts": "Sprawdź {{count}} pozostałych produktów",
     "reactivate": "Reaktywuj",
     "recordDecision": "Zarejestruj decyzję",
-    "refreshCoverage": "Odśwież zasięg katalogu",
+    "refreshCoverage": "Odśwież pokrycie katalogu",
     "resolve": "Rozwiąż",
     "retry": "Ponów",
     "reviewActiveProducts": "Przejrzyj aktywne produkty",
@@ -77,11 +82,11 @@
       "dashboard": "Panel"
     },
     "checklist": {
-      "items": {
-        "0": "Priorytetyzuj aktywne alerty",
-        "1": "Udokumentuj kroki naprawcze",
-        "2": "Zweryfikuj przed odrzuceniem"
-      },
+      "items": [
+        "Priorytetyzuj aktywne alerty",
+        "Udokumentuj kroki naprawcze",
+        "Zweryfikuj przed odrzuceniem"
+      ],
       "title": "Lista kontrolna odpowiedzi"
     },
     "meta": {
@@ -110,7 +115,7 @@
       "emptyAllClearBody": "Obecnie nie ma otwartych decyzji sprzedawcy. Codzienne monitorowanie nadal działa, a zamknięte decyzje pozostają w ścieżce audytu.",
       "emptyAllClearTitle": "Żadne możliwe dopasowanie nie czeka na ocenę.",
       "emptyFilteredBody": "Dostosuj filtry lub wyszukaj inny produkt. Twoja aktywna kolejka może być nadal pusta.",
-      "emptyFilteredTitle": "Brak elementów do recenzji pasujących do tych filtrów",
+      "emptyFilteredTitle": "Brak elementów do weryfikacji pasujących do tych filtrów",
       "headers": {
         "actions": "Działania",
         "detected": "Wykryto",
@@ -123,7 +128,7 @@
         "asc": "Od najstarszych",
         "desc": "Od najnowszych"
       },
-      "reviewProduct": "Decyzja dotycząca recenzji dla {{title}}",
+      "reviewProduct": "Decyzja dotycząca weryfikacji dla {{title}}",
       "searchLabel": "Wyszukaj alerty",
       "searchPlaceholder": "Szukaj według nazwy produktu...",
       "selectAll": "Wybierz wszystkie widoczne wyniki",
@@ -138,7 +143,7 @@
         "risk": "Poziom ryzyka"
       },
       "tabs": {
-        "active": "Wymaga recenzji",
+        "active": "Wymaga weryfikacji",
         "all": "Wszystkie",
         "dismissed": "Odrzucone",
         "resolved": "Rozwiązane"
@@ -146,7 +151,7 @@
       "thumbnailLabel": "Miniatura {{title}}",
       "viewProduct": "Wyświetl zarejestrowany wynik dla {{title}}"
     },
-    "title": "Kolejka recenzji",
+    "title": "Kolejka weryfikacji",
     "toasts": {
       "updated": "Alert zaktualizowany"
     }
@@ -179,16 +184,16 @@
       "value": "Wartość"
     },
     "focus": {
-      "criticalLead": "Ten produkt ma dopasowanie o wysokiej pewności. Zarejestruj decyzję dopiero po recenzji.",
+      "criticalLead": "Ten produkt ma dopasowanie o wysokiej pewności. Zarejestruj decyzję dopiero po weryfikacji.",
       "criticalStepCompare": "Porównaj zdjęcie swojego produktu z pierwszym dopasowaniem Safety Gate poniżej.",
-      "criticalStepDecide": "Wybierz wynik w menu „Zarejestruj decyzję” na podstawie swojej recenzji.",
+      "criticalStepDecide": "Wybierz wynik w menu „Zarejestruj decyzję” na podstawie swojej weryfikacji.",
       "criticalStepDocument": "Dodaj wewnętrzne notatki w celu identyfikowalności i dalszych działań z dostawcą.",
       "criticalTitle": "Wymagane działanie",
       "recordedOutcome": "Zarejestrowany wynik: {{outcome}}",
       "reviewedLead": "Ten alert nie jest aktywny. Utrzymuj przejrzyste zapisy do celów audytu.",
-      "reviewedStepAudit": "Zweryfikuj wybraną rozdzielczość i notatki.",
+      "reviewedStepAudit": "Zweryfikuj wybrane rozwiązanie i notatki.",
       "reviewedStepReactivate": "Aktywuj ponownie tylko wtedy, gdy pojawią się nowe dowody dotyczące produktu.",
-      "reviewedTitle": "Recenzja już zakończona",
+      "reviewedTitle": "Weryfikacja już zakończona",
       "safeLead": "Obecny wynik jest bezpieczny. Monitoruj aktualizacje produktu.",
       "safeStepClose": "Zamknij ten szczegół i kontynuuj z innymi aktywnymi alertami.",
       "safeStepMonitor": "Utrzymaj ten produkt w automatycznym monitorowaniu.",
@@ -266,7 +271,7 @@
       "whatHappenedRisk": "Ten produkt Shopify wygląda jak produkt już zgłoszony w Safety Gate.",
       "whatHappenedSafe": "Ostatnie sprawdzenie nie wykryło prawdopodobnego dopasowania Safety Gate.",
       "whatToDo": "Co powinienem zrobić?",
-      "whyMatched": "Dlaczego to się zgadzało"
+      "whyMatched": "Powód dopasowania"
     },
     "seriousRisk": "Poważne ryzyko {{category}}",
     "summary": {
@@ -284,7 +289,7 @@
       "reviewRecommended": "Zalecany przegląd"
     },
     "supplierFollowUp": {
-      "copy": "Kopiuj dalsze działania dostawcy",
+      "copy": "Kopiuj wiadomość do dostawcy",
       "template": "Witaj, sprawdzamy {{product}}, ponieważ może pasować do alertu Safety Gate {{alert}} (ryzyko: {{risk}}). Prosimy o potwierdzenie, czy jest to ten sam model/partia, dostarczenie dokumentacji bezpieczeństwa produktu i wyjaśnienie wszelkich różnic. Powód dopasowania: {{reason}}"
     },
     "technicalDetails": {
@@ -296,7 +301,7 @@
     "textOnly": "Sprawdzenie tylko tekstu",
     "viewOnSafetyGate": "Wyświetl w Safety Gate",
     "originalReason": "Pokaż pierwotne uzasadnienie AI",
-    "whyThisMatched": "Dlaczego to się zgadzało",
+    "whyThisMatched": "Powód dopasowania",
     "withImage": "Sprawdzono ze zdjęciami",
     "yourProduct": "Twój produkt Shopify"
   },
@@ -407,7 +412,7 @@
       "criticalBannerTitle_other": "{{count}} aktywnych alertów zawiera dopasowania wysokiego ryzyka",
       "criticalBannerTitle_plural": "{{count}} aktywnych alertów zawiera dopasowania wysokiego ryzyka",
       "daily": "Codziennie",
-      "dailyAtTime": "Codziennie o 03:47 Europa/Bratysława",
+      "dailyAtTime": "Codziennie o 03:47 Europe/Bratislava",
       "dailyAtTimePlanned": "Zaplanowane (codziennie o 03:47)",
       "decisionsClosed": "Decyzje zamknięte",
       "demoAlert": {
@@ -512,7 +517,7 @@
         "matchesNeedingReview": "Dopasowania wymagające przeglądu",
         "monitoringNotConfirmed": "Monitorowanie jeszcze niepotwierdzone",
         "monitoringProblem": {
-          "action": "Odśwież zasięg katalogu",
+          "action": "Odśwież pokrycie katalogu",
           "description": "Twoje bieżące produkty mają dowody pokrycia, ale aplikacja nie może potwierdzić, kiedy ostatnio zakończono monitorowanie Safety Gate. Odśwież pokrycie katalogu, aby przywrócić wiarygodny status.",
           "eyebrow": "Monitorowanie wymaga uwagi",
           "title": "Pokrycie katalogu nie ma zarejestrowanego uruchomienia monitorowania"
@@ -523,7 +528,7 @@
           "emptyCatalogDescription": "Dodaj produkty do swojego katalogu Shopify, a ZeroRecall będzie gotowy do ich pokrycia.",
           "emptyCatalogTitle": "Brak produktów do monitorowania",
           "eyebrow": "Bieżący status Safety Gate",
-          "title": "Nie wymaga działania"
+          "title": "Brak dopasowań oczekujących na przegląd"
         },
         "none": "Brak",
         "reviewNeeded": {
@@ -631,13 +636,13 @@
       "totalRecorded": "{{count}} łącznie zarejestrowanych"
     },
     "monitorCard": {
-      "description": "Śledź alerty, uruchamiaj sprawdzenia katalogu i utrzymuj zadowolenie regulatorów.",
+      "description": "Śledź alerty, uruchamiaj sprawdzenia katalogu i spełniaj wymagania organów nadzoru.",
       "reviewAction": "Przejrzyj alerty",
       "title": "Monitoruj bezpieczeństwo produktów na pierwszy rzut oka"
     },
     "quickActions": {
       "browsePortal": "Przeglądaj portal Safety Gate",
-      "description": "Regularne sprawdzenia i dokumentacja pomagają wykazać należytą staranność regulatorom.",
+      "description": "Regularne sprawdzenia i dokumentacja pomagają wykazać należytą staranność przed organami nadzoru.",
       "manualCheck": "Uruchom ręczne sprawdzenie",
       "title": "Szybkie działania"
     },
@@ -821,7 +826,7 @@
         "notChecked": "Nie sprawdzono",
         "reviewed": "Sprawdzono",
         "safe": "Nie znaleziono dopasowania",
-        "unsafe": "Wymaga recenzji"
+        "unsafe": "Wymaga weryfikacji"
       },
       "totalChecks": "{{count}} łącznie",
       "unknownVendor": "Nieznany dostawca"
@@ -882,7 +887,7 @@
     "dashboard": "Panel",
     "evidence": "Ścieżka audytu",
     "manualCheck": "Pokrycie katalogu",
-    "safetyAlerts": "Kolejka recenzji",
+    "safetyAlerts": "Kolejka weryfikacji",
     "settings": "Ustawienia"
   },
   "news": {
@@ -1069,7 +1074,7 @@
       },
       "failed": {
         "badge": "Wymaga uwagi",
-        "description": "Ostatni import lub audyt nie został zakończony. Ponów pokrycie katalogu przed poleganiem na statusie monitorowania.",
+        "description": "Ostatni import lub audyt nie został zakończony. Ponów sprawdzanie katalogu, zanim zaczniesz polegać na statusie monitorowania.",
         "title": "Wstępny audyt katalogu wymaga uwagi"
       },
       "notStarted": {
@@ -1123,7 +1128,7 @@
       "monitoringTitle": "Ciągłe monitorowanie UE",
       "teamDescription": "Priorytetowy przegląd, dokumentacja dostawcy i filtry pomagają Twojemu zespołowi szybciej podejmować rzeczywiste decyzje.",
       "teamTitle": "Przepływ pracy przeglądu",
-      "title": "Co obejmuje Twój sklep"
+      "title": "Co jest objęte ochroną w Twoim sklepie"
     },
     "matchingStrictness": "Ścisłość dopasowania",
     "mode": {
@@ -1193,7 +1198,7 @@
     "dismissed": "Odrzucone",
     "flagged": "oznaczone",
     "monitored": "Monitorowane",
-    "needsReview": "Wymaga recenzji",
+    "needsReview": "Wymaga weryfikacji",
     "notChecked": "Nie sprawdzono",
     "protected": "Sprawdzono",
     "resolved": "Rozwiązane",
@@ -1201,7 +1206,7 @@
     "safe": "Nie znaleziono dopasowania",
     "scanning": "Skanowanie w toku",
     "unprotected": "Nie sprawdzono",
-    "unsafe": "Wymaga recenzji",
+    "unsafe": "Wymaga weryfikacji",
     "updated": "Zaktualizowano"
   },
   "uxEnhancements": {
@@ -1254,7 +1259,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Wyczyść",
+      "scoreLabel": "Brak zagrożeń",
       "subtitle": "Udział sprawdzonych produktów bez otwartych pozycji do przeglądu",
       "title": "Stan monitorowanego katalogu"
     }
@@ -1412,7 +1417,7 @@
     "saveChanges": "Zapisz zmiany",
     "scope": "Znaleziska od {{from}} do {{to}}",
     "scoreDetails": "Szczegóły podobieństwa",
-    "scoreHelp": "Są to wyniki podobieństwa używane do priorytetyzacji przeglądu, a nie prawdopodobieństwo, że Twój produkt jest niebezpieczny.",
+    "scoreHelp": "Użyj tego wyniku, aby nadać priorytet przeglądom. Zweryfikuj produkt i objętą partię na podstawie powyższych dowodów. Zapisane wyjaśnienie AI może zawierać niezweryfikowane twierdzenia.",
     "settingsAdvanced": "Zaawansowane dopasowywanie i wykluczenia",
     "shop": "Sklep",
     "showMore": "Pokaż więcej produktów",
@@ -1429,17 +1434,17 @@
     "viewRemainingProducts": "Wyświetl {{count}} produktów wymagających sprawdzenia",
     "viewShopify": "Otwórz produkt Shopify",
     "waiting": "Oczekiwanie na dostawcę",
-    "when": "Zarejestrowano o",
+    "when": "Data rejestracji",
     "who": "Zarejestrowane przez",
     "whyMatch": "Dlaczego to może pasować",
     "viewRemainingProducts_one": "Wyświetl {{count}} produkt wymagający sprawdzenia",
     "viewRemainingProducts_few": "Wyświetl {{count}} produkty wymagające sprawdzenia",
     "viewRemainingProducts_many": "Wyświetl {{count}} produktów wymagających sprawdzenia",
-    "viewRemainingProducts_other": "Wyświetl {{count}} produktu wymagającego sprawdzenia",
+    "viewRemainingProducts_other": "Wyświetl {{count}} produktów wymagających sprawdzenia",
     "coverageIncomplete_one": "{{count}} produkt wymaga aktualnego sprawdzenia",
     "coverageIncomplete_few": "{{count}} produkty wymagają aktualnego sprawdzenia",
     "coverageIncomplete_many": "{{count}} produktów wymaga aktualnego sprawdzenia",
-    "coverageIncomplete_other": "{{count}} produktu wymaga aktualnego sprawdzenia",
+    "coverageIncomplete_other": "{{count}} produktów wymaga aktualnego sprawdzenia",
     "oldest_one": "Otwarte od {{count}} dnia",
     "oldest_few": "Otwarte od {{count}} dni",
     "oldest_many": "Otwarte od {{count}} dni",
@@ -1544,7 +1549,7 @@
     "verifyApplicability": "Sprawdź, czy oficjalny alert dotyczy Twojego produktu."
   },
   "pendingCoverage": {
-    "automaticCount_few": "{{count}} produktów ma automatyczne sprawdzenia w kolejce.",
+    "automaticCount_few": "{{count}} produkty mają automatyczne sprawdzenia w kolejce.",
     "automaticCount_many": "{{count}} produktów ma automatyczne sprawdzenia w kolejce.",
     "automaticCount_one": "{{count}} produkt ma automatyczne sprawdzenie w kolejce.",
     "automaticCount_other": "{{count}} produktów ma automatyczne sprawdzenia w kolejce.",
@@ -1571,7 +1576,7 @@
       "planUnconfirmed": "Automatyczne sprawdzenie i status planu niepotwierdzone",
       "unconfirmed": "Brak potwierdzenia automatycznego sprawdzenia"
     },
-    "title_few": "{{count}} produktów czeka na sprawdzenie",
+    "title_few": "{{count}} produkty czekają na sprawdzenie",
     "title_many": "{{count}} produktów czeka na sprawdzenie",
     "title_one": "{{count}} produkt czeka na sprawdzenie",
     "title_other": "{{count}} produktów czeka na sprawdzenie",

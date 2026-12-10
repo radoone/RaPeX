@@ -77,11 +77,11 @@
       "dashboard": "Dashboard"
     },
     "checklist": {
-      "items": {
-        "0": "Prioriter aktive advarsler",
-        "1": "Dokumenter afhjælpende trin",
-        "2": "Bekræft før afvisning"
-      },
+      "items": [
+        "Prioriter aktive advarsler",
+        "Dokumenter afhjælpende trin",
+        "Bekræft før afvisning"
+      ],
       "title": "Tjekliste for respons"
     },
     "meta": {
@@ -227,7 +227,7 @@
         "action": "Luk fundet, efter du har fjernet produktet fra salg eller opdateret det i Shopify.",
         "different": "Luk eller afvis fundet, fordi dit produkt er en anden model, et andet mærke eller et andet parti.",
         "information": "Hold fundet åbent, mens du beder din leverandør om batch-, model- eller sikkerhedsdokumenter.",
-        "other": "Registrer et andet resultat med en påkrævet forklarende note til din revisionsspor."
+        "other": "Registrer et andet resultat med en påkrævet forklarende note til dit revisionsspor."
       },
       "chooseOutcome": "Vælg et resultat",
       "identifiers": {
@@ -394,10 +394,10 @@
       "catalogCoverageTitle": "Katalogdækning",
       "coverage": "Dækning",
       "coveragePercent": "Katalog med gemte kontroller",
-      "criticalBannerDescription": "{{count}} aktiv match er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
+      "criticalBannerDescription": "{{count}} aktivt match er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
       "criticalBannerDescription_few": "{{count}} aktive matches er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
       "criticalBannerDescription_many": "{{count}} aktive matches er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
-      "criticalBannerDescription_one": "{{count}} aktiv match er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
+      "criticalBannerDescription_one": "{{count}} aktivt match er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
       "criticalBannerDescription_other": "{{count}} aktive matches er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
       "criticalBannerDescription_plural": "{{count}} aktive matches er markeret som høj eller alvorlig risiko. Prioriter disse produkter, før nyt salg fortsætter.",
       "criticalBannerTitle": "{{count}} aktiv advarsel inkluderer højrisiko-matches",
@@ -475,7 +475,7 @@
       "recentAlertsTitle": "Produkter, der kræver forhandlerbeslutning",
       "recommendedAction": "Anbefalet handling: gennemgå matchet og registrer en beslutning.",
       "resolvedRateDescription": "Hvor meget af den loggede advarselsaktivitet, der allerede er lukket.",
-      "resolvedRateTitle": "Løst rate",
+      "resolvedRateTitle": "Løsningsrate",
       "results": {
         "alertCreated": "Advarsel oprettet",
         "completed": "Fuldført",
@@ -643,6 +643,8 @@
     },
     "recentAlerts": {
       "active": "{{count}} aktive",
+      "active_one": "{{count}} aktiv",
+      "active_other": "{{count}} aktive",
       "allResolved": "Alle løst",
       "description": "Undersøg de seneste match fra Safety Gate, før du udfører ordrer.",
       "emptyState": {
@@ -678,7 +680,7 @@
       "steps": {
         "step1": {
           "description": "Klik på \"Tjek alle produkter\" for at scanne hele dit katalog mod EU Safety Gate-databasen.",
-          "label": "Kør dit første massekontrol af produkter"
+          "label": "Kør din første massekontrol af produkter"
         },
         "step2": {
           "description": "Tjek advarselssiden for at gennemgå produkter, der matcher Safety Gate-advarsler.",
@@ -698,7 +700,7 @@
       "allClear": "Alt klart",
       "autoMonitoring": "Automatisk overvågning",
       "descriptions": {
-        "activeAlerts": "Gennemgå disse produkter i dag for at forblive compliant.",
+        "activeAlerts": "Gennemgå disse produkter i dag for at overholde reglerne.",
         "activeAlertsZero": "Alle sikkerhedsproblemer er løst.",
         "alertsLogged": "Inkluderer løste og afviste advarsler til revisionsspor.",
         "alertsLoggedZero": "Ingen historiske advarsler. Fortsæt med at overvåge nye produkter.",
@@ -768,7 +770,7 @@
       "catalog": "Katalog",
       "catalogDescription": "Produkter sorteres efter seneste Shopify-opdateringer, så forhandlere kan tjekke de seneste ændringer først.",
       "checkFailed": "Tjek mislykkedes",
-      "manualReview": "On-demand gennemgang",
+      "manualReview": "Gennemgang efter behov",
       "manualReviewDescription": "Vælg et hvilket som helst produkt fra dit katalog, og kør et målrettet Safety Gate-tjek, når du har brug for et øjeblikkeligt svar.",
       "productFlagged": "Produkt markeret"
     },
@@ -889,7 +891,7 @@
     "items": {
       "databaseUpdate": {
         "date": "Dec 2025",
-        "description": "Safety Gate-databasen opdateres løbende med nye produktadvarsler. Kør regelmæssige tjek for at forblive compliant.",
+        "description": "Safety Gate-databasen opdateres løbende med nye produktadvarsler. Kør regelmæssige tjek for at overholde reglerne.",
         "title": "EU Safety Gate-database opdateret"
       },
       "gpsr": {
@@ -939,7 +941,7 @@
         "calibration": {
           "balancedDesc": "Standardfølsomhed. Optimeret balance mellem præcision og antal advarsler. Scanner titler, beskrivelser og matcher nøglebrands og modelstrukturer.",
           "balancedTitle": "Balanceret registreringstilstand",
-          "broadDesc": "Høj følsomhed. Fanger løst relaterede match. Anbefales, hvis du sælger højrisikoproduktkategorier (legetøj, elektronik) og ønsker fuld dækning, men forventer nogle falske positiver.",
+          "broadDesc": "Høj følsomhed. Fanger løst relaterede match. Anbefales, hvis du sælger højrisikoproduktkategorier (legetøj, elektronik) og ønsker fuld dækning, men forvent nogle falske positiver.",
           "broadTitle": "Bred registreringstilstand",
           "strictDesc": "Høj præcision. Filtrerer mindre ligheder fra. Advarsler udløses kun ved meget tydelige brand-/modelnavnsmatch. Lav frekvens af falske advarsler.",
           "strictTitle": "Streng registreringstilstand"
@@ -1088,7 +1090,7 @@
     "automationStatusEyebrow": "Automatisk overvågning",
     "automationStatusTitle": "Safety Gate-overvågning fungerer for denne butik",
     "configuration": "Konfiguration",
-    "configurationDescription": "Hold siden fokuseret på én forhandlerbeslutning: hvor streng checker'en skal være, når produkter sammenlignes med Safety Gate-advarsler.",
+    "configurationDescription": "Hold siden fokuseret på én forhandlerbeslutning: hvor streng kontrollen skal være, når produkter sammenlignes med Safety Gate-advarsler.",
     "currentThreshold": "Nuværende tærskel",
     "currentThresholdDescription": "Lavere værdier fanger flere mulige match. Højere værdier reducerer falske positiver.",
     "environmentDefault": "Miljøstandard",
@@ -1104,7 +1106,7 @@
       "vendorsPlaceholder": "Leverandør A, Leverandør B, ...",
       "vendorsTitle": "Udeladte leverandører"
     },
-    "fallback": "Fallback",
+    "fallback": "Standardværdi",
     "guidance": "Vejledning",
     "guidanceItems": {
       "balancedDescription": "Anbefales til de fleste kataloger (65-70 %). Fanger sandsynlige risici, samtidig med at falske alarmer holdes nede.",
@@ -1145,7 +1147,7 @@
       "noRecipientHeading": "Ingen e-mailmodtager konfigureret",
       "useShopifyEmail": "Brug butikkens kontakt-e-mail ({{email}})",
       "weeklyDescription": "Mandagsovervågningsresumé: bekræfter, når der ikke er opstået nye fund, eller opsummerer åbne sager, der skal gennemgås.",
-      "weeklyTitle": "Ugentlig overvågningsresumé"
+      "weeklyTitle": "Ugentligt overvågningsresumé"
     },
     "onDemand": "Efter behov",
     "plans": {
@@ -1153,9 +1155,9 @@
       "advancedTitle": "Avanceret: automatisering og flersprogede arbejdsgange",
       "description": "Funktioner og muligheder inkluderet i din butiks overvågningsplan.",
       "eyebrow": "Abonnementsværdi",
-      "manualDescription": "Kør tjek et produkt ad gangen, og se den seneste produktstatus.",
+      "manualDescription": "Kør tjek på ét produkt ad gangen, og se den seneste produktstatus.",
       "manualTitle": "Gratis: manuelle tjek",
-      "monitorDescription": "Overvåg nye Safety Gate-advarsler mod kataloget, eksporter CSV-revisionsrapporter, og opbevar en beslutningsspor.",
+      "monitorDescription": "Overvåg nye Safety Gate-advarsler mod kataloget, eksporter CSV-revisionsrapporter, og opbevar et beslutningsspor.",
       "monitorTitle": "Betalt: daglig overvågning og rapporter",
       "title": "Planfunktioner"
     },
@@ -1181,7 +1183,7 @@
       "dailyDescription": "Nye Safety Gate-advarsler kontrolleres mod overvågede produkter, uden at forhandleren starter en manuel scanning.",
       "dailyTitle": "Daglig katalogovervågning",
       "workflowDescription": "Forhandlere gennemgår kun produkter, der kræver en beslutning, og løser, afviser eller følger op med leverandører.",
-      "workflowTitle": "Shopify-native gennemgangsarbejdsgang"
+      "workflowTitle": "Indbygget Shopify-arbejdsgang for gennemgang"
     },
     "valueTitle": "Hvad der forbliver dækket",
     "workspace": "Arbejdsområde"
@@ -1254,7 +1256,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Ryd",
+      "scoreLabel": "Uden fund",
       "subtitle": "Andel af kontrollerede produkter uden åbne gennemgangspunkter",
       "title": "Overvåget katalogtilstand"
     }
@@ -1412,12 +1414,12 @@
     "saveChanges": "Gem ændringer",
     "scope": "Konstateringer fra {{from}} til {{to}}",
     "scoreDetails": "Detaljer om lighed",
-    "scoreHelp": "Dette er lighedsscore, der bruges til at prioritere gennemgang, ikke en sandsynlighed for, at dit produkt er farligt.",
+    "scoreHelp": "Brug denne score til at prioritere gennemgangen. Verificer produktet og det berørte parti ved hjælp af beviserne ovenfor. Den gemte AI-forklaring kan indeholde ubekræftede påstande.",
     "settingsAdvanced": "Avanceret matchning og udelukkelser",
     "shop": "Butik",
     "showMore": "Vis flere produkter",
     "scheduleHelp": "Nye Safety Gate-advarsler kontrolleres, mens overvågningsplanen er aktiv. Tidspunktet for den næste gennemførte kontrol afhænger af køen.",
-    "sourceMissing": "Officielt rekordlink er ikke tilgængeligt for denne gemte konstatering.",
+    "sourceMissing": "Officielt registreringslink er ikke tilgængeligt for dette gemte fund.",
     "sourceRisk": "Risiko i den officielle advarsel (original EU-registrering)",
     "status": "Konstateringsstatus",
     "strictHelp": "Viser færre mulige match og kan overse mindre åbenlyse ligheder.",

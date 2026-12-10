@@ -25,7 +25,7 @@
     },
     "hero": {
       "badge": "ZA SHOPIFY TRGOVINE KOJE PRODAJU U EU-U",
-      "title": "Primajte upozorenja o mogućim podudaranjima s opasnim proizvodima.",
+      "title": "Pronađite moguća podudaranja s EU upozorenjima čak i bez EAN-a.",
       "subtitle": "AI uspoređuje vaše Shopify proizvode s upozorenjima EU Safety Gatea koristeći detalje proizvoda i fotografije. Može otkriti moguće podudarnosti čak i kada se nazivi razlikuju ili nedostaje EAN, tako da znate što trebate pregledati.",
       "inputPlaceholder": "vaša-trgovina.myshopify.com",
       "emailPlaceholder": "vaša-e-pošta@trgovina.com",
@@ -147,7 +147,7 @@
       "linkAuthority": "Nacionalno tijelo ({{country}}): {{authority}} ↗",
       "linkAllAuthorities": "Tijela za sve zemlje EU ↗",
       "marketNote": "Jezik ne određuje primjenjivo pravo. Provjerite tijelo za tržište na kojem prodajete.",
-      "remedies": "Za opoziv sigurnosti, članak 37. GPSR-a zahtijeva učinkovit, besplatan i pravovremen lijek, obično izbor od najmanje dva: popravak, zamjenu ili povrat novca. Nacionalna pravila određuju sankcije; zahtjevi se razlikuju ovisno o proizvodu i tržištu prodaje.",
+      "remedies": "U slučaju sigurnosnog opoziva, članak 37. GPSR-a zahtijeva učinkovito, besplatno i pravovremeno pravno sredstvo, obično izbor između najmanje dviju mogućnosti: popravka, zamjene ili povrata novca. Nacionalna pravila određuju sankcije; zahtjevi se razlikuju ovisno o proizvodu i tržištu prodaje.",
       "detailsLabel": "Pravni okvir i službeni izvori"
     },
     "faq": {
@@ -187,12 +187,12 @@
       "principle1Title": "Službeni podaci",
       "principle1Body": "Koristimo upozorenja Europske komisije iz Safety Gatea.",
       "principle2Title": "Vi odlučujete",
-      "principle2Body": "Prikazujemo moguća podudaranja i dokaze. Ne objavljujemo automatski proizvode.",
+      "principle2Body": "Prikazujemo moguća podudaranja i dokaze. Ne povlačimo automatski proizvode iz prodaje.",
       "principle3Title": "Odluke koje se mogu pratiti",
       "principle3Body": "Čuvamo rezultate provjera i vaše odluke o pregledu.",
       "scopeEyebrow": "Jasne granice",
       "scopeTitle": "Neovisan projekt",
-      "scopeBody": "Nismo povezani niti podržani od strane Europske komisije, Safety Gatea ili Shopifyja. Moguća podudaranja podržavaju pregled; oni nisu pravne procjene niti pravni savjeti.",
+      "scopeBody": "Nismo povezani s Europskom komisijom, Safety Gateom ni Shopifyjem niti nas oni podržavaju. Moguća podudaranja služe kao podrška pregledu; ona nisu pravne procjene ni pravni savjeti.",
       "scopeLink": "Službeni Safety Gate ↗",
       "ctaTitle": "Usredotočite se na svoju trgovinu s više samopouzdanja",
       "ctaSubtitle": "Započnite s besplatnim skeniranjem javnih proizvoda.",
@@ -253,7 +253,7 @@
       "confirmErrorTitle": "Skeniranje nije započelo",
       "confirmErrorBody": "Veza je nevažeća ili istekla, ili je dnevno ograničenje puno. Zatražite novo skeniranje kasnije.",
       "noCatalogBody": "Ova trgovina nema dostupnih javnih proizvoda. Skeniranje nije započelo.",
-      "invalidDomain": "Unesite valjanu myshopify.com domenu, kao što je vaša-trgovina.myshopify.com.",
+      "invalidDomain": "Nismo mogli prepoznati Shopify adresu. U Shopify Adminu otvorite Postavke → Domene i unesite adresu koja završava na myshopify.com.",
       "invalidEmail": "Unesite valjanu adresu e-pošte.",
       "submittingTitle": "Slanje vašeg zahtjeva…",
       "submittingBody": "Provjera možemo li obraditi zahtjev.",
@@ -273,7 +273,7 @@
       "unavailableTitle": "Besplatno skeniranje trenutno nije dostupno",
       "unavailableBody": "Trenutno ne možemo započeti skeniranje. Pogledajte primjer rezultata ili nas kontaktirajte.",
       "contactLink": "Kontaktirajte nas",
-      "domainHelp": "U Shopify administraciji otvorite Postavke → Domene i kopirajte adresu koja završava na .myshopify.com. Upotrijebite je umjesto vlastite domene trgovine.",
+      "domainHelp": "Unesite web-adresu svoje trgovine, URL Shopify Admina ili myshopify.com adresu. Ako je ne uspijemo prepoznati, pronađite myshopify.com adresu u Shopify Adminu → Postavke → Domene.",
       "reportTitle": "Potpuno izvješće provjere",
       "reportDownload": "Preuzmi sve nalaze (CSV)",
       "reportBody": "Uključuje sve proizvode s mogućim podudaranjima. Jednokratna provjera. Privatna poveznica istječe nakon 30 dana.",
@@ -281,7 +281,7 @@
       "reportError": "Izvješće nije dostupno ili je poveznica istekla. Pokušajte ponovno ili pišite na info@zerorecall.online.",
       "detailsSummary": "Što točno provjeravamo tijekom besplatnog skeniranja?",
       "detailsStep1": "<strong>Javni Shopify katalog:</strong> Čitamo javno dostupne nazive, opise, marke, kategorije i fotografije proizvoda iz vaše trgovine (bez pristupa administraciji).",
-      "detailsStep2": "<strong>Usporedba teksta i slika sa sustavom Safety Gate:</strong> Tekst i slike pretvaramo u vektore pretraživanja i uspoređujemo ih s cijelom EU Safety Gate (bivši RAPEX) bazom podataka.",
+      "detailsStep2": "<strong>Usporedba teksta i slika sa sustavom Safety Gate:</strong> Tekst i slike pretvaramo u vektore pretraživanja i uspoređujemo ih s cijelom EU Safety Gate (bivši RAPEX) bazom podataka, uključujući proizvode navedene pod drugim trgovačkim nazivom.",
       "detailsStep3": "<strong>Sažetak e-poštom i CSV izvoz:</strong> Po završetku primate e-poruku s mogućim podudaranjima, brojevima predmeta, službenim EU poveznicama i CSV datotekom."
     },
     "quiet": {
@@ -295,7 +295,7 @@
       "title": "Nastavite provjeravati nakon prvog skeniranja",
       "body": "Besplatna provjera obuhvaća javni katalog jednom. Plaćena Shopify aplikacija zatim prati nova upozorenja Safety Gate i izmijenjene proizvode, šalje e-poruke o novim mogućim podudaranjima i čuva vaše odluke.",
       "period": "/ mjesec",
-      "scope": "Po trgovini. Naplaćuje se putem Shopifyja nakon odabira plana.",
+      "scope": "Po trgovini. Pošaljite nam e-poštu da zatražite pristup. Naplata putem Shopifyja počinje nakon odabira plana.",
       "installCta": "Instalirajte iz Shopify App Storea",
       "cta": "Pogledajte jednokratno besplatno skeniranje"
     },
@@ -317,7 +317,7 @@
       "content15": "Upozorenja dolaze iz javnog sustava Safety Gate Europske komisije. Pružatelji obrađuju informacije prema potrebi za pružanje ovih usluga.",
       "content16": "Vaši izbori i zahtjevi",
       "content17": "Pošaljite e-poštu na <a href=\"mailto:info@zerorecall.online\">info@zerorecall.online</a> kako biste zatražili pristup, ispravak ili brisanje vaših podataka o skeniranju ili trgovini, ili kako biste se usprotivili obradi.",
-      "content18": "Nakon deinstalacije, Shopify šalje zahtjev za shop/redact za brisanje podataka aplikacije trgovine. Priznajemo zahtjeve za podacima kupaca Shopifyja; ne pohranjujemo korisničke račune ili narudžbe.",
+      "content18": "Nakon deinstalacije, Shopify šalje zahtjev shop/redact za brisanje podataka aplikacije trgovine. Potvrđujemo primitak Shopifyjevih zahtjeva za podacima kupaca; ne pohranjujemo korisničke račune ni narudžbe.",
       "content19": "Kontakt",
       "content20": "ZeroRecall kontakt za privatnost: <a href=\"mailto:info@zerorecall.online\">info@zerorecall.online</a>.",
       "metaTitle": "Privatnost i zadržavanje podataka | ZeroRecall",
@@ -361,7 +361,7 @@
       "auditBody": "Čuvajte ishode pregleda s akterom, vremenskom oznakom i bilješkama. Pregledajte povijest odluka i izvezite provjere i odluke u CSV izvješće.",
       "languageTitle": "Sučelje na 24 jezika EU-a",
       "languageBody": "Odaberite svoj radni jezik u aplikaciji i jezik obavijesti za e-poštu. Izvorni identifikatori proizvoda i službene činjenice ostaju netaknuti.",
-      "control": "Vaš katalog ostaje pod vašom kontrolom. Zabilježba odluke o pregledu ne objavljuje automatski niti mijenja Shopify proizvod."
+      "control": "Vaš katalog ostaje pod vašom kontrolom. Bilježenje odluke o pregledu ne povlači automatski proizvod iz objave niti ga mijenja u Shopifyju."
     },
     "notice": {
       "title": "Upozorenje stiže vama",
@@ -397,7 +397,7 @@
       "audienceTitle": "Za trgovine koje prodaju fizičke proizvode u EU",
       "audienceBody": "Posebno korisno za igračke, proizvode za bebe, elektroniku, kozmetiku, kućanske potrepštine te uvezene ili proizvode pod privatnom robnom markom. Usporedba fotografija pomoću umjetne inteligencije može pomoći kada popisi dobavljača imaju nepotpune identifikatore. Safety Gate pokriva opasne neprehrambene proizvode.",
       "caseTitle": "Primjer: promijenjen naslov, zatim provjera dobavljača",
-      "caseBody": "Ilustrativni scenarij: dobavljač navodi bicikl za ravnotežu pod drugim imenom i izostavlja model. Vizualni detalji dovode do mogućeg podudaranja. Trgovac uspoređuje upozorenje i traži model od dobavljača. Ako dokazi pokazuju drugačiji proizvod, odbacuju nalaz s bilješkom; ako potvrđuju zahvaćeni proizvod, poduzimaju odgovarajuće radnje i bilježe ih. Ovo je primjer tijeka rada, a ne slučaj kupca ili rezultat uživo."
+      "caseBody": "Ilustrativni scenarij: dobavljač navodi bicikl za ravnotežu pod drugim imenom i izostavlja model. Vizualni detalji dovode do mogućeg podudaranja. Trgovac uspoređuje upozorenje i traži model od dobavljača. Ako dokazi pokazuju drugačiji proizvod, odbacuje nalaz uz bilješku; ako potvrđuju zahvaćeni proizvod, poduzima odgovarajuće radnje i bilježi ih. Ovo je primjer tijeka rada, a ne slučaj kupca ili rezultat uživo."
     }
   },
   "email": {
@@ -441,7 +441,7 @@
     "open_findings": "Otvoreni nalazi",
     "last_successful_run": "Posljednje uspješno pokretanje",
     "not_confirmed": "Nije potvrđeno",
-    "catalog_products_and_completed_checks_are_different_measures_z": "Kataloški proizvodi i dovršene provjere su različite mjere. Nula novih nalaza ne potvrđuje sigurnost vašeg cijelog kataloga niti zatvara starije otvorene nalaze.",
+    "catalog_products_and_completed_checks_are_different_measures_z": "Kataloški proizvodi i dovršene provjere različite su mjere (provjere uključuju ponovljena i djelomična pokretanja). Nula novih nalaza ne potvrđuje sigurnost vašeg cijelog kataloga niti zatvara starije otvorene nalaze.",
     "selected_findings": "Odabrani nalazi",
     "new_this_period": "NOVO U OVOM RAZDOBLJU",
     "older_open_finding": "STARIJI OTVORENI NALAZ",
@@ -478,20 +478,20 @@
     "this_scan_is_a_one_off_ongoing_monitoring_and_decision_history": "Ovo skeniranje je jednokratno. Stalno praćenje i povijest odluka dostupni su nakon instalacije aplikacije i aktivacije plana.",
     "open_the_official_safety_gate_portal": "Otvorite službeni portal Safety Gate",
     "catalog_scan_result": "Rezultat skeniranja kataloga",
-    "products_checked_2": "provjereni proizvodi",
+    "products_checked_2": "provjerenih proizvoda",
     "how_to_interpret_the_result": "Kako interpretirati rezultat",
     "explore_ongoing_monitoring": "Istražite stalno praćenje",
     "what_comes_next": "Što slijedi",
     "state_needs_review": "Potrebna provjera",
     "state_waiting_for_supplier": "Čeka se dobavljač",
     "state_resolved": "Riješeno",
-    "state_dismissed": "Odbijeno",
+    "state_dismissed": "Odbačeno",
     "state_unknown": "Provjerite aplikaciju za trenutni status",
     "entire_public_catalog": "Cijeli javni katalog",
     "weekly_new_period": "Nastali u ovom razdoblju",
     "weekly_open_snapshot": "Trenutačno otvoreni, uključujući ranija razdoblja",
     "new_products_checked": "Novi provjereni proizvodi",
-    "safety_gate_records_imported": "Novi zapisi uvezeni u RAPEX",
-    "weekly_new_products_explanation": "Novi provjereni proizvodi dodani su u praćenje i uspješno provjereni u ovom razdoblju. Svaki se proizvod broji samo jednom."
+    "safety_gate_records_imported": "Novi uvezeni zapisi iz RAPEX-a",
+    "weekly_new_products_explanation": "„Novi provjereni proizvodi” broji proizvode dodane u praćenje i uspješno provjerene u ovom razdoblju, jednom po proizvodu."
   }
 }

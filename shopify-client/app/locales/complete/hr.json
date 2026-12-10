@@ -66,7 +66,7 @@
       "queueDescription": "Potvrdite vjerojatna podudaranja, odbacite lažne pozitivne rezultate ili zabilježite poduzetu radnju.",
       "warningBannerDescription": "Koristite ovaj red čekanja samo za stvarne odluke: brzo riješite potvrđene rizike i odbacite lažne pozitivne rezultate.",
       "warningBannerTitle": "{{count}} aktivno upozorenje još uvijek treba pregledati",
-      "warningBannerTitle_few": "{{count}} aktivna upozorenja još uvijek trebaju pregledati",
+      "warningBannerTitle_few": "{{count}} aktivna upozorenja još uvijek treba pregledati",
       "warningBannerTitle_many": "{{count}} aktivnih upozorenja još uvijek treba pregledati",
       "warningBannerTitle_one": "{{count}} aktivno upozorenje još uvijek treba pregledati",
       "warningBannerTitle_other": "{{count}} aktivnih upozorenja još uvijek treba pregledati",
@@ -138,7 +138,7 @@
         "risk": "Razina rizika"
       },
       "tabs": {
-        "active": "Potrebna recenzija",
+        "active": "Potreban pregled",
         "all": "Sve",
         "dismissed": "Odbačeno",
         "resolved": "Riješeno"
@@ -160,7 +160,7 @@
       "notePlaceholder": "Dodajte što ste provjerili, dokaze dobavljača ili zašto je ovo odbačeno."
     },
     "candidateAlerts": "Potencijalna upozorenja: {{count}}",
-    "decisionContextDesc": "Zabilježba odluke dokumentira da je ovo sigurnosno podudaranje pregledano i čuva vaš revizijski trag. Ne mijenja automatski vaš Shopify proizvod niti ga ne objavljuje iz vaše trgovine.",
+    "decisionContextDesc": "Bilježenje odluke dokumentira da je ovo sigurnosno podudaranje pregledano i čuva vaš revizijski trag. Ne mijenja automatski vaš Shopify proizvod niti ga povlači iz prodaje u vašoj trgovini.",
     "decisionContextTitle": "Zabilježba odluka o usklađenosti",
     "decisionRecorded": "Odluka zabilježena",
     "editInShopify": "Uredi proizvod u Shopifyju",
@@ -186,7 +186,7 @@
       "criticalTitle": "Potrebna je hitna radnja",
       "recordedOutcome": "Zabilježeni ishod: {{outcome}}",
       "reviewedLead": "Ovo upozorenje nije aktivno. Čuvajte jasne zapise za revizije.",
-      "reviewedStepAudit": "Provjerite odabranu rezoluciju i bilješke.",
+      "reviewedStepAudit": "Provjerite odabrano rješenje i bilješke.",
       "reviewedStepReactivate": "Ponovno aktivirajte samo ako se pojave novi dokazi o proizvodu.",
       "reviewedTitle": "Pregled je već dovršen",
       "safeLead": "Trenutni rezultat je siguran. Nastavite pratiti ažuriranja proizvoda.",
@@ -251,7 +251,7 @@
       "otherNoteRequired": "Dodajte bilješku kako biste objasnili drugi ishod.",
       "outcomeLabel": "Ishod pregleda",
       "possibleMatch": "Moguća podudarnost Safety Gate",
-      "readyToRecord": "Spremno za snimanje",
+      "readyToRecord": "Spremno za bilježenje",
       "reviewPointsHeading": "Točke za pregled",
       "unnamedRecord": "Zapis Safety Gate"
     },
@@ -270,8 +270,8 @@
     },
     "seriousRisk": "Ozbiljan rizik {{category}}",
     "summary": {
-      "confidence": "Pouzdano",
-      "confidenceUnknown": "Pouzdano nepoznato",
+      "confidence": "Pouzdanost",
+      "confidenceUnknown": "Pouzdanost nepoznata",
       "decisionRecorded": "Odluka zabilježena",
       "decisionRequired": "Odluka potrebna",
       "highConfidence": "Visoka pouzdanost",
@@ -288,13 +288,13 @@
       "template": "Pozdrav, pregledavamo {{product}} jer se možda podudara s upozorenjem Safety Gate {{alert}} (rizik: {{risk}}). Molimo potvrdite je li ovo isti model/serija, dostavite dokumentaciju o sigurnosti proizvoda i objasnite sve razlike. Razlog podudarnosti: {{reason}}"
     },
     "technicalDetails": {
-      "description": "Ovdje se čuvaju ocjene i brojevi preuzimanja za dublji pregled. Započnite s fotografijama proizvoda, markom, modelom i preporučenom radnjom iznad.",
+      "description": "Ovdje se čuvaju ocjene i broj dohvaćenih zapisa za dublji pregled. Započnite s fotografijama proizvoda, markom, modelom i preporučenom radnjom iznad.",
       "hide": "Sakrij detalje",
       "show": "Prikaži detalje",
       "title": "Tehnički detalji podudarnosti"
     },
     "textOnly": "Samo tekstualna provjera",
-    "viewOnSafetyGate": "Prikaži na Safety Gate",
+    "viewOnSafetyGate": "Prikaži na Safety Gateu",
     "originalReason": "Prikaži izvorno obrazloženje umjetne inteligencije",
     "whyThisMatched": "Zašto se ovo podudaralo",
     "withImage": "Provjereno sa slikama",
@@ -453,7 +453,7 @@
       "monitoringStatusDescription": "ZeroRecall provjerava vaš katalog u odnosu na nova ažuriranja EU Safety Gatea, ističe proizvode koji zahtijevaju pregled i čuva dokaze za izvješća o reviziji.",
       "monitoringStatusEyebrow": "Status nadzora",
       "monitoringStatusNeedsReview": "{{count}} proizvod zahtijeva odluku trgovca",
-      "monitoringStatusNeedsReview_few": "{{count}} proizvoda zahtijeva odluke trgovca",
+      "monitoringStatusNeedsReview_few": "{{count}} proizvoda zahtijevaju odluku trgovca",
       "monitoringStatusNeedsReview_many": "{{count}} proizvoda zahtijeva odluke trgovca",
       "monitoringStatusNeedsReview_one": "{{count}} proizvod zahtijeva odluku trgovca",
       "monitoringStatusNeedsReview_other": "{{count}} proizvoda zahtijeva odluke trgovca",
@@ -501,7 +501,7 @@
           "description": "Nema podudaranja Safety Gatea koja zahtijevaju pregled u {{checked}} nadziranih proizvoda. Dovršite pokrivenost za svih {{total}} trenutnih proizvoda prije potvrde cijelog kataloga.",
           "eyebrow": "Pokrivenost nepotpuna",
           "title": "{{count}} proizvod još uvijek treba pokrivenost",
-          "title_few": "{{count}} proizvoda još uvijek treba pokrivenost",
+          "title_few": "{{count}} proizvoda još uvijek trebaju pokrivenost",
           "title_many": "{{count}} proizvoda još uvijek treba pokrivenost",
           "title_one": "{{count}} proizvod još uvijek treba pokrivenost",
           "title_other": "{{count}} proizvoda još uvijek treba pokrivenost",
@@ -523,7 +523,7 @@
           "emptyCatalogDescription": "Dodajte proizvode u svoj Shopify katalog i ZeroRecall će biti spreman da ih pokrije.",
           "emptyCatalogTitle": "Još nema proizvoda za nadzor",
           "eyebrow": "Trenutni status Safety Gatea",
-          "title": "Nije potrebna radnja"
+          "title": "Nema podudaranja koja čekaju pregled"
         },
         "none": "Nijedno",
         "reviewNeeded": {
@@ -821,7 +821,7 @@
         "notChecked": "Nije provjereno",
         "reviewed": "Pregledano",
         "safe": "Nema podudaranja",
-        "unsafe": "Potrebna recenzija"
+        "unsafe": "Potreban pregled"
       },
       "totalChecks": "{{count}} ukupno",
       "unknownVendor": "Nepoznat dobavljač"
@@ -1091,7 +1091,7 @@
     "configurationDescription": "Neka stranica bude usredotočena na jednu odluku trgovca: koliko stroga treba biti provjera pri usporedbi proizvoda s upozorenjima Safety Gate.",
     "currentThreshold": "Trenutni prag",
     "currentThresholdDescription": "Niže vrijednosti hvataju više mogućih podudaranja. Više vrijednosti smanjuju lažne pozitivne rezultate.",
-    "environmentDefault": "Zadano okruženje",
+    "environmentDefault": "Zadana vrijednost okruženja",
     "environmentDefaultDescription": "Koristi se kada trgovina još nema spremljen prilagođeni prag.",
     "exclusions": {
       "description": "Isključite određene dobavljače ili kategorije proizvoda iz provjera Safety Gate kako biste smanjili lažne pozitivne rezultate.",
@@ -1123,7 +1123,7 @@
       "monitoringTitle": "Tekuće praćenje EU-a",
       "teamDescription": "Prioritetni pregled, dokumentacija dobavljača i filtri pomažu vašem timu da brže donosi stvarne odluke.",
       "teamTitle": "Tijek rada pregleda",
-      "title": "Što vaša trgovina pokriva"
+      "title": "Što ostaje pokriveno za vašu trgovinu"
     },
     "matchingStrictness": "Strogost podudaranja",
     "mode": {
@@ -1178,10 +1178,10 @@
     "valueItems": {
       "auditDescription": "Riješene i odbačene odluke zadržavaju bilješke, razloge i povijest pregleda za izvješća koja se mogu izvesti.",
       "auditTitle": "Dokazi spremni za reviziju",
-      "dailyDescription": "Nova upozorenja Safety Gate provjeravaju se u odnosu na nadzirane proizvode bez da trgovac pokrene ručno skeniranje.",
+      "dailyDescription": "Nova upozorenja Safety Gate provjeravaju se u odnosu na nadzirane proizvode, a da trgovac ne mora pokrenuti ručno skeniranje.",
       "dailyTitle": "Dnevno praćenje kataloga",
       "workflowDescription": "Trgovci pregledavaju samo proizvode koji trebaju odluku, a zatim ih rješavaju, odbacuju ili prate s dobavljačima.",
-      "workflowTitle": "Tijek rada pregleda izvornog Shopifyja"
+      "workflowTitle": "Tijek rada pregleda izravno u Shopifyju"
     },
     "valueTitle": "Što ostaje pokriveno",
     "workspace": "Radni prostor"
@@ -1193,7 +1193,7 @@
     "dismissed": "Odbačeno",
     "flagged": "označeno",
     "monitored": "Nadzirano",
-    "needsReview": "Potrebna recenzija",
+    "needsReview": "Potreban pregled",
     "notChecked": "Nije provjereno",
     "protected": "Provjereno",
     "resolved": "Riješeno",
@@ -1201,7 +1201,7 @@
     "safe": "Nema podudaranja",
     "scanning": "Skeniranje u tijeku",
     "unprotected": "Nije provjereno",
-    "unsafe": "Potrebna recenzija",
+    "unsafe": "Potreban pregled",
     "updated": "Ažurirano"
   },
   "uxEnhancements": {
@@ -1254,7 +1254,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Očisti",
+      "scoreLabel": "U redu",
       "subtitle": "Udio provjerenih proizvoda bez otvorenih stavki za pregled",
       "title": "Stanje nadziranog kataloga"
     }
@@ -1412,7 +1412,7 @@
     "saveChanges": "Spremi promjene",
     "scope": "Nalazi od {{from}} do {{to}}",
     "scoreDetails": "Detalji sličnosti",
-    "scoreHelp": "Ovo su ocjene sličnosti koje se koriste za prioritizaciju pregleda, a ne vjerojatnost da je vaš proizvod opasan.",
+    "scoreHelp": "Koristite ovu ocjenu za određivanje prioriteta pregleda. Provjerite proizvod i zahvaćenu seriju pomoću dokaza iznad. Spremljeno objašnjenje umjetne inteligencije može sadržavati neprovjerene tvrdnje.",
     "settingsAdvanced": "Napredno podudaranje i izuzimanja",
     "shop": "Trgovina",
     "showMore": "Prikaži više proizvoda",
@@ -1456,7 +1456,7 @@
   },
   "monitorEvidence": {
     "title": "Status praćenja u trenutku izvješća",
-    "explanation": "Ove operativne vrijednosti su trenutačni snimak; filtri nalaza u nastavku ih ne mijenjaju.",
+    "explanation": "Ove operativne vrijednosti su trenutačna snimka; filtri nalaza u nastavku ih ne mijenjaju.",
     "initialStatus": "Početna revizija kataloga",
     "imported": "Proizvodi uvezeni tijekom početne revizije",
     "monitorStatus": "Zadnje pokretanje praćenja",
@@ -1567,7 +1567,7 @@
       "planUnconfirmed": "Automatska provjera i status plana nisu potvrđeni",
       "unconfirmed": "Nema potvrđene automatske provjere"
     },
-    "title_few": "{{count}} proizvoda čeka provjeru",
+    "title_few": "{{count}} proizvoda čekaju provjeru",
     "title_many": "{{count}} proizvoda čeka provjeru",
     "title_one": "{{count}} proizvod čeka provjeru",
     "title_other": "{{count}} proizvoda čeka provjeru",

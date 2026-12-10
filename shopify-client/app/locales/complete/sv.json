@@ -43,7 +43,7 @@
   "alerts": {
     "admin": {
       "actionNeeded": "Åtgärd krävs",
-      "actionNeededDescription": "Granska matchningar, avfärda falska positiva eller lös bekräftade risker så att varningskön förblir hanterbar.",
+      "actionNeededDescription": "Granska matchningar, avfärda falsklarm eller lös bekräftade risker så att varningskön förblir hanterbar.",
       "actionNeededTitle": "{{count}} aktiv varning behöver fortfarande ett beslut",
       "actionNeededTitle_few": "{{count}} aktiva varningar behöver fortfarande ett beslut",
       "actionNeededTitle_many": "{{count}} aktiva varningar behöver fortfarande ett beslut",
@@ -63,8 +63,8 @@
       "criticalBannerTitle_other": "{{count}} högriskmatchningar behöver granskas",
       "criticalBannerTitle_plural": "{{count}} högriskmatchningar behöver granskas",
       "queue": "Produktbeslutskö",
-      "queueDescription": "Bekräfta troliga matchningar, avfärda falska positiva eller registrera vilken åtgärd som vidtogs.",
-      "warningBannerDescription": "Använd denna kö endast för verkliga beslut: lös bekräftade risker och avfärda falska positiva snabbt.",
+      "queueDescription": "Bekräfta troliga matchningar, avfärda falsklarm eller registrera vilken åtgärd som vidtogs.",
+      "warningBannerDescription": "Använd denna kö endast för verkliga beslut: lös bekräftade risker och avfärda falsklarm snabbt.",
       "warningBannerTitle": "{{count}} aktiv varning behöver fortfarande granskas",
       "warningBannerTitle_few": "{{count}} aktiva varningar behöver fortfarande granskas",
       "warningBannerTitle_many": "{{count}} aktiva varningar behöver fortfarande granskas",
@@ -118,7 +118,7 @@
         "risk": "Risk",
         "status": "Status"
       },
-      "order": "Beställning",
+      "order": "Sorteringsordning",
       "orderOptions": {
         "asc": "Äldst först",
         "desc": "Nyast först"
@@ -270,11 +270,11 @@
     },
     "seriousRisk": "Allvarlig {{category}}-risk",
     "summary": {
-      "confidence": "Förtroende",
-      "confidenceUnknown": "Förtroende okänt",
+      "confidence": "Konfidens",
+      "confidenceUnknown": "Konfidens okänd",
       "decisionRecorded": "Beslut registrerat",
       "decisionRequired": "Beslut krävs",
-      "highConfidence": "Högt förtroende",
+      "highConfidence": "Hög konfidens",
       "likelyMatch": "Sannolik matchning",
       "likelySafetyGateMatch": "Sannolik Safety Gate-matchning",
       "matchType": "Matchningstyp",
@@ -377,7 +377,7 @@
       "actionNeededTitle_one": "{{count}} aktiv varning behöver granskas",
       "actionNeededTitle_other": "{{count}} aktiva varningar behöver granskas",
       "actionNeededTitle_plural": "{{count}} aktiva varningar behöver granskas",
-      "activeAlertsDescription": "Produkter som fortfarande behöver ett handelsbeslut innan kön är tom.",
+      "activeAlertsDescription": "Produkter som fortfarande behöver ett handlarbeslut innan kön är tom.",
       "auditHistoryKept": "Granskningshistorik sparad",
       "auditReady": "Rapport redo",
       "auditRecordsDescription": "Lösta och avfärdade beslut med orsaker och interna anteckningar.",
@@ -407,7 +407,7 @@
       "criticalBannerTitle_other": "{{count}} aktiva varningar inkluderar högriskmatchningar",
       "criticalBannerTitle_plural": "{{count}} aktiva varningar inkluderar högriskmatchningar",
       "daily": "Dagligen",
-      "dailyAtTime": "Dagligen kl. 03:47 Europa/Bratislava",
+      "dailyAtTime": "Dagligen kl. 03:47 Europe/Bratislava",
       "dailyAtTimePlanned": "Schemalagd (dagligen kl. 03:47)",
       "decisionsClosed": "Beslut stängda",
       "demoAlert": {
@@ -452,12 +452,12 @@
       "monitoringStatusAllClear": "Katalogövervakning pågår",
       "monitoringStatusDescription": "ZeroRecall kontrollerar din katalog mot nya EU Safety Gate-uppdateringar, markerar produkter som behöver granskas och sparar bevis för revisionsrapporter.",
       "monitoringStatusEyebrow": "Övervakningsstatus",
-      "monitoringStatusNeedsReview": "{{count}} produkt behöver ett handelsbeslut",
-      "monitoringStatusNeedsReview_few": "{{count}} produkter behöver handelsbeslut",
-      "monitoringStatusNeedsReview_many": "{{count}} produkter behöver handelsbeslut",
-      "monitoringStatusNeedsReview_one": "{{count}} produkt behöver ett handelsbeslut",
-      "monitoringStatusNeedsReview_other": "{{count}} produkter behöver handelsbeslut",
-      "monitoringStatusNeedsReview_plural": "{{count}} produkter behöver handelsbeslut",
+      "monitoringStatusNeedsReview": "{{count}} produkt behöver ett handlarbeslut",
+      "monitoringStatusNeedsReview_few": "{{count}} produkter behöver handlarbeslut",
+      "monitoringStatusNeedsReview_many": "{{count}} produkter behöver handlarbeslut",
+      "monitoringStatusNeedsReview_one": "{{count}} produkt behöver ett handlarbeslut",
+      "monitoringStatusNeedsReview_other": "{{count}} produkter behöver handlarbeslut",
+      "monitoringStatusNeedsReview_plural": "{{count}} produkter behöver handlarbeslut",
       "needsReviewTitle": "Produkter som behöver granskas",
       "nextAutomaticCheck": "Nästa automatiska kontroll",
       "noActiveAlertsDescription": "Dina senaste kontroller kräver för närvarande ingen åtgärd. Fortsätt att skanna nyligen tillagda produkter för att bibehålla täckningen.",
@@ -470,9 +470,9 @@
       "proofGridLabel": "Övervakningsaktivitet",
       "protectionDescription": "Antal beskriver resultat som registrerats i appen; de är inte en produktsäkerhetscertifiering.",
       "protectionEyebrow": "Din övervakningshistorik",
-      "protectionTitle": "Granska senaste kontroller och handelsbeslut.",
+      "protectionTitle": "Granska senaste kontroller och handlarbeslut.",
       "recentAlertsDescription": "Granska troliga Safety Gate-matchningar, registrera ett beslut och spara bevis för revisioner.",
-      "recentAlertsTitle": "Produkter som behöver handelsbeslut",
+      "recentAlertsTitle": "Produkter som behöver handlarbeslut",
       "recommendedAction": "Rekommenderad åtgärd: granska matchningen och registrera ett beslut.",
       "resolvedRateDescription": "Hur stor del av den loggade varningsaktiviteten som redan har avslutats.",
       "resolvedRateTitle": "Lösningsgrad",
@@ -529,12 +529,12 @@
         "reviewNeeded": {
           "criticalDescription": "Granska dessa möjliga matchningar innan du fortsätter försäljningen. Jämför produkten och Safety Gate-bevisen, registrera sedan ditt beslut.",
           "criticalEyebrow": "Brådskande granskning",
-          "criticalTitle": "{{count}} möjlig matchning med en allvarlig riskvarning behöver granskas",
-          "criticalTitle_few": "{{count}} möjliga matchningar med en allvarlig riskvarning behöver granskas",
-          "criticalTitle_many": "{{count}} möjliga matchningar med allvarlig risk-varning behöver granskas",
-          "criticalTitle_one": "{{count}} möjlig matchning med allvarlig risk-varning behöver granskas",
-          "criticalTitle_other": "{{count}} möjliga matchningar med allvarlig risk-varning behöver granskas",
-          "criticalTitle_plural": "{{count}} möjliga matchningar med allvarlig risk-varning behöver granskas",
+          "criticalTitle": "{{count}} möjlig matchning med varning om allvarlig risk behöver granskas",
+          "criticalTitle_few": "{{count}} möjliga matchningar med varning om allvarlig risk behöver granskas",
+          "criticalTitle_many": "{{count}} möjliga matchningar med varning om allvarlig risk behöver granskas",
+          "criticalTitle_one": "{{count}} möjlig matchning med varning om allvarlig risk behöver granskas",
+          "criticalTitle_other": "{{count}} möjliga matchningar med varning om allvarlig risk behöver granskas",
+          "criticalTitle_plural": "{{count}} möjliga matchningar med varning om allvarlig risk behöver granskas",
           "description": "Potentiella Safety Gate-matchningar kräver ett beslut från handlaren. Granska matchningarna först; kontrollresultat för andra produkter finns kvar i katalogen.",
           "eyebrow": "Granskning krävs",
           "title": "{{count}} möjlig matchning behöver granskas",
@@ -561,7 +561,7 @@
       "valueProofTitle": "Vad ZeroRecall fortsätter att göra",
       "valueProofTitleComplete": "Varje aktuell produkt har en registrerad kontroll",
       "valueProofTitleIncomplete": "{{count}} produkter har en registrerad kontroll",
-      "warningBannerDescription": "Granska dessa matchningar, avfärda falska positiva eller lös bekräftade problem så att kön förblir hanterbar.",
+      "warningBannerDescription": "Granska dessa matchningar, avfärda falsklarm eller lös bekräftade problem så att kön förblir hanterbar.",
       "warningBannerTitle": "{{count}} aktiv varning kräver ett beslut från handlaren",
       "warningBannerTitle_few": "{{count}} aktiva varningar kräver beslut från handlaren",
       "warningBannerTitle_many": "{{count}} aktiva varningar kräver beslut från handlaren",
@@ -698,7 +698,7 @@
       "allClear": "Allt klart",
       "autoMonitoring": "Automatisk övervakning",
       "descriptions": {
-        "activeAlerts": "Granska dessa produkter idag för att förbli kompatibel.",
+        "activeAlerts": "Granska dessa produkter idag för att uppfylla kraven.",
         "activeAlertsZero": "Alla säkerhetsproblem är lösta.",
         "alertsLogged": "Inkluderar lösta och avvisade varningar för granskningsspår.",
         "alertsLoggedZero": "Inga historiska varningar. Fortsätt övervaka nya produkter.",
@@ -848,7 +848,7 @@
       "all": "Alla ({{count}})",
       "needsReview": "Möjlig matchning ({{count}})",
       "safe": "Ingen matchning hittades ({{count}})",
-      "unprotected": "Oskyddad eller ändrad ({{count}})"
+      "unprotected": "Ej kontrollerad eller ändrad ({{count}})"
     },
     "modal": {
       "unknown": "Okänd",
@@ -863,7 +863,7 @@
       "prioritise": "Prioritera dessa produkter för åtgärd.",
       "productsDescription": "Senaste produkter från din butik.",
       "productsFlagged": "Produkter flaggade",
-      "productsInScope": "Produkter inom räckvidd",
+      "productsInScope": "Produkter som omfattas",
       "productsNeedingReview": "Produkter som behöver granskas",
       "title": "Översikt över kontroller"
     },
@@ -889,7 +889,7 @@
     "items": {
       "databaseUpdate": {
         "date": "Dec 2025",
-        "description": "Safety Gate-databasen uppdateras kontinuerligt med nya produktvarningar. Kör regelbundna kontroller för att förbli kompatibel.",
+        "description": "Safety Gate-databasen uppdateras kontinuerligt med nya produktvarningar. Kör regelbundna kontroller för att uppfylla kraven.",
         "title": "EU Safety Gate-databasen uppdaterad"
       },
       "gpsr": {
@@ -1125,7 +1125,7 @@
       "teamTitle": "Granskningsflöde",
       "title": "Vad din butik håller täckt"
     },
-    "matchingStrictness": "Matchningsstriktess",
+    "matchingStrictness": "Matchningsstrikthet",
     "mode": {
       "balanced": "Balanserad",
       "broad": "Fler matchningar",
@@ -1191,7 +1191,7 @@
     "allClear": "Allt klart",
     "archived": "Arkiverade",
     "dismissed": "Avfärdade",
-    "flagged": "flagga",
+    "flagged": "flaggad",
     "monitored": "Övervakad",
     "needsReview": "Behöver granskas",
     "notChecked": "Ej kontrollerad",
@@ -1254,7 +1254,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Rensa",
+      "scoreLabel": "Klart",
       "subtitle": "Andel kontrollerade produkter utan öppna granskningsposter",
       "title": "Hälsa för övervakad katalog"
     }
@@ -1277,11 +1277,11 @@
     "coverageScope": "Visar {{visible}} av {{total}} katalogprodukter.",
     "csv": {
       "action": "Beslutsåtgärd",
-      "actor": "Inspelad av",
+      "actor": "Registrerad av",
       "caseNumber": "Safety Gate-ärende",
-      "decisionAt": "Beslut vid",
-      "detectedAt": "Upptäckt vid",
-      "generatedAt": "Genererad vid",
+      "decisionAt": "Beslutstidpunkt",
+      "detectedAt": "Upptäckt",
+      "generatedAt": "Genererad",
       "guidance": "Granskningsvägledning",
       "notes": "Granskningsanteckningar",
       "product": "Produkt",
@@ -1412,7 +1412,7 @@
     "saveChanges": "Spara ändringar",
     "scope": "Fynd från {{from}} till {{to}}",
     "scoreDetails": "Likhetsdetaljer",
-    "scoreHelp": "Dessa är likhetspoäng som används för att prioritera granskning, inte en sannolikhet att din produkt är farlig.",
+    "scoreHelp": "Använd denna poäng för att prioritera granskningar. Verifiera produkten och berört parti med bevisen ovan. Den sparade AI-förklaringen kan innehålla obekräftade påståenden.",
     "settingsAdvanced": "Avancerad matchning och undantag",
     "shop": "Butik",
     "showMore": "Visa fler produkter",
@@ -1429,8 +1429,8 @@
     "viewRemainingProducts": "Visa {{count}} produkter som behöver en kontroll",
     "viewShopify": "Öppna Shopify-produkt",
     "waiting": "Väntar på leverantör",
-    "when": "Registrerad vid",
-    "who": "Inspelad av",
+    "when": "Registrerad",
+    "who": "Registrerad av",
     "whyMatch": "Varför detta kan matcha",
     "viewRemainingProducts_one": "Visa {{count}} produkt som behöver en kontroll",
     "viewRemainingProducts_other": "Visa {{count}} produkter som behöver en kontroll",
@@ -1630,5 +1630,75 @@
     "exampleEvidence": "ZeroRecall hittade samma streckkod i en varning från EU Safety Gate. Jämför modell och berörd batch innan du fattar ditt beslut.",
     "waitForImport": "Importerar dina Shopify-produkter. Safety Gate-kontroller startar så snart importen är klar.",
     "addProduct": "Lägg till produkter i Shopify"
+  },
+  "gallery": {
+    "loadError": "Produktfotona kunde inte läsas in."
+  },
+  "reviewUx": {
+    "bulkTitle": "Granska valda fynd",
+    "insufficientEvidence": "Bevisen bekräftar inte en matchning",
+    "confirmedDifferent": "Bekräftat annan produkt",
+    "sharedNote": "Gemensam granskningsanteckning (valfritt; gäller alla valda fynd)",
+    "imageDialog": "Produktfoton: {{title}}",
+    "groupEvidence": "Bedöm matchningen"
+  },
+  "settingsUx": {
+    "discard": "Ignorera",
+    "supportTitle": "Hjälp och support",
+    "supportBody": "Har du frågor om Safety Gate-kontroller, fakturering eller varningar? Kontakta vårt supportteam eller öppna den officiella EU Safety Gate-portalen."
+  },
+  "catalogUx": {
+    "checkStatus": "Kontrollstatus",
+    "current": "Aktuellt resultat",
+    "findingStatus": "Fyndstatus",
+    "scope": "Katalogtäckningen räknar produkter. Granskningskön kan innehålla fynd för tidigare versioner eller borttagna produkter.",
+    "failedHelp": "Kontrollen slutfördes inte. Dina sparade resultat är fortfarande tillgängliga. Försök att köra kontrollen igen; kontakta support om det misslyckas igen."
+  },
+  "checkLedger": {
+    "title": "Bevis för produktkontroller",
+    "description": "Kontroller för sparade katalogversioner, inklusive produkter utan fynd.",
+    "download": "Hämta denna kontrollsida",
+    "pageScope": "Endast denna sida (upp till 50 sparade produkter). Filter gäller inom denna sida.",
+    "legal": "En registrerad kontroll är inte ett säkerhetscertifikat eller bevis på regelefterlevnad. Uppdateringar från källan och senare produktändringar kan kräva ytterligare granskning.",
+    "product": "Produkt",
+    "productId": "Produkt-ID",
+    "version": "Sparad produktversion",
+    "checkedVersion": "Kontrollerad version",
+    "checkedAt": "Kontrollerad",
+    "state": "Versionsstatus",
+    "result": "Registrerat resultat",
+    "evidence": "Kontrollomfattning",
+    "coveredThrough": "Källor täckta till och med",
+    "policy": "Matchningspolicy",
+    "generated": "Genererad",
+    "shop": "Butik",
+    "scope": "Exportomfattning",
+    "scanned": "Skannade produkter på sidan",
+    "nextCursor": "Markör för nästa sida",
+    "filter": "Sidfilter",
+    "limit": "Begränsningar",
+    "next": "Nästa 50 produkter",
+    "first": "Första sidan",
+    "all": "Alla versionsstatusar",
+    "empty": "Inga matchande kontrollbevis på denna sida.",
+    "findings": "Fynd och beslut",
+    "findingDownload": "Hämta fynd och beslut",
+    "states": {
+      "current": "Versionen stämmer överens",
+      "changed": "Produkten ändrad",
+      "unverified": "Versionen ej verifierad",
+      "unchecked": "Ingen registrerad kontroll",
+      "deleted": "Borttagen produkt"
+    },
+    "results": {
+      "noMatch": "Ingen matchning registrerad",
+      "possibleMatch": "Möjlig matchning registrerad",
+      "unknown": "Okänd"
+    },
+    "evidenceTypes": {
+      "fullIndex": "Fullständig indexkontroll",
+      "recordedCheck": "Registrerad kontroll (omfattning ej verifierad)",
+      "none": "Inga bevis"
+    }
   }
 }

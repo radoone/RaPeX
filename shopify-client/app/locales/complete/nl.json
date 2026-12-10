@@ -160,8 +160,8 @@
       "notePlaceholder": "Voeg toe wat u hebt gecontroleerd, bewijs van de leverancier of waarom dit is afgewezen."
     },
     "candidateAlerts": "Kandidaatwaarschuwingen: {{count}}",
-    "decisionContextDesc": "Het vastleggen van een beslissing documenteert dat deze veiligheidsmatch is beoordeeld en bewaart uw auditspoor. Het wijzigt uw Shopify-product niet automatisch of publiceert het niet vanuit uw winkel.",
-    "decisionContextTitle": "Nalevingbeslissingen vastleggen",
+    "decisionContextDesc": "Het vastleggen van een beslissing documenteert dat deze veiligheidsmatch is beoordeeld en bewaart uw auditspoor. Het wijzigt uw Shopify-product niet automatisch en haalt het niet offline uit uw winkel.",
+    "decisionContextTitle": "Nalevingsbeslissingen vastleggen",
     "decisionRecorded": "Beslissing vastgelegd",
     "editInShopify": "Product bewerken in Shopify",
     "enlargedSafetyAlert": "Vergrote veiligheidswaarschuwingsafbeelding",
@@ -427,7 +427,7 @@
       "finishCoverage": "Voltooi catalogusdekking",
       "highRiskMatchesDescription": "Ernstige of hoogrisico Safety Gate-overeenkomsten om eerst te beoordelen.",
       "highRiskMatchesTitle": "Overeenkomsten met hoog risico",
-      "checkChangedProducts": "Gecontroleerde producten controleren",
+      "checkChangedProducts": "Gewijzigde producten controleren",
       "checksCompletedDescription": "Automatische en handmatige controles die handmatig catalogusbeoordelingswerk verminderen.",
       "checksCompletedTitle": "Controles voltooid",
       "lastMonitoringRunDescription": "Meest recente automatische, handmatige of bulk Safety Gate-controle.",
@@ -529,12 +529,12 @@
         "reviewNeeded": {
           "criticalDescription": "Bekijk deze mogelijke overeenkomsten voordat u doorgaat met de verkoop. Vergelijk het product- en Safety Gate-bewijsmateriaal en leg vervolgens uw beslissing vast.",
           "criticalEyebrow": "Dringende beoordeling",
-          "criticalTitle": "{{count}} mogelijke overeenkomst met een ernstige risicowaarschuwing heeft beoordeling nodig",
-          "criticalTitle_few": "{{count}} mogelijke overeenkomsten met een ernstige risicowaarschuwing hebben beoordeling nodig",
-          "criticalTitle_many": "{{count}} mogelijke overeenkomsten met een ernstig risico-alert moeten worden beoordeeld",
-          "criticalTitle_one": "{{count}} mogelijke overeenkomst met een ernstig risico-alert moet worden beoordeeld",
-          "criticalTitle_other": "{{count}} mogelijke overeenkomsten met een ernstig risico-alert moeten worden beoordeeld",
-          "criticalTitle_plural": "{{count}} mogelijke overeenkomsten met een ernstig risico-alert moeten worden beoordeeld",
+          "criticalTitle": "{{count}} mogelijke overeenkomst met een waarschuwing voor ernstig risico moet worden beoordeeld",
+          "criticalTitle_few": "{{count}} mogelijke overeenkomsten met een waarschuwing voor ernstig risico moeten worden beoordeeld",
+          "criticalTitle_many": "{{count}} mogelijke overeenkomsten met een waarschuwing voor ernstig risico moeten worden beoordeeld",
+          "criticalTitle_one": "{{count}} mogelijke overeenkomst met een waarschuwing voor ernstig risico moet worden beoordeeld",
+          "criticalTitle_other": "{{count}} mogelijke overeenkomsten met een waarschuwing voor ernstig risico moeten worden beoordeeld",
+          "criticalTitle_plural": "{{count}} mogelijke overeenkomsten met een waarschuwing voor ernstig risico moeten worden beoordeeld",
           "description": "Potentiële Safety Gate-overeenkomsten vereisen een beslissing van de merchant. Beoordeel eerst de overeenkomsten; controleer of de resultaten voor andere producten beschikbaar blijven in de catalogus.",
           "eyebrow": "Beoordeling nodig",
           "title": "{{count}} mogelijke overeenkomst moet worden beoordeeld",
@@ -572,7 +572,7 @@
     },
     "bulkCheck": {
       "action": "Alle producten controleren",
-      "alerts": "Alerts {{count}}",
+      "alerts": "Waarschuwingen {{count}}",
       "alreadyChecked": "Al gecontroleerd",
       "completed": "Voltooid in {{seconds}} seconden",
       "description": "Scan elk product in uw winkel tegen de Safety Gate-database om verborgen risico's op te sporen.",
@@ -585,7 +585,7 @@
       "title": "Bulkveiligheidscontrole",
       "totalProducts": "Totaal aantal producten",
       "willCheckAll": "Controleert alle {{count}} producten",
-      "willCheckUnchecked": "Controleert {{count}} ongecontroleerde producten (sla {{skip}} reeds gecontroleerde over)"
+      "willCheckUnchecked": "Controleert {{count}} ongecontroleerde producten (slaat {{skip}} reeds gecontroleerde over)"
     },
     "bulkResults": {
       "success": "Bulkcontrole voltooid: {{processed}} verwerkt, {{checked}} gecontroleerd, {{alertsCreated}} alerts aangemaakt."
@@ -660,7 +660,7 @@
     "safetyBreakdown": {
       "actionDesc": "Overeenkomsten gevonden met EU Safety Gate-rapporten die beoordeling en oplossing vereisen.",
       "actionLabel": "Actie vereist",
-      "description": "Overzicht van de verificatie van je productcatalogus aan de hand van Europese veiligheidslijsten en de GPSR-richtlijn.",
+      "description": "Overzicht van de verificatie van uw productcatalogus aan de hand van Europese veiligheidslijsten en de GPSR-richtlijn.",
       "eyebrow": "Status catalogusbeveiliging",
       "protectedDesc": "Producten waarbij de laatst geregistreerde controle geen waarschijnlijke overeenkomst heeft gevonden.",
       "protectedLabel": "Gecontroleerde producten zonder openstaande bevindingen",
@@ -673,12 +673,12 @@
       "unprotectedLabel": "Nog niet gecontroleerd"
     },
     "setup": {
-      "description": "Bereid je winkel voor op naleving van de EU-productveiligheid.",
+      "description": "Bereid uw winkel voor op naleving van de EU-productveiligheid.",
       "progress": "{{completed}} van de {{total}} stappen voltooid",
       "steps": {
         "step1": {
-          "description": "Klik op \"Alle producten controleren\" om je hele catalogus te scannen aan de hand van de EU Safety Gate-database.",
-          "label": "Voer je eerste bulkproductcontrole uit"
+          "description": "Klik op \"Alle producten controleren\" om uw hele catalogus te scannen aan de hand van de EU Safety Gate-database.",
+          "label": "Voer uw eerste bulkproductcontrole uit"
         },
         "step2": {
           "description": "Controleer de waarschuwingspagina om producten te bekijken die overeenkomen met Safety Gate-waarschuwingen.",
@@ -703,7 +703,7 @@
         "alertsLogged": "Inclusief opgeloste en afgewezen waarschuwingen voor audit trail.",
         "alertsLoggedZero": "Geen historische waarschuwingen. Blijf nieuwe producten controleren.",
         "productsChecked": "Automatische Shopify-gebeurtenissen blijven updates controleren.",
-        "productsCheckedZero": "Voer een bulkcontrole uit om je huidige catalogus te scannen."
+        "productsCheckedZero": "Voer een bulkcontrole uit om uw huidige catalogus te scannen."
       },
       "newSetup": "Nieuwe installatie",
       "open": "{{count}} open",
@@ -753,13 +753,13 @@
       "summary": "Samenvatting bewijs",
       "updated": "Bijgewerkt"
     },
-    "title": "Audit Trail"
+    "title": "Auditspoor"
   },
   "experience": {
     "delayed": "Monitoring vereist aandacht — de laatst voltooide run is ouder dan 48 uur",
     "pausedHelp": "Automatische controles zijn gepauzeerd. Kies een abonnement om nieuwe Safety Gate-waarschuwingen en productwijzigingen te controleren terwijl Shopify gesloten is.",
     "previewHelp": "Het openen van deze ontwikkelingspreview activeert geen achtergrondmonitoring. Geplande controles vereisen een geverifieerd actief Shopify-abonnement.",
-    "reviewSteps": "1. Vergelijk foto's en identificatiegegevens → 2. Kies de uitkomst van de beoordeling → 3. Leg je beslissing vast",
+    "reviewSteps": "1. Vergelijk foto's en identificatiegegevens → 2. Kies de uitkomst van de beoordeling → 3. Leg uw beslissing vast",
     "valueBody": "Dagelijkse controles op nieuwe Safety Gate-waarschuwingen, controles wanneer producten wijzigen, e-mailmeldingen indien ingeschakeld, en opgeslagen beoordelingsbeslissingen.",
     "valueTitle": "Wat continue monitoring toevoegt"
   },
@@ -769,7 +769,7 @@
       "catalogDescription": "Producten worden gesorteerd op de laatste Shopify-updates, zodat verkopers eerst recente wijzigingen opnieuw kunnen controleren.",
       "checkFailed": "Controle mislukt",
       "manualReview": "On-demand beoordeling",
-      "manualReviewDescription": "Kies een product uit je catalogus en voer een gerichte Safety Gate-controle uit wanneer je direct antwoord nodig hebt.",
+      "manualReviewDescription": "Kies een product uit uw catalogus en voer een gerichte Safety Gate-controle uit wanneer u direct antwoord nodig hebt.",
       "productFlagged": "Product gemarkeerd"
     },
     "badges": {
@@ -789,10 +789,10 @@
       "dashboard": "Dashboard"
     },
     "bulk": {
-      "description": "Bekijk opgeslagen controles en voer een nieuwe Safety Gate-vergelijking uit voor producten in je huidige catalogus.",
+      "description": "Bekijk opgeslagen controles en voer een nieuwe Safety Gate-vergelijking uit voor producten in uw huidige catalogus.",
       "checkAllProducts": "Controleer resterende producten",
       "checkingAll": "Catalogus controleren...",
-      "title": "Controleer je catalogus"
+      "title": "Controleer uw catalogus"
     },
     "catalogue": {
       "accessibilityLabel": "Productcatalogustabel",
@@ -880,7 +880,7 @@
   "nav": {
     "catalogCoverage": "Catalogusdekking",
     "dashboard": "Dashboard",
-    "evidence": "Audit Trail",
+    "evidence": "Auditspoor",
     "manualCheck": "Catalogusdekking",
     "safetyAlerts": "Beoordelingswachtrij",
     "settings": "Instellingen"
@@ -948,7 +948,7 @@
         "label": "Striktheid van overeenkomst",
         "strict": "90% (Strikt - Minder waarschuwingen)",
         "thresholdLabel": "Overeenkomstdrempel: {{value}}%",
-        "title": "Stap 1: Stel de strictness van de overeenkomst in"
+        "title": "Stap 1: Stel de striktheid van de overeenkomst in"
       }
     },
     "subtitle": "Vind mogelijke overeenkomsten met gevaarlijke producten, beoordeel ze in Shopify en bewaar auditbewijs voor elke beslissing.",
@@ -973,7 +973,7 @@
   },
   "portal": {
     "description": "Toegang tot de officiële Europese Safety Gate-database om te zoeken naar gevaarlijke producten en gedetailleerde veiligheidswaarschuwingen te bekijken.",
-    "home": "Safety Gate Home",
+    "home": "Safety Gate-startpagina",
     "homeDescription": "Toegang tot het officiële portaal van de Europese Commissie",
     "searchDatabase": "Database doorzoeken",
     "searchDescription": "Zoek in de EU Safety Gate naar gevaarlijke producten",
@@ -1125,7 +1125,7 @@
       "teamTitle": "Beoordelingsworkflow",
       "title": "Wat uw winkel gedekt houdt"
     },
-    "matchingStrictness": "Striktness van overeenkomst",
+    "matchingStrictness": "Striktheid van overeenkomst",
     "mode": {
       "balanced": "Gebalanceerd",
       "broad": "Meer overeenkomsten",
@@ -1254,7 +1254,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Wissen",
+      "scoreLabel": "In orde",
       "subtitle": "Aandeel gecontroleerde producten zonder openstaande beoordelingsitems",
       "title": "Gezondheid van gemonitorde catalogus"
     }
@@ -1352,7 +1352,7 @@
     "notes": "Beoordelingsnotities",
     "notificationLanguage": "E-mailtaal",
     "notRecorded": "Geen huidig beoordelingsresultaat",
-    "oldest": "Open voor {{count}} dagen",
+    "oldest": "{{count}} dagen open",
     "onboarding": "Catalogus importeren → Safety Gate-records controleren → resultaten beoordelen",
     "outcome": "Resultaat",
     "outcomeHelp": {
@@ -1412,7 +1412,7 @@
     "saveChanges": "Wijzigingen opslaan",
     "scope": "Bevindingen van {{from}} tot {{to}}",
     "scoreDetails": "Details overeenkomst",
-    "scoreHelp": "Dit zijn overeenkomstscores die worden gebruikt om de beoordeling te prioriteren, niet een waarschijnlijkheid dat uw product gevaarlijk is.",
+    "scoreHelp": "Gebruik deze score om beoordelingen te prioriteren. Verifieer het product en de betrokken batch met het bovenstaande bewijs. De opgeslagen AI-uitleg kan ongeverifieerde beweringen bevatten.",
     "settingsAdvanced": "Geavanceerde overeenkomsten en uitsluitingen",
     "shop": "Winkel",
     "showMore": "Meer producten weergeven",
@@ -1436,8 +1436,8 @@
     "viewRemainingProducts_other": "{{count}} producten bekijken die een controle nodig hebben",
     "coverageIncomplete_one": "{{count}} product heeft een huidige controle nodig",
     "coverageIncomplete_other": "{{count}} producten hebben een huidige controle nodig",
-    "oldest_one": "Open voor {{count}} dag",
-    "oldest_other": "Open voor {{count}} dagen",
+    "oldest_one": "{{count}} dag open",
+    "oldest_other": "{{count}} dagen open",
     "eventCount_one": "{{count}} beslissingsgebeurtenis",
     "eventCount_other": "{{count}} beslissingsgebeurtenissen"
   },
@@ -1515,10 +1515,10 @@
     "recordsSinceCheck": "Nieuwe Safety Gate-meldingen sinds de laatste controle",
     "activityRuns": "Voltooide controles",
     "activityTitle": "Monitoring in de afgelopen 30 dagen",
-    "auditBackground": "Je kunt deze pagina sluiten. De controle gaat op de achtergrond door. Bekijk de resultaten in ZeroRecall zodra de controle klaar is.",
+    "auditBackground": "U kunt deze pagina sluiten. De controle gaat op de achtergrond door. Bekijk de resultaten in ZeroRecall zodra de controle klaar is.",
     "auditTitle": "Eerste cataloguscontrole bezig",
-    "emailDisabled": "E-mails over nieuwe mogelijke overeenkomsten staan uit of hebben geen ontvanger. Je kunt dit wijzigen in Instellingen.",
-    "emailEnabled": "E-mails over nieuwe mogelijke overeenkomsten staan aan. De controles gaan door terwijl je weg bent.",
+    "emailDisabled": "E-mails over nieuwe mogelijke overeenkomsten staan uit of hebben geen ontvanger. U kunt dit wijzigen in Instellingen.",
+    "emailEnabled": "E-mails over nieuwe mogelijke overeenkomsten staan aan. De controles gaan door terwijl u weg bent.",
     "firstResultCount": "Producten gecontroleerd aan de hand van EU Safety Gate: {{checked}}.",
     "firstResultNoMatches": "Deze controle heeft geen nieuwe mogelijke overeenkomsten gevonden.",
     "firstResultTitle": "Eerste cataloguscontrole voltooid",
@@ -1550,13 +1550,13 @@
     "checkBatch_plural": "Controleer {{count}} producten",
     "complete": "Elke huidige Shopify-productversie heeft een opgeslagen resultaat.",
     "current": "Huidige resultaten voor {{checked}} van de {{total}} producten.",
-    "empty": "Producten verschijnen hier nadat je ze hebt toegevoegd in Shopify.",
+    "empty": "Producten verschijnen hier nadat u ze hebt toegevoegd in Shopify.",
     "emptyTitle": "Nog geen producten om te controleren",
     "filters": "Zoeken en filteren",
     "manualHelp": "Controleer producten nu als ZeroRecall geen automatische controle heeft bevestigd.",
     "pendingTab": "Wachten op een controle",
     "planRequired": "Een actief Shopify-abonnement is vereist om de resterende producten te controleren.",
-    "planUnconfirmed": "Automatische controles zijn onbevestigd voor de resterende producten. Controleer de status van je abonnement in de Monitoringinstellingen.",
+    "planUnconfirmed": "Automatische controles zijn onbevestigd voor de resterende producten. Controleer de status van uw abonnement in de Monitoringinstellingen.",
     "row": {
       "automatic": "Automatische controle in de wachtrij of bezig",
       "planRequired": "Een actief Shopify-abonnement is vereist",
@@ -1597,13 +1597,13 @@
     "testAccess": "Testtoegang eigenaar",
     "weeklyHelp": "Wordt op maandag verzonden met uw monitoringstatus en openstaande bevindingen.",
     "cancelError": {
-      "failed": "We konden de wijziging niet bevestigen met Shopify. Vernieuw de pagina en controleer je abonnement.",
+      "failed": "We konden de wijziging niet bevestigen met Shopify. Vernieuw de pagina en controleer uw abonnement.",
       "ownerRequired": "Vraag de winkeleigenaar om de verlenging uit te schakelen."
     },
-    "cancellationPending": "Shopify heeft je verzoek geaccepteerd. Vernieuw deze pagina om het bijgewerkte abonnement te zien.",
+    "cancellationPending": "Shopify heeft uw verzoek geaccepteerd. Vernieuw deze pagina om het bijgewerkte abonnement te zien.",
     "endsOn": "Verlenging is uitgeschakeld. Monitoring eindigt op {{date}}.",
     "stopRenewal": "Verlenging uitschakelen",
-    "stopRenewalHelp": "De winkeleigenaar kan de verlenging uitschakelen. Monitoring gaat door tot en met {{date}}. Je opgeslagen resultaten blijven beschikbaar."
+    "stopRenewalHelp": "De winkeleigenaar kan de verlenging uitschakelen. Monitoring gaat door tot en met {{date}}. Uw opgeslagen resultaten blijven beschikbaar."
   },
   "afterConfirmation": "De bevinding blijft openstaan totdat u een actie registreert.",
   "caseNumberCopied": "Meldingsnummer gekopieerd",
@@ -1627,8 +1627,8 @@
   "firstAudit": {
     "exampleTitle": "Mogelijke match",
     "exampleProduct": "USB-wandlader",
-    "exampleEvidence": "ZeroRecall heeft dezelfde barcode gevonden in een EU Safety Gate-melding. Vergelijk het model en de betreffende batch voordat je een beslissing neemt.",
-    "waitForImport": "Je Shopify-producten worden geïmporteerd. De Safety Gate-controles starten zodra het importeren is voltooid.",
+    "exampleEvidence": "ZeroRecall heeft dezelfde barcode gevonden in een EU Safety Gate-melding. Vergelijk het model en de betreffende batch voordat u een beslissing neemt.",
+    "waitForImport": "Uw Shopify-producten worden geïmporteerd. De Safety Gate-controles starten zodra het importeren is voltooid.",
     "addProduct": "Producten toevoegen in Shopify"
   }
 }

@@ -7,15 +7,19 @@
     "checkAll": "Alle Produkte prüfen",
     "checkAllProducts": "Alle {{count}} Produkte prüfen",
     "checking": "Wird geprüft...",
-    "checkNewSafetyGateAlerts": "Neue Safety Gate-Warnungen prüfen",
+    "checkNewSafetyGateAlerts": "Neue Safety-Gate-Warnungen prüfen",
     "checkOneProduct": "Ein Produkt prüfen",
     "checkSelectedProduct": "Ausgewähltes Produkt prüfen",
     "checkUnchecked": "{{count}} ungeprüfte Produkte prüfen",
+    "checkUnchecked_one": "{{count}} ungeprüftes Produkt prüfen",
+    "checkUnchecked_other": "{{count}} ungeprüfte Produkte prüfen",
     "manualCheck": "Produkt prüfen",
     "next": "Weiter",
     "openFirstMatch": "Erste Übereinstimmung öffnen",
     "previous": "Zurück",
     "protectRemainingProducts": "{{count}} verbleibende Produkte prüfen",
+    "protectRemainingProducts_one": "{{count}} verbleibendes Produkt prüfen",
+    "protectRemainingProducts_other": "{{count}} verbleibende Produkte prüfen",
     "reactivate": "Reaktivieren",
     "recordDecision": "Entscheidung aufzeichnen",
     "refreshCoverage": "Katalogabdeckung aktualisieren",
@@ -157,7 +161,7 @@
     "audit": {
       "existingNotes": "Audit-Notizen",
       "noteLabel": "Audit-Notiz",
-      "notePlaceholder": "Fügen Sie hinzu, was Sie geprüft haben, Lieferantennachweise oder warum dies abgelehnt wurde."
+      "notePlaceholder": "Fügen Sie hinzu, was Sie geprüft haben, Lieferantennachweise oder warum dies verworfen wurde."
     },
     "candidateAlerts": "Kandidatenwarnungen: {{count}}",
     "decisionContextDesc": "Das Aufzeichnen einer Entscheidung dokumentiert, dass diese Sicherheitsübereinstimmung geprüft wurde und bewahrt Ihren Audit-Trail. Es ändert Ihr Shopify-Produkt nicht automatisch oder hebt die Veröffentlichung in Ihrem Shop nicht auf.",
@@ -180,7 +184,7 @@
     },
     "focus": {
       "criticalLead": "Dieses Produkt hat eine Übereinstimmung mit hoher Konfidenz. Zeichnen Sie eine Entscheidung erst nach der Prüfung auf.",
-      "criticalStepCompare": "Vergleichen Sie Ihr Produktfoto mit der ersten Safety Gate-Übereinstimmung unten.",
+      "criticalStepCompare": "Vergleichen Sie Ihr Produktfoto mit der ersten Safety-Gate-Übereinstimmung unten.",
       "criticalStepDecide": "Wählen Sie ein Ergebnis im Menü „Entscheidung aufzeichnen“ basierend auf Ihrer Prüfung.",
       "criticalStepDocument": "Fügen Sie interne Notizen für die Rückverfolgbarkeit und die Nachverfolgung durch den Lieferanten hinzu.",
       "criticalTitle": "Sofortige Aktion erforderlich",
@@ -203,12 +207,12 @@
     "legalProvision": "Rechtsvorschrift",
     "matchesHint": "Beginnen Sie mit der obersten Übereinstimmungskarte unten und bestätigen Sie zuerst die visuelle Verpackung, dann die Modell- und Markendetails.",
     "merchantRecommendation": {
-      "active": "Vergleichen Sie die Produkt- und Safety Gate-Bilder, bestätigen Sie die Marke oder das Modell und zeichnen Sie dann die Maßnahme auf, die Ihr Shop ergreifen wird.",
-      "reviewed": "Dieser Befund ist geschlossen. Überprüfen Sie das aufgezeichnete Ergebnis und die Beweise, bevor Sie es reaktivieren.",
+      "active": "Vergleichen Sie die Produkt- und Safety-Gate-Bilder, bestätigen Sie die Marke oder das Modell und zeichnen Sie dann die Maßnahme auf, die Ihr Shop ergreifen wird.",
+      "reviewed": "Dieser Befund ist geschlossen. Überprüfen Sie das aufgezeichnete Ergebnis und die Beweise, bevor Sie ihn reaktivieren.",
       "safe": "Es ist derzeit keine Shop-Aktion erforderlich. Überprüfen Sie erneut, wenn sich das Produkt, die Verpackung, die Bilder oder der Lieferant ändern."
     },
-    "modalAccessibilityLabel": "Safety Gate-Übereinstimmungsdetails für {{title}}",
-    "modalHeading": "Safety Gate-Übereinstimmung prüfen",
+    "modalAccessibilityLabel": "Safety-Gate-Übereinstimmungsdetails für {{title}}",
+    "modalHeading": "Safety-Gate-Übereinstimmung prüfen",
     "noIssuesFound": "Keine Sicherheitsprobleme gefunden",
     "openProductImage": "Bild für {{title}} öffnen",
     "overallMatch": "Gesamtübereinstimmung",
@@ -222,7 +226,7 @@
       "compareHint": "Überprüfen Sie vor der Entscheidung die Fotos, die Marke, das Modell und die Kategorie.",
       "decisionHeading": "Ihre Entscheidung festhalten",
       "decisionPrompt": "Wählen Sie das Ergebnis der Überprüfung. Sie können eine Notiz zu dem hinzufügen, was Sie überprüft haben.",
-      "fullEvidence": "Vollständige Safety Gate-Nachweise ({{count}})",
+      "fullEvidence": "Vollständige Safety-Gate-Nachweise ({{count}})",
       "groupHelp": {
         "action": "Schließen Sie den Befund, nachdem Sie das Produkt aus dem Verkauf genommen oder in Shopify aktualisiert haben.",
         "different": "Schließen oder verwerfen Sie den Befund, da Ihr Produkt ein anderes Modell, eine andere Marke oder eine andere Charge ist.",
@@ -240,7 +244,7 @@
         "model": "Modell",
         "notSpecified": "nicht angegeben",
         "result": "Vergleich",
-        "safetyGate": "Safety Gate-Warnung",
+        "safetyGate": "Safety-Gate-Warnung",
         "yourProduct": "Ihr Shopify-Produkt"
       },
       "identifiersHeading": "Gegenüberstellung der Identifikatoren",
@@ -250,33 +254,33 @@
       "noteRequiredLabel": "Was haben Sie überprüft? (erforderlich)",
       "otherNoteRequired": "Fügen Sie eine Notiz hinzu, um das andere Ergebnis zu erläutern.",
       "outcomeLabel": "Ergebnis der Überprüfung",
-      "possibleMatch": "Mögliche Safety Gate-Übereinstimmung",
+      "possibleMatch": "Mögliche Safety-Gate-Übereinstimmung",
       "readyToRecord": "Bereit zur Aufzeichnung",
       "reviewPointsHeading": "Zu überprüfende Punkte",
-      "unnamedRecord": "Safety Gate-Datensatz"
+      "unnamedRecord": "Safety-Gate-Datensatz"
     },
     "riskDescription": "Risikobeschreibung",
     "riskLevel": "Risikostufe",
     "riskSeverity": "Risikoschwere",
-    "safetyGateMatches": "Safety Gate-Übereinstimmungen",
+    "safetyGateMatches": "Safety-Gate-Übereinstimmungen",
     "scoreHelper": "Die Gesamtübereinstimmung ist der endgültige Überprüfungswert. Die Bildübereinstimmung spiegelt nur die Ähnlichkeit der Verpackung wider.",
     "sections": {
       "whatHappened": "Was ist passiert?",
       "whatHappenedReviewed": "Diese Übereinstimmung wurde bereits überprüft und erfasst.",
       "whatHappenedRisk": "Dieses Shopify-Produkt ähnelt einem Produkt, das bereits in Safety Gate gemeldet wurde.",
-      "whatHappenedSafe": "Die letzte Überprüfung hat keine wahrscheinliche Safety Gate-Übereinstimmung ergeben.",
+      "whatHappenedSafe": "Die letzte Überprüfung hat keine wahrscheinliche Safety-Gate-Übereinstimmung ergeben.",
       "whatToDo": "Was soll ich tun?",
       "whyMatched": "Warum es übereinstimmte"
     },
-    "seriousRisk": "Ernsthaftes {{category}}-Risiko",
+    "seriousRisk": "Ernstes {{category}}-Risiko",
     "summary": {
-      "confidence": "Vertrauen",
-      "confidenceUnknown": "Vertrauen unbekannt",
+      "confidence": "Konfidenz",
+      "confidenceUnknown": "Konfidenz unbekannt",
       "decisionRecorded": "Entscheidung aufgezeichnet",
       "decisionRequired": "Entscheidung erforderlich",
-      "highConfidence": "Hohes Vertrauen",
+      "highConfidence": "Hohe Konfidenz",
       "likelyMatch": "Wahrscheinliche Übereinstimmung",
-      "likelySafetyGateMatch": "Wahrscheinliche Safety Gate-Übereinstimmung",
+      "likelySafetyGateMatch": "Wahrscheinliche Safety-Gate-Übereinstimmung",
       "matchType": "Übereinstimmungstyp",
       "nextStep": "Nächster Schritt",
       "noLikelyMatch": "Keine wahrscheinliche Übereinstimmung",
@@ -285,7 +289,7 @@
     },
     "supplierFollowUp": {
       "copy": "Lieferanten-Follow-up kopieren",
-      "template": "Hallo, wir überprüfen {{product}}, da es möglicherweise mit der Safety Gate-Warnung {{alert}} (Risiko: {{risk}}) übereinstimmt. Bitte bestätigen Sie, ob es sich um dasselbe Modell/dieselbe Charge handelt, legen Sie Produktsicherheitsdokumente vor und erläutern Sie etwaige Unterschiede. Grund der Übereinstimmung: {{reason}}"
+      "template": "Hallo, wir überprüfen {{product}}, da es möglicherweise mit der Safety-Gate-Warnung {{alert}} (Risiko: {{risk}}) übereinstimmt. Bitte bestätigen Sie, ob es sich um dasselbe Modell/dieselbe Charge handelt, legen Sie Produktsicherheitsdokumente vor und erläutern Sie etwaige Unterschiede. Grund der Übereinstimmung: {{reason}}"
     },
     "technicalDetails": {
       "description": "Scores und Abrufzahlen werden hier für eine tiefere Überprüfung aufbewahrt. Beginnen Sie mit Produktfotos, Marke, Modell und der oben empfohlenen Aktion.",
@@ -323,12 +327,12 @@
     "viewHistory": "Audit-Trail anzeigen"
   },
   "billing": {
-    "freeScanAvailableDescription": "Sie haben 1 kostenlosen Katalogscan zur Verfügung. Führen Sie Ihr erstes Audit durch, um die Produkte Ihres Shops mit der EU Safety Gate-Datenbank für gefährliche Non-Food-Produkte abzugleichen.",
+    "freeScanAvailableDescription": "Sie haben 1 kostenlosen Katalogscan zur Verfügung. Führen Sie Ihr erstes Audit durch, um die Produkte Ihres Shops mit der EU-Safety-Gate-Datenbank für gefährliche Non-Food-Produkte abzugleichen.",
     "freeScanAvailableHeading": "Kostenloser erster Katalogscan aktiv",
     "managePlanButton": "Abonnement verwalten",
     "planActiveDescription": "Die Überwachung ist für diesen Shopify-Shop aktiviert. Überprüfen Sie den letzten Lauf und alle Produkte, die Aufmerksamkeit erfordern.",
     "planEyebrow": "Plan & Abdeckung",
-    "planFreeAvailableDescription": "Ein kostenloser erster Safety Gate Katalog-Scan ist verfügbar.",
+    "planFreeAvailableDescription": "Ein kostenloser erster Safety-Gate-Katalog-Scan ist verfügbar.",
     "planFreeUsedDescription": "Ihr kostenloser erster Scan ist abgeschlossen. Wählen Sie einen Plan, um die fortlaufende Überwachung zu starten und den Audit-Trail zu exportieren.",
     "planTitle": "Abonnement & Sicherheitsüberwachung",
     "pricingUnavailable": "Shopify-Preise sind für diese App nicht konfiguriert.",
@@ -339,8 +343,8 @@
     "statusLabel": "Aktueller Plan",
     "statusUnverified": "Abonnement konnte nicht verifiziert werden",
     "upgradePlanButton": "Auf Pro upgraden",
-    "upgradeRequiredDescription": "Ihr kostenloser Erst-Scan ist abgeschlossen. Wählen Sie einen Shopify-Plan, um neue Safety Gate-Warnungen zu überwachen und geänderte Produkte zu prüfen.",
-    "upgradeRequiredHeading": "Safety Gate Überwachung fortsetzen",
+    "upgradeRequiredDescription": "Ihr kostenloser Erst-Scan ist abgeschlossen. Wählen Sie einen Shopify-Plan, um neue Safety-Gate-Warnungen zu überwachen und geänderte Produkte zu prüfen.",
+    "upgradeRequiredHeading": "Safety-Gate-Überwachung fortsetzen",
     "verificationError": "Neue Scans sind pausiert, bis die Shopify-Abrechnung überprüft werden kann. Ihre bestehenden Ergebnisse und Entscheidungen bleiben verfügbar."
   },
   "billingRedirect": {
@@ -370,7 +374,7 @@
     },
     "admin": {
       "actionNeeded": "Aktion erforderlich",
-      "actionNeededDescription": "Überprüfen Sie zuerst markierte Produkte, damit Sie entscheiden können, ob Sie sie im Verkauf behalten, die Übereinstimmung ablehnen oder die Warnung beheben möchten.",
+      "actionNeededDescription": "Überprüfen Sie zuerst markierte Produkte, damit Sie entscheiden können, ob Sie sie im Verkauf behalten, die Übereinstimmung verwerfen oder die Warnung beheben möchten.",
       "actionNeededTitle": "{{count}} aktive Warnung muss überprüft werden",
       "actionNeededTitle_few": "{{count}} aktive Warnungen müssen überprüft werden",
       "actionNeededTitle_many": "{{count}} aktive Warnungen müssen überprüft werden",
@@ -380,7 +384,7 @@
       "activeAlertsDescription": "Produkte, die noch eine Händlerentscheidung benötigen, bevor die Warteschlange leer ist.",
       "auditHistoryKept": "Audit-Historie beibehalten",
       "auditReady": "Bericht bereit",
-      "auditRecordsDescription": "Behobene und abgelehnte Entscheidungen mit Gründen und internen Notizen.",
+      "auditRecordsDescription": "Gelöste und verworfene Entscheidungen mit Gründen und internen Notizen.",
       "auditRecordsTitle": "Audit-Aufzeichnungen",
       "auditReport": "Auditbericht",
       "automaticChecks": "Automatische Prüfungen",
@@ -411,28 +415,32 @@
       "dailyAtTimePlanned": "Geplant (täglich um 03:47 Uhr)",
       "decisionsClosed": "Entscheidungen geschlossen",
       "demoAlert": {
-        "action": "Beheben, ablehnen oder mit dem Lieferanten nachfassen",
+        "action": "Beheben, verwerfen oder mit dem Lieferanten nachfassen",
         "badge": "Beispiel-Workflow",
-        "description": "Die App zeigt das Shopify-Produkt, den Safety Gate-Datensatz, warum es übereinstimmte und die zu protokollierende Aktion.",
+        "description": "Die App zeigt das Shopify-Produkt, den Safety-Gate-Datensatz, warum es übereinstimmte und die zu protokollierende Aktion.",
         "evidence": "Notizen aufbewahren und einen Audit-Bericht exportieren",
         "reason": "Marke, Modell, Kategorie und Produktfotos vergleichen",
         "sample": "Was Händler sehen, wenn eine Übereinstimmung erscheint",
-        "title": "Wahrscheinliche Safety Gate Übereinstimmung gefunden"
+        "title": "Wahrscheinliche Safety-Gate-Übereinstimmung gefunden"
       },
       "emptyProofCoverage": "{{count}} Produkte haben ein aufgezeichnetes Prüfergebnis.",
+      "emptyProofCoverage_one": "{{count}} Produkt hat ein aufgezeichnetes Prüfergebnis.",
+      "emptyProofCoverage_other": "{{count}} Produkte haben ein aufgezeichnetes Prüfergebnis.",
       "emptyProofEvidence": "{{count}} geschlossene Entscheidungen werden für die Audit-Historie aufbewahrt.",
-      "emptyProofMonitoring": "Die tägliche Safety Gate Überwachung läuft noch.",
+      "emptyProofEvidence_one": "{{count}} geschlossene Entscheidung wird für die Audit-Historie aufbewahrt.",
+      "emptyProofEvidence_other": "{{count}} geschlossene Entscheidungen werden für die Audit-Historie aufbewahrt.",
+      "emptyProofMonitoring": "Die tägliche Safety-Gate-Überwachung läuft noch.",
       "exportProof": "Nachweis exportieren",
-      "fallbackAlertDescription": "Abgleich mit einer Safety Gate-Warnung.",
+      "fallbackAlertDescription": "Abgleich mit einer Safety-Gate-Warnung.",
       "finishCoverage": "Katalogabdeckung abschließen",
-      "highRiskMatchesDescription": "Ernste oder hochriskante Safety Gate-Übereinstimmungen, die zuerst überprüft werden müssen.",
+      "highRiskMatchesDescription": "Ernste oder hochriskante Safety-Gate-Übereinstimmungen, die zuerst überprüft werden müssen.",
       "highRiskMatchesTitle": "Übereinstimmungen mit hohem Risiko",
       "checkChangedProducts": "Geänderte Produkte prüfen",
       "checksCompletedDescription": "Automatische und manuelle Prüfungen, die den manuellen Aufwand bei der Katalogprüfung reduzieren.",
       "checksCompletedTitle": "Prüfungen abgeschlossen",
       "lastMonitoringRunDescription": "Die aktuellste automatische, manuelle oder Massenprüfung von Safety Gate.",
       "lastMonitoringRunTitle": "Letzter Überwachungslauf",
-      "lastSafetyGateUpdateChecked": "Letztes Safety Gate Update geprüft",
+      "lastSafetyGateUpdateChecked": "Letztes Safety-Gate-Update geprüft",
       "latestRun": "Letzter Lauf",
       "monitoringRunDateUnknown": "Zeit nicht verfügbar",
       "monitoringRunHistoryEmpty": "Es wurden noch keine geplanten Überwachungsläufe aufgezeichnet.",
@@ -450,7 +458,7 @@
       },
       "monitoringRunsTitle": "Überwachungsprüfungen",
       "monitoringStatusAllClear": "Katalogüberwachung läuft",
-      "monitoringStatusDescription": "ZeroRecall gleicht Ihren Katalog mit neuen EU Safety Gate Updates ab, hebt Produkte hervor, die überprüft werden müssen, und bewahrt Nachweise für Auditberichte auf.",
+      "monitoringStatusDescription": "ZeroRecall gleicht Ihren Katalog mit neuen EU-Safety-Gate-Updates ab, hebt Produkte hervor, die überprüft werden müssen, und bewahrt Nachweise für Auditberichte auf.",
       "monitoringStatusEyebrow": "Überwachungsstatus",
       "monitoringStatusNeedsReview": "{{count}} Produkt benötigt eine Händlerentscheidung",
       "monitoringStatusNeedsReview_few": "{{count}} Produkte benötigen Händlerentscheidungen",
@@ -471,7 +479,7 @@
       "protectionDescription": "Die Zählungen beschreiben die in der App aufgezeichneten Ergebnisse; sie sind keine Produktsicherheitszertifizierung.",
       "protectionEyebrow": "Ihr Überwachungsprotokoll",
       "protectionTitle": "Überprüfen Sie die letzten Prüfungen und Händlerentscheidungen.",
-      "recentAlertsDescription": "Überprüfen Sie wahrscheinliche Safety Gate Übereinstimmungen, treffen Sie eine Entscheidung und bewahren Sie Nachweise für Audits auf.",
+      "recentAlertsDescription": "Überprüfen Sie wahrscheinliche Safety-Gate-Übereinstimmungen, treffen Sie eine Entscheidung und bewahren Sie Nachweise für Audits auf.",
       "recentAlertsTitle": "Produkte, die eine Händlerentscheidung benötigen",
       "recommendedAction": "Empfohlene Aktion: Überprüfen Sie die Übereinstimmung und treffen Sie eine Entscheidung.",
       "resolvedRateDescription": "Wie viel der protokollierten Warnaktivitäten bereits abgeschlossen wurde.",
@@ -484,7 +492,7 @@
         "skipped": "Übersprungen"
       },
       "reviewOneProduct": "Ein Produkt prüfen",
-      "riskInAlert": "In Safety Gate Warnung beschriebenes Risiko",
+      "riskInAlert": "In Safety-Gate-Warnung beschriebenes Risiko",
       "runBulkCheck": "Massenprüfung durchführen",
       "stats": {
         "alertsCreated": "Warnungen erstellt",
@@ -498,7 +506,7 @@
       "status": {
         "cachedEvidence": "Zwischengespeicherte Nachweise werden wiederverwendet",
         "coverageIncomplete": {
-          "description": "Keine Safety Gate Übereinstimmungen müssen in den {{checked}} überwachten Produkten überprüft werden. Schließen Sie die Abdeckung für alle {{total}} aktuellen Produkte ab, bevor Sie den gesamten Katalog bestätigen.",
+          "description": "Keine Safety-Gate-Übereinstimmungen müssen in den {{checked}} überwachten Produkten überprüft werden. Schließen Sie die Abdeckung für alle {{total}} aktuellen Produkte ab, bevor Sie den gesamten Katalog bestätigen.",
           "eyebrow": "Abdeckung unvollständig",
           "title": "{{count}} Produkt benötigt noch Abdeckung",
           "title_few": "{{count}} Produkte benötigen noch Abdeckung",
@@ -507,27 +515,27 @@
           "title_other": "{{count}} Produkte benötigen noch Abdeckung",
           "title_plural": "{{count}} Produkte benötigen noch Abdeckung"
         },
-        "deltaMonitoring": "Es werden nur neue Safety Gate Warnungen geprüft",
+        "deltaMonitoring": "Es werden nur neue Safety-Gate-Warnungen geprüft",
         "factsLabel": "Aktuelle Überwachungsfakten",
         "matchesNeedingReview": "Übereinstimmungen, die überprüft werden müssen",
         "monitoringNotConfirmed": "Überwachung noch nicht bestätigt",
         "monitoringProblem": {
           "action": "Katalogabdeckung aktualisieren",
-          "description": "Ihre aktuellen Produkte verfügen über Abdeckungsnachweise, aber die App kann nicht bestätigen, wann die Safety Gate Überwachung zuletzt abgeschlossen wurde. Aktualisieren Sie die Katalogabdeckung, um einen zuverlässigen Status wiederherzustellen.",
+          "description": "Ihre aktuellen Produkte verfügen über Abdeckungsnachweise, aber die App kann nicht bestätigen, wann die Safety-Gate-Überwachung zuletzt abgeschlossen wurde. Aktualisieren Sie die Katalogabdeckung, um einen zuverlässigen Status wiederherzustellen.",
           "eyebrow": "Überwachung benötigt Aufmerksamkeit",
           "title": "Katalogabdeckung hat keinen aufgezeichneten Überwachungslauf"
         },
         "noActionNeeded": {
           "action": "Katalogabdeckung anzeigen",
-          "description": "Keine Produkte in Ihrem überwachten Katalog stimmen derzeit mit EU Safety Gate Warnungen überein. Die Überwachung läuft im Hintergrund weiter und nur neue Warnungen oder geänderte Produkte erfordern Maßnahmen.",
+          "description": "Keine Produkte in Ihrem überwachten Katalog stimmen derzeit mit EU-Safety-Gate-Warnungen überein. Die Überwachung läuft im Hintergrund weiter und nur neue Warnungen oder geänderte Produkte erfordern Maßnahmen.",
           "emptyCatalogDescription": "Fügen Sie Produkte zu Ihrem Shopify-Katalog hinzu, und ZeroRecall ist bereit, diese abzudecken.",
           "emptyCatalogTitle": "Noch keine Produkte zur Überwachung",
-          "eyebrow": "Aktueller Safety Gate Status",
-          "title": "Keine Maßnahmen erforderlich"
+          "eyebrow": "Aktueller Safety-Gate-Status",
+          "title": "Keine Übereinstimmungen zur Überprüfung"
         },
         "none": "Keine",
         "reviewNeeded": {
-          "criticalDescription": "Überprüfen Sie diese möglichen Übereinstimmungen, bevor Sie den Verkauf fortsetzen. Vergleichen Sie das Produkt und die Safety Gate Nachweise und treffen Sie dann Ihre Entscheidung.",
+          "criticalDescription": "Überprüfen Sie diese möglichen Übereinstimmungen, bevor Sie den Verkauf fortsetzen. Vergleichen Sie das Produkt und die Safety-Gate-Nachweise und treffen Sie dann Ihre Entscheidung.",
           "criticalEyebrow": "Dringende Überprüfung",
           "criticalTitle": "{{count}} mögliche Übereinstimmung mit einer Warnung vor ernstem Risiko muss überprüft werden",
           "criticalTitle_few": "{{count}} mögliche Übereinstimmungen mit einer Warnung vor ernstem Risiko müssen überprüft werden",
@@ -535,7 +543,7 @@
           "criticalTitle_one": "{{count}} mögliche Übereinstimmung mit einer Warnung vor ernstem Risiko muss überprüft werden",
           "criticalTitle_other": "{{count}} mögliche Übereinstimmungen mit einer Warnung vor ernstem Risiko müssen überprüft werden",
           "criticalTitle_plural": "{{count}} mögliche Übereinstimmungen mit einer Warnung vor ernstem Risiko müssen überprüft werden",
-          "description": "Potenzielle Safety Gate-Übereinstimmungen erfordern eine Entscheidung des Händlers. Überprüfen Sie zuerst die Übereinstimmungen; die Prüfergebnisse für andere Produkte bleiben im Katalog verfügbar.",
+          "description": "Potenzielle Safety-Gate-Übereinstimmungen erfordern eine Entscheidung des Händlers. Überprüfen Sie zuerst die Übereinstimmungen; die Prüfergebnisse für andere Produkte bleiben im Katalog verfügbar.",
           "eyebrow": "Überprüfung erforderlich",
           "title": "{{count}} mögliche Übereinstimmung muss überprüft werden",
           "title_few": "{{count}} mögliche Übereinstimmungen müssen überprüft werden",
@@ -559,8 +567,10 @@
       "valueProofDescriptionIncomplete": "Führen Sie Prüfungen für die verbleibenden Produkte durch, um Ergebnisse zum aktuellen Katalogdatensatz hinzuzufügen.",
       "valueProofEyebrow": "Abdeckungsaktion",
       "valueProofTitle": "Was ZeroRecall weiterhin tut",
-      "valueProofTitleComplete": "Jedes aktuelle Produkt wurde erfasst",
-      "valueProofTitleIncomplete": "{{count}} Produkte wurden erfasst",
+      "valueProofTitleComplete": "Jedes aktuelle Produkt hat eine aufgezeichnete Prüfung",
+      "valueProofTitleIncomplete": "{{count}} Produkte haben eine aufgezeichnete Prüfung",
+      "valueProofTitleIncomplete_one": "{{count}} Produkt hat eine aufgezeichnete Prüfung",
+      "valueProofTitleIncomplete_other": "{{count}} Produkte haben eine aufgezeichnete Prüfung",
       "warningBannerDescription": "Überprüfen Sie diese Übereinstimmungen, verwerfen Sie Fehlalarme oder beheben Sie bestätigte Probleme, damit die Warteschlange bearbeitbar bleibt.",
       "warningBannerTitle": "{{count}} aktive Warnung erfordert eine Händlerentscheidung",
       "warningBannerTitle_few": "{{count}} aktive Warnungen erfordern Händlerentscheidungen",
@@ -575,7 +585,7 @@
       "alerts": "Warnungen {{count}}",
       "alreadyChecked": "Bereits geprüft",
       "completed": "Abgeschlossen in {{seconds}} Sekunden",
-      "description": "Scannen Sie jedes Produkt in Ihrem Shop mit der Safety Gate-Datenbank, um versteckte Risiken zu erkennen.",
+      "description": "Scannen Sie jedes Produkt in Ihrem Shop mit der Safety-Gate-Datenbank, um versteckte Risiken zu erkennen.",
       "errors": "Fehler {{count}}",
       "checked": "Geprüft {{count}}",
       "includeAlreadyChecked": "Bereits geprüfte Produkte einschließen",
@@ -610,10 +620,10 @@
       "heading": "Kostenloses Katalog-Sicherheitsaudit läuft...",
       "inProgress": "Läuft...",
       "pending": "Ausstehend",
-      "progress": "{{imported}} von {{fetched}} Produkten importiert; {{scanned}} Produkte verglichen mit bisher {{alerts}} Safety Gate-Warnungen.",
+      "progress": "{{imported}} von {{fetched}} Produkten importiert; {{scanned}} Produkte verglichen mit bisher {{alerts}} Safety-Gate-Warnungen.",
       "stepAudit": "3. GPSR-Prüfpfad und Compliance-Status vorbereiten",
       "stepImport": "1. Produkte von Shopify importieren",
-      "stepScan": "2. Mit Safety Gate-Datenbank vergleichen (über 35.000 Einträge)",
+      "stepScan": "2. Mit Safety-Gate-Datenbank vergleichen (über 35.000 Einträge)",
       "checkingLabel": "Geprüfte Produkte",
       "checkingNote": "Der importierte Katalog wird mit Safety Gate abgeglichen. Der Fortschritt wird aktualisiert, sobald Batches abgeschlossen sind.",
       "importingLabel": "Importierte Produkte",
@@ -627,7 +637,7 @@
       "resolutionHeading": "Lösungsrate",
       "resolved": "{{count}} gelöst",
       "resolvedAndDismissed": "{{resolved}} gelöst • {{dismissed}} verworfen",
-      "scans": "Safety Gate-Scans",
+      "scans": "Safety-Gate-Scans",
       "totalRecorded": "{{count}} insgesamt aufgezeichnet"
     },
     "monitorCard": {
@@ -636,7 +646,7 @@
       "title": "Produktsicherheit auf einen Blick überwachen"
     },
     "quickActions": {
-      "browsePortal": "Safety Gate-Portal durchsuchen",
+      "browsePortal": "Safety-Gate-Portal durchsuchen",
       "description": "Regelmäßige Prüfungen und Dokumentation helfen, die Sorgfaltspflicht gegenüber Aufsichtsbehörden nachzuweisen.",
       "manualCheck": "Manuelle Prüfung durchführen",
       "title": "Schnellaktionen"
@@ -658,7 +668,7 @@
       "title": "Aktuelle Sicherheitswarnungen"
     },
     "safetyBreakdown": {
-      "actionDesc": "Übereinstimmungen mit EU Safety Gate-Berichten, die eine Überprüfung und Behebung erfordern.",
+      "actionDesc": "Übereinstimmungen mit EU-Safety-Gate-Berichten, die eine Überprüfung und Behebung erfordern.",
       "actionLabel": "Aktion erforderlich",
       "description": "Übersicht über die Überprüfung Ihres Produktkatalogs anhand europäischer Sicherheitslisten und der GPSR-Richtlinie.",
       "eyebrow": "Status des Katalogschutzes",
@@ -669,7 +679,7 @@
       "scanAllAction": "Vollständige Katalogprüfung durchführen",
       "title": "Produktsicherheitsstatus",
       "unprotectedAllCovered": "Jedes aktuelle Produkt hat ein aufgezeichnetes Prüfergebnis.",
-      "unprotectedDesc": "Produkte ohne aufgezeichnete Safety Gate-Prüfung.",
+      "unprotectedDesc": "Produkte ohne aufgezeichnete Safety-Gate-Prüfung.",
       "unprotectedLabel": "Noch nicht geprüft"
     },
     "setup": {
@@ -677,11 +687,11 @@
       "progress": "{{completed}} von {{total}} Schritten abgeschlossen",
       "steps": {
         "step1": {
-          "description": "Klicken Sie auf „Alle Produkte prüfen“, um Ihren gesamten Katalog mit der EU Safety Gate-Datenbank abzugleichen.",
+          "description": "Klicken Sie auf „Alle Produkte prüfen“, um Ihren gesamten Katalog mit der EU-Safety-Gate-Datenbank abzugleichen.",
           "label": "Führen Sie Ihre erste Massenproduktprüfung durch"
         },
         "step2": {
-          "description": "Überprüfen Sie die Warnmeldungsseite, um Produkte zu prüfen, die mit Safety Gate-Warnungen übereinstimmen.",
+          "description": "Überprüfen Sie die Warnmeldungsseite, um Produkte zu prüfen, die mit Safety-Gate-Warnungen übereinstimmen.",
           "label": "Sicherheitswarnungen prüfen"
         },
         "step3": {
@@ -700,7 +710,7 @@
       "descriptions": {
         "activeAlerts": "Überprüfen Sie diese Produkte noch heute, um konform zu bleiben.",
         "activeAlertsZero": "Alle Sicherheitsprobleme sind behoben.",
-        "alertsLogged": "Enthält gelöste und abgelehnte Warnmeldungen für den Audit-Trail.",
+        "alertsLogged": "Enthält gelöste und verworfene Warnmeldungen für den Audit-Trail.",
         "alertsLoggedZero": "Keine historischen Warnmeldungen. Überwachen Sie weiterhin neue Produkte.",
         "productsChecked": "Automatische Shopify-Ereignisse überwachen weiterhin Updates.",
         "productsCheckedZero": "Führen Sie eine Massenprüfung durch, um Ihren aktuellen Katalog zu scannen."
@@ -724,7 +734,7 @@
     "unknown": "Etwas ist schiefgelaufen"
   },
   "evidence": {
-    "alertNumber": "Safety Gate-Warnung {{number}}",
+    "alertNumber": "Safety-Gate-Warnung {{number}}",
     "description": "Überprüfen Sie aufgezeichnete Produktsicherheitsentscheidungen, Notizen, Risikokontexte und Nachweise der Lieferantenverfolgung.",
     "empty": "Es wurden noch keine Produktsicherheitsentscheidungen aufgezeichnet.",
     "eyebrow": "Audit-Trail",
@@ -743,6 +753,8 @@
     "heading": "Entscheidungs- und Nachweishistorie",
     "noNotes": "Keine Notiz aufgezeichnet",
     "records": "{{count}} Datensätze",
+    "records_one": "{{count}} Datensatz",
+    "records_other": "{{count}} Datensätze",
     "table": {
       "accessibilityLabel": "Tabelle der Produktsicherheitsnachweise",
       "decision": "Entscheidung",
@@ -757,10 +769,10 @@
   },
   "experience": {
     "delayed": "Überwachung benötigt Aufmerksamkeit – der letzte abgeschlossene Lauf ist über 48 Stunden alt",
-    "pausedHelp": "Automatische Prüfungen sind pausiert. Wählen Sie einen Plan, um neue Safety Gate-Warnungen und Produktänderungen zu prüfen, während Shopify geschlossen ist.",
+    "pausedHelp": "Automatische Prüfungen sind pausiert. Wählen Sie einen Plan, um neue Safety-Gate-Warnungen und Produktänderungen zu prüfen, während Shopify geschlossen ist.",
     "previewHelp": "Das Öffnen dieser Entwicklungs-Vorschau aktiviert keine Hintergrundüberwachung. Geplante Prüfungen erfordern einen verifizierten aktiven Shopify-Plan.",
     "reviewSteps": "1. Fotos und Identifikatoren vergleichen → 2. Ergebnis der Prüfung auswählen → 3. Entscheidung aufzeichnen",
-    "valueBody": "Tägliche Prüfungen auf neue Safety Gate-Warnungen, Prüfungen bei Produktänderungen, E-Mail-Benachrichtigungen bei Aktivierung und gespeicherte Prüfentscheidungen.",
+    "valueBody": "Tägliche Prüfungen auf neue Safety-Gate-Warnungen, Prüfungen bei Produktänderungen, E-Mail-Benachrichtigungen bei Aktivierung und gespeicherte Prüfentscheidungen.",
     "valueTitle": "Was die fortlaufende Überwachung hinzufügt"
   },
   "manualCheck": {
@@ -769,7 +781,7 @@
       "catalogDescription": "Produkte werden nach den neuesten Shopify-Updates sortiert, damit Händler zuerst die jüngsten Änderungen erneut prüfen können.",
       "checkFailed": "Prüfung fehlgeschlagen",
       "manualReview": "Bedarfsprüfung",
-      "manualReviewDescription": "Wählen Sie ein beliebiges Produkt aus Ihrem Katalog aus und führen Sie eine gezielte Safety Gate-Prüfung durch, wenn Sie eine sofortige Antwort benötigen.",
+      "manualReviewDescription": "Wählen Sie ein beliebiges Produkt aus Ihrem Katalog aus und führen Sie eine gezielte Safety-Gate-Prüfung durch, wenn Sie eine sofortige Antwort benötigen.",
       "productFlagged": "Produkt markiert"
     },
     "badges": {
@@ -789,13 +801,13 @@
       "dashboard": "Dashboard"
     },
     "bulk": {
-      "description": "Überprüfen Sie gespeicherte Prüfungen und führen Sie einen neuen Safety Gate-Vergleich für Produkte in Ihrem aktuellen Katalog durch.",
+      "description": "Überprüfen Sie gespeicherte Prüfungen und führen Sie einen neuen Safety-Gate-Vergleich für Produkte in Ihrem aktuellen Katalog durch.",
       "checkAllProducts": "Verbleibende Produkte prüfen",
       "checkingAll": "Katalog wird geprüft...",
       "title": "Katalog prüfen"
     },
     "catalogue": {
-      "accessibilityLabel": "Produkttabellenkatalog",
+      "accessibilityLabel": "Produktkatalog-Tabelle",
       "actions": {
         "checkAgain": "Erneut prüfen",
         "checkAgainForProduct": "{{title}} erneut prüfen",
@@ -830,10 +842,12 @@
       "completeDescription": "Jedes aktuelle Shopify-Produkt wurde auf Safety Gate geprüft. Neue oder geänderte Produkte müssen noch einmal geprüft werden.",
       "completeTitle": "Jedes aktuelle Produkt hat ein gespeichertes Prüfergebnis",
       "eyebrow": "Katalog-Prüfstatus",
-      "incompleteDescription": "Prüfen Sie die verbleibenden Produkte, um ein Safety Gate-Ergebnis für den aktuellen Katalog zu speichern.",
+      "incompleteDescription": "Prüfen Sie die verbleibenden Produkte, um ein Safety-Gate-Ergebnis für den aktuellen Katalog zu speichern.",
       "incompleteTitle": "{{count}} Produkte haben noch keine gespeicherte Prüfung",
+      "incompleteTitle_one": "{{count}} Produkt hat noch keine gespeicherte Prüfung",
+      "incompleteTitle_other": "{{count}} Produkte haben noch keine gespeicherte Prüfung",
       "lastProductNeedsReview": "Die letzte Produktprüfung hat einen Überprüfungsartikel erstellt oder aktualisiert.",
-      "lastProductSafe": "Die letzte Produktprüfung hat keine wahrscheinliche Safety Gate-Übereinstimmung gefunden.",
+      "lastProductSafe": "Die letzte Produktprüfung hat keine wahrscheinliche Safety-Gate-Übereinstimmung gefunden.",
       "lastRun": "Letzte Prüfung",
       "lastRunResultWithCounts": "{{checked}} geprüft, {{skipped}} unverändert übersprungen, {{alerts}} Überprüfungsartikel erstellt, {{errors}} Fehler.",
       "noneRemaining": "Jedes aktuelle Produkt hat ein gespeichertes Prüfergebnis.",
@@ -842,7 +856,7 @@
       "productsCovered": "Geprüfte Produkte",
       "productsCoveredDescription": "Produkte mit einem gespeicherten Ergebnis für ihre aktuelle Shopify-Version.",
       "remaining": "Noch nicht geprüft",
-      "remainingDescription": "Führen Sie eine Prüfung durch, um ein Safety Gate-Ergebnis für diese Produkte zu speichern."
+      "remainingDescription": "Führen Sie eine Prüfung durch, um ein Safety-Gate-Ergebnis für diese Produkte zu speichern."
     },
     "filters": {
       "all": "Alle ({{count}})",
@@ -889,8 +903,8 @@
     "items": {
       "databaseUpdate": {
         "date": "Dez. 2025",
-        "description": "Die Safety Gate-Datenbank wird kontinuierlich mit neuen Produktwarnungen aktualisiert. Führen Sie regelmäßige Prüfungen durch, um konform zu bleiben.",
-        "title": "EU Safety Gate-Datenbank aktualisiert"
+        "description": "Die Safety-Gate-Datenbank wird kontinuierlich mit neuen Produktwarnungen aktualisiert. Führen Sie regelmäßige Prüfungen durch, um konform zu bleiben.",
+        "title": "EU-Safety-Gate-Datenbank aktualisiert"
       },
       "gpsr": {
         "date": "GPSR 2024",
@@ -910,7 +924,7 @@
         "description": "Konfigurieren Sie die Prioritätsprüfung und automatische Sicherheitsregeln für Ihren Shop.",
         "label": "Sicherheitsautomatisierung",
         "quarantine": {
-          "desc": "Produkte automatisch zur Prioritätsprüfung markieren, wenn sie mit Safety Gate-Warnungen mit ernstem Risiko übereinstimmen (Schwellenwert >= 95%).",
+          "desc": "Produkte automatisch zur Prioritätsprüfung markieren, wenn sie mit Safety-Gate-Warnungen mit ernstem Risiko übereinstimmen (Schwellenwert >= 95%).",
           "label": "Prioritätsprüfung aktivieren",
           "title": "Ernste Risiken priorisieren"
         },
@@ -923,12 +937,12 @@
       "scan": {
         "alerts": "Risikowarnungen erstellt: {{count}}",
         "complete": "Katalog wird jetzt überwacht",
-        "description": "Importieren Sie Ihre aktuellen Shopify-Produkte in die Safety Gate-Überwachung und vergleichen Sie den Katalog dann mit aktuellen Safety Gate-Warnungen.",
+        "description": "Importieren Sie Ihre aktuellen Shopify-Produkte in die Safety-Gate-Überwachung und vergleichen Sie den Katalog dann mit aktuellen Safety-Gate-Warnungen.",
         "imported": "Produkte zur Überwachung importiert: {{count}}",
         "label": "Katalogimport",
-        "monitored": "Produkte mit Safety Gate-Warnungen verglichen: {{count}}",
+        "monitored": "Produkte mit Safety-Gate-Warnungen verglichen: {{count}}",
         "scanned": "Gescannte Produkte: {{count}}",
-        "scanning": "Katalog wird importiert und Produkte mit Safety Gate-Warnungen verglichen...",
+        "scanning": "Katalog wird importiert und Produkte mit Safety-Gate-Warnungen verglichen...",
         "startButton": "Aktuellen Katalog importieren und überwachen",
         "title": "Schritt 2: Aktuellen Katalog importieren und überwachen",
         "toScan": "Zu importierende Produkte zur Überwachung: {{count}}"
@@ -944,7 +958,7 @@
           "strictDesc": "Hohe Präzision. Filtert geringfügige Ähnlichkeiten heraus. Warnmeldungen werden nur bei sehr eindeutigen Marken-/Modellnamen-Übereinstimmungen ausgelöst. Geringe Rate an Fehlalarmen.",
           "strictTitle": "Strenger Erkennungsmodus"
         },
-        "description": "Wählen Sie, wie genau ein Produkt mit einem Safety Gate-Eintrag übereinstimmen muss, bevor es überprüft werden muss.",
+        "description": "Wählen Sie, wie genau ein Produkt mit einem Safety-Gate-Eintrag übereinstimmen muss, bevor es überprüft werden muss.",
         "label": "Übereinstimmungsgenauigkeit",
         "strict": "90 % (Streng – Weniger Warnungen)",
         "thresholdLabel": "Übereinstimmungsschwelle: {{value}}%",
@@ -955,11 +969,11 @@
     "title": "Überwachen Sie Ihren Katalog mit dem EU Safety Gate",
     "value": {
       "audit": {
-        "description": "Gelöste und abgelehnte Entscheidungen enthalten Notizen für Exporte und die Nachverfolgung von Lieferanten.",
+        "description": "Gelöste und verworfene Entscheidungen enthalten Notizen für Exporte und die Nachverfolgung von Lieferanten.",
         "title": "Prüfbereite Nachweise"
       },
       "monitor": {
-        "description": "Neue Safety Gate-Warnmeldungen werden mit Ihrem Shopify-Katalog abgeglichen.",
+        "description": "Neue Safety-Gate-Warnmeldungen werden mit Ihrem Shopify-Katalog abgeglichen.",
         "title": "Tägliche Überwachung des EU Safety Gate"
       },
       "review": {
@@ -972,12 +986,12 @@
     "pageOf": "Seite {{current}} von {{total}} ({{count}} Warnmeldungen)"
   },
   "portal": {
-    "description": "Greifen Sie auf die offizielle europäische Safety Gate-Datenbank zu, um nach gefährlichen Produkten zu suchen und detaillierte Sicherheitswarnungen anzuzeigen.",
-    "home": "Safety Gate Startseite",
+    "description": "Greifen Sie auf die offizielle europäische Safety-Gate-Datenbank zu, um nach gefährlichen Produkten zu suchen und detaillierte Sicherheitswarnungen anzuzeigen.",
+    "home": "Safety-Gate-Startseite",
     "homeDescription": "Greifen Sie auf das offizielle Portal der Europäischen Kommission zu",
     "searchDatabase": "Datenbank durchsuchen",
     "searchDescription": "Suchen Sie im EU Safety Gate nach gefährlichen Produkten",
-    "title": "Safety Gate Portal"
+    "title": "Safety-Gate-Portal"
   },
   "redesign": {
     "overview": "Übersicht",
@@ -1007,7 +1021,7 @@
     "contactedSupplier": "Lieferant kontaktiert (Antwort ausstehend)",
     "contactPending": "Warten auf Antwort des Lieferanten",
     "falsePositive": "Fehlalarm",
-    "menuLabel": "Auflösungsaktionen",
+    "menuLabel": "Lösungsaktionen",
     "modifiedProduct": "Produkt geändert",
     "noActionNeeded": "Keine Maßnahmen erforderlich",
     "notMyProduct": "Nicht mein Produkt",
@@ -1038,7 +1052,7 @@
     "subtitle": "Steuern Sie, wie ZeroRecall Ihren Shopify-Katalog überwacht.",
     "threshold": {
       "currentDefault": "Aktuelle Standardeinstellung der Umgebung",
-      "description": "Wählen Sie, wie viele mögliche Safety Gate-Übereinstimmungen Ihr Team überprüfen soll. Eine ausgewogene Überwachung wird für die meisten Shopify-Kataloge empfohlen.",
+      "description": "Wählen Sie, wie viele mögliche Safety-Gate-Übereinstimmungen Ihr Team überprüfen soll. Eine ausgewogene Überwachung wird für die meisten Shopify-Kataloge empfohlen.",
       "howItWorks": "So funktioniert's",
       "label": "Erweiterte Übereinstimmungsschwelle (%)",
       "resetToDefault": "Auf Standard zurücksetzen",
@@ -1050,8 +1064,8 @@
   "settingsAdmin": {
     "advancedMatchingSettings": "Erweiterte Übereinstimmungseinstellungen",
     "automation": {
-      "autoDraftDescription": "Produkte automatisch zur Prioritätsprüfung markieren, wenn sie mit Safety Gate-Warnungen mit ernstem Risiko übereinstimmen (Schwellenwert >= 95%).",
-      "autoDraftTitle": "Ernsthafte Risiken priorisieren",
+      "autoDraftDescription": "Produkte automatisch zur Prioritätsprüfung markieren, wenn sie mit Safety-Gate-Warnungen mit ernstem Risiko übereinstimmen (Schwellenwert >= 95%).",
+      "autoDraftTitle": "Ernste Risiken priorisieren",
       "description": "Konfigurieren Sie die Prioritätsprüfung für Hochrisiko-Übereinstimmungen.",
       "eyebrow": "Echtzeit-Operationen",
       "title": "Sicherheitsautomatisierung"
@@ -1084,17 +1098,17 @@
         "title": "Anfängliche Katalogprüfung läuft"
       }
     },
-    "automationStatusDescription": "Tägliche EU Safety Gate-Updates, Shopify-Produktänderungen und Prüfprotokolle werden automatisch verarbeitet. Verwenden Sie diese Einstellungen nur, um das Überprüfungsvolumen und die Benachrichtigungen anzupassen.",
+    "automationStatusDescription": "Tägliche EU-Safety-Gate-Updates, Shopify-Produktänderungen und Prüfprotokolle werden automatisch verarbeitet. Verwenden Sie diese Einstellungen nur, um das Überprüfungsvolumen und die Benachrichtigungen anzupassen.",
     "automationStatusEyebrow": "Automatische Überwachung",
-    "automationStatusTitle": "Safety Gate-Überwachung funktioniert für diesen Shop",
+    "automationStatusTitle": "Safety-Gate-Überwachung funktioniert für diesen Shop",
     "configuration": "Konfiguration",
-    "configurationDescription": "Konzentrieren Sie die Seite auf eine Händlerentscheidung: wie streng der Checker beim Vergleich von Produkten mit Safety Gate-Warnungen sein soll.",
+    "configurationDescription": "Konzentrieren Sie die Seite auf eine Händlerentscheidung: wie streng der Checker beim Vergleich von Produkten mit Safety-Gate-Warnungen sein soll.",
     "currentThreshold": "Aktuelle Schwelle",
     "currentThresholdDescription": "Niedrigere Werte erfassen mehr mögliche Übereinstimmungen. Höhere Werte reduzieren Fehlalarme.",
     "environmentDefault": "Umgebungsstandard",
     "environmentDefaultDescription": "Wird verwendet, wenn der Shop noch keine benutzerdefinierte Schwelle gespeichert hat.",
     "exclusions": {
-      "description": "Schließen Sie bestimmte Anbieter oder Produktkategorien von Safety Gate-Prüfungen aus, um Fehlalarme zu reduzieren.",
+      "description": "Schließen Sie bestimmte Anbieter oder Produktkategorien von Safety-Gate-Prüfungen aus, um Fehlalarme zu reduzieren.",
       "eyebrow": "Filterregeln",
       "title": "Ausschlussregeln",
       "typesDescription": "Geben Sie eine Produktkategorie oder einen Typ ein und drücken Sie die Eingabetaste oder ein Komma, um ihn hinzuzufügen.",
@@ -1115,11 +1129,11 @@
       "strictTitle": "Strikte Übereinstimmung"
     },
     "included": {
-      "description": "Die App überwacht Ihren Katalog kontinuierlich auf Safety Gate-Warnungen, bewahrt Nachweise zur Einhaltung auf und benachrichtigt Sie, wenn Produkte überprüft werden müssen.",
-      "evidenceDescription": "Gelöste und abgelehnte Entscheidungen behalten Notizen, Gründe, Risikokontext und Zeitstempel bei.",
+      "description": "Die App überwacht Ihren Katalog kontinuierlich auf Safety-Gate-Warnungen, bewahrt Nachweise zur Einhaltung auf und benachrichtigt Sie, wenn Produkte überprüft werden müssen.",
+      "evidenceDescription": "Gelöste und verworfene Entscheidungen behalten Notizen, Gründe, Risikokontext und Zeitstempel bei.",
       "evidenceTitle": "Exportierbarer Nachweis",
       "eyebrow": "Laufende Überwachung",
-      "monitoringDescription": "Neue Safety Gate-Datensätze werden mit überwachten Shopify-Produkten verglichen, ohne dass ein manueller Scan erforderlich ist.",
+      "monitoringDescription": "Neue Safety-Gate-Datensätze werden mit überwachten Shopify-Produkten verglichen, ohne dass ein manueller Scan erforderlich ist.",
       "monitoringTitle": "Laufende EU-Überwachung",
       "teamDescription": "Priorisierte Überprüfung, Lieferantendokumentation und Filter helfen Ihrem Team, echte Entscheidungen schneller zu treffen.",
       "teamTitle": "Überprüfungs-Workflow",
@@ -1155,7 +1169,7 @@
       "eyebrow": "Abonnementwert",
       "manualDescription": "Führen Sie Überprüfungen einzeln für jedes Produkt durch und sehen Sie den aktuellen Produktstatus.",
       "manualTitle": "Kostenlos: Manuelle Überprüfungen",
-      "monitorDescription": "Überwachen Sie neue Safety Gate-Warnungen im Katalog, exportieren Sie CSV-Auditberichte und führen Sie eine Entscheidungshistorie.",
+      "monitorDescription": "Überwachen Sie neue Safety-Gate-Warnungen im Katalog, exportieren Sie CSV-Auditberichte und führen Sie eine Entscheidungshistorie.",
       "monitorTitle": "Kostenpflichtig: Tägliche Überwachung und Berichte",
       "title": "Planfunktionen"
     },
@@ -1164,7 +1178,7 @@
     "status": {
       "auditTrail": "Audit-Trail",
       "autoQuarantine": "Priorisierte Überprüfung",
-      "dailySafetyGateUpdates": "Tägliche Safety Gate-Updates",
+      "dailySafetyGateUpdates": "Tägliche Safety-Gate-Updates",
       "emailDigest": "E-Mail-Zusammenfassung",
       "off": "Aus",
       "on": "An",
@@ -1173,12 +1187,12 @@
     },
     "storeSetting": "Shop-Einstellung",
     "strictnessHint": "40–60 % ist eine breitere Überprüfung. 70–85 % ist strenger und führt normalerweise zu weniger Fehlalarmen.",
-    "valueDescription": "Die laufende Überwachung vergleicht berechtigte Katalogprodukte mit neu veröffentlichten Safety Gate-Datensätzen.",
+    "valueDescription": "Die laufende Überwachung vergleicht berechtigte Katalogprodukte mit neu veröffentlichten Safety-Gate-Datensätzen.",
     "valueEyebrow": "Katalogüberwachung",
     "valueItems": {
-      "auditDescription": "Gelöste und abgelehnte Entscheidungen behalten Notizen, Gründe und den Überprüfungsverlauf für exportierbare Berichte bei.",
+      "auditDescription": "Gelöste und verworfene Entscheidungen behalten Notizen, Gründe und den Überprüfungsverlauf für exportierbare Berichte bei.",
       "auditTitle": "Prüfbereite Nachweise",
-      "dailyDescription": "Neue Safety Gate-Warnungen werden mit überwachten Produkten abgeglichen, ohne dass der Händler einen manuellen Scan starten muss.",
+      "dailyDescription": "Neue Safety-Gate-Warnungen werden mit überwachten Produkten abgeglichen, ohne dass der Händler einen manuellen Scan starten muss.",
       "dailyTitle": "Tägliche Katalogüberwachung",
       "workflowDescription": "Händler überprüfen nur Produkte, die eine Entscheidung erfordern, und lösen, verwerfen oder verfolgen diese dann mit Lieferanten.",
       "workflowTitle": "Shopify-nativer Überprüfungs-Workflow"
@@ -1207,7 +1221,7 @@
   "uxEnhancements": {
     "activityTimeline": {
       "actions": {
-        "dismiss": "Entscheidung erfasst: abgelehnt",
+        "dismiss": "Entscheidung erfasst: verworfen",
         "check": "Produkt überprüft",
         "quarantine": "Produkt zur Überprüfung markiert",
         "resolve": "Entscheidung erfasst: gelöst"
@@ -1245,7 +1259,7 @@
         "allAlerts": "Alle Datensätze",
         "allAlertsDesc": "Alle Sicherheitswarnungen im Katalog anzeigen.",
         "highRisk": "Nur hohes Risiko",
-        "highRiskDesc": "Ernsthafte Risikostufen, die Maßnahmen erfordern.",
+        "highRiskDesc": "Ernste Risikostufen, die Maßnahmen erfordern.",
         "needsReview": "Überprüfung erforderlich",
         "needsReviewDesc": "Ausstehende Sicherheitswarnungen.",
         "resolved": "Gelöst/Verworfen",
@@ -1254,7 +1268,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Löschen",
+      "scoreLabel": "Ohne Befund",
       "subtitle": "Anteil der geprüften Produkte ohne offene Überprüfungspunkte",
       "title": "Überwachter Katalogzustand"
     }
@@ -1278,14 +1292,14 @@
     "csv": {
       "action": "Entscheidungsaktion",
       "actor": "Aufgezeichnet von",
-      "caseNumber": "Safety Gate Fall",
+      "caseNumber": "Safety-Gate-Fall",
       "decisionAt": "Entscheidung am",
       "detectedAt": "Erkannt am",
       "generatedAt": "Generiert am",
       "guidance": "Überprüfungsanleitung",
       "notes": "Überprüfungsnotizen",
       "product": "Produkt",
-      "productId": "Shopify Produkt-ID",
+      "productId": "Shopify-Produkt-ID",
       "recordType": "Datensatztyp",
       "resolution": "Lösung",
       "risk": "Risikostufe",
@@ -1353,14 +1367,14 @@
     "notificationLanguage": "E-Mail-Sprache",
     "notRecorded": "Kein aktuelles Überprüfungsergebnis",
     "oldest": "Seit {{count}} Tagen offen",
-    "onboarding": "Katalog importieren → Safety Gate-Datensätze prüfen → Ergebnisse überprüfen",
+    "onboarding": "Katalog importieren → Safety-Gate-Datensätze prüfen → Ergebnisse überprüfen",
     "outcome": "Ergebnis",
     "outcomeHelp": {
       "contacted_supplier": "Der Befund bleibt offen, während Sie auf Ihren Lieferanten warten.",
-      "false_positive": "Verwenden Sie dies, wenn die Beweise zeigen, dass die Warnung nicht zutrifft. Der Befund wird abgewiesen.",
+      "false_positive": "Verwenden Sie dies, wenn die Beweise zeigen, dass die Warnung nicht zutrifft. Der Befund wird verworfen.",
       "match_not_confirmed": "Verwenden Sie dies, wenn die von Ihnen überprüften Beweise keine Übereinstimmung bestätigen. Der Befund wird gelöst.",
       "modified_product": "Aktualisieren Sie zuerst das Produkt in Shopify. Das Aufzeichnen dieses Ergebnisses ändert das Produkt nicht; der Befund wird gelöst.",
-      "not_my_product": "Verwenden Sie dies, wenn die Warnung ein anderes Produkt betrifft. Der Befund wird abgewiesen.",
+      "not_my_product": "Verwenden Sie dies, wenn die Warnung ein anderes Produkt betrifft. Der Befund wird verworfen.",
       "other": "Beschreiben Sie das Ergebnis in der erforderlichen Notiz. Der Befund wird gelöst.",
       "removed_from_sale": "Nehmen Sie das Produkt zuerst in Shopify aus dem Verkauf. Das Aufzeichnen dieses Ergebnisses ändert das Produkt nicht; der Befund wird gelöst.",
       "verified_safe": "Dies ist ein historisches Ergebnis."
@@ -1375,7 +1389,7 @@
       "verifiedSafe": "Historisch: als sicher verifiziert"
     },
     "possibleMatch": "Mögliche Übereinstimmung",
-    "possibleMatchAtCheck": "Diese Überprüfung ergab eine mögliche Safety Gate-Übereinstimmung.",
+    "possibleMatchAtCheck": "Diese Überprüfung ergab eine mögliche Safety-Gate-Übereinstimmung.",
     "print": "Drucken / PDF speichern",
     "priority": "Überprüfungspriorität",
     "priorityHelp": "Zuerst Entscheidungen, dann die Schwere der offiziellen Warnung und die ältesten Befunde. Danach folgen Artikel, die auf Lieferanten warten.",
@@ -1404,19 +1418,19 @@
       "injuries": "Verletzungen",
       "low": "Geringes Risiko",
       "medium": "Mittleres Risiko",
-      "serious": "Ernsthaftes Risiko",
-      "unknown": "Risiko in Safety Gate-Warnung"
+      "serious": "Ernstes Risiko",
+      "unknown": "Risiko in Safety-Gate-Warnung"
     },
-    "runScope": "Produktprüfungen: {{products}} · Berücksichtigte Safety Gate-Datensätze: {{records}} · Neue Befunde: {{findings}}",
+    "runScope": "Produktprüfungen: {{products}} · Berücksichtigte Safety-Gate-Datensätze: {{records}} · Neue Befunde: {{findings}}",
     "saved": "Einstellungen gespeichert.",
     "saveChanges": "Änderungen speichern",
     "scope": "Befunde von {{from}} bis {{to}}",
     "scoreDetails": "Ähnlichkeitsdetails",
-    "scoreHelp": "Dies sind Ähnlichkeitswerte, die zur Priorisierung der Überprüfung verwendet werden, keine Wahrscheinlichkeit, dass Ihr Produkt gefährlich ist.",
+    "scoreHelp": "Nutzen Sie diesen Wert zur Priorisierung von Überprüfungen. Prüfen Sie das Produkt und die betroffene Charge anhand der obigen Nachweise. Die gespeicherte KI-Begründung kann ungeprüfte Angaben enthalten.",
     "settingsAdvanced": "Erweiterte Übereinstimmung und Ausschlüsse",
     "shop": "Shop",
     "showMore": "Weitere Produkte anzeigen",
-    "scheduleHelp": "Neue Safety Gate-Warnungen werden überprüft, während der Überwachungsplan aktiv ist. Der Zeitpunkt der nächsten abgeschlossenen Überprüfung hängt von der Warteschlange ab.",
+    "scheduleHelp": "Neue Safety-Gate-Warnungen werden überprüft, während der Überwachungsplan aktiv ist. Der Zeitpunkt der nächsten abgeschlossenen Überprüfung hängt von der Warteschlange ab.",
     "sourceMissing": "Offizieller Datensatzlink für diesen gespeicherten Befund nicht verfügbar.",
     "sourceRisk": "Risiko in der offiziellen Warnung (ursprünglicher EU-Datensatz)",
     "status": "Befundstatus",
@@ -1448,7 +1462,7 @@
     "contain": "Wenn das Produkt betroffen ist, erwägen Sie, den Verkauf zu pausieren, während Sie die offizielle Mitteilung und Ihre eigenen Verfahren befolgen.",
     "contact": "Kontaktieren Sie Ihren Lieferanten und klären Sie, ob Kunden oder Behörden informiert werden müssen. Befolgen Sie die entsprechenden Anweisungen.",
     "record": "Dokumentieren Sie im Entscheidungsvermerk unten, was Sie überprüft haben, welche Maßnahmen ergriffen wurden und die relevanten Daten. Aktualisieren Sie die Entscheidung, sobald neue Informationen vorliegen.",
-    "source": "Offizielle Safety Gate Mitteilung öffnen"
+    "source": "Offizielle Safety-Gate-Mitteilung öffnen"
   },
   "monitorEvidence": {
     "title": "Überwachungsstatus zum Zeitpunkt der Meldung",
@@ -1457,8 +1471,8 @@
     "imported": "Produkte, die während der ersten Prüfung importiert wurden",
     "monitorStatus": "Letzter Überwachungslauf",
     "monitorEnded": "Letzter Überwachungslauf beendet",
-    "sourceStatus": "Letzter Safety Gate-Import",
-    "sourceEnded": "Letzter Safety Gate-Import beendet",
+    "sourceStatus": "Letzter Safety-Gate-Import",
+    "sourceEnded": "Letzter Safety-Gate-Import beendet",
     "unknown": "Nicht verfügbar",
     "limit": "Der Import eines Produkts ist keine abgeschlossene Sicherheitsprüfung. Ein fehlgeschlagener, unvollständiger oder nicht verfügbarer Lauf darf nicht so interpretiert werden, dass keine Ergebnisse vorliegen.",
     "states": {
@@ -1474,7 +1488,7 @@
   },
   "barcodeMatch": {
     "label": "Exakte Barcode-Übereinstimmung",
-    "help": "Der validierte Barcode einer Variante stimmt mit dem Safety Gate-Eintrag überein. Prüfen Sie vor Ihrer Entscheidung das Modell und die betroffene Charge."
+    "help": "Der validierte Barcode einer Variante stimmt mit dem Safety-Gate-Eintrag überein. Prüfen Sie vor Ihrer Entscheidung das Modell und die betroffene Charge."
   },
   "catalogOverview": {
     "currentVersionsChecked": "Geprüfte aktuelle Versionen",
@@ -1503,7 +1517,7 @@
       "unknown": "Es ist keine abgeschlossene automatische Überprüfung registriert. Wenn das Aktualisieren dieses Status nicht hilft, wenden Sie sich an den Support.",
       "unverified": "Aktualisieren Sie, um Ihren Shopify-Plan zu verifizieren. Wenn der Status bestehen bleibt, wenden Sie sich an den Support."
     },
-    "monitoringRun": "Safety Gate-Überwachung",
+    "monitoringRun": "Safety-Gate-Überwachung",
     "noActionHelp": "Ihr aktueller Katalog ist abgedeckt und es warten keine möglichen Übereinstimmungen auf Ihre Überprüfung.",
     "noCompletedCheck": "Keine abgeschlossene Katalogprüfung registriert",
     "purpose": "ZeroRecall gleicht Ihren Shopify-Katalog mit <portalLink>EU Safety Gate</portalLink>-Warnungen ab und zeigt Ihnen, welche möglichen Übereinstimmungen überprüft werden müssen.",
@@ -1511,8 +1525,8 @@
     "reviewHelp": "Vergleichen Sie Ihr Produkt mit der offiziellen Warnung und treffen Sie dann Ihre Entscheidung.",
     "reviewNext": "Nächste Übereinstimmung überprüfen",
     "activityQuiet": "Bei diesen Prüfungen lagen keine neuen oder aktualisierten Safety-Gate-Einträge zum Abgleich vor.",
-    "activityRecords": "Verarbeitete Safety Gate-Einträge",
-    "recordsSinceCheck": "Neue Safety Gate-Einträge seit der letzten Prüfung",
+    "activityRecords": "Verarbeitete Safety-Gate-Einträge",
+    "recordsSinceCheck": "Neue Safety-Gate-Einträge seit der letzten Prüfung",
     "activityRuns": "Abgeschlossene Prüfungen",
     "activityTitle": "Überwachung in den letzten 30 Tagen",
     "auditBackground": "Sie können diese Seite schließen. Die Prüfung läuft im Hintergrund weiter. Nach Abschluss finden Sie die Ergebnisse in ZeroRecall.",
@@ -1529,7 +1543,7 @@
     "matches": "Was übereinstimmt",
     "missing": "Fehlende Informationen: {{fields}}.",
     "noConfirmedIdentifiers": "Keine übereinstimmenden Identifikatoren bestätigt.",
-    "officialRisk": "Risiko im Safety Gate-Alarm",
+    "officialRisk": "Risiko im Safety-Gate-Alarm",
     "riskUnavailable": "Risikodetails sind in diesem gespeicherten Alarm nicht verfügbar.",
     "saveFailed": "Die Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
     "verify": "Was zu überprüfen ist",
@@ -1571,7 +1585,7 @@
     "viewAll": "Alle Produkte anzeigen"
   },
   "reviewOverview": {
-    "closed": "Geschlossen (gelöst oder abgewiesen)",
+    "closed": "Geschlossen (gelöst oder verworfen)",
     "current": "Aktuelle Ergebnisse",
     "decisions": "Erfasste Entscheidungen",
     "emptyDecisions": "Noch keine Entscheidungen erfasst.",
@@ -1614,12 +1628,12 @@
   "copyCaseNumberFailed": "Warnmeldungsnummer konnte nicht kopiert werden.",
   "decisionDestination": "Gespeichert unter {{status}}.",
   "fullCatalogScope": "Aktueller Katalog",
-  "historicalMonitoringScope": "Historische Safety Gate-Warnmeldungen",
+  "historicalMonitoringScope": "Historische Safety-Gate-Warnmeldungen",
   "loadingOverview": "Übersicht wird geladen…",
   "loadingPage": "Seite wird geladen…",
   "manualMonitoring": "Manuelle Überwachung",
   "matchConfirmed": "Produktübereinstimmung bestätigt",
-  "monitoringScope": "Neue oder geänderte Safety Gate-Warnmeldungen",
+  "monitoringScope": "Neue oder geänderte Safety-Gate-Warnmeldungen",
   "scanScope": "Umfang",
   "scheduledMonitoring": "Automatische Überwachung",
   "viewDecisionDestination": "Zu {{status}} gehen",
@@ -1627,8 +1641,8 @@
   "firstAudit": {
     "exampleTitle": "Beispielhafter Treffer",
     "exampleProduct": "USB-Wandladegerät",
-    "exampleEvidence": "ZeroRecall hat denselben Barcode in einer EU Safety Gate-Warnmeldung gefunden. Vergleichen Sie das Modell und die betroffene Charge, bevor Sie Ihre Entscheidung treffen.",
-    "waitForImport": "Ihre Shopify-Produkte werden importiert. Die Safety Gate-Prüfungen beginnen, sobald der Import abgeschlossen ist.",
+    "exampleEvidence": "ZeroRecall hat denselben Barcode in einer EU-Safety-Gate-Warnmeldung gefunden. Vergleichen Sie das Modell und die betroffene Charge, bevor Sie Ihre Entscheidung treffen.",
+    "waitForImport": "Ihre Shopify-Produkte werden importiert. Die Safety-Gate-Prüfungen beginnen, sobald der Import abgeschlossen ist.",
     "addProduct": "Produkte in Shopify hinzufügen"
   }
 }

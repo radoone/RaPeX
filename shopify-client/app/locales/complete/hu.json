@@ -79,8 +79,8 @@
     "checklist": {
       "items": {
         "0": "Aktív riasztások priorizálása",
-        "1": "A helyreállítási lépések dokumentálása",
-        "2": "Ellenőrizze elutasítás előtt"
+        "1": "A korrekciós lépések dokumentálása",
+        "2": "Ellenőrzés elutasítás előtt"
       },
       "title": "Válasz ellenőrzőlista"
     },
@@ -186,7 +186,7 @@
       "criticalTitle": "Azonnali intézkedés szükséges",
       "recordedOutcome": "Rögzített eredmény: {{outcome}}",
       "reviewedLead": "Ez a riasztás nem aktív. Tartsa tisztán a nyilvántartásokat az ellenőrzésekhez.",
-      "reviewedStepAudit": "Ellenőrizze a kiválasztott felbontást és a jegyzeteket.",
+      "reviewedStepAudit": "Ellenőrizze a kiválasztott megoldást és a jegyzeteket.",
       "reviewedStepReactivate": "Csak akkor aktiválja újra, ha új termékbizonyíték jelenik meg.",
       "reviewedTitle": "Felülvizsgálat már befejeződött",
       "safeLead": "A jelenlegi eredmény biztonságos. Folytassa a termékfrissítések figyelését.",
@@ -243,7 +243,7 @@
         "safetyGate": "Safety Gate riasztás",
         "yourProduct": "Az Ön Shopify terméke"
       },
-      "identifiersHeading": "Oldal-oldal melletti azonosító összehasonlítás",
+      "identifiersHeading": "Azonosítók összehasonlítása egymás mellett",
       "languageDiffNote": "Az alkalmazás felületének nyelve ({{appLang}}) és az e-mail értesítések nyelve ({{emailLang}}) egymástól függetlenül van beállítva.",
       "noImage": "Nincs kép elérhető",
       "noteLabel": "Mit ellenőrzött? (opcionális)",
@@ -270,11 +270,11 @@
     },
     "seriousRisk": "Súlyos {{category}} kockázat",
     "summary": {
-      "confidence": "Bizalom",
-      "confidenceUnknown": "Ismeretlen bizalom",
+      "confidence": "Megbízhatóság",
+      "confidenceUnknown": "Ismeretlen megbízhatóság",
       "decisionRecorded": "Döntés rögzítve",
       "decisionRequired": "Döntés szükséges",
-      "highConfidence": "Magas bizalom",
+      "highConfidence": "Magas megbízhatóság",
       "likelyMatch": "Valószínű egyezés",
       "likelySafetyGateMatch": "Valószínű Safety Gate egyezés",
       "matchType": "Egyezés típusa",
@@ -285,7 +285,7 @@
     },
     "supplierFollowUp": {
       "copy": "Beszállítói nyomon követés másolása",
-      "template": "Szia, felülvizsgáljuk a {{product}} terméket, mert egyezhet a Safety Gate {{alert}} riasztással (kockázat: {{risk}}). Kérjük, erősítse meg, hogy ez ugyanaz a modell/tétel, adjon meg termékbiztonsági dokumentációt, és magyarázza el az esetleges különbségeket. Egyezés oka: {{reason}}"
+      "template": "Üdvözöljük! Felülvizsgáljuk a(z) {{product}} terméket, mert egyezhet a Safety Gate {{alert}} riasztással (kockázat: {{risk}}). Kérjük, erősítse meg, hogy ez ugyanaz a modell/tétel, adjon meg termékbiztonsági dokumentációt, és magyarázza el az esetleges különbségeket. Egyezés oka: {{reason}}"
     },
     "technicalDetails": {
       "description": "A pontszámok és a lekérdezési számok itt vannak tárolva a mélyebb felülvizsgálat érdekében. Kezdje a termékfotókkal, a márkával, a modellel és a fent javasolt művelettel.",
@@ -448,7 +448,7 @@
         "skipped_unentitled": "Csomag inaktív",
         "unknown": "Státusz nem elérhető"
       },
-      "monitoringRunsTitle": "Ellenőrzési ellenőrzések",
+      "monitoringRunsTitle": "Felügyeleti ellenőrzések",
       "monitoringStatusAllClear": "A katalógus ellenőrzése fut",
       "monitoringStatusDescription": "A ZeroRecall összeveti katalógusát az új EU Safety Gate frissítésekkel, kiemeli az áttekintésre szoruló termékeket, és bizonyítékokat tárol az auditjelentésekhez.",
       "monitoringStatusEyebrow": "Ellenőrzési állapot",
@@ -531,10 +531,10 @@
           "criticalEyebrow": "Sürgős áttekintés",
           "criticalTitle": "{{count}} lehetséges egyezés súlyos kockázatú riasztással áttekintésre szorul",
           "criticalTitle_few": "{{count}} lehetséges egyezés súlyos kockázatú riasztással áttekintésre szorul",
-          "criticalTitle_many": "Felülvizsgálatra szorul {{count}} lehetséges egyezés komoly kockázatú riasztással",
-          "criticalTitle_one": "Felülvizsgálatra szorul {{count}} lehetséges egyezés komoly kockázatú riasztással",
-          "criticalTitle_other": "Felülvizsgálatra szorul {{count}} lehetséges egyezés komoly kockázatú riasztással",
-          "criticalTitle_plural": "Felülvizsgálatra szorul {{count}} lehetséges egyezés komoly kockázatú riasztással",
+          "criticalTitle_many": "{{count}} lehetséges egyezés súlyos kockázatú riasztással áttekintésre szorul",
+          "criticalTitle_one": "{{count}} lehetséges egyezés súlyos kockázatú riasztással áttekintésre szorul",
+          "criticalTitle_other": "{{count}} lehetséges egyezés súlyos kockázatú riasztással áttekintésre szorul",
+          "criticalTitle_plural": "{{count}} lehetséges egyezés súlyos kockázatú riasztással áttekintésre szorul",
           "description": "A lehetséges Safety Gate egyezések kereskedői döntést igényelnek. Először tekintse át az egyezéseket; a többi termék ellenőrzési eredményei továbbra is elérhetők a katalógusban.",
           "eyebrow": "Felülvizsgálat szükséges",
           "title": "{{count}} lehetséges egyezés felülvizsgálatra szorul",
@@ -610,7 +610,7 @@
       "heading": "Ingyenes katalógus biztonsági audit folyamatban...",
       "inProgress": "Folyamatban...",
       "pending": "Függőben",
-      "progress": "Importálva {{imported}} termék a {{fetched}} termékből; összehasonlítva {{scanned}} termékkel, eddig {{alerts}} Safety Gate riasztással.",
+      "progress": "{{imported}} / {{fetched}} termék importálva; {{scanned}} termék ellenőrizve, eddig {{alerts}} Safety Gate riasztás találva.",
       "stepAudit": "3. GPSR audit nyomvonal és megfelelőségi állapot előkészítése",
       "stepImport": "1. Termékek importálása a Shopify-ból",
       "stepScan": "2. Összehasonlítás a Safety Gate adatbázissal (több mint 35 000 rekord)",
@@ -646,7 +646,7 @@
       "allResolved": "Minden megoldva",
       "description": "Vizsgálja meg a Safety Gate legújabb egyezéseit a megrendelések teljesítése előtt.",
       "emptyState": {
-        "content": "Nagyszerű hír – jelenleg egyetlen termék sem jelölt. Folytassa a felügyeletet a megfelelőség fenntartásához.",
+        "content": "Nagyszerű hír – jelenleg egyetlen termék sincs megjelölve. Folytassa a felügyeletet a megfelelőség fenntartásához.",
         "heading": "Még nincsenek biztonsági riasztások"
       },
       "matchCount": "{{count}} egyezés található",
@@ -941,7 +941,7 @@
           "balancedTitle": "Kiegyensúlyozott észlelési mód",
           "broadDesc": "Magas érzékenység. Észleli a lazán kapcsolódó egyezéseket. Ajánlott, ha magas kockázatú termékkategóriákat (játékok, elektronika) értékesít, és teljes lefedettséget szeretne, de számítson néhány téves riasztásra.",
           "broadTitle": "Széleskörű észlelési mód",
-          "strictDesc": "Nagy pontosság. Kis szűrések kiszűrése. A riasztások csak nagyon egyértelmű márka/modellnév egyezések esetén aktiválódnak. Alacsony a téves riasztások aránya.",
+          "strictDesc": "Nagy pontosság. A kisebb hasonlóságok kiszűrése. A riasztások csak nagyon egyértelmű márka/modellnév egyezések esetén aktiválódnak. Alacsony a téves riasztások aránya.",
           "strictTitle": "Szigorú észlelési mód"
         },
         "description": "Válassza ki, hogy egy terméknek mennyire kell egyeznie egy Safety Gate bejegyzéssel, mielőtt felülvizsgálatra kerülne.",
@@ -1074,7 +1074,7 @@
       },
       "notStarted": {
         "badge": "Nincs ellenőrizve",
-        "description": "Az első importálás nem fejeződött be, így a katalógus lefedettsége még nem erősített meg.",
+        "description": "Az első importálás nem fejeződött be, így a katalógus lefedettsége még nincs megerősítve.",
         "title": "Katalógus ellenőrzés nincs megerősítve"
       },
       "openCatalog": "Katalógus lefedettség megnyitása",
@@ -1137,7 +1137,7 @@
       "emailLabel": "Értesítési e-mail",
       "enabledDescription": "Válassza ki, hogy sürgős megállapításokat, heti összefoglalót vagy mindkettőt szeretne-e kapni.",
       "enabledTitle": "E-mail biztonsági riasztások",
-      "immediateDescription": "Küldjön e-mailt, amint egy terméket át kell tekinteni.",
+      "immediateDescription": "E-mail küldése, amint egy terméket át kell tekinteni.",
       "immediateTitle": "Új megállapítások",
       "invalidEmail": "Érvényes e-mail címet adjon meg, mielőtt engedélyezi az e-mail értesítéseket.",
       "languageLabel": "E-mail nyelve",
@@ -1254,7 +1254,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Törlés",
+      "scoreLabel": "Rendben",
       "subtitle": "Az ellenőrzött termékek aránya nyitott felülvizsgálati tételek nélkül",
       "title": "Felügyelt katalógus állapota"
     }
@@ -1287,7 +1287,7 @@
       "product": "Termék",
       "productId": "Shopify termékazonosító",
       "recordType": "Rekord típusa",
-      "resolution": "Felbontás",
+      "resolution": "Megoldás",
       "risk": "Kockázati szint",
       "shop": "Üzlet",
       "source": "Hivatalos forrás",
@@ -1329,7 +1329,7 @@
     "lastSuccess": "Utolsó sikeres felügyeleti futtatás",
     "matchingIdentifiers": "Egyező azonosítók: {{fields}}.",
     "matchNeedsVerification": "Lehetséges egyezés. Döntés előtt hasonlítsa össze a fényképeket és az azonosítókat a hivatalos rekorddal.",
-    "matchNotConfirmed": "Az egyezés nem erősítette meg a bizonyítékok áttekintése után",
+    "matchNotConfirmed": "Az egyezés nincs megerősítve a bizonyítékok áttekintése után",
     "missingIdentifiers": "Néhány azonosító hiányzik. Hasonlítsa össze az elérhető fényképeket, és kérje el a beszállítójától a modellt, a vonalkódot és a tételt.",
     "monitoring": {
       "enabled": "Engedélyezve – napi ellenőrzések",
@@ -1412,7 +1412,7 @@
     "saveChanges": "Változtatások mentése",
     "scope": "Megállapítások ettől: {{from}} eddig: {{to}}",
     "scoreDetails": "Hasonlósági részletek",
-    "scoreHelp": "Ezek hasonlósági pontszámok, amelyeket a felülvizsgálat prioritásának meghatározására használnak, nem pedig annak valószínűsége, hogy a terméke veszélyes.",
+    "scoreHelp": "Használja ezt a pontszámot az áttekintések priorizálására. Ellenőrizze a terméket és az érintett tételt a fenti bizonyítékok alapján. A mentett MI-magyarázat nem ellenőrzött állításokat tartalmazhat.",
     "settingsAdvanced": "Speciális egyezés és kizárások",
     "shop": "Üzlet",
     "showMore": "További termékek megjelenítése",
@@ -1595,7 +1595,7 @@
     "previousPlan": "Utolsó ellenőrzött csomag: {{plan}}",
     "recipient": "Elküldve a következő címre: {{email}}",
     "testAccess": "Tulajdonosi teszthozzáférés",
-    "weeklyHelp": "Hétfőnként küldjük el a felügyeleti állapotoddal és a nyitott megállapításokkal.",
+    "weeklyHelp": "Hétfőnként küldjük el a felügyeleti állapotával és a nyitott megállapításokkal.",
     "cancelError": {
       "failed": "Nem tudtuk megerősíteni a változást a Shopify-jal. Frissítse az oldalt, és ellenőrizze a csomagját.",
       "ownerRequired": "Kérje meg az üzlet tulajdonosát, hogy kapcsolja ki a megújítást."
@@ -1627,8 +1627,8 @@
   "firstAudit": {
     "exampleTitle": "Lehetséges egyezés",
     "exampleProduct": "USB fali töltő",
-    "exampleEvidence": "A ZeroRecall ugyanazt a vonalkódot találta meg egy EU Safety Gate riasztásban. A döntésed rögzítése előtt hasonlítsd össze a modellt és az érintett tételt.",
-    "waitForImport": "Shopify termékeid importálása folyamatban. A Safety Gate ellenőrzések az importálás befejezése után kezdődnek.",
+    "exampleEvidence": "A ZeroRecall ugyanazt a vonalkódot találta meg egy EU Safety Gate riasztásban. A döntése rögzítése előtt hasonlítsa össze a modellt és az érintett tételt.",
+    "waitForImport": "Shopify termékei importálása folyamatban van. A Safety Gate ellenőrzések az importálás befejezése után kezdődnek.",
     "addProduct": "Termékek hozzáadása a Shopify-ban"
   }
 }

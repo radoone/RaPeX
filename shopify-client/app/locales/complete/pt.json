@@ -96,6 +96,9 @@
       "dismissedHeading": "Ignorado",
       "resolutionHeading": "Taxa de Resolução",
       "resolved": "{{count}} resolvido",
+      "resolved_one": "{{count}} resolvido",
+      "resolved_other": "{{count}} resolvidos",
+      "resolved_many": "{{count}} resolvidos",
       "resolvedAndDismissed": "{{resolved}} resolvido • {{dismissed}} ignorado",
       "totalRecorded": "{{count}} total registado"
     },
@@ -128,6 +131,9 @@
       "searchPlaceholder": "Pesquisar por nome do produto...",
       "selectAll": "Selecionar todas as ocorrências visíveis",
       "selectedCount": "{{count}} selecionado",
+      "selectedCount_one": "{{count}} selecionado",
+      "selectedCount_other": "{{count}} selecionados",
+      "selectedCount_many": "{{count}} selecionados",
       "selectProduct": "Selecionar ocorrência para {{title}}",
       "similarityTooltip": "Pontuação de similaridade: {{score}}%",
       "sort": "Ordenar",
@@ -328,20 +334,20 @@
     "managePlanButton": "Gerir subscrição",
     "planActiveDescription": "A monitorização está ativada para esta loja Shopify. Reveja a última execução e quaisquer produtos que necessitem de atenção.",
     "planEyebrow": "Plano e Cobertura",
-    "planFreeAvailableDescription": "Um scan inicial gratuito do catálogo Safety Gate está disponível.",
-    "planFreeUsedDescription": "O seu scan inicial gratuito terminou. Escolha um plano para iniciar a monitorização contínua e continuar a exportar o registo de auditoria.",
+    "planFreeAvailableDescription": "Está disponível uma análise inicial gratuita do catálogo Safety Gate.",
+    "planFreeUsedDescription": "A sua análise inicial gratuita terminou. Escolha um plano para iniciar a monitorização contínua e continuar a exportar o registo de auditoria.",
     "planTitle": "Subscrição e Monitorização de Segurança",
     "pricingUnavailable": "O preço do Shopify não está configurado para esta aplicação.",
     "statusActivePro": "ZeroRecall Pro (Ativo)",
     "statusDevelopmentBypass": "Pré-visualização de desenvolvimento (faturação ignorada)",
-    "statusFreeAvailable": "Scan Inicial Gratuito",
-    "statusFreeUsed": "Scan Gratuito Utilizado",
+    "statusFreeAvailable": "Análise Inicial Gratuita",
+    "statusFreeUsed": "Análise Gratuita Utilizada",
     "statusLabel": "Plano Atual",
     "statusUnverified": "A subscrição não pôde ser verificada",
     "upgradePlanButton": "Atualizar para Pro",
-    "upgradeRequiredDescription": "O seu scan inicial gratuito está completo. Escolha um plano Shopify para monitorizar novos alertas Safety Gate e verificar produtos alterados.",
+    "upgradeRequiredDescription": "A sua análise inicial gratuita está concluída. Escolha um plano Shopify para monitorizar novos alertas Safety Gate e verificar produtos alterados.",
     "upgradeRequiredHeading": "Continuar a monitorização Safety Gate",
-    "verificationError": "Novos scans estão em pausa até que a faturação do Shopify possa ser verificada. As suas descobertas e decisões existentes permanecem disponíveis."
+    "verificationError": "As novas análises estão em pausa até que a faturação do Shopify possa ser verificada. As suas ocorrências e decisões existentes permanecem disponíveis."
   },
   "billingRedirect": {
     "opening": "A abrir planos de preços Shopify...",
@@ -385,7 +391,7 @@
       "auditReport": "Relatório de auditoria",
       "automaticChecks": "Verificações automáticas",
       "bulkCheckAllSummary": "Isto executará uma passagem completa para todos os {{count}} produtos.",
-      "bulkCheckDescription": "Faça um scan primeiro aos produtos não verificados, ou inclua todo o catálogo quando quiser uma nova passagem.",
+      "bulkCheckDescription": "Verifique primeiro os produtos não verificados, ou inclua todo o catálogo quando quiser uma nova passagem.",
       "bulkCheckSummary": "Resumo da verificação em massa",
       "bulkCheckSummaryDescription": "Mantenha este resumo compacto para que os comerciantes possam confirmar os resultados sem abrir um segundo ecrã.",
       "bulkCheckTitle": "Verificação em massa do catálogo",
@@ -523,7 +529,7 @@
           "emptyCatalogDescription": "Adicione produtos ao seu catálogo Shopify e o ZeroRecall estará pronto para os cobrir.",
           "emptyCatalogTitle": "Nenhum produto para monitorizar ainda",
           "eyebrow": "Estado atual do Safety Gate",
-          "title": "Nenhuma ação necessária"
+          "title": "Nenhuma correspondência a aguardar revisão"
         },
         "none": "Nenhum",
         "reviewNeeded": {
@@ -561,6 +567,7 @@
       "valueProofTitle": "O que o ZeroRecall continua a fazer",
       "valueProofTitleComplete": "Cada produto atual tem uma verificação registada",
       "valueProofTitleIncomplete": "{{count}} produtos têm uma verificação registada",
+      "valueProofTitleIncomplete_one": "{{count}} produto tem uma verificação registada",
       "warningBannerDescription": "Reveja estas correspondências, descarte falsos positivos ou resolva problemas confirmados para que a fila permaneça acionável.",
       "warningBannerTitle": "{{count}} alerta ativo precisa de uma decisão do comerciante",
       "warningBannerTitle_few": "{{count}} alertas ativos precisam de decisões do comerciante",
@@ -611,7 +618,7 @@
       "inProgress": "Em progresso...",
       "pending": "Pendente",
       "progress": "Importados {{imported}} de {{fetched}} produtos; comparados {{scanned}} produtos com {{alerts}} alertas do Safety Gate até agora.",
-      "stepAudit": "3. Preparar trilha de auditoria GPSR e estado de conformidade",
+      "stepAudit": "3. Preparar registo de auditoria RGSP (GPSR) e estado de conformidade",
       "stepImport": "1. Importar produtos da Shopify",
       "stepScan": "2. Comparar com a base de dados Safety Gate (mais de 35.000 registos)",
       "checkingLabel": "Produtos verificados",
@@ -626,6 +633,9 @@
       "productsCheckedHeading": "Produtos Verificados",
       "resolutionHeading": "Taxa de Resolução",
       "resolved": "{{count}} resolvido",
+      "resolved_one": "{{count}} resolvido",
+      "resolved_other": "{{count}} resolvidos",
+      "resolved_many": "{{count}} resolvidos",
       "resolvedAndDismissed": "{{resolved}} resolvido • {{dismissed}} ignorado",
       "scans": "Análises do Safety Gate",
       "totalRecorded": "{{count}} total registado"
@@ -643,6 +653,9 @@
     },
     "recentAlerts": {
       "active": "{{count}} ativo",
+      "active_one": "{{count}} ativo",
+      "active_other": "{{count}} ativos",
+      "active_many": "{{count}} ativos",
       "allResolved": "Todos resolvidos",
       "description": "Investigue as últimas correspondências do Safety Gate antes de processar as encomendas.",
       "emptyState": {
@@ -700,7 +713,7 @@
       "descriptions": {
         "activeAlerts": "Reveja estes produtos hoje para se manter em conformidade.",
         "activeAlertsZero": "Todos os problemas de segurança estão resolvidos.",
-        "alertsLogged": "Inclui alertas resolvidos e ignorados para trilha de auditoria.",
+        "alertsLogged": "Inclui alertas resolvidos e ignorados para registo de auditoria.",
         "alertsLoggedZero": "Sem alertas históricos. Continue a monitorizar novos produtos.",
         "productsChecked": "Os eventos automáticos do Shopify continuam a monitorizar as atualizações.",
         "productsCheckedZero": "Execute uma verificação em massa para analisar o seu catálogo atual."
@@ -727,13 +740,13 @@
     "alertNumber": "Alerta Safety Gate {{number}}",
     "description": "Reveja as decisões de segurança de produtos registadas, notas, contexto de risco e evidências de acompanhamento do fornecedor.",
     "empty": "Nenhuma decisão de segurança de produto foi registada ainda.",
-    "eyebrow": "Trilha de auditoria",
+    "eyebrow": "Registo de auditoria",
     "filteredRecords": "{{visible}} de {{total}} registos",
     "filters": {
       "collapseForProduct": "Ocultar evidências completas para {{title}}",
       "expandForProduct": "Mostrar evidências completas para {{title}}",
       "noResults": "Nenhum registo de auditoria corresponde a estes filtros.",
-      "searchLabel": "Pesquisar trilha de auditoria",
+      "searchLabel": "Pesquisar registo de auditoria",
       "searchPlaceholder": "Pesquisar produto, número de alerta ou evidência",
       "showLess": "Ocultar evidências",
       "showMore": "Mostrar evidências",
@@ -753,7 +766,7 @@
       "summary": "Resumo das evidências",
       "updated": "Atualizado"
     },
-    "title": "Trilha de Auditoria"
+    "title": "Registo de Auditoria"
   },
   "experience": {
     "delayed": "A monitorização precisa de atenção — a última execução concluída tem mais de 48 horas",
@@ -880,7 +893,7 @@
   "nav": {
     "catalogCoverage": "Cobertura do Catálogo",
     "dashboard": "Painel de controlo",
-    "evidence": "Trilha de Auditoria",
+    "evidence": "Registo de Auditoria",
     "manualCheck": "Cobertura do Catálogo",
     "safetyAlerts": "Fila de análise",
     "settings": "Definições"
@@ -893,8 +906,8 @@
         "title": "Base de Dados Safety Gate da UE Atualizada"
       },
       "gpsr": {
-        "date": "RGPS 2024",
-        "description": "Saiba mais sobre os requisitos do RGPS e como garantir que os seus produtos cumprem as normas de segurança da UE.",
+        "date": "RGSP (GPSR) 2024",
+        "description": "Saiba mais sobre os requisitos do RGSP (GPSR) e como garantir que os seus produtos cumprem as normas de segurança da UE.",
         "title": "Regulamento Geral de Segurança dos Produtos"
       }
     },
@@ -1023,7 +1036,7 @@
         "title": "Verificação automática"
       },
       "manual": {
-        "description": "Execute verificações de segurança sob demanda para qualquer produto no seu catálogo.",
+        "description": "Execute verificações de segurança a pedido para qualquer produto no seu catálogo.",
         "goToManualCheck": "Ir para Verificação Manual",
         "title": "Verificações manuais"
       },
@@ -1081,7 +1094,7 @@
       "scanning": {
         "badge": "Em progresso",
         "description": "Os produtos estão a ser importados e verificados. A cobertura do catálogo será confirmada após a conclusão da auditoria.",
-        "title": "Auditoria inicial do catálogo em andamento"
+        "title": "Auditoria inicial do catálogo em progresso"
       }
     },
     "automationStatusDescription": "As atualizações diárias do Safety Gate da UE, as alterações de produtos Shopify e os registos de auditoria são tratados automaticamente. Use estas definições apenas para ajustar o volume de revisão e as notificações.",
@@ -1162,7 +1175,7 @@
     "recommendedSetup": "Configuração recomendada",
     "saveAll": "Guardar todas as definições",
     "status": {
-      "auditTrail": "Trilha de auditoria",
+      "auditTrail": "Registo de auditoria",
       "autoQuarantine": "Revisão prioritária",
       "dailySafetyGateUpdates": "Atualizações diárias do Safety Gate",
       "emailDigest": "Resumo por e-mail",
@@ -1221,7 +1234,7 @@
         "noReason": "Nenhum motivo especificado.",
         "reason": "Motivo: {{reason}}"
       },
-      "eyebrow": "Trilha de auditoria",
+      "eyebrow": "Registo de auditoria",
       "noActivity": "Ainda não há eventos de auditoria. Execute a monitorização para começar a reunir provas.",
       "title": "Histórico de decisões e evidências",
       "types": {
@@ -1254,7 +1267,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Limpar",
+      "scoreLabel": "Sem pendências",
       "subtitle": "Proporção de produtos verificados sem itens de revisão em aberto",
       "title": "Estado do catálogo monitorizado"
     }
@@ -1456,7 +1469,7 @@
   },
   "monitorEvidence": {
     "title": "Estado da monitorização no momento do relatório",
-    "explanation": "Estes valores operacionais são um \"snapshot\" atual; os filtros de resultados abaixo não os alteram.",
+    "explanation": "Estes valores operacionais são um instantâneo atual; os filtros de resultados abaixo não os alteram.",
     "initialStatus": "Auditoria inicial do catálogo",
     "imported": "Produtos importados durante a auditoria inicial",
     "monitorStatus": "Última execução da monitorização",
@@ -1631,8 +1644,8 @@
   "firstAudit": {
     "exampleTitle": "Exemplo de correspondência",
     "exampleProduct": "Carregador de parede USB",
-    "exampleEvidence": "O ZeroRecall encontrou o mesmo código de barras em um alerta do Safety Gate da UE. Compare o modelo e o lote afetado antes de registrar sua decisão.",
-    "waitForImport": "Importando seus produtos do Shopify. As verificações do Safety Gate começarão assim que a importação for concluída.",
+    "exampleEvidence": "O ZeroRecall encontrou o mesmo código de barras num alerta do Safety Gate da UE. Compare o modelo e o lote afetado antes de registar a sua decisão.",
+    "waitForImport": "A importar os seus produtos do Shopify. As verificações do Safety Gate começarão assim que a importação for concluída.",
     "addProduct": "Adicionar produtos no Shopify"
   }
 }

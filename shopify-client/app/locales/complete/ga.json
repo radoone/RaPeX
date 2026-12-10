@@ -28,11 +28,11 @@
     "reviewOneMatch": "Déan athbhreithniú ar 1 mheaitseáil",
     "reviewProductsNeedingAction": "Déan athbhreithniú ar {{count}} táirge a dteastaíonn gníomh uaidh",
     "reviewProductsNeedingAction_few": "Déan athbhreithniú ar {{count}} táirge a dteastaíonn gníomh uathu",
-    "reviewProductsNeedingAction_many": "Déan athbhreithniú ar {{count}} táirge a dteastaíonn gníomh uathu",
+    "reviewProductsNeedingAction_many": "Déan athbhreithniú ar {{count}} dtáirge a dteastaíonn gníomh uathu",
     "reviewProductsNeedingAction_one": "Déan athbhreithniú ar {{count}} táirge a dteastaíonn gníomh uaidh",
     "reviewProductsNeedingAction_other": "Déan athbhreithniú ar {{count}} táirge a dteastaíonn gníomh uathu",
     "reviewProductsNeedingAction_plural": "Déan athbhreithniú ar {{count}} táirge a dteastaíonn gníomh uathu",
-    "reviewProductsNeedingAction_two": "Athbhreithnigh {{count}} táirgí a dteastaíonn gníomh uathu",
+    "reviewProductsNeedingAction_two": "Déan athbhreithniú ar {{count}} tháirge a dteastaíonn gníomh uathu",
     "search": "Cuardaigh",
     "settings": "Socruithe",
     "tryAgain": "Bain triail eile as",
@@ -44,7 +44,7 @@
   "alerts": {
     "admin": {
       "actionNeeded": "Gníomh ag teastáil",
-      "actionNeededDescription": "Déan athbhreithniú ar mheaitseálacha, dífhostaigh dearfacha bréagacha, nó réitigh rioscaí deimhnithe ionas go bhfanfaidh an scuaine foláirimh inoibrithe.",
+      "actionNeededDescription": "Déan athbhreithniú ar mheaitseálacha, díbhe dearfacha bréagacha, nó réitigh rioscaí deimhnithe ionas go bhfanfaidh an scuaine foláirimh inoibrithe.",
       "actionNeededTitle": "Tá cinneadh fós ag teastáil ó {{count}} foláireamh gníomhach",
       "actionNeededTitle_few": "Tá cinneadh fós ag teastáil ó {{count}} foláireamh gníomhach",
       "actionNeededTitle_many": "Tá cinneadh fós ag teastáil ó {{count}} foláireamh gníomhach",
@@ -67,8 +67,8 @@
       "criticalBannerTitle_plural": "Teastaíonn athbhreithniú ó {{count}} meaitseáil ardriosca",
       "criticalBannerTitle_two": "Teastaíonn athbhreithniú ó {{count}} meaitseáil ardriosca",
       "queue": "Scuaine cinntí táirge",
-      "queueDescription": "Deimhnigh meaitseálacha dóchúla, dífhostaigh dearfacha bréagacha, nó taifead an gníomh a rinneadh.",
-      "warningBannerDescription": "Úsáid an scuaine seo le haghaidh fíorchinnte amháin: réitigh rioscaí deimhnithe agus dífhostaigh dearfacha bréagacha go tapa.",
+      "queueDescription": "Deimhnigh meaitseálacha dóchúla, díbhe dearfacha bréagacha, nó taifead an gníomh a rinneadh.",
+      "warningBannerDescription": "Úsáid an scuaine seo le haghaidh fíorchinnte amháin: réitigh rioscaí deimhnithe agus díbhe dearfacha bréagacha go tapa.",
       "warningBannerTitle": "Teastaíonn athbhreithniú fós ó {{count}} foláireamh gníomhach",
       "warningBannerTitle_few": "Teastaíonn athbhreithniú fós ó {{count}} foláireamh gníomhach",
       "warningBannerTitle_many": "Teastaíonn athbhreithniú fós ó {{count}} foláireamh gníomhach",
@@ -85,7 +85,7 @@
       "items": {
         "0": "Tabhair tosaíocht d'fholáirimh ghníomhacha",
         "1": "Doiciméadaigh céimeanna leasúcháin",
-        "2": "Fíoraigh sula ndífhostaítear"
+        "2": "Fíoraigh sula ndíbhtear"
       },
       "title": "Seicliosta freagartha"
     },
@@ -97,11 +97,11 @@
       "activeHeading": "Foláirimh Ghníomhacha",
       "archived": "Cartlannaithe",
       "dismissedDescription": "Coinnigh nótaí le haghaidh iniúchta",
-      "dismissedDescriptionZero": "Níl aon fholáirimh dífhostaithe fós",
-      "dismissedHeading": "Dífhostaithe",
+      "dismissedDescriptionZero": "Níl aon fholáirimh dhíbheite fós",
+      "dismissedHeading": "Díbheite",
       "resolutionHeading": "Ráta Réitigh",
       "resolved": "{{count}} réitithe",
-      "resolvedAndDismissed": "{{resolved}} réitithe • {{dismissed}} dífhostaithe",
+      "resolvedAndDismissed": "{{resolved}} réitithe • {{dismissed}} díbheite",
       "totalRecorded": "{{count}} taifeadta san iomlán"
     },
     "pagination": {
@@ -145,7 +145,7 @@
       "tabs": {
         "active": "Éilíonn athbhreithniú",
         "all": "Gach",
-        "dismissed": "Dífhostaithe",
+        "dismissed": "Díbheite",
         "resolved": "Réitithe"
       },
       "thumbnailLabel": "Mionsamhail {{title}}",
@@ -230,7 +230,7 @@
       "fullEvidence": "Fianaise iomlán Safety Gate ({{count}})",
       "groupHelp": {
         "action": "Dún an toradh tar éis duit an táirge a bhaint den díol nó é a nuashonrú i Shopify.",
-        "different": "Dún nó dífhostaigh an toradh toisc gur samhail, branda, nó baisc dhifriúil é do tháirge.",
+        "different": "Dún nó díbhe an toradh toisc gur samhail, branda, nó baisc dhifriúil é do tháirge.",
         "information": "Coinnigh an toradh ar oscailt agus tú ag iarraidh do sholáthraí le haghaidh doiciméad baisce, samhail, nó sábháilteachta.",
         "other": "Taifead toradh eile le nóta míniúcháin riachtanach do do rian iniúchta."
       },
@@ -255,7 +255,7 @@
       "noteRequiredLabel": "Cad a sheiceáil tú? (riachtanach)",
       "otherNoteRequired": "Cuir nóta leis chun an toradh eile a mhíniú.",
       "outcomeLabel": "Toradh athbhreithnithe",
-      "possibleMatch": "Meaitseáil Féideartha Safety Gate",
+      "possibleMatch": "Meaitseáil Fhéideartha Safety Gate",
       "readyToRecord": "Réidh le taifeadadh",
       "reviewPointsHeading": "Pointí le hathbhreithniú",
       "unnamedRecord": "Taifead Safety Gate"
@@ -338,7 +338,7 @@
     "planTitle": "Síntiús & Monatóireacht Sábháilteachta",
     "pricingUnavailable": "Níl praghsáil Shopify cumraithe don aip seo.",
     "statusActivePro": "ZeroRecall Pro (Gníomhach)",
-    "statusDevelopmentBypass": "Réamhamharc forbartha (billí seachbhóthair)",
+    "statusDevelopmentBypass": "Réamhamharc forbartha (billeáil sheachanta)",
     "statusFreeAvailable": "Scanadh Tosaigh Saor in Aisce",
     "statusFreeUsed": "Scanadh Saor in Aisce Úsáidte",
     "statusLabel": "Plean Reatha",
@@ -365,11 +365,11 @@
     "activeAlertsBanner": {
       "content": "Réitigh {{count}} foláireamh gníomhach chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
       "content_few": "Réitigh {{count}} foláireamh gníomhach chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
-      "content_many": "Réitigh {{count}} foláireamh gníomhach chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
+      "content_many": "Réitigh {{count}} bhfoláireamh gníomhacha chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
       "content_one": "Réitigh {{count}} foláireamh gníomhach chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
       "content_other": "Réitigh {{count}} foláireamh gníomhach chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
       "content_plural": "Réitigh {{count}} foláireamh gníomhach chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
-      "content_two": "Réitigh {{count}} foláireamh gníomhach chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
+      "content_two": "Réitigh {{count}} fholáireamh gníomhacha chun táirgí a bhfuil tionchar orthu a choinneáil ar fáil i do stór.",
       "manualCheckAction": "Seiceáil láimhe",
       "reviewAction": "Athbhreithnigh an chéad fholáireamh",
       "title": "Teastaíonn aird ar fholáirimh sábháilteachta gníomhacha"
@@ -400,7 +400,7 @@
       "catalogCoverageDescription": "Cuid den chatalóg atá seiceáilte cheana féin i gcoinne Safety Gate.",
       "catalogCoverageTitle": "Clúdach catalóige",
       "coverage": "Clúdach",
-      "coveragePercent": "Catalóg le seiceálacha sábháilte",
+      "coveragePercent": "Catalóg le seiceálacha taifeadta",
       "criticalBannerDescription": "Tá {{count}} meaitseáil ghníomhach marcáilte mar riosca ard nó tromchúiseach. Tabhair tosaíocht do na táirgí seo sula leanann díolacháin nua ar aghaidh.",
       "criticalBannerDescription_few": "Tá {{count}} meaitseáil ghníomhach marcáilte mar riosca ard nó tromchúiseach. Tabhair tosaíocht do na táirgí seo sula leanann díolacháin nua ar aghaidh.",
       "criticalBannerDescription_many": "Tá {{count}} meaitseáil ghníomhach marcáilte mar riosca ard nó tromchúiseach. Tabhair tosaíocht do na táirgí seo sula leanann díolacháin nua ar aghaidh.",
@@ -478,7 +478,7 @@
       "productsCoveredShort": "le toradh seiceála taifeadta",
       "productsMonitored": "Leaganacha reatha táirgí seiceáilte",
       "proofGridLabel": "Gníomhaíocht monatóireachta",
-      "protectionDescription": "Déanann cuntais cur síos ar thorthaí a taifeadadh san aip; ní deimhniú sábháilteachta táirge iad.",
+      "protectionDescription": "Déanann na figiúirí cur síos ar thorthaí a taifeadadh san aip; ní deimhniú sábháilteachta táirge iad.",
       "protectionEyebrow": "Do thaifead monatóireachta",
       "protectionTitle": "Déan athbhreithniú ar sheiceálacha le déanaí agus ar chinntí ceannaí.",
       "recentAlertsDescription": "Déan athbhreithniú ar mheaitseálacha dóchúla Safety Gate, taifead cinneadh, agus coinnigh fianaise le haghaidh iniúchtaí.",
@@ -512,11 +512,11 @@
           "eyebrow": "Clúdach neamhiomlán",
           "title": "Teastaíonn clúdach fós ó {{count}} táirge",
           "title_few": "Teastaíonn clúdach fós ó {{count}} táirge",
-          "title_many": "Teastaíonn clúdach fós ó {{count}} táirge",
+          "title_many": "Teastaíonn clúdach fós ó {{count}} dtáirge",
           "title_one": "Teastaíonn clúdach fós ó {{count}} táirge",
           "title_other": "Teastaíonn clúdach fós ó {{count}} táirge",
           "title_plural": "Teastaíonn clúdach fós ó {{count}} táirge",
-          "title_two": "Tá clúdach fós ag teastáil ó {{count}} táirge"
+          "title_two": "Tá clúdach fós ag teastáil ó {{count}} tháirge"
         },
         "deltaMonitoring": "Ní sheiceáiltear ach foláirimh nua Safety Gate",
         "factsLabel": "Fíricí monatóireachta reatha",
@@ -546,7 +546,7 @@
           "criticalTitle_one": "{{count}} meaitseáil fhéideartha le foláireamh ardriosca a dteastaíonn athbhreithniú uaidh",
           "criticalTitle_other": "{{count}} meaitseáil fhéideartha le foláireamh ardriosca a dteastaíonn athbhreithniú uathu",
           "criticalTitle_plural": "{{count}} meaitseáil fhéideartha le foláireamh ardriosca a dteastaíonn athbhreithniú uathu",
-          "criticalTitle_two": "Ní mór {{count}} chluiche fhéideartha le foláireamh ardriosca a athbhreithniú",
+          "criticalTitle_two": "Ní mór {{count}} mheaitseáil fhéideartha le foláireamh ardriosca a athbhreithniú",
           "description": "Teastaíonn cinneadh ceannaí ó mheaitseálacha féideartha Safety Gate. Déan athbhreithniú ar na meaitseálacha ar dtús; tá torthaí seiceála do tháirgí eile fós ar fáil sa chatalóg.",
           "eyebrow": "Athbhreithniú ag teastáil",
           "title": "Teastaíonn athbhreithniú ó {{count}} meaitseáil fhéideartha",
@@ -555,7 +555,7 @@
           "title_one": "Teastaíonn athbhreithniú ó {{count}} meaitseáil fhéideartha",
           "title_other": "Teastaíonn athbhreithniú ó {{count}} meaitseáil fhéideartha",
           "title_plural": "Teastaíonn athbhreithniú ó {{count}} meaitseáil fhéideartha",
-          "title_two": "Ní mór {{count}} chluiche fhéideartha a athbhreithniú"
+          "title_two": "Ní mór {{count}} mheaitseáil fhéideartha a athbhreithniú"
         },
         "scheduledPlanned": "Rith sceidealta"
       },
@@ -574,7 +574,7 @@
       "valueProofTitle": "Cad a choinníonn ZeroRecall ag déanamh",
       "valueProofTitleComplete": "Tá seiceáil taifeadta ag gach táirge reatha",
       "valueProofTitleIncomplete": "Tá seiceáil taifeadta ag {{count}} táirge",
-      "warningBannerDescription": "Déan athbhreithniú ar na meaitseálacha seo, dífhostaigh dearfacha bréagacha, nó réitigh saincheisteanna deimhnithe ionas go bhfanfaidh an scuaine inoibrithe.",
+      "warningBannerDescription": "Déan athbhreithniú ar na meaitseálacha seo, díbhe dearfacha bréagacha, nó réitigh saincheisteanna deimhnithe ionas go bhfanfaidh an scuaine inoibrithe.",
       "warningBannerTitle": "Teastaíonn cinneadh ceannaí ó {{count}} foláireamh gníomhach",
       "warningBannerTitle_few": "Teastaíonn cinntí ceannaí ó {{count}} foláireamh gníomhach",
       "warningBannerTitle_many": "Teastaíonn cinntí ceannaí ó {{count}} foláireamh gníomhach",
@@ -640,7 +640,7 @@
       "productsCheckedHeading": "Táirgí Seiceáilte",
       "resolutionHeading": "Ráta Réitigh",
       "resolved": "{{count}} réitithe",
-      "resolvedAndDismissed": "{{resolved}} réitithe • {{dismissed}} dífhostaithe",
+      "resolvedAndDismissed": "{{resolved}} réitithe • {{dismissed}} díbheite",
       "scans": "Scananna Safety Gate",
       "totalRecorded": "{{count}} taifeadta san iomlán"
     },
@@ -669,7 +669,7 @@
       "matchCount_one": "Aimsíodh {{count}} meaitseáil",
       "matchCount_other": "Aimsíodh {{count}} meaitseáil",
       "matchCount_plural": "Aimsíodh {{count}} meaitseáil",
-      "matchCount_two": "Fuarthas {{count}} chluiche",
+      "matchCount_two": "Fuarthas {{count}} mheaitseáil",
       "title": "Foláirimh sábháilteachta le déanaí"
     },
     "safetyBreakdown": {
@@ -696,7 +696,7 @@
           "label": "Rith do chéad seiceáil táirge mórchóir"
         },
         "step2": {
-          "description": "Seiceáil an leathanach foláirimh chun athbhreithniú a dhéanamh ar aon táirgí a mheaitseálann rabhaidhean Safety Gate.",
+          "description": "Seiceáil an leathanach foláirimh chun athbhreithniú a dhéanamh ar aon táirgí a mheaitseálann rabhaidh Safety Gate.",
           "label": "Athbhreithnigh aon fholáirimh sábháilteachta"
         },
         "step3": {
@@ -775,7 +775,7 @@
     "pausedHelp": "Tá seiceálacha uathoibríocha curtha ar sos. Roghnaigh plean chun foláirimh nua Safety Gate agus athruithe táirgí a sheiceáil fad is atá Shopify dúnta.",
     "previewHelp": "Ní ghníomhaíonn oscailt an réamhamhairc forbartha seo monatóireacht chúlra. Teastaíonn plean Shopify gníomhach fíoraithe le haghaidh seiceálacha sceidealta.",
     "reviewSteps": "1. Déan comparáid idir grianghraif agus aitheantóirí → 2. Roghnaigh toradh an athbhreithnithe → 3. Taifead do chinneadh",
-    "valueBody": "Seiceálacha laethúla le haghaidh foláirimh nua Safety Gate, seiceálacha nuair a athraíonn táirgí, fógraí ríomhphoist nuair a chumasaítear iad, agus cinntí athbhreithnithe sábháilte.",
+    "valueBody": "Seiceálacha laethúla le haghaidh foláirimh nua Safety Gate, seiceálacha nuair a athraíonn táirgí, fógraí ríomhphoist nuair a chumasaítear iad, agus cinntí athbhreithnithe taifeadta.",
     "valueTitle": "Cad a chuireann monatóireacht leanúnach leis"
   },
   "manualCheck": {
@@ -804,7 +804,7 @@
       "dashboard": "Painéal"
     },
     "bulk": {
-      "description": "Athbhreithnigh seiceálacha sábháilte agus rith comparáid úr Safety Gate do tháirgí i do chatalóg reatha.",
+      "description": "Athbhreithnigh seiceálacha taifeadta agus rith comparáid úr Safety Gate do tháirgí i do chatalóg reatha.",
       "checkAllProducts": "Seiceáil na táirgí atá fágtha",
       "checkingAll": "Ag seiceáil catalóige...",
       "title": "Seiceáil do chatalóg"
@@ -843,19 +843,19 @@
     },
     "coverage": {
       "completeDescription": "Tá seiceáil Safety Gate taifeadta ag gach táirge reatha Shopify. Teastaíonn seiceáil úr fós ó tháirgí nua nó athraithe.",
-      "completeTitle": "Tá toradh seiceála sábháilte ag gach táirge reatha",
+      "completeTitle": "Tá toradh seiceála taifeadta ag gach táirge reatha",
       "eyebrow": "Stádas seiceála catalóige",
       "incompleteDescription": "Seiceáil na táirgí atá fágtha chun toradh Safety Gate a shábháil don chatalóg reatha.",
-      "incompleteTitle": "Níl seiceáil sábháilte fós ag {{count}} táirge",
+      "incompleteTitle": "Níl seiceáil taifeadta fós ag {{count}} táirge",
       "lastProductNeedsReview": "Chruthaigh nó nuashonraigh an seiceáil táirge is déanaí mír athbhreithnithe.",
       "lastProductSafe": "Níor aimsigh an seiceáil táirge is déanaí aon mheaitseáil dóchúil Safety Gate.",
       "lastRun": "An rith deireanach",
       "lastRunResultWithCounts": "Seiceáladh {{checked}}, scipeáladh {{skipped}} gan athrú, cruthaíodh {{alerts}} mír athbhreithnithe, {{errors}} earráid.",
-      "noneRemaining": "Tá toradh seiceála sábháilte ag gach táirge reatha.",
+      "noneRemaining": "Tá toradh seiceála taifeadta ag gach táirge reatha.",
       "noRunYet": "Níor rith aon chatalóg nó seiceáil táirge fós.",
       "percent": "{{percent}}% le seiceáil reatha",
       "productsCovered": "Táirgí seiceáilte",
-      "productsCoveredDescription": "Táirgí le toradh sábháilte dá leagan reatha Shopify.",
+      "productsCoveredDescription": "Táirgí le toradh taifeadta dá leagan reatha Shopify.",
       "remaining": "Gan seiceáil fós",
       "remainingDescription": "Rith seiceáil chun toradh Safety Gate a shábháil do na táirgí seo."
     },
@@ -885,7 +885,7 @@
     "quickActions": {
       "title": "Gníomhartha Meara"
     },
-    "subtitle": "Cosain an chuid eile de do chatalóg, athnuachan monatóireachta, nó seiceáil táirge amháin roghnaithe.",
+    "subtitle": "Cosain an chuid eile de do chatalóg, athnuaigh an mhonatóireacht, nó seiceáil táirge amháin roghnaithe.",
     "title": "Clúdach catalóige",
     "toasts": {
       "completed": "Seiceáil sábháilteachta críochnaithe",
@@ -961,7 +961,7 @@
         },
         "description": "Roghnaigh cé chomh dlúth agus ba chóir do tháirge meaitseáil le taifead Safety Gate sula gcaithfear é a athbhreithniú.",
         "label": "Déine meaitseála",
-        "strict": "90% (Dian - Níos lú rabhaidhean)",
+        "strict": "90% (Dian - Níos lú rabhaidh)",
         "thresholdLabel": "Tairseach meaitseála: {{value}}%",
         "title": "Céim 1: Socraigh déine meaitseála"
       }
@@ -1033,7 +1033,7 @@
   "settings": {
     "monitoring": {
       "automatic": {
-        "description": "Déantar táirgí a sheiceáil go huathoibríoch nuair a chruthaítear nó a nuashonraítear iad trí ghréasáin.",
+        "description": "Déantar táirgí a sheiceáil go huathoibríoch nuair a chruthaítear nó a nuashonraítear iad trí webhooks.",
         "enabled": "Cumasaithe",
         "title": "Seiceáil uathoibríoch"
       },
@@ -1092,7 +1092,7 @@
         "description": "Níor críochnaíodh an t-allmhairiú tosaigh, mar sin níl clúdach catalóige deimhnithe fós.",
         "title": "Iniúchadh catalóige gan deimhniú"
       },
-      "openCatalog": "Clúdach catalóige oscailte",
+      "openCatalog": "Oscail clúdach na catalóige",
       "scanning": {
         "badge": "Ar siúl",
         "description": "Táirgí á n-allmhairiú agus á seiceáil. Deimhneofar clúdach catalóige tar éis don iniúchadh a bheith críochnaithe.",
@@ -1107,7 +1107,7 @@
     "currentThreshold": "Tairseach reatha",
     "currentThresholdDescription": "Gabhann luachanna níos ísle níos mó meaitseálacha féideartha. Laghdaíonn luachanna níos airde dearfacha bréagacha.",
     "environmentDefault": "Réamhshocrú an timpeallachta",
-    "environmentDefaultDescription": "Úsáidtear é nuair nach bhfuil tairseach saincheaptha sábháilte ag an siopa fós.",
+    "environmentDefaultDescription": "Úsáidtear é nuair nach bhfuil tairseach saincheaptha taifeadta ag an siopa fós.",
     "exclusions": {
       "description": "Eisiata díoltóirí nó catagóirí táirgí ar leith ó sheiceálacha Safety Gate chun dearfacha bréagacha a laghdú.",
       "eyebrow": "Rialacha scagtha",
@@ -1132,7 +1132,7 @@
     "included": {
       "description": "Déanann an aip monatóireacht leanúnach ar do chatalóg i gcoinne foláirimh Safety Gate, caomhnaíonn sé fianaise comhlíonta, agus cuireann sé foláireamh chugat nuair is gá táirgí a athbhreithniú.",
       "evidenceDescription": "Coinníonn cinntí réitithe agus díchurtha nótaí, cúiseanna, comhthéacs riosca, agus stampaí ama.",
-      "evidenceTitle": "Cruthúnas in easpórtáilte",
+      "evidenceTitle": "Cruthúnas in-easpórtáilte",
       "eyebrow": "Monatóireacht leanúnach",
       "monitoringDescription": "Déantar taifid nua Safety Gate a chur i gcomparáid le táirgí Shopify a ndéantar monatóireacht orthu gan scanadh láimhe.",
       "monitoringTitle": "Monatóireacht leanúnach AE",
@@ -1180,7 +1180,7 @@
       "auditTrail": "Rian iniúchta",
       "autoQuarantine": "Athbhreithniú tosaíochta",
       "dailySafetyGateUpdates": "Nuashonruithe laethúla Safety Gate",
-      "emailDigest": "Díleá ríomhphoist",
+      "emailDigest": "Achoimre ríomhphoist",
       "off": "Múchta",
       "on": "Ar siúl",
       "running": "Ag rith",
@@ -1191,7 +1191,7 @@
     "valueDescription": "Déanann monatóireacht leanúnach comparáid idir táirgí catalóige incháilithe agus taifid Safety Gate nua-fhoilsithe.",
     "valueEyebrow": "Monatóireacht catalóige",
     "valueItems": {
-      "auditDescription": "Coinníonn cinntí réitithe agus díchurtha nótaí, cúiseanna, agus stair athbhreithnithe le haghaidh tuarascálacha in easpórtáilte.",
+      "auditDescription": "Coinníonn cinntí réitithe agus díchurtha nótaí, cúiseanna, agus stair athbhreithnithe le haghaidh tuarascálacha in-easpórtáilte.",
       "auditTitle": "Fianaise réidh le hiniúchadh",
       "dailyDescription": "Déantar foláirimh nua Safety Gate a sheiceáil i gcoinne táirgí a ndéantar monatóireacht orthu gan an ceannaí scanadh láimhe a thosú.",
       "dailyTitle": "Monatóireacht laethúil catalóige",
@@ -1205,8 +1205,8 @@
     "actionRequired": "Gníomh ag teastáil",
     "allClear": "Gach rud glan",
     "archived": "Cartlannaithe",
-    "dismissed": "Dífhostaithe",
-    "flagged": "bratachaithe",
+    "dismissed": "Díbheite",
+    "flagged": "marcáilte",
     "monitored": "Monatóireacht",
     "needsReview": "Éilíonn athbhreithniú",
     "notChecked": "Gan seiceáil",
@@ -1232,7 +1232,7 @@
         "autoDrafted": "Táirge marcáilte le haghaidh athbhreithnithe tosaíochta.",
         "bulkScanned": "Scanadh catalóige mórchóir críochnaithe.",
         "checkSafe": "Níor aimsíodh aon mheaitseáil sa seiceáil seo.",
-        "checkUnsafe": "Táirge ag teastáil athbhreithniú. Taifead cinntí cruthaithe.",
+        "checkUnsafe": "Teastaíonn athbhreithniú ar an táirge. Cruthaíodh taifead cinnidh.",
         "noReason": "Gan aon chúis sonraithe.",
         "reason": "Cúis: {{reason}}"
       },
@@ -1368,7 +1368,7 @@
     "notes": "Nótaí athbhreithnithe",
     "notificationLanguage": "Teanga ríomhphoist",
     "notRecorded": "Níl aon toradh athbhreithnithe reatha",
-    "oldest": "Oscailte ar feadh {{count}} lá",
+    "oldest": "Oscailte le {{count}} lá",
     "onboarding": "Iompórtáil catalóg → seiceáil taifid Safety Gate → athbhreithnigh torthaí",
     "outcome": "Toradh",
     "outcomeHelp": {
@@ -1428,12 +1428,12 @@
     "saveChanges": "Sábháil athruithe",
     "scope": "Fionnachtana ó {{from}} go {{to}}",
     "scoreDetails": "Sonraí cosúlachta",
-    "scoreHelp": "Is scóir cosúlachta iad seo a úsáidtear chun athbhreithniú a thosaíocht, ní dóchúlacht go bhfuil do tháirge contúirteach.",
+    "scoreHelp": "Úsáid an scór seo chun athbhreithnithe a thosaíocht. Fíoraigh an táirge agus an bhaisc lena mbaineann leis an bhfianaise thuas. D'fhéadfadh éilimh neamhfíoraithe a bheith sa mhíniú taifeadta ón AI.",
     "settingsAdvanced": "Meaitseáil chun cinn agus eisiaimh",
     "shop": "Siopa",
     "showMore": "Taispeáin níos mó táirgí",
     "scheduleHelp": "Déantar foláirimh nua Safety Gate a sheiceáil fad is atá an plean monatóireachta gníomhach. Braitheann am an chéad seiceála críochnaithe eile ar an scuaine.",
-    "sourceMissing": "Níl nasc taifead oifigiúil ar fáil don fionnachtain sábháilte seo.",
+    "sourceMissing": "Níl nasc taifead oifigiúil ar fáil don fhionnachtain taifeadta seo.",
     "sourceRisk": "Riosca sa foláireamh oifigiúil (taifead bunaidh an AE)",
     "status": "Stádas fionnachtana",
     "strictHelp": "Taispeánann níos lú meaitseálacha féideartha agus d'fhéadfadh sé cosúlachtaí nach bhfuil chomh soiléir a chailleadh.",
@@ -1458,11 +1458,11 @@
     "coverageIncomplete_few": "Teastaíonn seiceáil reatha ó {{count}} táirge",
     "coverageIncomplete_many": "Teastaíonn seiceáil reatha ó {{count}} dtáirge",
     "coverageIncomplete_other": "Teastaíonn seiceáil reatha ó {{count}} táirge",
-    "oldest_one": "Oscailte ar feadh {{count}} lá",
-    "oldest_two": "Oscailte ar feadh {{count}} lá",
-    "oldest_few": "Oscailte ar feadh {{count}} lá",
-    "oldest_many": "Oscailte ar feadh {{count}} lá",
-    "oldest_other": "Oscailte ar feadh {{count}} lá",
+    "oldest_one": "Oscailte le {{count}} lá",
+    "oldest_two": "Oscailte le {{count}} lá",
+    "oldest_few": "Oscailte le {{count}} lá",
+    "oldest_many": "Oscailte le {{count}} lá",
+    "oldest_other": "Oscailte le {{count}} lá",
     "eventCount_one": "{{count}} imeacht cinnidh",
     "eventCount_two": "{{count}} imeacht cinnidh",
     "eventCount_few": "{{count}} imeacht cinnidh",
@@ -1565,20 +1565,20 @@
   },
   "pendingCoverage": {
     "automaticCount_few": "{{count}} tá seiceálacha uathoibríocha sa scuaine ag táirgí.",
-    "automaticCount_many": "{{count}} tá seiceálacha uathoibríocha sa scuaine ag táirgí.",
-    "automaticCount_one": "{{count}} tá seiceáil uathoibríoch sa scuaine ag táirge.",
-    "automaticCount_other": "{{count}} tá seiceálacha uathoibríocha sa scuaine ag táirgí.",
-    "automaticCount_plural": "{{count}} tá seiceálacha uathoibríocha sa scuaine ag táirgí.",
-    "automaticCount_two": "{{count}} tá seiceálacha uathoibríocha sa scuaine ag táirgí.",
+    "automaticCount_many": "Tá seiceálacha uathoibríocha sa scuaine ag {{count}} dtáirge.",
+    "automaticCount_one": "Tá seiceáil uathoibríoch sa scuaine ag {{count}} táirge.",
+    "automaticCount_other": "Tá seiceálacha uathoibríocha sa scuaine ag {{count}} táirge.",
+    "automaticCount_plural": "Tá seiceálacha uathoibríocha sa scuaine ag {{count}} táirge.",
+    "automaticCount_two": "Tá seiceálacha uathoibríocha sa scuaine ag {{count}} tháirge.",
     "automaticOnly": "Tá ZeroRecall ag seiceáil na dtáirgí seo go huathoibríoch. Níl gá le haon ghníomh.",
     "batchResult": "Seiceálacha críochnaithe: {{checked}}. Seiceálacha theip: {{failed}}.",
     "checkBatch_few": "Seiceáil {{count}} táirge",
-    "checkBatch_many": "Seiceáil {{count}} táirge",
+    "checkBatch_many": "Seiceáil {{count}} dtáirge",
     "checkBatch_one": "Seiceáil {{count}} táirge",
     "checkBatch_other": "Seiceáil {{count}} táirge",
     "checkBatch_plural": "Seiceáil {{count}} táirge",
-    "checkBatch_two": "Seiceáil {{count}} táirge",
-    "complete": "Tá toradh sábháilte ag gach leagan reatha de tháirge Shopify.",
+    "checkBatch_two": "Seiceáil {{count}} tháirge",
+    "complete": "Tá toradh taifeadta ag gach leagan reatha de tháirge Shopify.",
     "current": "Torthaí reatha do {{checked}} de {{total}} táirge.",
     "empty": "Feictear táirgí anseo tar éis duit iad a chur leis i Shopify.",
     "emptyTitle": "Níl aon táirgí le seiceáil fós",
@@ -1594,11 +1594,11 @@
       "unconfirmed": "Níl aon seiceáil uathoibríoch deimhnithe"
     },
     "title_few": "{{count}} táirge ag fanacht le seiceáil",
-    "title_many": "{{count}} táirge ag fanacht le seiceáil",
+    "title_many": "{{count}} dtáirge ag fanacht le seiceáil",
     "title_one": "{{count}} táirge ag fanacht le seiceáil",
     "title_other": "{{count}} táirge ag fanacht le seiceáil",
     "title_plural": "{{count}} táirge ag fanacht le seiceáil",
-    "title_two": "{{count}} táirge ag fanacht le seiceáil",
+    "title_two": "{{count}} tháirge ag fanacht le seiceáil",
     "viewAll": "Féach ar gach táirge"
   },
   "reviewOverview": {
@@ -1634,7 +1634,7 @@
     "cancellationPending": "Ghlac Shopify le d'iarratas. Athnuaigh an leathanach seo chun an plean nuashonraithe a fheiceáil.",
     "endsOn": "Tá an athnuachan múchta. Críochnaíonn an monatóireacht ar {{date}}.",
     "stopRenewal": "Múch an athnuachan",
-    "stopRenewalHelp": "Is féidir le húinéir an tsiopa an athnuachan a mhúchadh. Leanann an monatóireacht ar aghaidh go dtí {{date}}. Fanann do thorthaí sábháilte ar fáil."
+    "stopRenewalHelp": "Is féidir le húinéir an tsiopa an athnuachan a mhúchadh. Leanann an monatóireacht ar aghaidh go dtí {{date}}. Fanann do thorthaí taifeadta ar fáil."
   },
   "afterConfirmation": "Fanann an toradh oscailte go dtí go dtaifeadann tú gníomh.",
   "caseNumberCopied": "Uimhir an fholáirimh cóipeáilte",

@@ -233,7 +233,8 @@ const sk = {
         "activeAlertsBanner": {
           "title": "Aktívne bezpečnostné upozornenia vyžadujú pozornosť",
           "content": "Vyriešte {{count}} aktívne upozornenie, aby ste udržali dotknuté produkty dostupné vo vašom obchode.",
-          "content_plural": "Vyriešte {{count}} aktívne upozornenia, aby ste udržali dotknuté produkty dostupné vo vašom obchode.",
+          "content_few": "Vyriešte {{count}} aktívne upozornenia, aby ste udržali dotknuté produkty dostupné vo vašom obchode.",
+          "content_plural": "Vyriešte {{count}} aktívnych upozornení, aby ste udržali dotknuté produkty dostupné vo vašom obchode.",
           "reviewAction": "Skontrolovať prvé upozornenie",
           "manualCheckAction": "Manuálna kontrola"
         },
@@ -251,7 +252,7 @@ const sk = {
           "resolved": "{{count}} vyriešené",
           "newSetup": "Nové nastavenie",
           "actionNeeded": "Potrebná akcia",
-          "autoMonitoring": "Auto monitoring",
+          "autoMonitoring": "Automatický monitoring",
           "descriptions": {
             "activeAlerts": "Skontrolujte tieto produkty dnes, aby ste zostali v súlade s predpismi.",
             "activeAlertsZero": "Všetky bezpečnostné problémy sú vyriešené.",
@@ -284,7 +285,8 @@ const sk = {
           "active": "{{count}} aktívne",
           "allResolved": "Všetky vyriešené",
           "matchCount": "{{count}} zhoda",
-          "matchCount_plural": "{{count}} zhody",
+          "matchCount_few": "{{count}} zhody",
+          "matchCount_plural": "{{count}} zhôd",
           "emptyState": {
             "heading": "Zatiaľ žiadne bezpečnostné upozornenia",
             "content": "Skvelé správy – momentálne nie sú označené žiadne produkty. Pokračujte v monitorovaní na udržanie súladu."
@@ -341,14 +343,18 @@ const sk = {
         "admin": {
           "actionNeeded": "Potrebná akcia",
           "actionNeededTitle": "{{count}} aktívne upozornenie vyžaduje kontrolu",
-          "actionNeededTitle_plural": "{{count}} aktívne upozornenia vyžadujú kontrolu",
+          "actionNeededTitle_few": "{{count}} aktívne upozornenia vyžadujú kontrolu",
+          "actionNeededTitle_plural": "{{count}} aktívnych upozornení vyžaduje kontrolu",
           "actionNeededDescription": "Najprv skontrolujte označené produkty, aby ste vedeli rozhodnúť, či ich ponechať v predaji, zamietnuť zhodu alebo uzavrieť upozornenie.",
           "criticalBannerTitle": "{{count}} aktívne upozornenie obsahuje vysokorizikové zhody",
-          "criticalBannerTitle_plural": "{{count}} aktívne upozornenia obsahujú vysokorizikové zhody",
+          "criticalBannerTitle_few": "{{count}} aktívne upozornenia obsahujú vysokorizikové zhody",
+          "criticalBannerTitle_plural": "{{count}} aktívnych upozornení obsahuje vysokorizikové zhody",
           "criticalBannerDescription": "{{count}} aktívna zhoda je označená ako vysoké alebo vážne riziko. Tieto produkty riešte prednostne ešte pred ďalším predajom.",
-          "criticalBannerDescription_plural": "{{count}} aktívne zhody sú označené ako vysoké alebo vážne riziko. Tieto produkty riešte prednostne ešte pred ďalším predajom.",
-          "warningBannerTitle": "{{count}} aktívne upozornenie potrebuje rozhodnutie obchodníkaa",
-          "warningBannerTitle_plural": "{{count}} aktívne upozornenia potrebujú rozhodnutie obchodníkaa",
+          "criticalBannerDescription_few": "{{count}} aktívne zhody sú označené ako vysoké alebo vážne riziko. Tieto produkty riešte prednostne ešte pred ďalším predajom.",
+          "criticalBannerDescription_plural": "{{count}} aktívnych zhôd je označených ako vysoké alebo vážne riziko. Tieto produkty riešte prednostne ešte pred ďalším predajom.",
+          "warningBannerTitle": "{{count}} aktívne upozornenie potrebuje rozhodnutie obchodníka",
+          "warningBannerTitle_few": "{{count}} aktívne upozornenia potrebujú rozhodnutie obchodníka",
+          "warningBannerTitle_plural": "{{count}} aktívnych upozornení potrebuje rozhodnutie obchodníka",
           "warningBannerDescription": "Skontrolujte tieto zhody, zamietnite falošné poplachy alebo potvrdené problémy uzavrite, aby bol zoznam stále použiteľný.",
           "storeStatus": "Stav obchodu",
           "noActiveAlertsTitle": "Žiadne aktívne bezpečnostné upozornenia",
@@ -382,8 +388,9 @@ const sk = {
           "auditRecordsDescription": "Vyriešené a zamietnuté rozhodnutia s dôvodmi a internými poznámkami.",
           "auditReady": "Report pripravený",
           "monitoringStatusEyebrow": "Stav monitoringu",
-          "monitoringStatusNeedsReview": "{{count}} produkt potrebuje rozhodnutie obchodníkaa",
-          "monitoringStatusNeedsReview_plural": "{{count}} produkty potrebujú rozhodnutie obchodníkaa",
+          "monitoringStatusNeedsReview": "{{count}} produkt potrebuje rozhodnutie obchodníka",
+          "monitoringStatusNeedsReview_few": "{{count}} produkty potrebujú rozhodnutie obchodníka",
+          "monitoringStatusNeedsReview_plural": "{{count}} produktov potrebuje rozhodnutie obchodníka",
           "monitoringStatusAllClear": "Monitoring katalógu beží",
           "monitoringStatusDescription": "ZeroRecall kontroluje katalóg voči novým aktualizáciám EÚ Safety Gate, zvýrazní produkty na kontrolu a uchováva dôkazy pre auditné reporty.",
           "productsMonitored": "Produkty s aktuálnym výsledkom",
@@ -404,16 +411,19 @@ const sk = {
             "reviewNeeded": {
               "eyebrow": "Treba skontrolovať",
               "title": "{{count}} možná zhoda čaká na kontrolu",
-              "title_plural": "{{count}} možné zhody čakajú na kontrolu",
+              "title_few": "{{count}} možné zhody čakajú na kontrolu",
+              "title_plural": "{{count}} možných zhôd čaká na kontrolu",
               "description": "Možné zhody so Safety Gate čakajú na rozhodnutie. Najprv ich skontrolujte; výsledky ostatných produktov zostávajú v katalógu.",
               "criticalEyebrow": "Urgentná kontrola",
-              "criticalTitle": "{{count}} možná zhoda s upozornením na vážne riziko",
-              "criticalTitle_plural": "{{count}} možné zhody s upozornením na vážne riziko vyžadujú kontrolu",
+              "criticalTitle": "{{count}} možná zhoda s upozornením na vážne riziko vyžaduje kontrolu",
+              "criticalTitle_few": "{{count}} možné zhody s upozornením na vážne riziko vyžadujú kontrolu",
+              "criticalTitle_plural": "{{count}} možných zhôd s upozornením na vážne riziko vyžaduje kontrolu",
               "criticalDescription": "Pred pokračovaním v predaji tieto možné zhody skontrolujte. Porovnajte produkt s dôkazmi Safety Gate a zaznamenajte rozhodnutie."
             },
             "coverageIncomplete": {
               "eyebrow": "Pokrytie nie je úplné",
               "title": "{{count}} produkt ešte potrebuje pokrytie",
+              "title_few": "{{count}} produkty ešte potrebujú pokrytie",
               "title_plural": "{{count}} produktov ešte potrebuje pokrytie",
               "description": "V {{checked}} monitorovaných produktoch momentálne nie sú zhody Safety Gate na kontrolu. Dokončite pokrytie všetkých {{total}} aktuálnych produktov, až potom je potvrdený celý katalóg."
             },
@@ -444,7 +454,7 @@ const sk = {
           "auditHistoryKept": "Auditná história uložená",
           "automaticChecks": "Automatické kontroly",
           "daily": "Denne",
-          "withReadOnlyShopifyAccess": "Read-only Shopify prístup",
+          "withReadOnlyShopifyAccess": "Prístup do Shopify iba na čítanie",
           "valueProofEyebrow": "Akcia pre pokrytie",
           "valueProofTitle": "Čo ZeroRecall priebežne robí",
           "valueProofDescription": "Ukážte tímu, že predplatné nie je jednorazový sken: pokrytie katalógu, kontroly, rozhodnutia a read-only prístup k produktom ostávajú aktívne.",
@@ -463,18 +473,18 @@ const sk = {
           "resolvedRateTitle": "Miera uzavretia",
           "resolvedRateDescription": "Aká časť zaznamenaných upozornení už bola uzavretá.",
           "priorityQueue": "Zoznam rozhodnutí",
-          "recentAlertsTitle": "Produkty čakajúce na rozhodnutie obchodníkaa",
+          "recentAlertsTitle": "Produkty čakajúce na rozhodnutie obchodníka",
           "recentAlertsDescription": "Skontrolujte pravdepodobné zhody so Safety Gate, zaznamenajte rozhodnutie a uchovajte dôkazy pre audit.",
           "noAlertsTitle": "Žiadne produkty nevyžadujú kontrolu",
           "noAlertsDescription": "Momentálne nie sú otvorené žiadne kontroly produktov. Aj to má hodnotu: denný monitoring beží na pozadí a dôkazy ostávajú pripravené na export.",
           "emptyProofMonitoring": "Denný Safety Gate monitoring stále beží.",
           "emptyProofEvidence": "{{count}} uzavretých rozhodnutí ostáva uložených pre audit.",
-          "emptyProofCoverage": "{{count}} produktov má zaznamenané dôkazy ochrany.",
+          "emptyProofCoverage": "{{count}} produktov má zaznamenaný výsledok kontroly.",
           "demoAlert": {
             "badge": "Ukážkový workflow",
-            "sample": "Čo obchodníka vidí pri zhode",
+            "sample": "Čo obchodník vidí pri zhode",
             "title": "Nájdená pravdepodobná zhoda so Safety Gate",
-            "description": "Appka ukáže Shopify produkt, záznam zo Safety Gate, dôvod zhody a akciu na zaznamenanie rozhodnutia.",
+            "description": "Aplikácia ukáže Shopify produkt, záznam zo Safety Gate, dôvod zhody a akciu na zaznamenanie rozhodnutia.",
             "reason": "Porovnať značku, model, kategóriu a fotografie produktu",
             "action": "Vyriešiť, zamietnuť alebo kontaktovať dodávateľa",
             "evidence": "Uložiť poznámky a exportovať audit report"
@@ -488,7 +498,7 @@ const sk = {
           "bulkCheckUncheckedSummary": "Skontroluje sa zostávajúcich {{count}} produktov a preskočí sa {{skip}} už skontrolovaných položiek.",
           "latestRun": "Posledný beh",
           "bulkCheckSummary": "Súhrn hromadnej kontroly",
-          "bulkCheckSummaryDescription": "Súhrn ostáva kompaktný, aby obchodníka vedel potvrdiť výsledky bez otvárania ďalšej obrazovky.",
+          "bulkCheckSummaryDescription": "Súhrn ostáva kompaktný, aby obchodník vedel potvrdiť výsledky bez otvárania ďalšej obrazovky.",
           "stats": {
             "totalProducts": "Všetky produkty",
             "alreadyChecked": "Už skontrolované",
@@ -564,14 +574,15 @@ const sk = {
         "checkOneProduct": "Skontrolovať jeden produkt",
         "checkSelectedProduct": "Skontrolovať vybraný produkt",
         "reviewActiveProducts": "Skontrolovať aktívne produkty",
-        "checking": "Kontrolujem...",
+        "checking": "Kontrolujeme...",
         "downloadAuditReport": "Stiahnuť audit report",
         "auditReport": "Audit report",
         "protectRemainingProducts": "Skontrolovať {{count}} zostávajúcich produktov",
         "refreshCoverage": "Obnoviť pokrytie katalógu",
         "viewEvidence": "Zobraziť históriu rozhodnutí",
         "reviewProductsNeedingAction": "Skontrolovať {{count}} produkt vyžadujúci akciu",
-        "reviewProductsNeedingAction_plural": "Skontrolovať {{count}} produkty vyžadujúce akciu",
+        "reviewProductsNeedingAction_few": "Skontrolovať {{count}} produkty vyžadujúce akciu",
+        "reviewProductsNeedingAction_plural": "Skontrolovať {{count}} produktov vyžadujúcich akciu",
         "checkAllProducts": "Skontrolovať všetkých {{count}} produktov",
         "checkUnchecked": "Skontrolovať {{count}} nekontrolovaných",
         "manualCheck": "Skontrolovať produkt",
@@ -705,7 +716,7 @@ const sk = {
         "textOnly": "Len textová kontrola",
         "noIssuesFound": "Neboli nájdené bezpečnostné problémy",
         "potentialRisk": "Potenciálne bezpečnostné riziko",
-        "seriousRisk": "Vážne {{category}} riziko",
+        "seriousRisk": "Vážne riziko: {{category}}",
         "decisionRecorded": "Rozhodnutie zaznamenané",
         "checkedAt": "Skontrolované: {{date}}",
         "productImagesUsed": "Obrázky produktu: {{used}} / {{provided}}",
@@ -718,7 +729,7 @@ const sk = {
         "scoreHelper": "Celková zhoda je finálne skóre pre rozhodnutie. Zhoda obrázka vyjadruje len podobnosť obalu.",
         "whyThisMatched": "Prečo vznikla zhoda",
         "originalReason": "Zobraziť pôvodné odôvodnenie AI",
-        "imageDominated": "Táto zhoda bola skórovaná image-first vážením, takže vizuálna podobnosť obalu mala vyššiu váhu než textové rozdiely.",
+        "imageDominated": "Táto zhoda bola vyhodnotená s prioritou obrázkov, takže vizuálna podobnosť obalu mala vyššiu váhu než textové rozdiely.",
         "matchesHint": "Začnite prvou kartou zhody nižšie. Najprv potvrďte podobnosť obalu, potom model a značku.",
         "primaryRiskFocus": "Hlavné riziko na kontrolu: {{category}} na úrovni {{level}}. Toto overte ako prvé.",
         "summary": {
@@ -743,14 +754,14 @@ const sk = {
           "whyMatched": "Prečo vznikla zhoda",
           "whatToDo": "Čo mám spraviť?"
         },
-        "obchodníkaRecommendation": {
+        "merchantRecommendation": {
           "active": "Porovnajte obrázky produktu a Safety Gate, potvrďte značku alebo model a zaznamenajte opatrenie obchodu.",
           "safe": "Teraz nie je potrebné opatrenie. Kontrolu zopakujte po zmene produktu, obalu, obrázkov alebo dodávateľa.",
           "reviewed": "Tento nález je uzavretý. Pred opätovnou aktiváciou overte zaznamenaný výsledok a dôkazy."
         },
         "supplierFollowUp": {
           "copy": "Kopírovať správu dodávateľovi",
-          "template": "Dobrý deň, kontrolujeme produkt {{product}}, pretože sa môže zhodovať so Safety Gate alertom {{alert}} (riziko: {{risk}}). Prosíme potvrďte, či ide o rovnaký model/šaržu, pošlite dokumentáciu k bezpečnosti produktu a vysvetlite prípadné rozdiely. Dôvod zhody: {{reason}}"
+          "template": "Dobrý deň, kontrolujeme produkt {{product}}, pretože sa môže zhodovať so Safety Gate alertom {{alert}} (riziko: {{risk}}). Prosíme, potvrďte, či ide o rovnaký model/šaržu, pošlite dokumentáciu k bezpečnosti produktu a vysvetlite prípadné rozdiely. Dôvod zhody: {{reason}}"
         },
         "technicalDetails": {
           "title": "Technické detaily zhody",
@@ -849,7 +860,7 @@ const sk = {
           },
           "empty": "Žiadne upozornenia pre zvolené filtre",
           "emptyAllClearTitle": "Žiadna možná zhoda momentálne nečaká na preverenie.",
-          "emptyAllClearBody": "Momentálne nie sú otvorené žiadne rozhodnutia obchodníkaa. Denný monitoring stále beží a uzavreté rozhodnutia ostávajú v auditnej stope.",
+          "emptyAllClearBody": "Momentálne nie sú otvorené žiadne rozhodnutia obchodníka. Denný monitoring stále beží a uzavreté rozhodnutia ostávajú v auditnej stope.",
           "emptyFilteredTitle": "Žiadne položky na kontrolu nezodpovedajú týmto filtrom",
           "emptyFilteredBody": "Upravte filtre alebo vyhľadajte iný produkt. Aktívny zoznam môže byť stále čistý.",
           "thumbnailLabel": "Náhľad {{title}}",
@@ -863,14 +874,18 @@ const sk = {
         "admin": {
           "actionNeeded": "Potrebná akcia",
           "actionNeededTitle": "{{count}} aktívne upozornenie ešte čaká na rozhodnutie",
-          "actionNeededTitle_plural": "{{count}} aktívne upozornenia ešte čakajú na rozhodnutie",
+          "actionNeededTitle_few": "{{count}} aktívne upozornenia ešte čakajú na rozhodnutie",
+          "actionNeededTitle_plural": "{{count}} aktívnych upozornení ešte čaká na rozhodnutie",
           "actionNeededDescription": "Skontrolujte zhody, zamietnite falošné poplachy alebo uzavrite potvrdené riziká, aby zoznam upozornení ostal použiteľný.",
           "criticalBannerTitle": "{{count}} zhodu s vysokým rizikom treba preveriť",
-          "criticalBannerTitle_plural": "{{count}} zhody s vysokým rizikom treba preveriť",
+          "criticalBannerTitle_few": "{{count}} zhody s vysokým rizikom treba preveriť",
+          "criticalBannerTitle_plural": "{{count}} zhôd s vysokým rizikom treba preveriť",
           "criticalBannerDescription": "{{count}} aktívna zhoda je označená ako vysoké alebo vážne riziko v Safety Gate. Najprv preverte tieto produkty.",
-          "criticalBannerDescription_plural": "{{count}} aktívne zhody sú označené ako vysoké alebo vážne riziko v Safety Gate. Najprv preverte tieto produkty.",
+          "criticalBannerDescription_few": "{{count}} aktívne zhody sú označené ako vysoké alebo vážne riziko v Safety Gate. Najprv preverte tieto produkty.",
+          "criticalBannerDescription_plural": "{{count}} aktívnych zhôd je označených ako vysoké alebo vážne riziko v Safety Gate. Najprv preverte tieto produkty.",
           "warningBannerTitle": "{{count}} aktívne upozornenie stále čaká na kontrolu",
-          "warningBannerTitle_plural": "{{count}} aktívne upozornenia stále čakajú na kontrolu",
+          "warningBannerTitle_few": "{{count}} aktívne upozornenia stále čakajú na kontrolu",
+          "warningBannerTitle_plural": "{{count}} aktívnych upozornení stále čaká na kontrolu",
           "warningBannerDescription": "Tento zoznam používajte len na reálne rozhodnutia: potvrdené riziká vyriešte a falošné zhody rýchlo zamietnite.",
           "queue": "Zoznam produktových rozhodnutí",
           "queueDescription": "Potvrďte pravdepodobné zhody, zamietnite falošné poplachy alebo zaznamenajte vykonanú akciu."
@@ -915,8 +930,8 @@ const sk = {
           "eyebrow": "Stav kontrol katalógu",
           "completeTitle": "Každý aktuálny produkt má uložený výsledok kontroly",
           "incompleteTitle": "{{count}} produktov ešte nemá uložený výsledok",
-          "completeDescription": "Každý aktuálny Shopify produkt chráni Safety Gate monitoring. Ďalšie kontroly sa sústredia na zmenené produkty a nové Safety Gate alerty.",
-          "incompleteDescription": "Ochráňte zostávajúce produkty, aby sa každá aktuálna položka monitorovala voči budúcim Safety Gate alertom.",
+          "completeDescription": "Každý aktuálny produkt v Shopify má zaznamenanú kontrolu Safety Gate. Nové alebo zmenené produkty naďalej vyžadujú novú kontrolu.",
+          "incompleteDescription": "Skontrolujte zostávajúce produkty a uložte výsledok Safety Gate pre aktuálny katalóg.",
           "percent": "{{percent}}% s aktuálnym výsledkom",
           "productsCovered": "Skontrolované produkty",
           "productsCoveredDescription": "Produkty s uloženým výsledkom pre aktuálnu verziu v Shopify.",
@@ -933,7 +948,7 @@ const sk = {
           "title": "Skontrolovať katalóg",
           "description": "Prezrite uložené kontroly a spustite nové porovnanie produktov s aktuálnymi záznamami Safety Gate.",
           "checkAllProducts": "Skontrolovať zostávajúce produkty",
-          "checkingAll": "Kontrolujem katalóg..."
+          "checkingAll": "Kontrolujeme katalóg..."
         },
         "filters": {
           "all": "Všetky ({{count}})",
@@ -1077,12 +1092,12 @@ const sk = {
       },
       "settingsAdmin": {
         "configuration": "Konfigurácia",
-        "configurationDescription": "Stránka je zameraná na jedno rozhodnutie obchodníkaa: aké prísne má byť porovnávanie produktov s upozorneniami Safety Gate.",
+        "configurationDescription": "Stránka je zameraná na jedno rozhodnutie obchodníka: aké prísne má byť porovnávanie produktov s upozorneniami Safety Gate.",
         "currentThreshold": "Aktuálny prah",
         "storeSetting": "Nastavenie obchodu",
         "currentThresholdDescription": "Nižšie hodnoty zachytia viac možných zhôd. Vyššie hodnoty znižujú počet falošných poplachov.",
         "environmentDefault": "Predvolená hodnota prostredia",
-        "fallback": "Záloha",
+        "fallback": "Predvolená náhrada",
         "environmentDefaultDescription": "Použije sa vtedy, keď obchod ešte nemá uložený vlastný prah.",
         "matchingStrictness": "Prísnosť porovnávania",
         "monitoringModeEyebrow": "Režim monitoringu",
@@ -1120,7 +1135,7 @@ const sk = {
         },
         "valueEyebrow": "Monitoring katalógu",
         "valueTitle": "Čo ostáva pokryté",
-        "valueDescription": "Priebežná ochrana automaticky denne kontroluje váš katalóg voči alertom Safety Gate.",
+        "valueDescription": "Priebežné monitorovanie porovnáva príslušné produkty v katalógu s novo zverejnenými záznamami Safety Gate.",
         "included": {
           "eyebrow": "Priebežný monitoring",
           "title": "Čo má váš obchod pokryté",
@@ -1129,7 +1144,7 @@ const sk = {
           "monitoringDescription": "Nové Safety Gate záznamy sa porovnávajú s monitorovanými Shopify produktmi bez manuálneho skenu.",
           "evidenceTitle": "Exportovateľné dôkazy",
           "evidenceDescription": "Vyriešené a zamietnuté rozhodnutia uchovávajú poznámky, dôvody, rizikový kontext a časové značky.",
-          "teamTitle": "Review workflow",
+          "teamTitle": "Postup preverovania",
           "teamDescription": "Prioritná kontrola, správa dodávateľom a filtre pomáhajú tímu rýchlejšie riešiť skutočné rozhodnutia."
         },
         "mode": {
@@ -1144,7 +1159,7 @@ const sk = {
           "dailySafetyGateUpdates": "Denné Safety Gate aktualizácie",
           "shopifyProductUpdates": "Nové/upravené Shopify produkty",
           "auditTrail": "Auditná stopa",
-          "emailDigest": "E-mailový digest",
+          "emailDigest": "E-mailový súhrn",
           "autoQuarantine": "Prioritná kontrola"
         },
         "strictnessHint": "40-60% znamená širšie skenovanie. 70-85% je prísnejšie a zvyčajne vytvára menej falošných zhôd.",
@@ -1156,7 +1171,7 @@ const sk = {
           "balancedTitle": "Vyvážený základ",
           "balancedDescription": "Odporúčané pre väčšinu katalógov (65-70%). Zachytáva pravdepodobné riziká a udržiava nízky počet falošných poplachov.",
           "strictTitle": "Prísne porovnávanie",
-          "strictDescription": "Použite 80%+ ak je váš katalóg stabilný a chcete menej manuálnych kontrol."
+          "strictDescription": "Použite 80 %+, ak je váš katalóg stabilný a chcete menej manuálnych kontrol."
         },
         "automation": {
           "eyebrow": "Prevádzka v reálnom čase",
@@ -1195,11 +1210,11 @@ const sk = {
           "eyebrow": "Hodnota predplatného",
           "title": "Možnosti plánov",
           "description": "Funkcie a možnosti zahrnuté v monitorovacom pláne obchodu.",
-          "manualTitle": "Free: manuálne kontroly",
+          "manualTitle": "Bezplatne: manuálne kontroly",
           "manualDescription": "Spúšťajte kontroly po jednom produkte a sledujte posledný stav produktu.",
-          "monitorTitle": "Paid: denný monitoring a reporty",
+          "monitorTitle": "Platený plán: denný monitoring a reporty",
           "monitorDescription": "Porovnávajte nové Safety Gate alerty s katalógom, exportujte CSV audit reporty a udržiavajte históriu rozhodnutí.",
-          "advancedTitle": "Advanced: automatizácia a viacjazyčné workflow",
+          "advancedTitle": "Pokročilé: automatizácia a viacjazyčné postupy",
           "advancedDescription": "Pridajte prioritnú kontrolu, správu dodávateľovi a workflow v jazykoch EÚ."
         },
         "valueItems": {
@@ -1223,8 +1238,8 @@ const sk = {
             "description": "Nové Safety Gate upozornenia sa kontrolujú voči vášmu Shopify katalógu."
           },
           "review": {
-            "title": "Workflow rozhodnutí obchodníkaa",
-            "description": "Porovnajte zhodu, rozhodnite ďalší krok a udržujte zoznam použiteľný."
+            "title": "Postup rozhodovania obchodníka",
+            "description": "Porovnajte zhodu, zvoľte ďalší krok a udržujte zoznam aktuálny."
           },
           "audit": {
             "title": "Dôkazy pripravené na audit",
@@ -1241,7 +1256,7 @@ const sk = {
             "description": "Vyberte, ako tesne sa má produkt zhodovať so záznamom v Safety Gate, aby vyžadoval kontrolu.",
             "label": "Prísnosť zhody",
             "thresholdLabel": "Prah zhody: {{value}}%",
-            "broad": "40% (Voľný - Viac varovaní)",
+            "broad": "40 % (Široký – viac varovaní)",
             "balanced": "70% (Odporúčaný - Vyvážený)",
             "strict": "90% (Prísny - Menej varovaní)",
             "calibration": {
@@ -1258,7 +1273,7 @@ const sk = {
             "description": "Importujte aktuálne produkty zo Shopify do Safety Gate monitoringu a potom ich porovnajte s nedávnymi Safety Gate upozorneniami.",
             "label": "Import katalógu",
             "toScan": "Produkty na import do monitoringu: {{count}}",
-            "scanning": "Importujem katalóg a porovnávam produkty so Safety Gate upozorneniami...",
+            "scanning": "Importujeme katalóg a porovnávame produkty so Safety Gate upozorneniami...",
             "complete": "Katalóg je teraz monitorovaný",
             "scanned": "Naskenované produkty: {{count}}",
             "imported": "Produkty importované do monitoringu: {{count}}",
@@ -1316,6 +1331,7 @@ const sk = {
         "alerts": {
           "floating": {
             "selectedCount": "{{count}} vybrané upozornenie",
+            "selectedCount_few": "{{count}} vybrané upozornenia",
             "selectedCount_plural": "{{count}} vybraných upozornení",
             "resolveSelected": "Vyriešiť vybrané",
             "dismissSelected": "Zamietnuť vybrané"

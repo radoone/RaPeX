@@ -1,6 +1,6 @@
 {
   "runCheck": "Avvia verifica",
-  "openReview": "Esamina segnalazione Safety Gate",
+  "openReview": "Esamina riscontro Safety Gate",
   "close": "Chiudi",
   "again": "Verifica di nuovo",
   "done": "Fatto",
@@ -13,7 +13,7 @@
   "loadFailed": "Impossibile caricare lo stato Safety Gate",
   "unavailable": "Il monitoraggio Safety Gate non è attualmente disponibile.",
   "loading": "Caricamento dello stato di sicurezza del prodotto…",
-  "description": "Confronta questo prodotto Shopify con le segnalazioni EU Safety Gate ed esamina eventuali corrispondenze.",
+  "description": "Confronta questo prodotto Shopify con i record EU Safety Gate ed esamina eventuali corrispondenze.",
   "details": "Raccomandazione e dettagli",
   "reason": "Motivo",
   "checked": "Ultima verifica",

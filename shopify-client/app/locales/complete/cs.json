@@ -27,7 +27,7 @@
     "reviewMultipleMatches": "Zkontrolovat {{count}} shod",
     "reviewOneMatch": "Zkontrolovat 1 shodu",
     "reviewProductsNeedingAction": "Zkontrolovat {{count}} produktů vyžadujících akci",
-    "reviewProductsNeedingAction_few": "Zkontrolovat {{count}} produktů vyžadujících akci",
+    "reviewProductsNeedingAction_few": "Zkontrolovat {{count}} produkty vyžadující akci",
     "reviewProductsNeedingAction_many": "Zkontrolovat {{count}} produktů vyžadujících akci",
     "reviewProductsNeedingAction_one": "Zkontrolovat {{count}} produkt vyžadující akci",
     "reviewProductsNeedingAction_other": "Zkontrolovat {{count}} produktů vyžadujících akci",
@@ -45,7 +45,7 @@
       "actionNeeded": "Je potřeba akce",
       "actionNeededDescription": "Zkontrolujte shody, zamítněte falešné poplachy nebo vyřešte potvrzená rizika, aby fronta upozornění zůstala funkční.",
       "actionNeededTitle": "{{count}} aktivní upozornění stále vyžaduje rozhodnutí",
-      "actionNeededTitle_few": "{{count}} aktivní upozornění stále vyžaduje rozhodnutí",
+      "actionNeededTitle_few": "{{count}} aktivní upozornění stále vyžadují rozhodnutí",
       "actionNeededTitle_many": "{{count}} aktivních upozornění stále vyžaduje rozhodnutí",
       "actionNeededTitle_one": "{{count}} aktivní upozornění stále vyžaduje rozhodnutí",
       "actionNeededTitle_other": "{{count}} aktivních upozornění stále vyžaduje rozhodnutí",
@@ -66,7 +66,7 @@
       "queueDescription": "Potvrďte pravděpodobné shody, zamítněte falešné poplachy nebo zaznamenejte provedenou akci.",
       "warningBannerDescription": "Tuto frontu používejte pouze pro skutečná rozhodnutí: rychle vyřešte potvrzená rizika a zamítněte falešné poplachy.",
       "warningBannerTitle": "{{count}} aktivní upozornění stále vyžaduje kontrolu",
-      "warningBannerTitle_few": "{{count}} aktivní upozornění stále vyžaduje kontrolu",
+      "warningBannerTitle_few": "{{count}} aktivní upozornění stále vyžadují kontrolu",
       "warningBannerTitle_many": "{{count}} aktivních upozornění stále vyžaduje kontrolu",
       "warningBannerTitle_one": "{{count}} aktivní upozornění stále vyžaduje kontrolu",
       "warningBannerTitle_other": "{{count}} aktivních upozornění stále vyžaduje kontrolu",
@@ -107,10 +107,10 @@
     "table": {
       "accessibilityLabel": "Tabulka bezpečnostních upozornění",
       "empty": "Žádná upozornění neodpovídají vašim filtrům",
-      "emptyAllClearBody": "Momentálně nejsou žádná otevřená obchodní rozhodnutí. Denní monitorování stále probíhá a uzavřená rozhodnutí zůstávají v záznamech auditu.",
+      "emptyAllClearBody": "Momentálně nejsou žádná otevřená rozhodnutí obchodníka. Denní monitorování stále probíhá a uzavřená rozhodnutí zůstávají v záznamech auditu.",
       "emptyAllClearTitle": "Žádná možná shoda nečeká na posouzení.",
       "emptyFilteredBody": "Upravte filtry nebo vyhledejte jiný produkt. Vaše aktivní fronta může být stále prázdná.",
-      "emptyFilteredTitle": "Žádné položky k recenzi neodpovídají těmto filtrům",
+      "emptyFilteredTitle": "Žádné položky ke kontrole neodpovídají těmto filtrům",
       "headers": {
         "actions": "Akce",
         "detected": "Zjištěno",
@@ -118,12 +118,12 @@
         "risk": "Riziko",
         "status": "Stav"
       },
-      "order": "Objednávka",
+      "order": "Pořadí",
       "orderOptions": {
         "asc": "Nejstarší první",
         "desc": "Nejnovější první"
       },
-      "reviewProduct": "Rozhodnutí o recenzi pro {{title}}",
+      "reviewProduct": "Zkontrolovat nález pro {{title}}",
       "searchLabel": "Hledat upozornění",
       "searchPlaceholder": "Hledat podle názvu produktu...",
       "selectAll": "Vybrat všechny viditelné nálezy",
@@ -138,7 +138,7 @@
         "risk": "Úroveň rizika"
       },
       "tabs": {
-        "active": "Vyžaduje recenzi",
+        "active": "Vyžaduje kontrolu",
         "all": "Vše",
         "dismissed": "Zamítnuto",
         "resolved": "Vyřešeno"
@@ -146,7 +146,7 @@
       "thumbnailLabel": "Miniatura {{title}}",
       "viewProduct": "Zobrazit zaznamenaný nález pro {{title}}"
     },
-    "title": "Fronta recenzí",
+    "title": "Fronta ke kontrole",
     "toasts": {
       "updated": "Upozornění aktualizováno"
     }
@@ -179,16 +179,16 @@
       "value": "Hodnota"
     },
     "focus": {
-      "criticalLead": "Tento produkt má shodu s vysokou spolehlivostí. Rozhodnutí zaznamenejte až po recenzi.",
+      "criticalLead": "Tento produkt má shodu s vysokou spolehlivostí. Rozhodnutí zaznamenejte až po kontrole.",
       "criticalStepCompare": "Porovnejte fotografii vašeho produktu s první shodou Safety Gate níže.",
-      "criticalStepDecide": "Vyberte výsledek v nabídce Zaznamenat rozhodnutí na základě vaší recenze.",
+      "criticalStepDecide": "Vyberte výsledek v nabídce Zaznamenat rozhodnutí na základě vaší kontroly.",
       "criticalStepDocument": "Přidejte interní poznámky pro sledovatelnost a následnou kontrolu dodavatele.",
       "criticalTitle": "Akce je vyžadována ihned",
       "recordedOutcome": "Zaznamenaný výsledek: {{outcome}}",
       "reviewedLead": "Toto upozornění není aktivní. Udržujte záznamy přehledné pro audity.",
       "reviewedStepAudit": "Ověřte vybrané řešení a poznámky.",
       "reviewedStepReactivate": "Reaktivujte pouze v případě, že se objeví nové důkazy o produktu.",
-      "reviewedTitle": "Recenze již dokončena",
+      "reviewedTitle": "Kontrola již dokončena",
       "safeLead": "Aktuální výsledek je bezpečný. Pokračujte v monitorování aktualizací produktu.",
       "safeStepClose": "Zavřete tento detail a pokračujte s dalšími aktivními upozorněními.",
       "safeStepMonitor": "Ponechte tento produkt v automatickém monitorování.",
@@ -266,15 +266,15 @@
       "whatHappenedRisk": "Tento produkt Shopify vypadá jako produkt již nahlášený v Safety Gate.",
       "whatHappenedSafe": "Poslední kontrola nenašla pravděpodobnou shodu se Safety Gate.",
       "whatToDo": "Co mám dělat?",
-      "whyMatched": "Proč se shodovalo"
+      "whyMatched": "Proč došlo ke shodě"
     },
     "seriousRisk": "Vážné riziko {{category}}",
     "summary": {
-      "confidence": "Důvěra",
-      "confidenceUnknown": "Důvěra neznámá",
+      "confidence": "Spolehlivost shody",
+      "confidenceUnknown": "Spolehlivost neznámá",
       "decisionRecorded": "Rozhodnutí zaznamenáno",
       "decisionRequired": "Je vyžadováno rozhodnutí",
-      "highConfidence": "Vysoká důvěra",
+      "highConfidence": "Vysoká spolehlivost",
       "likelyMatch": "Pravděpodobná shoda",
       "likelySafetyGateMatch": "Pravděpodobná shoda se Safety Gate",
       "matchType": "Typ shody",
@@ -284,7 +284,7 @@
       "reviewRecommended": "Doporučena kontrola"
     },
     "supplierFollowUp": {
-      "copy": "Kopírovat následnou kontrolu dodavatele",
+      "copy": "Zkopírovat zprávu pro dodavatele",
       "template": "Dobrý den, kontrolujeme produkt {{product}}, protože se může shodovat s upozorněním Safety Gate {{alert}} (riziko: {{risk}}). Potvrďte prosím, zda se jedná o stejný model/šarži, poskytněte dokumentaci o bezpečnosti produktu a vysvětlete případné rozdíly. Důvod shody: {{reason}}"
     },
     "technicalDetails": {
@@ -296,7 +296,7 @@
     "textOnly": "Pouze textová kontrola",
     "viewOnSafetyGate": "Zobrazit na Safety Gate",
     "originalReason": "Zobrazit původní odůvodnění AI",
-    "whyThisMatched": "Proč se to shodovalo",
+    "whyThisMatched": "Proč došlo ke shodě",
     "withImage": "Zkontrolováno s obrázky",
     "yourProduct": "Váš produkt Shopify"
   },
@@ -435,7 +435,7 @@
       "lastSafetyGateUpdateChecked": "Poslední zkontrolovaná aktualizace Safety Gate",
       "latestRun": "Poslední spuštění",
       "monitoringRunDateUnknown": "Čas není k dispozici",
-      "monitoringRunHistoryEmpty": "Zatím nebyly zaznamenány žádné naplánované spuštění monitoringu.",
+      "monitoringRunHistoryEmpty": "Zatím nebyla zaznamenána žádná naplánovaná spuštění monitoringu.",
       "monitoringRunHistoryTitle": "Nedávná spuštění monitoringu",
       "monitoringRunProgress": "{{products}} produktů zkontrolováno · {{alerts}} nových upozornění",
       "monitoringRunStatus": {
@@ -462,7 +462,7 @@
       "nextAutomaticCheck": "Další automatická kontrola",
       "noActiveAlertsDescription": "Vaše nejnovější kontroly aktuálně nevyžadují žádnou akci. Pokračujte ve skenování nově přidaných produktů, abyste udrželi pokrytí.",
       "noActiveAlertsTitle": "Žádná aktivní bezpečnostní upozornění",
-      "noAlertsDescription": "Momentálně nejsou žádné otevřené recenze produktů. To je stále užitečné: denní monitoring pokračuje na pozadí a vaše důkazy zůstávají připraveny k exportu.",
+      "noAlertsDescription": "Momentálně nejsou žádné otevřené kontroly produktů. To je stále užitečné: denní monitoring pokračuje na pozadí a vaše důkazy zůstávají připraveny k exportu.",
       "noAlertsTitle": "Žádné produkty nevyžadují kontrolu",
       "priorityQueue": "Fronta rozhodnutí",
       "productsCoveredShort": "se zaznamenaným výsledkem kontroly",
@@ -821,7 +821,7 @@
         "notChecked": "Nezkontrolováno",
         "reviewed": "Zkontrolováno",
         "safe": "Nenalezena žádná shoda",
-        "unsafe": "Vyžaduje recenzi"
+        "unsafe": "Vyžaduje kontrolu"
       },
       "totalChecks": "{{count}} celkem",
       "unknownVendor": "Neznámý dodavatel"
@@ -859,7 +859,7 @@
       "manualCompleted": "Ruční kontroly dokončeny",
       "manualCompletedDescription": "Zkontrolováno {{checked}} z {{total}} produktů",
       "noOpenReviews": "Žádná otevřená rozhodnutí o produktech.",
-      "noRisks": "Zatím nebyly zjištěny žádné rizika.",
+      "noRisks": "Zatím nebyla zjištěna žádná rizika.",
       "prioritise": "Upřednostněte tyto produkty k akci.",
       "productsDescription": "Nejnovější produkty z vašeho obchodu.",
       "productsFlagged": "Označeno produktů",
@@ -882,7 +882,7 @@
     "dashboard": "Přehled",
     "evidence": "Auditní záznam",
     "manualCheck": "Pokrytí katalogu",
-    "safetyAlerts": "Fronta recenzí",
+    "safetyAlerts": "Fronta ke kontrole",
     "settings": "Nastavení"
   },
   "news": {
@@ -1172,7 +1172,7 @@
       "shopifyProductUpdates": "Nové/aktualizované produkty Shopify"
     },
     "storeSetting": "Nastavení obchodu",
-    "strictnessHint": "40–60 % je širší skenování. 70–85 % je přísnější a obvykle produkuje méně falešných pozitiv.",
+    "strictnessHint": "40–60 % je širší skenování. 70–85 % je přísnější a obvykle vede k menšímu počtu falešných poplachů.",
     "valueDescription": "Průběžné monitorování porovnává způsobilé produkty v katalogu s nově publikovanými záznamy Safety Gate.",
     "valueEyebrow": "Monitorování katalogu",
     "valueItems": {
@@ -1193,7 +1193,7 @@
     "dismissed": "Zamítnuto",
     "flagged": "označeno",
     "monitored": "Monitorováno",
-    "needsReview": "Vyžaduje recenzi",
+    "needsReview": "Vyžaduje kontrolu",
     "notChecked": "Nezkontrolováno",
     "protected": "Zkontrolováno",
     "resolved": "Vyřešeno",
@@ -1201,7 +1201,7 @@
     "safe": "Nenalezena žádná shoda",
     "scanning": "Probíhá skenování",
     "unprotected": "Nezkontrolováno",
-    "unsafe": "Vyžaduje recenzi",
+    "unsafe": "Vyžaduje kontrolu",
     "updated": "Aktualizováno"
   },
   "uxEnhancements": {
@@ -1209,7 +1209,7 @@
       "actions": {
         "dismiss": "Rozhodnutí zaznamenáno: zamítnuto",
         "check": "Produkt zkontrolován",
-        "quarantine": "Produkt označen k revizi",
+        "quarantine": "Produkt označen ke kontrole",
         "resolve": "Rozhodnutí zaznamenáno: vyřešeno"
       },
       "description": "Zaznamenané bezpečnostní kontroly, rozhodnutí o produktech a důkazy uchovávané pro zprávy o auditu.",
@@ -1232,7 +1232,7 @@
     },
     "alerts": {
       "floating": {
-        "dismissSelected": "Zavřít vybrané",
+        "dismissSelected": "Zamítnout vybrané",
         "resolveSelected": "Vyřešit vybrané",
         "selectedCount": "{{count}} vybrané upozornění",
         "selectedCount_few": "{{count}} vybraná upozornění",
@@ -1248,13 +1248,13 @@
         "highRiskDesc": "Závažné úrovně rizika vyžadující akci.",
         "needsReview": "Vyžaduje kontrolu",
         "needsReviewDesc": "Čekající bezpečnostní upozornění.",
-        "resolved": "Vyřešeno / Zavřeno",
+        "resolved": "Vyřešeno / Zamítnuto",
         "resolvedDesc": "Minulá upozornění uchovaná pro audit.",
         "title": "Rychlé filtry"
       }
     },
     "complianceRing": {
-      "scoreLabel": "Vymazat",
+      "scoreLabel": "Bez nálezů",
       "subtitle": "Podíl zkontrolovaných produktů bez otevřených položek ke kontrole",
       "title": "Stav monitorovaného katalogu"
     }
@@ -1304,7 +1304,7 @@
     "decisionTo": "Datum rozhodnutí do",
     "detectedAt": "Nález zjištěn",
     "differentIdentifiers": "Různé identifikátory: {{fields}}. Před rozhodnutím je zkontrolujte.",
-    "documentedFindings": "Nálezy aktuálně vyřešené nebo zavřené",
+    "documentedFindings": "Nálezy aktuálně vyřešené nebo zamítnuté",
     "download": "Stáhnout CSV",
     "emptyHelp": "Nejsou zaznamenány žádné otevřené nálezy. To nepotvrzuje, že jsou vaše produkty bezpečné. Zkontrolujte pokrytí katalogu a poslední spuštění monitorování.",
     "eventCount": "{{count}} událostí rozhodnutí",
@@ -1335,7 +1335,7 @@
       "enabled": "Povoleno – denní kontroly",
       "failed": "Poslední automatická kontrola selhala",
       "paused": "Pozastaveno – žádný aktuální plán monitorování",
-      "preview": "Náhled vývoje – fakturace vynechána",
+      "preview": "Vývojový náhled – fakturace vynechána",
       "processing": "Kontrola ve frontě nebo probíhá",
       "unknown": "Aktivita monitorování nepotvrzena",
       "unverified": "Pozastaveno – předplatné nelze ověřit"
@@ -1344,7 +1344,7 @@
     "monitoringUnknownHelp": "Není k dispozici žádné úspěšné spuštění monitorování, které by potvrdilo nedávnou aktivitu. Obnovte pro opětovnou kontrolu.",
     "neverRun": "Nezaznamenáno žádné dokončené spuštění monitorování",
     "noCurrentResult": "Je potřeba aktuální výsledek",
-    "noDecisions": "Zatím nebyly zaznamenány žádné rozhodnutí. Otevřete nález, porovnejte produkty a zaznamenejte, co jste zkontrolovali.",
+    "noDecisions": "Zatím nebyla zaznamenána žádná rozhodnutí. Otevřete nález, porovnejte produkty a zaznamenejte, co jste zkontrolovali.",
     "noFilteredDecisions": "Žádné události rozhodnutí neodpovídají těmto filtrům. Vymažte filtry pro zobrazení celé historie.",
     "noFilteredFindings": "Žádné nálezy neodpovídají těmto filtrům. Vymažte filtry pro zobrazení celého seznamu.",
     "noMatch": "Nenalezena žádná shoda",
@@ -1388,7 +1388,7 @@
     "recommended": "Doporučené nastavení",
     "referenceMissing": "Oficiální číslo případu není k dispozici",
     "remaining": "Nezkontrolováno nebo změněno",
-    "reopened": "Znovu otevřeno k revizi",
+    "reopened": "Znovu otevřeno ke kontrole",
     "reportEmpty": "Žádné nálezy neodpovídají těmto filtrům.",
     "reportTitle": "Zpráva o kontrolách a rozhodnutích",
     "resultHelp": "Zaznamenání výsledku dokumentuje vaši kontrolu v auditní stopě a nemění produkt Shopify.",
@@ -1407,12 +1407,12 @@
       "serious": "Vážné riziko",
       "unknown": "Riziko v upozornění Safety Gate"
     },
-    "runScope": "Kontroly produktů: {{products}} · Zvážené záznamy Safety Gate: {{records}} · Nové nálezy: {{findings}}",
+    "runScope": "Kontroly produktů: {{products}} · Posouzené záznamy Safety Gate: {{records}} · Nové nálezy: {{findings}}",
     "saved": "Nastavení uloženo.",
     "saveChanges": "Uložit změny",
     "scope": "Nálezy od {{from}} do {{to}}",
     "scoreDetails": "Podrobnosti o podobnosti",
-    "scoreHelp": "Jedná se o skóre podobnosti používané k prioritizaci kontroly, nikoli o pravděpodobnost, že je váš produkt nebezpečný.",
+    "scoreHelp": "Toto skóre použijte k stanovení priority kontroly. Produkt a dotčenou šarži ověřte podle výše uvedených důkazů. Uložené vysvětlení AI může obsahovat neověřená tvrzení.",
     "settingsAdvanced": "Pokročilé porovnávání a vyloučení",
     "shop": "Obchod",
     "showMore": "Zobrazit více produktů",
@@ -1496,7 +1496,7 @@
       "enabled": "Zapnuto · čeká na další kontrolu",
       "failed": "Poslední kontrola selhala",
       "paused": "Pozastaveno",
-      "preview": "Náhled vývoje",
+      "preview": "Vývojový náhled",
       "processing": "Kontrola probíhá",
       "unknown": "Aktivita nepotvrzena",
       "unverified": "Ověření plánu není k dispozici",
@@ -1544,14 +1544,14 @@
     "verifyApplicability": "Zkontrolujte, zda se oficiální upozornění vztahuje na váš produkt."
   },
   "pendingCoverage": {
-    "automaticCount_few": "{{count}} produktů má automatické kontroly ve frontě.",
+    "automaticCount_few": "{{count}} produkty mají automatické kontroly ve frontě.",
     "automaticCount_many": "{{count}} produktů má automatické kontroly ve frontě.",
     "automaticCount_one": "{{count}} produkt má automatickou kontrolu ve frontě.",
     "automaticCount_other": "{{count}} produktů má automatické kontroly ve frontě.",
     "automaticCount_plural": "{{count}} produktů má automatické kontroly ve frontě.",
     "automaticOnly": "ZeroRecall tyto produkty kontroluje automaticky. Není potřeba žádná akce.",
     "batchResult": "Kontroly dokončeny: {{checked}}. Neúspěšné kontroly: {{failed}}.",
-    "checkBatch_few": "Zkontrolovat {{count}} produktů",
+    "checkBatch_few": "Zkontrolovat {{count}} produkty",
     "checkBatch_many": "Zkontrolovat {{count}} produktů",
     "checkBatch_one": "Zkontrolovat {{count}} produkt",
     "checkBatch_other": "Zkontrolovat {{count}} produktů",
@@ -1571,7 +1571,7 @@
       "planUnconfirmed": "Automatická kontrola a stav plánu nepotvrzeny",
       "unconfirmed": "Automatická kontrola nepotvrzena"
     },
-    "title_few": "{{count}} produktů čeká na kontrolu",
+    "title_few": "{{count}} produkty čekají na kontrolu",
     "title_many": "{{count}} produktů čeká na kontrolu",
     "title_one": "{{count}} produkt čeká na kontrolu",
     "title_other": "{{count}} produktů čeká na kontrolu",

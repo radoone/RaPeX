@@ -118,7 +118,7 @@
         "risk": "Risque",
         "status": "Statut"
       },
-      "order": "Commande",
+      "order": "Ordre",
       "orderOptions": {
         "asc": "Du plus ancien au plus récent",
         "desc": "Du plus récent au plus ancien"
@@ -236,7 +236,7 @@
         "brand": "Marque",
         "field": "Identifiant",
         "match": "Correspondance",
-        "mismatch": "Discrépance",
+        "mismatch": "Écart",
         "model": "Modèle",
         "notSpecified": "non spécifié",
         "result": "Comparaison",
@@ -338,7 +338,7 @@
     "statusFreeUsed": "Scan gratuit utilisé",
     "statusLabel": "Plan actuel",
     "statusUnverified": "L'abonnement n'a pas pu être vérifié",
-    "upgradePlanButton": "Mettre à niveau vers Pro",
+    "upgradePlanButton": "Passer à Pro",
     "upgradeRequiredDescription": "Votre scan initial gratuit est terminé. Choisissez un plan Shopify pour surveiller les nouvelles alertes Safety Gate et vérifier les produits modifiés.",
     "upgradeRequiredHeading": "Continuer la surveillance Safety Gate",
     "verificationError": "Les nouveaux scans sont suspendus jusqu'à ce que la facturation Shopify puisse être vérifiée. Vos constatations et décisions existantes restent disponibles."
@@ -523,7 +523,7 @@
           "emptyCatalogDescription": "Ajoutez des produits à votre catalogue Shopify et ZeroRecall sera prêt à les couvrir.",
           "emptyCatalogTitle": "Aucun produit à surveiller pour le moment",
           "eyebrow": "Statut Safety Gate actuel",
-          "title": "Aucune action nécessaire"
+          "title": "Aucune correspondance en attente d'examen"
         },
         "none": "Aucun",
         "reviewNeeded": {
@@ -561,6 +561,8 @@
       "valueProofTitle": "Ce que ZeroRecall continue de faire",
       "valueProofTitleComplete": "Chaque produit actuel a une vérification enregistrée",
       "valueProofTitleIncomplete": "{{count}} produits ont une vérification enregistrée",
+      "valueProofTitleIncomplete_one": "{{count}} produit a une vérification enregistrée",
+      "valueProofTitleIncomplete_other": "{{count}} produits ont une vérification enregistrée",
       "warningBannerDescription": "Examinez ces correspondances, rejetez les faux positifs ou résolvez les problèmes confirmés afin que la file d'attente reste gérable.",
       "warningBannerTitle": "{{count}} alerte active nécessite une décision du marchand",
       "warningBannerTitle_few": "{{count}} alertes actives nécessitent des décisions du marchand",
@@ -610,7 +612,7 @@
       "heading": "Audit de sécurité du catalogue gratuit en cours...",
       "inProgress": "En cours...",
       "pending": "En attente",
-      "progress": "Importé {{imported}} produits sur {{fetched}} ; {{scanned}} produits comparés avec {{alerts}} alertes Safety Gate jusqu'à présent.",
+      "progress": "{{imported}} produits importés sur {{fetched}} ; {{scanned}} produits comparés avec {{alerts}} alertes Safety Gate jusqu'à présent.",
       "stepAudit": "3. Préparer la piste d'audit GPSR et l'état de conformité",
       "stepImport": "1. Importer les produits de Shopify",
       "stepScan": "2. Comparer avec la base de données Safety Gate (plus de 35 000 enregistrements)",
@@ -642,7 +644,9 @@
       "title": "Actions rapides"
     },
     "recentAlerts": {
-      "active": "{{count}} actifs",
+      "active": "{{count}} actives",
+      "active_one": "{{count}} active",
+      "active_other": "{{count}} actives",
       "allResolved": "Tous résolus",
       "description": "Enquêtez sur les dernières correspondances de Safety Gate avant d'exécuter les commandes.",
       "emptyState": {
@@ -660,7 +664,7 @@
     "safetyBreakdown": {
       "actionDesc": "Correspondances trouvées avec les rapports EU Safety Gate qui nécessitent un examen et une résolution.",
       "actionLabel": "Action requise",
-      "description": "Aperçu de la vérification de votre catalogue de produits par rapport aux listes de sécurité européennes et à la directive GPSR.",
+      "description": "Aperçu de la vérification de votre catalogue de produits par rapport aux listes de sécurité européennes et au règlement GPSR.",
       "eyebrow": "État de la protection du catalogue",
       "protectedDesc": "Produits pour lesquels la dernière vérification enregistrée n'a trouvé aucune correspondance probable.",
       "protectedLabel": "Produits vérifiés sans problèmes ouverts",
@@ -706,7 +710,9 @@
         "productsCheckedZero": "Effectuez une vérification en masse pour analyser votre catalogue actuel."
       },
       "newSetup": "Nouvelle configuration",
-      "open": "{{count}} ouverts",
+      "open": "{{count}} ouvertes",
+      "open_one": "{{count}} ouverte",
+      "open_other": "{{count}} ouvertes",
       "productsChecked": "Produits vérifiés",
       "resolved": "{{count}} résolu"
     },
@@ -832,6 +838,8 @@
       "eyebrow": "État de la vérification du catalogue",
       "incompleteDescription": "Vérifiez les produits restants pour enregistrer un résultat Safety Gate pour le catalogue actuel.",
       "incompleteTitle": "{{count}} produits n'ont pas encore de vérification enregistrée",
+      "incompleteTitle_one": "{{count}} produit n'a pas encore de vérification enregistrée",
+      "incompleteTitle_other": "{{count}} produits n'ont pas encore de vérification enregistrée",
       "lastProductNeedsReview": "La dernière vérification de produit a créé ou mis à jour un élément d'examen.",
       "lastProductSafe": "La dernière vérification de produit n'a trouvé aucune correspondance probable avec Safety Gate.",
       "lastRun": "Dernière vérification",
@@ -1123,7 +1131,7 @@
       "monitoringTitle": "Surveillance continue de l'UE",
       "teamDescription": "L'examen prioritaire, la documentation des fournisseurs et les filtres aident votre équipe à prendre des décisions réelles plus rapidement.",
       "teamTitle": "Flux de travail d'examen",
-      "title": "Ce que votre boutique couvre"
+      "title": "Ce qui reste couvert pour votre boutique"
     },
     "matchingStrictness": "Rigueur de la correspondance",
     "mode": {
@@ -1133,7 +1141,7 @@
     },
     "monitoringModeEyebrow": "Mode de surveillance",
     "notifications": {
-      "emailHelp": "Initialement tiré de Shopify. Vous pouvez utiliser une adresse différente.",
+      "emailHelp": "Initialement repris de Shopify. Vous pouvez utiliser une autre adresse.",
       "emailLabel": "E-mail de notification",
       "enabledDescription": "Choisissez si vous recevez des résultats urgents, un résumé hebdomadaire ou les deux.",
       "enabledTitle": "Alertes de sécurité par e-mail",
@@ -1254,7 +1262,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Effacer",
+      "scoreLabel": "Conforme",
       "subtitle": "Part des produits vérifiés sans éléments d'examen ouverts",
       "title": "État du catalogue surveillé"
     }
@@ -1412,7 +1420,7 @@
     "saveChanges": "Enregistrer les modifications",
     "scope": "Constatations du {{from}} au {{to}}",
     "scoreDetails": "Détails de la similarité",
-    "scoreHelp": "Ce sont des scores de similarité utilisés pour prioriser l'examen, et non une probabilité que votre produit soit dangereux.",
+    "scoreHelp": "Utilisez ce score pour prioriser les examens. Vérifiez le produit et le lot concerné à l'aide des preuves ci-dessus. L'explication enregistrée de l'IA peut contenir des affirmations non vérifiées.",
     "settingsAdvanced": "Correspondance avancée et exclusions",
     "shop": "Boutique",
     "showMore": "Afficher plus de produits",
@@ -1554,7 +1562,7 @@
     "checkBatch_plural": "Vérifier {{count}} produits",
     "complete": "Chaque version actuelle du produit Shopify a un résultat enregistré.",
     "current": "Résultats actuels pour {{checked}} produits sur {{total}}.",
-    "empty": "Les produits apparaissent ici après que vous les ayez ajoutés dans Shopify.",
+    "empty": "Les produits apparaissent ici après que vous les avez ajoutés dans Shopify.",
     "emptyTitle": "Aucun produit à vérifier pour l'instant",
     "filters": "Rechercher et filtrer",
     "manualHelp": "Vérifiez les produits maintenant si ZeroRecall n'a pas de vérification automatique confirmée.",

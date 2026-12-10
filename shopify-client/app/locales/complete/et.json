@@ -106,11 +106,11 @@
     "subtitle": "Vaadake üle tooted, mis vajavad otsust.",
     "table": {
       "accessibilityLabel": "Ohutusteavituste tabel",
-      "empty": "Filtreid vastavaid teavitusi ei leitud",
+      "empty": "Filtritele vastavaid hoiatusi ei leitud",
       "emptyAllClearBody": "Praegu pole ühtegi avatud kaupmehe otsust. Igapäevane jälgimine jätkub ja suletud otsused jäävad auditi logisse.",
       "emptyAllClearTitle": "Ükski võimalik vaste ei oota ülevaatamist.",
       "emptyFilteredBody": "Kohandage filtreid või otsige teist toodet. Teie aktiivne järjekord võib siiski olla tühi.",
-      "emptyFilteredTitle": "Ülevaatuse üksused ei vasta nendele filtritele",
+      "emptyFilteredTitle": "Ükski ülevaatuse üksus ei vasta nendele filtritele",
       "headers": {
         "actions": "Tegevused",
         "detected": "Tuvastatud",
@@ -182,7 +182,7 @@
       "criticalLead": "Sellel tootel on suure usaldusväärsusega vaste. Salvestage otsus alles pärast ülevaatamist.",
       "criticalStepCompare": "Võrrelge oma toote fotot alloleva esimese Safety Gate'i vastega.",
       "criticalStepDecide": "Valige tulemus menüüst „Salvesta otsus“ oma ülevaatuse põhjal.",
-      "criticalStepDocument": "Lisage sisekaemused jälgitavuse ja tarnija järelkontrolli jaoks.",
+      "criticalStepDocument": "Lisage sisemised märkused jälgitavuse ja tarnijaga suhtlemise jaoks.",
       "criticalTitle": "Vajalik tegevus kohe",
       "recordedOutcome": "Salvestatud tulemus: {{outcome}}",
       "reviewedLead": "See teavitus ei ole aktiivne. Hoidke kirjed auditite jaoks selged.",
@@ -221,7 +221,7 @@
       "compareHeading": "Võrdle tooteid",
       "compareHint": "Enne otsustamist kontrolli fotosid, brändi, mudelit ja kategooriat.",
       "decisionHeading": "Salvesta oma otsus",
-      "decisionPrompt": "Vali ülevaatuse tulemus. Saate lisada märkuse selle kohta, mida kontrollisite.",
+      "decisionPrompt": "Valige ülevaatuse tulemus. Saate lisada märkuse selle kohta, mida kontrollisite.",
       "fullEvidence": "Täielik Safety Gate'i tõendusmaterjal ({{count}})",
       "groupHelp": {
         "action": "Sulge leid pärast toote müügilt eemaldamist või Shopify's värskendamist.",
@@ -309,7 +309,7 @@
     "empty": "Tooteohutuse leide pole veel salvestatud.",
     "eyebrow": "Ekspordiks valmis kirje",
     "generated": "Genereeritud {{date}}",
-    "heading": "Leidud ja otsused",
+    "heading": "Leiud ja otsused",
     "needsReview": "Vajab ülevaatamist",
     "notRecorded": "Salvestamata",
     "open": "Ava auditiaruanne",
@@ -323,7 +323,7 @@
     "viewHistory": "Vaata auditi ajalugu"
   },
   "billing": {
-    "freeScanAvailableDescription": "Teil on saadaval 1 tasuta kataloogi skaneerimine. Käivitage oma esimene audit, et kontrollida oma poe tooteid EL-i Safety Gate'i andmebaasi ohtlike mitte-toidukaupade osas.",
+    "freeScanAvailableDescription": "Teil on saadaval 1 tasuta kataloogi skaneerimine. Käivitage oma esimene audit, et kontrollida oma poe tooteid EL-i Safety Gate'i andmebaasi ohtlike toiduks mittekasutatavate toodete osas.",
     "freeScanAvailableHeading": "Tasuta esialgne kataloogi skaneerimine aktiivne",
     "managePlanButton": "Halda tellimust",
     "planActiveDescription": "Jälgimine on selle Shopify poe jaoks lubatud. Vaadake üle viimane käivitus ja kõik tooted, mis vajavad tähelepanu.",
@@ -333,7 +333,7 @@
     "planTitle": "Tellimus ja ohutusjälgimine",
     "pricingUnavailable": "Shopify hinnakujundus pole selle rakenduse jaoks konfigureeritud.",
     "statusActivePro": "ZeroRecall Pro (aktiivne)",
-    "statusDevelopmentBypass": "Arenduse eelvaade (arveldamine mööda hiilitud)",
+    "statusDevelopmentBypass": "Arenduse eelvaade (arveldamine vahele jäetud)",
     "statusFreeAvailable": "Tasuta esialgne skaneerimine",
     "statusFreeUsed": "Tasuta skaneerimine kasutatud",
     "statusLabel": "Praegune plaan",
@@ -407,7 +407,7 @@
       "criticalBannerTitle_other": "{{count}} aktiivset hoiatust sisaldavad kõrge riskiga vasteid",
       "criticalBannerTitle_plural": "{{count}} aktiivset hoiatust sisaldavad kõrge riskiga vasteid",
       "daily": "Igapäevane",
-      "dailyAtTime": "Igapäevaselt kell 03:47 Euroopa/Bratislava",
+      "dailyAtTime": "Igapäevaselt kell 03:47 (Europe/Bratislava)",
       "dailyAtTimePlanned": "Planeeritud (iga päev kell 03:47)",
       "decisionsClosed": "Otsused suletud",
       "demoAlert": {
@@ -520,10 +520,10 @@
         "noActionNeeded": {
           "action": "Vaata kataloogi katvust",
           "description": "Ükski teie jälgitava kataloogi toode ei vasta praegu EL-i Safety Gate'i hoiatustele. Jälgimine jätkub taustal ja tööd vajavad ainult uued hoiatused või muudetud tooted.",
-          "emptyCatalogDescription": "Lisage tooteid oma Shopify kataloogi ja ZeroRecall on valmis neid katma.",
+          "emptyCatalogDescription": "Lisage tooteid oma Shopify kataloogi ja ZeroRecall on valmis neid jälgima.",
           "emptyCatalogTitle": "Jälgitavaid tooteid pole veel",
           "eyebrow": "Praegune Safety Gate'i olek",
-          "title": "Tegevust pole vaja"
+          "title": "Ükski vaste ei oota ülevaatamist"
         },
         "none": "Puudub",
         "reviewNeeded": {
@@ -631,7 +631,7 @@
       "totalRecorded": "{{count}} kokku salvestatud"
     },
     "monitorCard": {
-      "description": "Jälgige hoiatusi, käivitage kataloogi kontrollid ja hoidke regulaatoreid rahulolevana.",
+      "description": "Jälgige hoiatusi, käivitage kataloogi kontrollid ja täitke järelevalveasutuste nõudeid.",
       "reviewAction": "Vaata hoiatusi üle",
       "title": "Jälgige tooteohutust lühidalt"
     },
@@ -719,7 +719,7 @@
     "yesterday": "Eile"
   },
   "errors": {
-    "apiError": "Väline ohutusteenus on ajutiselt saadaval. Palun proovige hiljem uuesti.",
+    "apiError": "Väline ohutusteenus ei ole ajutiselt saadaval. Palun proovige hiljem uuesti.",
     "pageLoadFailed": "Lehe laadimine ebaõnnestus",
     "unknown": "Midagi läks valesti"
   },
@@ -1018,7 +1018,7 @@
   "settings": {
     "monitoring": {
       "automatic": {
-        "description": "Tooteid kontrollitakse automaatselt veebikonksude kaudu loomisel või uuendamisel.",
+        "description": "Tooteid kontrollitakse automaatselt webhookide kaudu loomisel või uuendamisel.",
         "enabled": "Lubatud",
         "title": "Automaatne kontrollimine"
       },
@@ -1123,7 +1123,7 @@
       "monitoringTitle": "Pidev EL-i jälgimine",
       "teamDescription": "Prioriteetne ülevaatus, tarnija dokumentatsioon ja filtrid aitavad teie meeskonnal kiiremini tegeleda tegelike otsustega.",
       "teamTitle": "Ülevaatuse töövoog",
-      "title": "Mida teie pood hõlmab"
+      "title": "Mis püsib teie poe jaoks kaetud"
     },
     "matchingStrictness": "Vastavuse rangus",
     "mode": {
@@ -1232,7 +1232,7 @@
     },
     "alerts": {
       "floating": {
-        "dismissSelected": "Loobu valitud",
+        "dismissSelected": "Lükka valitud tagasi",
         "resolveSelected": "Lahenda valitud",
         "selectedCount": "{{count}} valitud hoiatus",
         "selectedCount_few": "{{count}} valitud hoiatust",
@@ -1254,7 +1254,7 @@
       }
     },
     "complianceRing": {
-      "scoreLabel": "Tühjenda",
+      "scoreLabel": "Korras",
       "subtitle": "Kontrollitud toodete osakaal ilma avatud ülevaatusobjektideta",
       "title": "Jälgitava kataloogi seisund"
     }
@@ -1273,7 +1273,7 @@
     "compare": "Võrdle tooteid",
     "compareProduct": "Võrdle tooteid: {{title}}",
     "coverageFiltersHelp": "Katvus ja avatud leiud on eraldi: muudetud tootel võib olla ka leid, mis ootab ülevaatamist.",
-    "coverageIncomplete": "{{count}} toodet vajavad praegust kontrolli",
+    "coverageIncomplete": "{{count}} toodet vajab ajakohast kontrolli",
     "coverageScope": "Näidatakse {{visible}} {{total}} kataloogi tootest.",
     "csv": {
       "action": "Otsuse tegevus",
@@ -1328,14 +1328,14 @@
     "chooseOutcomeLink": "Vali tulemus",
     "lastSuccess": "Viimane edukas jälgimiskäivitus",
     "matchingIdentifiers": "Vastavad identifikaatorid: {{fields}}.",
-    "matchNeedsVerification": "Võimalik vaste. Enne otsustamist võrrelge fotosid ja identifikaatoreid ametliku kirjetega.",
+    "matchNeedsVerification": "Võimalik vaste. Enne otsustamist võrrelge fotosid ja identifikaatoreid ametliku kirjega.",
     "matchNotConfirmed": "Vastavust ei kinnitatud pärast tõendite ülevaatamist",
     "missingIdentifiers": "Mõned identifikaatorid puuduvad. Võrrelge olemasolevaid fotosid ja küsige oma tarnijalt mudelit, vöötkoodi ja partiid.",
     "monitoring": {
       "enabled": "Lubatud – igapäevased kontrollid",
       "failed": "Viimane automaatne kontroll ebaõnnestus",
       "paused": "Peatatud – puudub praegune jälgimiskava",
-      "preview": "Arenduse eelvaade – arveldamine on mööda hiilitud",
+      "preview": "Arenduse eelvaade – arveldamine on vahele jäetud",
       "processing": "Kontroll järjekorras või pooleli",
       "unknown": "Jälgimistegevus kinnitamata",
       "unverified": "Peatatud – tellimust ei saanud kinnitada"
@@ -1434,8 +1434,8 @@
     "whyMatch": "Miks see võib sobida",
     "viewRemainingProducts_one": "Vaata {{count}} toodet, mis vajab kontrolli",
     "viewRemainingProducts_other": "Vaata {{count}} toodet, mis vajavad kontrolli",
-    "coverageIncomplete_one": "{{count}} toode vajab praegust kontrolli",
-    "coverageIncomplete_other": "{{count}} toodet vajavad praegust kontrolli",
+    "coverageIncomplete_one": "{{count}} toode vajab ajakohast kontrolli",
+    "coverageIncomplete_other": "{{count}} toodet vajab ajakohast kontrolli",
     "oldest_one": "Avatud {{count}} päev",
     "oldest_other": "Avatud {{count}} päeva",
     "eventCount_one": "{{count}} otsuse sündmus",

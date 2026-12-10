@@ -7,7 +7,7 @@ export default buildCoreLocale({
   notifications: { enabledTitle: "Varnostna e-poštna opozorila", enabledDescription: "Nove ugotovitve pošlji takoj, ob tednu brez ugotovitev pa povzetek.", emailLabel: "E-pošta za obvestila", emailHelp: "Sprva je prevzeta iz Shopifyja. Uporabite lahko drug naslov.", languageLabel: "Jezik e-pošte" },
   long: {
     "dashboardRecentAlertsDescription": "Najnovejši označeni izdelki iz vaše trgovine so razvrščeni tako, da lahko hitro ukrepate.",
-    "dashboardNoAlertsDescription": "Seznam opozoril se bo prikazal tukaj po prvi zaznani ujemanji z nevarnim izdelkom.",
+    "dashboardNoAlertsDescription": "Seznam opozoril se bo prikazal tukaj po prvem zaznanem ujemanju z nevarnim izdelkom.",
     "alertsQueueDescription": "Tabela naj ostane osredotočena na odločitve: filtrirajte po stanju, iščite izdelke in rešujte ujemanja na enem mestu.",
     "manualReviewDescription": "Izberite izdelek iz najnovejših posodobitev kataloga in zaženite ciljno preverjanje Safety Gate.",
     "manualCatalogDescription": "Izdelki so razvrščeni po najnovejših posodobitvah Shopify, da najprej preverite sveže spremembe.",

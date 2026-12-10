@@ -58,7 +58,7 @@
       "criticalBannerDescription_one": "{{count}} aktīva atbilstība ir atzīmēta kā augsta vai nopietna riska Safety Gate. Vispirms atrisiniet šīs atbilstības.",
       "criticalBannerDescription_other": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska Safety Gate. Vispirms atrisiniet šīs atbilstības.",
       "criticalBannerDescription_plural": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska Safety Gate. Vispirms atrisiniet šīs atbilstības.",
-      "criticalBannerDescription_zero": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska Safety Gate. Vispirms atrisiniet šīs atbilstības.",
+      "criticalBannerDescription_zero": "{{count}} aktīvu atbilstību ir atzīmētas kā augsta vai nopietna riska Safety Gate. Vispirms atrisiniet šīs atbilstības.",
       "criticalBannerTitle": "{{count}} augsta riska atbilstībai nepieciešama pārskatīšana",
       "criticalBannerTitle_few": "{{count}} augsta riska atbilstībām nepieciešama pārskatīšana",
       "criticalBannerTitle_many": "{{count}} augsta riska atbilstībām nepieciešama pārskatīšana",
@@ -99,7 +99,7 @@
       "dismissedDescription": "Saglabāt piezīmes auditam",
       "dismissedDescriptionZero": "Vēl nav noraidītu brīdinājumu",
       "dismissedHeading": "Noraidīts",
-      "resolutionHeading": "Atrisināšanas ātrums",
+      "resolutionHeading": "Atrisināto gadījumu īpatsvars",
       "resolved": "{{count}} atrisināts",
       "resolvedAndDismissed": "{{resolved}} atrisināts • {{dismissed}} noraidīts",
       "totalRecorded": "Kopā ierakstīts {{count}}"
@@ -123,7 +123,7 @@
         "risk": "Risks",
         "status": "Statuss"
       },
-      "order": "Pasūtījums",
+      "order": "Secība",
       "orderOptions": {
         "asc": "Vecākie pirmie",
         "desc": "Jaunākie pirmie"
@@ -191,11 +191,11 @@
       "criticalTitle": "Darbība nepieciešama nekavējoties",
       "recordedOutcome": "Ierakstītais rezultāts: {{outcome}}",
       "reviewedLead": "Šis brīdinājums nav aktīvs. Saglabājiet skaidrus ierakstus auditiem.",
-      "reviewedStepAudit": "Pārbaudiet izvēlēto izšķirtspēju un piezīmes.",
+      "reviewedStepAudit": "Pārbaudiet izvēlēto atrisinājumu un piezīmes.",
       "reviewedStepReactivate": "Reaktivizēt tikai tad, ja parādās jauni produkta pierādījumi.",
       "reviewedTitle": "Pārskats jau pabeigts",
       "safeLead": "Pašreizējais rezultāts ir drošs. Turpiniet uzraudzīt produkta atjauninājumus.",
-      "safeStepClose": "Aizveriet šo detaļu un turpiniet ar citiem aktīviem brīdinājumiem.",
+      "safeStepClose": "Aizveriet šo skatu un turpiniet ar citiem aktīviem brīdinājumiem.",
       "safeStepMonitor": "Saglabājiet šo produktu automātiskajā uzraudzībā.",
       "safeStepRecheck": "Veiciet jaunu pārbaudi, ja mainās attēli, iepakojums vai piegādātājs.",
       "safeTitle": "Nav nepieciešama steidzama darbība"
@@ -215,7 +215,7 @@
     "modalAccessibilityLabel": "Safety Gate atbilstības detaļas par {{title}}",
     "modalHeading": "Pārskatīt Safety Gate atbilstību",
     "noIssuesFound": "Nav konstatētas drošības problēmas",
-    "openProductImage": "Atvērt attēlu priekš {{title}}",
+    "openProductImage": "Atvērt {{title}} attēlu",
     "overallMatch": "Kopējā atbilstība",
     "overallMatchShort": "{{count}}% kopumā",
     "potentialRisk": "Potenciāls drošības risks",
@@ -289,7 +289,7 @@
       "reviewRecommended": "Ieteicams pārskatīt"
     },
     "supplierFollowUp": {
-      "copy": "Kopēt piegādātāja pēcpārbaudi",
+      "copy": "Kopēt ziņojumu piegādātājam",
       "template": "Sveiki, mēs pārskatām {{product}}, jo tas var atbilst Safety Gate brīdinājumam {{alert}} (risks: {{risk}}). Lūdzu, apstipriniet, vai tas ir tas pats modelis/partija, sniedziet produkta drošības dokumentāciju un izskaidrojiet visas atšķirības. Atbilstības iemesls: {{reason}}"
     },
     "technicalDetails": {
@@ -401,13 +401,13 @@
       "catalogCoverageTitle": "Kataloga pārklājums",
       "coverage": "Pārklājums",
       "coveragePercent": "Katalogs ar saglabātām pārbaudēm",
-      "criticalBannerDescription": "{{count}} aktīvā atbilstība ir atzīmēta kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms jaunu pārdošanas turpināšanas.",
-      "criticalBannerDescription_few": "{{count}} aktīvās atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms jaunu pārdošanas turpināšanas.",
-      "criticalBannerDescription_many": "{{count}} aktīvās atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms jaunu pārdošanas turpināšanas.",
-      "criticalBannerDescription_one": "{{count}} aktīvā atbilstība ir atzīmēta kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms jaunu pārdošanas turpināšanas.",
-      "criticalBannerDescription_other": "{{count}} aktīvās atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms jaunu pārdošanas turpināšanas.",
-      "criticalBannerDescription_plural": "{{count}} aktīvās atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms jaunu pārdošanas turpināšanas.",
-      "criticalBannerDescription_zero": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus, pirms turpinās jauni pārdošanas darījumi.",
+      "criticalBannerDescription": "{{count}} aktīva atbilstība ir atzīmēta kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms pārdošanas turpināšanas.",
+      "criticalBannerDescription_few": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms pārdošanas turpināšanas.",
+      "criticalBannerDescription_many": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms pārdošanas turpināšanas.",
+      "criticalBannerDescription_one": "{{count}} aktīva atbilstība ir atzīmēta kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms pārdošanas turpināšanas.",
+      "criticalBannerDescription_other": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms pārdošanas turpināšanas.",
+      "criticalBannerDescription_plural": "{{count}} aktīvas atbilstības ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms pārdošanas turpināšanas.",
+      "criticalBannerDescription_zero": "{{count}} aktīvu atbilstību ir atzīmētas kā augsta vai nopietna riska. Prioritizējiet šos produktus pirms pārdošanas turpināšanas.",
       "criticalBannerTitle": "{{count}} aktīvais brīdinājums ietver augsta riska atbilstības",
       "criticalBannerTitle_few": "{{count}} aktīvie brīdinājumi ietver augsta riska atbilstības",
       "criticalBannerTitle_many": "{{count}} aktīvie brīdinājumi ietver augsta riska atbilstības",
@@ -441,7 +441,7 @@
       "checksCompletedTitle": "Pārbaudes pabeigtas",
       "lastMonitoringRunDescription": "Jaunākā automātiskā, manuālā vai masveida Safety Gate pārbaude.",
       "lastMonitoringRunTitle": "Pēdējā uzraudzības palaišana",
-      "lastSafetyGateUpdateChecked": "Pēdējā pārbaudītā Safety Gate atjauninājums",
+      "lastSafetyGateUpdateChecked": "Pēdējais pārbaudītais Safety Gate atjauninājums",
       "latestRun": "Jaunākā palaišana",
       "monitoringRunDateUnknown": "Laiks nav pieejams",
       "monitoringRunHistoryEmpty": "Vēl nav ierakstītas plānotās uzraudzības palaišanas.",
@@ -540,22 +540,22 @@
         "reviewNeeded": {
           "criticalDescription": "Pārskatiet šīs iespējamās atbilstības pirms pārdošanas turpināšanas. Salīdziniet produktu un Safety Gate pierādījumus, pēc tam ierakstiet savu lēmumu.",
           "criticalEyebrow": "Steidzama pārskatīšana",
-          "criticalTitle": "{{count}} iespējamai atbilstībai ar nopietna riska brīdinājumu nepieciešama pārskatīšana",
-          "criticalTitle_few": "{{count}} iespējamām atbilstībām ar nopietna riska brīdinājumu nepieciešama pārskatīšana",
-          "criticalTitle_many": "{{count}} iespējamās atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
-          "criticalTitle_one": "{{count}} iespējamā atbilstība ar nopietna riska brīdinājumu ir jāpārskata",
-          "criticalTitle_other": "{{count}} iespējamās atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
-          "criticalTitle_plural": "{{count}} iespējamās atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
-          "criticalTitle_zero": "{{count}} iespējamās atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
+          "criticalTitle": "{{count}} iespējama atbilstība ar nopietna riska brīdinājumu ir jāpārskata",
+          "criticalTitle_few": "{{count}} iespējamas atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
+          "criticalTitle_many": "{{count}} iespējamas atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
+          "criticalTitle_one": "{{count}} iespējama atbilstība ar nopietna riska brīdinājumu ir jāpārskata",
+          "criticalTitle_other": "{{count}} iespējamas atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
+          "criticalTitle_plural": "{{count}} iespējamas atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
+          "criticalTitle_zero": "{{count}} iespējamas atbilstības ar nopietna riska brīdinājumu ir jāpārskata",
           "description": "Potenciālās Safety Gate atbilstības prasa tirgotāja lēmumu. Vispirms pārskatiet atbilstības; citu produktu pārbaudes rezultāti joprojām ir pieejami katalogā.",
           "eyebrow": "Nepieciešama pārskatīšana",
-          "title": "{{count}} iespējamā atbilstība ir jāpārskata",
-          "title_few": "{{count}} iespējamās atbilstības ir jāpārskata",
-          "title_many": "{{count}} iespējamās atbilstības ir jāpārskata",
-          "title_one": "{{count}} iespējamā atbilstība ir jāpārskata",
-          "title_other": "{{count}} iespējamās atbilstības ir jāpārskata",
-          "title_plural": "{{count}} iespējamās atbilstības ir jāpārskata",
-          "title_zero": "{{count}} iespējamās atbilstības ir jāpārskata"
+          "title": "{{count}} iespējama atbilstība ir jāpārskata",
+          "title_few": "{{count}} iespējamas atbilstības ir jāpārskata",
+          "title_many": "{{count}} iespējamas atbilstības ir jāpārskata",
+          "title_one": "{{count}} iespējama atbilstība ir jāpārskata",
+          "title_other": "{{count}} iespējamas atbilstības ir jāpārskata",
+          "title_plural": "{{count}} iespējamas atbilstības ir jāpārskata",
+          "title_zero": "{{count}} iespējamas atbilstības ir jāpārskata"
         },
         "scheduledPlanned": "Ieplānota palaišana"
       },
@@ -638,7 +638,7 @@
     "metricsCard": {
       "activeAlertsHeading": "Aktīvie brīdinājumi",
       "productsCheckedHeading": "Pārbaudītie produkti",
-      "resolutionHeading": "Atrisināšanas ātrums",
+      "resolutionHeading": "Atrisināto gadījumu īpatsvars",
       "resolved": "{{count}} atrisināts",
       "resolvedAndDismissed": "{{resolved}} atrisināts • {{dismissed}} noraidīts",
       "scans": "Safety Gate skenēšana",
@@ -1033,7 +1033,7 @@
   "settings": {
     "monitoring": {
       "automatic": {
-        "description": "Produkti tiek automātiski pārbaudīti, kad tie tiek izveidoti vai atjaunināti, izmantojot tīmekļa āķus.",
+        "description": "Produkti tiek automātiski pārbaudīti, kad tie tiek izveidoti vai atjaunināti, izmantojot webhook paziņojumus.",
         "enabled": "Iespējots",
         "title": "Automātiska pārbaude"
       },
@@ -1074,18 +1074,18 @@
     "automationStatus": {
       "active": {
         "badge": "Plāns aktīvs",
-        "description": "Sākotnējā kataloga audita pabeigta, un šim veikalam ir aktīvs uzraudzības plāns.",
+        "description": "Sākotnējais kataloga audits ir pabeigts, un šim veikalam ir aktīvs uzraudzības plāns.",
         "title": "Kataloga audits pabeigts"
       },
       "completedNoPlan": {
         "badge": "Audits pabeigts",
-        "description": "Sākotnējā kataloga audita ir pabeigta. Nepārtrauktai automātiskai uzraudzībai nepieciešams aktīvs plāns.",
-        "title": "Sākotnējā kataloga audita pabeigta"
+        "description": "Sākotnējais kataloga audits ir pabeigts. Nepārtrauktai automātiskai uzraudzībai nepieciešams aktīvs plāns.",
+        "title": "Sākotnējais kataloga audits pabeigts"
       },
       "failed": {
         "badge": "Nepieciešama uzmanība",
         "description": "Pēdējā importēšana vai audits netika pabeigts. Pirms paļaušanās uz uzraudzības statusu atkārtoti mēģiniet veikt kataloga pārklājumu.",
-        "title": "Sākotnējā kataloga auditam nepieciešama uzmanība"
+        "title": "Sākotnējam kataloga auditam nepieciešama uzmanība"
       },
       "notStarted": {
         "badge": "Nav verificēts",
@@ -1096,7 +1096,7 @@
       "scanning": {
         "badge": "Notiek apstrāde",
         "description": "Produkti tiek importēti un pārbaudīti. Kataloga pārklājums tiks apstiprināts pēc audita pabeigšanas.",
-        "title": "Sākotnējā kataloga audita notiek"
+        "title": "Notiek sākotnējais kataloga audits"
       }
     },
     "automationStatusDescription": "Ikdienas ES Safety Gate atjauninājumi, Shopify produktu izmaiņas un audita ieraksti tiek apstrādāti automātiski. Izmantojiet šos iestatījumus tikai, lai pielāgotu pārskatīšanas apjomu un paziņojumus.",
@@ -1119,7 +1119,7 @@
       "vendorsPlaceholder": "Piegādātājs A, Piegādātājs B, ...",
       "vendorsTitle": "Izslēgtie piegādātāji"
     },
-    "fallback": "Atkāpšanās",
+    "fallback": "Rezerves vērtība",
     "guidance": "Norādījumi",
     "guidanceItems": {
       "balancedDescription": "Ieteicams lielākajai daļai katalogu (65–70 %). Uztver iespējamos riskus, vienlaikus saglabājot zemu viltus brīdinājumu skaitu.",
@@ -1138,7 +1138,7 @@
       "monitoringTitle": "Nepārtraukta ES uzraudzība",
       "teamDescription": "Prioritāra pārskatīšana, piegādātāja dokumentācija un filtri palīdz jūsu komandai ātrāk pieņemt reālus lēmumus.",
       "teamTitle": "Pārskatīšanas darbplūsma",
-      "title": "Kas tiek segts jūsu veikalā"
+      "title": "Kas tiek aptverts jūsu veikalā"
     },
     "matchingStrictness": "Atbilstības stingrība",
     "mode": {
@@ -1198,7 +1198,7 @@
       "workflowDescription": "Tirgotāji pārskata tikai tos produktus, kuriem nepieciešams lēmums, pēc tam atrisina, noraida vai sazinās ar piegādātājiem.",
       "workflowTitle": "Shopify-vietējā pārskatīšanas darbplūsma"
     },
-    "valueTitle": "Kas paliek segts",
+    "valueTitle": "Kas paliek aptverts",
     "workspace": "Darbvieta"
   },
   "status": {
@@ -1247,7 +1247,7 @@
     },
     "alerts": {
       "floating": {
-        "dismissSelected": "Atcelt atlasīto",
+        "dismissSelected": "Noraidīt atlasītos",
         "resolveSelected": "Atrisināt atlasīto",
         "selectedCount": "{{count}} atlasīts brīdinājums",
         "selectedCount_few": "{{count}} atlasīti brīdinājumi",
@@ -1264,13 +1264,13 @@
         "highRiskDesc": "Nopietni riska līmeņi, kas prasa rīcību.",
         "needsReview": "Nepieciešama pārskatīšana",
         "needsReviewDesc": "Gaidošie drošības brīdinājumi.",
-        "resolved": "Atrisināts/atcelts",
+        "resolved": "Atrisināts/noraidīts",
         "resolvedDesc": "Iepriekšējie brīdinājumi saglabāti auditēšanai.",
         "title": "Ātrie filtri"
       }
     },
     "complianceRing": {
-      "scoreLabel": "Notīrīt",
+      "scoreLabel": "Kārtībā",
       "subtitle": "Pārbaudīto produktu daļa bez atvērtiem pārskatīšanas vienumiem",
       "title": "Uzraudzītā kataloga veselība"
     }
@@ -1303,7 +1303,7 @@
       "product": "Produkts",
       "productId": "Shopify produkta ID",
       "recordType": "Ieraksta veids",
-      "resolution": "Izšķirtspēja",
+      "resolution": "Atrisinājums",
       "risk": "Riska līmenis",
       "shop": "Veikals",
       "source": "Oficiālais avots",
@@ -1318,9 +1318,9 @@
     "decisionFrom": "Lēmuma datums no",
     "decisionLegacy": "Vēsturisks rezultāts: produkts pārbaudīts kā drošs",
     "decisionTo": "Lēmuma datums līdz",
-    "detectedAt": "Atklājums atklāts",
+    "detectedAt": "Konstatēšanas datums",
     "differentIdentifiers": "Dažādi identifikatori: {{fields}}. Pārbaudiet tos pirms lēmuma pieņemšanas.",
-    "documentedFindings": "Pašlaik atrisinātie vai atceltie atklājumi",
+    "documentedFindings": "Pašlaik atrisinātie vai noraidītie atklājumi",
     "download": "Lejupielādēt CSV",
     "emptyHelp": "Nav reģistrētu atvērtu atklājumu. Tas neapliecina, ka jūsu produkti ir droši. Pārbaudiet kataloga pārklājumu un jaunāko uzraudzības izpildi.",
     "eventCount": "{{count}} lēmumu notikumi",
@@ -1329,9 +1329,9 @@
     "exportHelp": "CSV satur visus atklājumus izvēlētajā periodā un statusā, tostarp oficiālās atsauces, pārskatīšanas piezīmes un reģistrētos lēmumu notikumus. Tas ir pārbaužu ieraksts, nevis drošības sertifikāts.",
     "exportReady": "CSV sagatavots. Ja lejupielāde nesākās, izmantojiet šo saiti:",
     "findingCount": "Atklājumi šajā tvērumā: {{count}}.",
-    "findingFrom": "Atklājums atklāts no",
+    "findingFrom": "Konstatēts no",
     "findings": "Atklājumi un pierādījumi",
-    "findingTo": "Atklājums atklāts līdz",
+    "findingTo": "Konstatēts līdz",
     "from": "No datuma",
     "goReview": "Pārskatīt atvērtos atklājumus",
     "groupAction": "Veiktā darbība",
@@ -1370,7 +1370,7 @@
     "notRecorded": "Nav pašreizējā pārskatīšanas rezultāta",
     "oldest": "Atvērts {{count}} dienas",
     "onboarding": "Importēt katalogu → pārbaudīt Safety Gate ierakstus → pārskatīt rezultātus",
-    "outcome": "Izpildījums",
+    "outcome": "Rezultāts",
     "outcomeHelp": {
       "contacted_supplier": "Atradums paliek atvērts, kamēr gaidāt piegādātāju.",
       "false_positive": "Izmantojiet, ja pierādījumi liecina, ka brīdinājums nav piemērojams. Atradums tiks noraidīts.",
@@ -1428,7 +1428,7 @@
     "saveChanges": "Saglabāt izmaiņas",
     "scope": "Atradumi no {{from}} līdz {{to}}",
     "scoreDetails": "Līdzības detaļas",
-    "scoreHelp": "Šie ir līdzības rādītāji, ko izmanto pārskatīšanas prioritātes noteikšanai, nevis varbūtība, ka jūsu produkts ir bīstams.",
+    "scoreHelp": "Izmantojiet šo rādītāju pārskatīšanas prioritātes noteikšanai. Pārbaudiet produktu un skarto partiju, izmantojot iepriekš minētos pierādījumus. Saglabātais MI skaidrojums var saturēt nepārbaudītus apgalvojumus.",
     "settingsAdvanced": "Papildu atbilstība un izņēmumi",
     "shop": "Veikals",
     "showMore": "Rādīt vairāk produktu",
@@ -1454,7 +1454,7 @@
     "coverageIncomplete_zero": "{{count}} produktiem nepieciešama pašreizējā pārbaude",
     "coverageIncomplete_one": "{{count}} produktam nepieciešama pašreizējā pārbaude",
     "coverageIncomplete_other": "{{count}} produktiem nepieciešama pašreizējā pārbaude",
-    "oldest_zero": "Atvērts {{count}} dienas",
+    "oldest_zero": "Atvērts {{count}} dienu",
     "oldest_one": "Atvērts {{count}} dienu",
     "oldest_other": "Atvērts {{count}} dienas",
     "eventCount_zero": "{{count}} lēmumu notikumi",

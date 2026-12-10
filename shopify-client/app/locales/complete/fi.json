@@ -94,7 +94,7 @@
       "dismissedDescription": "Pidä muistiinpanoja tarkastusta varten",
       "dismissedDescriptionZero": "Ei hylättyjä hälytyksiä vielä",
       "dismissedHeading": "Hylätty",
-      "resolutionHeading": "Ratkaisunopeus",
+      "resolutionHeading": "Ratkaistujen osuus",
       "resolved": "{{count}} ratkaistu",
       "resolvedAndDismissed": "{{resolved}} ratkaistu • {{dismissed}} hylätty",
       "totalRecorded": "{{count}} yhteensä tallennettu"
@@ -110,7 +110,7 @@
       "emptyAllClearBody": "Avoimia kauppiaan päätöksiä ei ole tällä hetkellä. Päivittäinen seuranta on edelleen käynnissä ja suljetut päätökset pysyvät tarkastusketjussa.",
       "emptyAllClearTitle": "Yksikään mahdollinen vastaavuus ei odota arviointia.",
       "emptyFilteredBody": "Säädä suodattimia tai etsi toista tuotetta. Aktiivinen jonosi voi silti olla tyhjä.",
-      "emptyFilteredTitle": "Nämä suodattimet eivät vastaa yhtään tarkistettavaa kohdetta",
+      "emptyFilteredTitle": "Yksikään tarkistettava kohde ei vastaa näitä suodattimia",
       "headers": {
         "actions": "Toiminnot",
         "detected": "Havaittu",
@@ -224,7 +224,7 @@
       "decisionPrompt": "Valitse tarkistuksen lopputulos. Voit lisätä muistiinpanon siitä, mitä tarkistit.",
       "fullEvidence": "Kaikki Safety Gate -todisteet ({{count}})",
       "groupHelp": {
-        "action": "Sulje havainto, kun olet poistanut tuotteen myynnistä tai päivittänyt sen Shopifyhin.",
+        "action": "Sulje havainto, kun olet poistanut tuotteen myynnistä tai päivittänyt sen Shopifyssa.",
         "different": "Sulje tai hylkää havainto, koska tuotteesi on eri mallia, merkkiä tai erää.",
         "information": "Pidä havainto avoinna, kun pyydät toimittajaltasi erä-, malli- tai turvallisuusasiakirjoja.",
         "other": "Tallenna toinen lopputulos pakollisella selittävällä huomautuksella tarkastusketjuasi varten."
@@ -323,7 +323,7 @@
     "viewHistory": "Näytä tarkastusketju"
   },
   "billing": {
-    "freeScanAvailableDescription": "Sinulla on 1 ilmainen luettelon skannaus käytettävissä. Suorita ensimmäinen tarkastus tarkistaaksesi kauppasi tuotteet EU:n Safety Gate -tietokannasta vaarallisten elintarvikkeettomien tuotteiden osalta.",
+    "freeScanAvailableDescription": "Sinulla on 1 ilmainen luettelon skannaus käytettävissä. Suorita ensimmäinen tarkastus tarkistaaksesi kauppasi tuotteet EU:n Safety Gate -tietokannasta vaarallisten muiden kuin elintarvikkeiden osalta.",
     "freeScanAvailableHeading": "Ilmainen alkuperäinen luettelon skannaus aktiivinen",
     "managePlanButton": "Hallinnoi tilausta",
     "planActiveDescription": "Valvonta on käytössä tässä Shopify-kaupassa. Tarkista viimeisin ajo ja kaikki tuotteet, jotka vaativat huomiota.",
@@ -529,12 +529,12 @@
         "reviewNeeded": {
           "criticalDescription": "Tarkista nämä mahdolliset vastineet ennen myynnin jatkamista. Vertaa tuotetta ja Safety Gate -todisteita ja tallenna sitten päätöksesi.",
           "criticalEyebrow": "Kiireellinen tarkistus",
-          "criticalTitle": "{{count}} mahdollinen vastine vakavan riskin hälytyksellä vaatii tarkistuksen",
-          "criticalTitle_few": "{{count}} mahdollista vastinetta vakavan riskin hälytyksellä vaatii tarkistuksen",
-          "criticalTitle_many": "{{count}} mahdollinen osuma vakavan riskin hälytyksellä vaatii tarkistuksen",
+          "criticalTitle": "{{count}} mahdollinen osuma vakavan riskin hälytyksellä vaatii tarkistuksen",
+          "criticalTitle_few": "{{count}} mahdollista osumaa vakavan riskin hälytyksellä vaatii tarkistuksen",
+          "criticalTitle_many": "{{count}} mahdollista osumaa vakavan riskin hälytyksellä vaatii tarkistuksen",
           "criticalTitle_one": "{{count}} mahdollinen osuma vakavan riskin hälytyksellä vaatii tarkistuksen",
-          "criticalTitle_other": "{{count}} mahdollinen osuma vakavan riskin hälytyksellä vaatii tarkistuksen",
-          "criticalTitle_plural": "{{count}} mahdollinen osuma vakavan riskin hälytyksellä vaatii tarkistuksen",
+          "criticalTitle_other": "{{count}} mahdollista osumaa vakavan riskin hälytyksellä vaatii tarkistuksen",
+          "criticalTitle_plural": "{{count}} mahdollista osumaa vakavan riskin hälytyksellä vaatii tarkistuksen",
           "description": "Mahdolliset Safety Gate -osumat edellyttävät kauppiaan päätöstä. Tarkista ensin osumat; muiden tuotteiden tarkistustulokset ovat edelleen saatavilla luettelossa.",
           "eyebrow": "Tarkistus tarvitaan",
           "title": "{{count}} mahdollinen osuma vaatii tarkistuksen",
@@ -558,7 +558,7 @@
       "valueProofDescriptionComplete": "Nämä luvut osoittavat tallennetun tarkistustoiminnan nykyiselle luettelolle.",
       "valueProofDescriptionIncomplete": "Suorita tarkistukset jäljellä oleville tuotteille lisätäksesi tulokset nykyiseen luettelotietueeseen.",
       "valueProofEyebrow": "Kattavuustoiminto",
-      "valueProofTitle": "Mitä ZeroRecall jatkaa tekemistä",
+      "valueProofTitle": "Mitä ZeroRecall tekee jatkuvasti",
       "valueProofTitleComplete": "Jokaisella nykyisellä tuotteella on tallennettu tarkistus",
       "valueProofTitleIncomplete": "{{count}} tuotteella on tallennettu tarkistus",
       "warningBannerDescription": "Tarkista nämä osumat, hylkää väärät positiiviset tai ratkaise vahvistetut ongelmat, jotta jono pysyy toimintakykyisenä.",
@@ -624,7 +624,7 @@
     "metricsCard": {
       "activeAlertsHeading": "Aktiiviset hälytykset",
       "productsCheckedHeading": "Tarkistetut tuotteet",
-      "resolutionHeading": "Ratkaisunopeus",
+      "resolutionHeading": "Ratkaistujen osuus",
       "resolved": "{{count}} ratkaistu",
       "resolvedAndDismissed": "{{resolved}} ratkaistu • {{dismissed}} hylätty",
       "scans": "Safety Gate -skannaukset",
@@ -644,7 +644,7 @@
     "recentAlerts": {
       "active": "{{count}} aktiivista",
       "allResolved": "Kaikki ratkaistu",
-      "description": "Tutki uusimmat Safety Gate -osumista ennen tilausten täyttämistä.",
+      "description": "Tutki uusimmat Safety Gate -osumat ennen tilausten toimittamista.",
       "emptyState": {
         "content": "Hienoja uutisia – tällä hetkellä ei ole merkittyjä tuotteita. Jatka seurantaa vaatimustenmukaisuuden ylläpitämiseksi.",
         "heading": "Ei turvallisuushälytyksiä vielä"
@@ -819,7 +819,7 @@
       "searchPlaceholder": "Hae tuotteita nimikkeen, SKU:n, myyjän tai tyypin mukaan",
       "status": {
         "notChecked": "Ei tarkistettu",
-        "reviewed": "Arvosteltu",
+        "reviewed": "Tarkistettu",
         "safe": "Ei vastaavuutta löydy",
         "unsafe": "Vaatii tarkistuksen"
       },
@@ -832,10 +832,10 @@
       "eyebrow": "Luettelon tarkistustila",
       "incompleteDescription": "Tarkista jäljellä olevat tuotteet tallentaaksesi Safety Gate -tuloksen nykyiselle luettelolle.",
       "incompleteTitle": "{{count}} tuotteella ei ole vielä tallennettua tarkistusta",
-      "lastProductNeedsReview": "Viimeisin tuotetarkistus loi tai päivitti arvostelukohteen.",
+      "lastProductNeedsReview": "Viimeisin tuotetarkistus loi tai päivitti tarkistuskohteen.",
       "lastProductSafe": "Viimeisin tuotetarkistus ei löytänyt todennäköistä Safety Gate -vastaavuutta.",
       "lastRun": "Viimeisin tarkistus",
-      "lastRunResultWithCounts": "Tarkistettu {{checked}}, ohitettu {{skipped}} muuttumaton, luotu {{alerts}} arvostelukohdetta, {{errors}} virhettä.",
+      "lastRunResultWithCounts": "Tarkistettu {{checked}}, ohitettu {{skipped}} muuttumaton, luotu {{alerts}} tarkistuskohdetta, {{errors}} virhettä.",
       "noneRemaining": "Jokaisella nykyisellä tuotteella on tallennettu tarkistustulos.",
       "noRunYet": "Luetteloa tai tuotetarkistusta ei ole vielä suoritettu.",
       "percent": "{{percent}}% nykyisellä tarkistuksella",
@@ -1095,7 +1095,7 @@
     "environmentDefaultDescription": "Käytetään, kun kaupalla ei ole vielä tallennettua mukautettua kynnysarvoa.",
     "exclusions": {
       "description": "Jätä tietyt myyjät tai tuotekategoriat Safety Gate -tarkistusten ulkopuolelle vähentääksesi vääriä positiivisia.",
-      "eyebrow": "Suodatus säännöt",
+      "eyebrow": "Suodatussäännöt",
       "title": "Poissulkemissäännöt",
       "typesDescription": "Kirjoita tuoteluokka tai -tyyppi ja paina Enteriä tai pilkkua lisätäksesi sen.",
       "typesPlaceholder": "Lahjakortti, Palvelu, ...",
@@ -1123,7 +1123,7 @@
       "monitoringTitle": "Jatkuva EU-seuranta",
       "teamDescription": "Prioriteettitarkistus, toimittajadokumentaatio ja suodattimet auttavat tiimiäsi käsittelemään todellisia päätöksiä nopeammin.",
       "teamTitle": "Tarkistustyönkulku",
-      "title": "Mitä kauppasi kattaa"
+      "title": "Mitä valvonta kattaa kaupassasi"
     },
     "matchingStrictness": "Vastaavuuden tiukkuus",
     "mode": {
@@ -1136,7 +1136,7 @@
       "emailHelp": "Alun perin otettu Shopifysta. Voit käyttää eri osoitetta.",
       "emailLabel": "Ilmoitussähköposti",
       "enabledDescription": "Valitse, vastaanotatko kiireellisiä löydöksiä, viikoittaisen yhteenvedon vai molemmat.",
-      "enabledTitle": "Sähköposti turvallisuushälytykset",
+      "enabledTitle": "Turvallisuushälytykset sähköpostitse",
       "immediateDescription": "Lähetä minulle sähköpostia heti, kun tuote tarvitsee tarkistusta.",
       "immediateTitle": "Uudet löydökset",
       "invalidEmail": "Anna kelvollinen sähköpostiosoite ennen sähköposti-ilmoitusten ottamista käyttöön.",
@@ -1183,7 +1183,7 @@
       "workflowDescription": "Kauppiaat tarkistavat vain tuotteet, jotka vaativat päätöksen, ja sitten ratkaisevat, hylkäävät tai seuraavat toimittajien kanssa.",
       "workflowTitle": "Shopify-natiivi tarkistustyönkulku"
     },
-    "valueTitle": "Mitä pysyy katettuna",
+    "valueTitle": "Mikä pysyy katettuna",
     "workspace": "Työtila"
   },
   "status": {
@@ -1215,7 +1215,7 @@
       "description": "Tallennetut turvallisuustarkistukset, tuotepäätökset ja todisteet säilytetään auditointiraportteja varten.",
       "details": {
         "autoDrafted": "Tuote merkitty prioriteettitarkistukseen.",
-        "bulkScanned": "Massaluettelon skannaus valmis.",
+        "bulkScanned": "Luettelon massaskannaus valmis.",
         "checkSafe": "Tässä tarkistuksessa ei löytynyt vastaavuutta.",
         "checkUnsafe": "Tuote tarvitsee tarkistusta. Päätöstieto luotu.",
         "noReason": "Syytä ei määritetty.",
@@ -1247,14 +1247,14 @@
         "highRisk": "Vain korkea riski",
         "highRiskDesc": "Vakavat riskitasot, jotka vaativat toimenpiteitä.",
         "needsReview": "Vaatii tarkistuksen",
-        "needsReviewDesc": "Odottaa turvallisuushälytyksiä.",
+        "needsReviewDesc": "Käsittelyä odottavat turvallisuushälytykset.",
         "resolved": "Ratkaistu / Hylätty",
         "resolvedDesc": "Menneet hälytykset säilytetty auditointia varten.",
         "title": "Pikasuodattimet"
       }
     },
     "complianceRing": {
-      "scoreLabel": "Tyhjennä",
+      "scoreLabel": "Kunnossa",
       "subtitle": "Tarkistettujen tuotteiden osuus ilman avoimia tarkistuskohteita",
       "title": "Valvotun luettelon tila"
     }
@@ -1359,7 +1359,7 @@
       "contacted_supplier": "Havainto pysyy avoimena, kun odotat toimittajaasi.",
       "false_positive": "Käytä, kun todisteet osoittavat, ettei hälytys koske tuotetta. Havainto hylätään.",
       "match_not_confirmed": "Käytä, kun tarkistamasi todisteet eivät vahvista vastaavuutta. Havainto ratkaistaan.",
-      "modified_product": "Päivitä ensin tuote Shopifyhin. Tämän tuloksen tallentaminen ei muuta tuotetta; havainto ratkaistaan.",
+      "modified_product": "Päivitä ensin tuote Shopifyssa. Tämän tuloksen tallentaminen ei muuta tuotetta; havainto ratkaistaan.",
       "not_my_product": "Käytä, kun hälytys koskee eri tuotetta. Havainto hylätään.",
       "other": "Kuvaile tulos vaaditussa huomautuksessa. Havainto ratkaistaan.",
       "removed_from_sale": "Poista ensin tuote myynnistä Shopifyssa. Tämän tuloksen tallentaminen ei muuta tuotetta; havainto ratkaistaan.",
@@ -1442,9 +1442,9 @@
     "eventCount_other": "{{count}} päätöstapahtumaa"
   },
   "responseGuide": {
-    "title": "Ohje: vastaa vahvistettuun osumaan",
-    "intro": "Vahvista tuote, malli ja vaikuttava erä virallisesta ilmoituksesta ja toimittajaltasi ennen päätöksen kirjaamista.",
-    "verify": "Vertaa tunnisteita ja vaikuttavia eriä viralliseen ilmoitukseen. Pelkkä samankaltainen kuva ei vahvista osumaa.",
+    "title": "Toimintaohje vahvistetun osuman kohdalla",
+    "intro": "Vahvista tuote, malli ja kyseinen erä virallisesta ilmoituksesta ja toimittajaltasi ennen päätöksen kirjaamista.",
+    "verify": "Vertaa tunnisteita ja kyseisiä eriä viralliseen ilmoitukseen. Pelkkä samankaltainen kuva ei vahvista osumaa.",
     "contain": "Jos tuote on vaarallinen, harkitse sen myynnin keskeyttämistä samalla kun noudatat virallista ilmoitusta ja omia menettelytapojasi.",
     "contact": "Ota yhteyttä toimittajaasi ja selvitä, onko asiakkaille tai viranomaisille tiedotettava. Noudata sovellettavia ohjeita.",
     "record": "Kirjaa tarkistamasi asiat, tehdyt toimenpiteet ja asiaankuuluvat päivämäärät alla olevaan päätösmuistioon. Päivitä päätöstä uusien tietojen saapuessa.",
