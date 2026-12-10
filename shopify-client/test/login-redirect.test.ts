@@ -14,13 +14,18 @@ vi.mock("../app/shopify.server", () => ({
   authenticate: { admin: authenticateAdmin },
 }));
 
-import IndexRoute, { loader as indexLoader } from "../app/routes/_index/route";
+import IndexRoute, {
+  loader as indexLoader,
+  meta as indexMeta,
+} from "../app/routes/_index/route";
 import AuthLoginRoute, {
   ErrorBoundary as AuthLoginErrorBoundary,
   action as authLoginAction,
   loader as authLoginLoader,
+  meta as authLoginMeta,
 } from "../app/routes/auth.login/route";
 import { loader as authSplatLoader } from "../app/routes/auth.$";
+import { loader as rootLoader, meta as rootMeta } from "../app/root";
 
 describe("Shopify 2.3.1 installation entry compliance", () => {
   describe("public root route /", () => {
@@ -205,6 +210,40 @@ describe("Shopify 2.3.1 installation entry compliance", () => {
         "utf8",
       );
       expect(source).not.toMatch(/export\s+const\s+login\b/);
+    });
+  });
+
+  describe("public entry metadata and App Bridge loading", () => {
+    it("sets ZeroRecall document title on root, /, and /auth/login", () => {
+      expect(rootMeta()).toEqual([{ title: "ZeroRecall" }]);
+      expect(indexMeta()).toEqual([{ title: "ZeroRecall" }]);
+      expect(authLoginMeta()).toEqual([{ title: "ZeroRecall" }]);
+    });
+
+    it("skips App Bridge loading on public entry routes and keeps it enabled on embedded routes", async () => {
+      await expect(
+        rootLoader({
+          request: new Request("https://example.test/"),
+        } as LoaderFunctionArgs),
+      ).resolves.toMatchObject({ isPublicEntryRoute: true });
+
+      await expect(
+        rootLoader({
+          request: new Request("https://example.test/auth/login"),
+        } as LoaderFunctionArgs),
+      ).resolves.toMatchObject({ isPublicEntryRoute: true });
+
+      await expect(
+        rootLoader({
+          request: new Request("https://example.test/app"),
+        } as LoaderFunctionArgs),
+      ).resolves.toMatchObject({ isPublicEntryRoute: false });
+
+      await expect(
+        rootLoader({
+          request: new Request("https://example.test/app/alerts"),
+        } as LoaderFunctionArgs),
+      ).resolves.toMatchObject({ isPublicEntryRoute: false });
     });
   });
 });

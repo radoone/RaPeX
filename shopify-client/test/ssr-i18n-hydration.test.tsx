@@ -47,4 +47,19 @@ describe("SSR i18n and hydration consistency", () => {
     const reportSrc = readFileSync(path.join(ROOT, "app/routes/app.audit-report.tsx"), "utf8");
     expect(reportSrc).toContain("useHydrated()");
   });
+
+  it("guards Polaris overlay custom elements and alert date formatting with useHydrated/LocalDateTime", () => {
+    const alertTableSrc = readFileSync(path.join(ROOT, "app/components/AlertTable.tsx"), "utf8");
+    expect(alertTableSrc).toContain("const hydrated = useHydrated();");
+    expect(alertTableSrc).toMatch(/\{hydrated && \(\s*<s-popover id="risk-filter-popover"/);
+    expect(alertTableSrc).toMatch(/\{hydrated && \(\s*<s-popover id="sort-actions-popover"/);
+    expect(alertTableSrc).toMatch(/\{hydrated && \(\s*<s-modal id=\{bulkModalId\}/);
+
+    const settingsSrc = readFileSync(path.join(ROOT, "app/routes/app.settings.tsx"), "utf8");
+    expect(settingsSrc).toMatch(/\{hydrated && \(\s*<s-modal id="stop-renewal-modal"/);
+
+    const detailModalSrc = readFileSync(path.join(ROOT, "app/components/AlertDetailModal.tsx"), "utf8");
+    expect(detailModalSrc).toContain("<LocalDateTime");
+    expect(detailModalSrc).toContain("value={alertDate}");
+  });
 });

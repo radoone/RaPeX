@@ -2,6 +2,9 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { data, redirect, useRouteError } from "react-router";
 
 import { hasShopifyLaunchParams } from "../../utils/shopify-entry.server";
+import styles from "../_index/styles.module.css";
+
+export const meta = () => [{ title: "ZeroRecall" }];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
@@ -28,51 +31,50 @@ export const action = async (_args: ActionFunctionArgs) => {
 
 export default function Auth() {
   return (
-    <s-page inlineSize="small" heading="ZeroRecall">
-      <s-section padding="base">
-        <s-box
-          padding="large"
-          borderRadius="base"
-          background="base"
-          border="base"
-          style={{ maxWidth: "520px", margin: "0 auto" }}
+    <main className={styles.index}>
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <h1 className={styles.heading}>ZeroRecall</h1>
+          <p className={styles.text}>
+            EU Safety Gate (RAPEX) monitoring for Shopify merchants.
+          </p>
+        </header>
+        <section
+          className={`${styles.guidance} ${styles.guidanceNarrow}`}
+          aria-labelledby="auth-guidance-heading"
         >
-          <s-stack gap="base">
-            <s-stack gap="small">
-              <s-heading>Open ZeroRecall from Shopify Admin</s-heading>
-              <s-text tone="subdued">
-                ZeroRecall uses Shopify-managed installation and authentication
-                and cannot be opened or installed by entering a shop domain.
-              </s-text>
-            </s-stack>
-
-            <s-stack gap="small">
-              <s-text>
-                <strong>Already installed:</strong> Open{" "}
-                <strong>Shopify Admin → Apps → ZeroRecall</strong>.
-              </s-text>
-              <s-text>
-                <strong>New installation:</strong> Install ZeroRecall directly
-                from an official Shopify surface (Shopify Admin or the Shopify
-                App Store).
-              </s-text>
-            </s-stack>
-
-            <s-text tone="subdued">
-              <a
-                href="https://zerorecall.online"
-                target="_blank"
-                rel="noreferrer"
-              >
-                zerorecall.online
-              </a>
-              {" · "}
-              <a href="mailto:info@zerorecall.online">info@zerorecall.online</a>
-            </s-text>
-          </s-stack>
-        </s-box>
-      </s-section>
-    </s-page>
+          <h2 id="auth-guidance-heading" className={styles.guidanceTitle}>
+            Open ZeroRecall from Shopify Admin
+          </h2>
+          <p className={styles.guidanceText}>
+            ZeroRecall uses Shopify-managed installation and authentication and
+            cannot be opened or installed by entering a shop domain.
+          </p>
+          <p className={styles.guidanceText}>
+            <strong>Already installed:</strong> Open{" "}
+            <strong>Shopify Admin → Apps → ZeroRecall</strong>.
+          </p>
+          <p className={styles.guidanceText}>
+            <strong>New installation:</strong> Install ZeroRecall directly from
+            an official Shopify surface (Shopify Admin or the Shopify App Store).
+          </p>
+        </section>
+        <footer className={styles.footer}>
+          <a
+            className={styles.footerLink}
+            href="https://zerorecall.online"
+            target="_blank"
+            rel="noreferrer"
+          >
+            zerorecall.online
+          </a>
+          <span aria-hidden="true">·</span>
+          <a className={styles.footerLink} href="mailto:info@zerorecall.online">
+            info@zerorecall.online
+          </a>
+        </footer>
+      </div>
+    </main>
   );
 }
 
@@ -84,28 +86,30 @@ export function ErrorBoundary() {
     "Something went wrong while opening ZeroRecall.";
 
   return (
-    <s-page inlineSize="small" heading="ZeroRecall">
-      <s-section padding="base">
-        <s-box
-          padding="large"
-          borderRadius="base"
-          background="base"
-          border="base"
-          style={{ maxWidth: "520px", margin: "0 auto" }}
+    <main className={styles.index}>
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <h1 className={styles.heading}>ZeroRecall</h1>
+        </header>
+        <section
+          className={`${styles.guidance} ${styles.guidanceNarrow}`}
+          aria-labelledby="auth-error-heading"
         >
-          <s-stack gap="base">
-            <s-heading>Unable to open ZeroRecall</s-heading>
-            <s-text tone="subdued">{message}</s-text>
-            <s-text>
-              Reopen ZeroRecall from{" "}
-              <strong>Shopify Admin → Apps → ZeroRecall</strong>. If the issue
-              persists, contact{" "}
-              <a href="mailto:info@zerorecall.online">info@zerorecall.online</a>
-              .
-            </s-text>
-          </s-stack>
-        </s-box>
-      </s-section>
-    </s-page>
+          <h2 id="auth-error-heading" className={styles.guidanceTitle}>
+            Unable to open ZeroRecall
+          </h2>
+          <p className={styles.guidanceText}>{message}</p>
+          <p className={styles.guidanceText}>
+            Reopen ZeroRecall from{" "}
+            <strong>Shopify Admin → Apps → ZeroRecall</strong>. If the issue
+            persists, contact{" "}
+            <a className={styles.footerLink} href="mailto:info@zerorecall.online">
+              info@zerorecall.online
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+    </main>
   );
 }

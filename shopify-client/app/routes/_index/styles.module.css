@@ -1,45 +1,75 @@
+.index,
+.index * {
+  box-sizing: border-box;
+}
+
 .index {
   align-items: center;
   display: flex;
   justify-content: center;
-  height: 100%;
+  min-height: 100vh;
   width: 100%;
   text-align: center;
-  padding: 1rem;
-}
-
-.heading,
-.text {
-  padding: 0;
-  margin: 0;
-}
-
-.text {
-  font-size: 1.2rem;
-  padding-bottom: 2rem;
+  padding: 2rem 1rem;
 }
 
 .content {
+  width: 100%;
+  max-width: 56rem;
+  min-width: 0;
+  margin: 0 auto;
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
+}
+
+.header {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.heading {
+  padding: 0;
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.text {
+  padding: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #4a4a4a;
 }
 
 .guidance {
-  max-width: 38rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 1.25rem 1.5rem;
-  border: 1px solid #e3e3e3;
+  border: 1px solid #e1e3e5;
   border-radius: 12px;
   background: #ffffff;
+  box-shadow: 0 1px 0 rgba(22, 29, 37, 0.05);
   text-align: left;
   display: grid;
   gap: 0.65rem;
 }
 
+.guidanceNarrow {
+  max-width: 34rem;
+}
+
 .guidanceTitle {
   margin: 0;
   font-size: 1rem;
+  line-height: 1.4;
   font-weight: 600;
+  color: #1f2937;
 }
 
 .guidanceText {
@@ -47,28 +77,72 @@
   font-size: 0.95rem;
   line-height: 1.5;
   color: #4a4a4a;
+  overflow-wrap: anywhere;
 }
 
 .list {
   list-style: none;
   padding: 0;
-  padding-top: 3rem;
   margin: 0;
-  display: flex;
-  gap: 2rem;
-}
-
-.list > li {
-  max-width: 20rem;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
   text-align: left;
 }
 
+.listItem {
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid #e1e3e5;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #4a4a4a;
+}
+
+.listItem strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #1f2937;
+}
+
+.footer {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #616161;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.footerLink {
+  color: #303030;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid #c9cccf;
+}
+
+.footerLink:hover {
+  border-bottom-color: #303030;
+}
+
 @media only screen and (max-width: 50rem) {
-  .list {
-    display: block;
+  .index {
+    align-items: flex-start;
+    padding: 1.5rem 1rem;
   }
 
-  .list > li {
-    padding-bottom: 1rem;
+  .guidance {
+    padding: 1rem 1.15rem;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 }

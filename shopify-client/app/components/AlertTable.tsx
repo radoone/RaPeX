@@ -95,6 +95,7 @@ export function AlertTable({
   pagination,
 }: AlertTableProps) {
   const { t } = useTranslation();
+  const hydrated = useHydrated();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [bulkOutcome, setBulkOutcome] = useState<ResolutionType | "">("");
   const [bulkNote, setBulkNote] = useState("");
@@ -182,22 +183,24 @@ export function AlertTable({
             <s-button variant="secondary" commandFor="risk-filter-popover">
               {t("findingOverview.officialRisk")}{riskLevelFilter.length ? ` (${riskLevelFilter.length})` : ""}
             </s-button>
-            <s-popover id="risk-filter-popover">
-              <s-box padding="base">
-                <s-choice-list
-                  label={t("findingOverview.officialRisk")}
-                  name="riskLevel"
-                  multiple
-                  onChange={(event: any) => onRiskLevelChange?.(event.currentTarget.values ?? [])}
-                >
-                  {Array.from(new Set(["serious", "high", "medium", "low", "other risk", ...riskLevelFilter])).map(value => (
-                    <s-choice key={value} value={value} selected={riskLevelFilter.includes(value)}>
-                      {localizeRisk(value, t)}
-                    </s-choice>
-                  ))}
-                </s-choice-list>
-              </s-box>
-            </s-popover>
+            {hydrated && (
+              <s-popover id="risk-filter-popover">
+                <s-box padding="base">
+                  <s-choice-list
+                    label={t("findingOverview.officialRisk")}
+                    name="riskLevel"
+                    multiple
+                    onChange={(event: any) => onRiskLevelChange?.(event.currentTarget.values ?? [])}
+                  >
+                    {Array.from(new Set(["serious", "high", "medium", "low", "other risk", ...riskLevelFilter])).map(value => (
+                      <s-choice key={value} value={value} selected={riskLevelFilter.includes(value)}>
+                        {localizeRisk(value, t)}
+                      </s-choice>
+                    ))}
+                  </s-choice-list>
+                </s-box>
+              </s-popover>
+            )}
             <s-button
               variant="secondary"
               accessibilityLabel={t("alerts.table.sort")}
@@ -205,59 +208,61 @@ export function AlertTable({
             >
               {t("alerts.table.sort")}
             </s-button>
-            <s-popover id="sort-actions-popover">
-              <s-stack gap="none">
-                <s-box padding="small">
-                  <s-choice-list
-                    label={t("alerts.table.sortBy")}
-                    labelAccessibilityVisibility="visible"
-                    name="sortBy"
-                    onChange={(event: any) =>
-                      onSortChange?.(
-                        event.currentTarget.values?.[0] || "priority",
-                        sortOrder,
-                      )
-                    }
-                  >
-                    <s-choice value="priority" selected={sortBy === "priority"}>
-                      {t("workspace.priority")}
-                    </s-choice>
-                    <s-choice value="created" selected={sortBy === "created"}>
-                      {t("alerts.table.sortOptions.created")}
-                    </s-choice>
-                    <s-choice value="risk" selected={sortBy === "risk"}>
-                      {t("alerts.table.sortOptions.risk")}
-                    </s-choice>
-                    <s-choice value="name" selected={sortBy === "name"}>
-                      {t("alerts.table.sortOptions.name")}
-                    </s-choice>
-                  </s-choice-list>
-                </s-box>
-                {sortBy !== "priority" && <s-divider />}
-                {sortBy !== "priority" && (
+            {hydrated && (
+              <s-popover id="sort-actions-popover">
+                <s-stack gap="none">
                   <s-box padding="small">
                     <s-choice-list
-                      label={t("alerts.table.order")}
+                      label={t("alerts.table.sortBy")}
                       labelAccessibilityVisibility="visible"
-                      name="sortOrder"
+                      name="sortBy"
                       onChange={(event: any) =>
                         onSortChange?.(
-                          sortBy,
-                          event.currentTarget.values?.[0] || "desc",
+                          event.currentTarget.values?.[0] || "priority",
+                          sortOrder,
                         )
                       }
                     >
-                      <s-choice value="desc" selected={sortOrder === "desc"}>
-                        {t("alerts.table.orderOptions.desc")}
+                      <s-choice value="priority" selected={sortBy === "priority"}>
+                        {t("workspace.priority")}
                       </s-choice>
-                      <s-choice value="asc" selected={sortOrder === "asc"}>
-                        {t("alerts.table.orderOptions.asc")}
+                      <s-choice value="created" selected={sortBy === "created"}>
+                        {t("alerts.table.sortOptions.created")}
+                      </s-choice>
+                      <s-choice value="risk" selected={sortBy === "risk"}>
+                        {t("alerts.table.sortOptions.risk")}
+                      </s-choice>
+                      <s-choice value="name" selected={sortBy === "name"}>
+                        {t("alerts.table.sortOptions.name")}
                       </s-choice>
                     </s-choice-list>
                   </s-box>
-                )}
-              </s-stack>
-            </s-popover>
+                  {sortBy !== "priority" && <s-divider />}
+                  {sortBy !== "priority" && (
+                    <s-box padding="small">
+                      <s-choice-list
+                        label={t("alerts.table.order")}
+                        labelAccessibilityVisibility="visible"
+                        name="sortOrder"
+                        onChange={(event: any) =>
+                          onSortChange?.(
+                            sortBy,
+                            event.currentTarget.values?.[0] || "desc",
+                          )
+                        }
+                      >
+                        <s-choice value="desc" selected={sortOrder === "desc"}>
+                          {t("alerts.table.orderOptions.desc")}
+                        </s-choice>
+                        <s-choice value="asc" selected={sortOrder === "asc"}>
+                          {t("alerts.table.orderOptions.asc")}
+                        </s-choice>
+                      </s-choice-list>
+                    </s-box>
+                  )}
+                </s-stack>
+              </s-popover>
+            )}
           </div>
         </s-stack>
       </s-box>
@@ -352,41 +357,43 @@ export function AlertTable({
           </s-button>
         </div>
       )}
-      <s-modal id={bulkModalId} heading={t("reviewUx.bulkTitle")} size="base">
-        <s-stack gap="base">
-          <s-text>{t("uxEnhancements.alerts.floating.selectedCount", { count: visibleSelectedIds.length })}</s-text>
-          <ul className="bulk-review-products">
-            {alerts.filter(alert => visibleSelectedIds.includes(alert.id)).map(alert => <li key={alert.id}>{alert.productTitle}</li>)}
-          </ul>
-          <s-text>{t("workspace.resultHelp")}</s-text>
-          <s-select
-            label={t("analysis.reviewLayout.outcomeLabel")}
-            value={bulkOutcome}
-            disabled={isLoading}
-            onChange={(event: any) => setBulkOutcome(event.currentTarget.value)}
-          >
-            <s-option value="">{t("analysis.reviewLayout.chooseOutcome")}</s-option>
-            <s-option value="match_not_confirmed">{t("reviewUx.insufficientEvidence")}</s-option>
-            <s-option value="not_my_product">{t("reviewUx.confirmedDifferent")}</s-option>
-            <s-option value="removed_from_sale">{t("resolveActions.removedFromSale")}</s-option>
-            <s-option value="modified_product">{t("resolveActions.modifiedProduct")}</s-option>
-          </s-select>
-          <p className="admin-helper" role="status">{t(bulkOutcome ? `workspace.outcomeHelp.${bulkOutcome}` : "workspace.chooseOutcomeHelp")}</p>
-          <s-text-area
-            label={t("reviewUx.sharedNote")}
-            value={bulkNote}
-            disabled={isLoading}
-            onInput={(event: any) => setBulkNote(event.currentTarget.value || "")}
-          />
-          {bulkSaveFailed && !isLoading && <p role="alert">{t("findingOverview.saveFailed")}</p>}
-        </s-stack>
-        <s-button slot="primary-action" variant="primary" disabled={!bulkOutcome || !visibleSelectedIds.length || isLoading} loading={isLoading} onClick={confirmBulkDecision}>
-          {t("actions.recordDecision")}
-        </s-button>
-        <s-button slot="secondary-actions" variant="secondary" commandFor={bulkModalId} command="--hide" disabled={isLoading}>
-          {t("common.cancel")}
-        </s-button>
-      </s-modal>
+      {hydrated && (
+        <s-modal id={bulkModalId} heading={t("reviewUx.bulkTitle")} size="base">
+          <s-stack gap="base">
+            <s-text>{t("uxEnhancements.alerts.floating.selectedCount", { count: visibleSelectedIds.length })}</s-text>
+            <ul className="bulk-review-products">
+              {alerts.filter(alert => visibleSelectedIds.includes(alert.id)).map(alert => <li key={alert.id}>{alert.productTitle}</li>)}
+            </ul>
+            <s-text>{t("workspace.resultHelp")}</s-text>
+            <s-select
+              label={t("analysis.reviewLayout.outcomeLabel")}
+              value={bulkOutcome}
+              disabled={isLoading}
+              onChange={(event: any) => setBulkOutcome(event.currentTarget.value)}
+            >
+              <s-option value="">{t("analysis.reviewLayout.chooseOutcome")}</s-option>
+              <s-option value="match_not_confirmed">{t("reviewUx.insufficientEvidence")}</s-option>
+              <s-option value="not_my_product">{t("reviewUx.confirmedDifferent")}</s-option>
+              <s-option value="removed_from_sale">{t("resolveActions.removedFromSale")}</s-option>
+              <s-option value="modified_product">{t("resolveActions.modifiedProduct")}</s-option>
+            </s-select>
+            <p className="admin-helper" role="status">{t(bulkOutcome ? `workspace.outcomeHelp.${bulkOutcome}` : "workspace.chooseOutcomeHelp")}</p>
+            <s-text-area
+              label={t("reviewUx.sharedNote")}
+              value={bulkNote}
+              disabled={isLoading}
+              onInput={(event: any) => setBulkNote(event.currentTarget.value || "")}
+            />
+            {bulkSaveFailed && !isLoading && <p role="alert">{t("findingOverview.saveFailed")}</p>}
+          </s-stack>
+          <s-button slot="primary-action" variant="primary" disabled={!bulkOutcome || !visibleSelectedIds.length || isLoading} loading={isLoading} onClick={confirmBulkDecision}>
+            {t("actions.recordDecision")}
+          </s-button>
+          <s-button slot="secondary-actions" variant="secondary" commandFor={bulkModalId} command="--hide" disabled={isLoading}>
+            {t("common.cancel")}
+          </s-button>
+        </s-modal>
+      )}
 
     </s-section>
   );

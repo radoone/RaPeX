@@ -1,4 +1,4 @@
-import { useMemo, useState, useRef, useEffect, useCallback } from "react";
+import { useMemo, useState, useRef, useEffect, useCallback, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { imageUrls, warningImages } from "../services/product-images";
 import { GalleryNavigation, ReviewImageGallery, type OpenGallery } from "./ReviewImageGallery";
@@ -920,9 +920,14 @@ function WarningCard({
   const fields = warning.alertDetails?.fields || {};
   const meta = warning.alertDetails?.meta || {};
   const alertDate = fields.alert_date || meta.alert_date;
-  const formattedDate = alertDate
-    ? new Date(alertDate).toLocaleDateString(i18n.resolvedLanguage || i18n.language || undefined)
-    : "—";
+  const formattedDate = alertDate ? (
+    <LocalDateTime
+      value={alertDate}
+      format={(date) => date.toLocaleDateString(i18n.resolvedLanguage || i18n.language || undefined)}
+    />
+  ) : (
+    "—"
+  );
   const warningOverallSimilarity =
     typeof warning.overallSimilarity === "number"
       ? warning.overallSimilarity
@@ -1133,7 +1138,7 @@ function DetailItem({
   highlight = false,
 }: {
   label: string;
-  value: string;
+  value: ReactNode;
   highlight?: boolean;
 }) {
   return (

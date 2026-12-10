@@ -21,14 +21,22 @@ import themeStyles from "./styles/theme.css?url";
 export const links = () => [];
 
 
+export const meta = () => [{ title: "ZeroRecall" }];
+
 export const loader = async ({ request }: LoaderFunctionArgs) => {
+  const url = new URL(request.url);
+  const isPublicEntryRoute = url.pathname === "/" || url.pathname === "/auth/login";
   const cookieLocale = interfaceLanguageFromCookie(request.headers.get("Cookie"));
-  const shopifyLocale = cookieLocale || normalizeInterfaceLanguage(new URL(request.url).searchParams.get("locale")) || undefined;
-  return { apiKey: process.env.SHOPIFY_API_KEY || "", shopifyLocale };
+  const shopifyLocale = cookieLocale || normalizeInterfaceLanguage(url.searchParams.get("locale")) || undefined;
+  return {
+    apiKey: process.env.SHOPIFY_API_KEY || "",
+    shopifyLocale,
+    isPublicEntryRoute,
+  };
 };
 
 export default function App() {
-  const { apiKey, shopifyLocale } = useLoaderData<typeof loader>();
+  const { apiKey, shopifyLocale, isPublicEntryRoute } = useLoaderData<typeof loader>();
   const lastShopifyLocale = useRef<string | undefined>(undefined);
 
   // Sync document language so Polaris web components render localized copy.
@@ -61,19 +69,23 @@ export default function App() {
       <head suppressHydrationWarning>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <meta name="shopify-api-key" content={apiKey} />
-        <link rel="preconnect" href="https://cdn.shopify.com/" />
-        <link rel="preload" as="script" href="https://cdn.shopify.com/shopifycloud/app-bridge.js" />
-        <link rel="preload" as="script" href={POLARIS_URL} />
+        {!isPublicEntryRoute && <meta name="shopify-api-key" content={apiKey} />}
+        {!isPublicEntryRoute && <link rel="preconnect" href="https://cdn.shopify.com/" />}
+        {!isPublicEntryRoute && <link rel="preload" as="script" href="https://cdn.shopify.com/shopifycloud/app-bridge.js" />}
+        {!isPublicEntryRoute && <link rel="preload" as="script" href={POLARIS_URL} />}
         <link rel="stylesheet" href="https://cdn.shopify.com/static/fonts/inter/v4/styles.css" />
         <link rel="stylesheet" href={themeStyles} />
         <Meta />
         <Links />
       </head>
       <body style={{ margin: 0 }}>
-        <AppProvider apiKey={apiKey} polarisUrl={POLARIS_URL}>
+        {isPublicEntryRoute ? (
           <Outlet />
-        </AppProvider>
+        ) : (
+          <AppProvider apiKey={apiKey} polarisUrl={POLARIS_URL}>
+            <Outlet />
+          </AppProvider>
+        )}
         <ScrollRestoration />
         <Scripts />
       </body>

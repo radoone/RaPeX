@@ -250,7 +250,7 @@ export function ErrorBoundary() {
   const title = formatRouteErrorMessage(error, t("common.unknown"));
 
   return (
-    <s-page suppressHydrationWarning heading={t("settings.title")}>
+    <s-page suppressHydrationWarning heading={t("nav.settings")}>
 
       <div className="admin-stack" style={{ marginTop: "var(--s-space-400)" }}>
         <s-banner tone="critical" heading={t("errors.pageLoadFailed")}>
@@ -274,7 +274,7 @@ export default function Settings() {
   const { t } = useTranslation();
   return (
     <Suspense fallback={
-      <s-page inlineSize="base" className="page-shell" heading={t("settings.title", { lng: shopifyLocale })} suppressHydrationWarning>
+      <s-page inlineSize="base" className="page-shell" heading={t("nav.settings", { lng: shopifyLocale })} suppressHydrationWarning>
         <div aria-hidden="true" className="overview-loading" style={{ marginTop: "var(--s-space-300)" }}>
           {[0, 1, 2].map(index => (
             <section key={index} className="overview-monitor overview-monitor--loading">
@@ -412,7 +412,7 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
   const cancellationScheduled = planVerified && billingStatus.hasActivePayment && billingStatus.cancelAtEndOfCycle && planEnd;
 
   return (
-    <s-page inlineSize="base" className="page-shell" heading={t("settings.title")}>
+    <s-page inlineSize="base" className="page-shell" heading={t("nav.settings")}>
       <SaveBar id="settings-save-bar" open={dirty} discardConfirmation>
         <button
           type="button"
@@ -469,29 +469,31 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
                         </s-button>
                       </div>
                       {cancelResult && <p role="alert" className="admin-helper">{t(`settingsOverview.cancelError.${cancelResult}`)}</p>}
-                      <s-modal id="stop-renewal-modal" heading={t("settingsOverview.stopRenewal")}>
-                        <s-text>{t("settingsOverview.stopRenewalHelp", { date: planEnd })}</s-text>
-                        <s-button
-                          slot="primary-action"
-                          variant="primary"
-                          tone="critical"
-                          loading={cancellation.state !== "idle" || undefined}
-                          disabled={cancellation.state !== "idle" || undefined}
-                          commandFor="stop-renewal-modal"
-                          command="--hide"
-                          onClick={() => cancellation.submit({ intent: "stop-renewal" }, { method: "post" })}
-                        >
-                          {t("settingsOverview.stopRenewal")}
-                        </s-button>
-                        <s-button
-                          slot="secondary-actions"
-                          variant="secondary"
-                          commandFor="stop-renewal-modal"
-                          command="--hide"
-                        >
-                          {t("common.cancel")}
-                        </s-button>
-                      </s-modal>
+                      {hydrated && (
+                        <s-modal id="stop-renewal-modal" heading={t("settingsOverview.stopRenewal")}>
+                          <s-text>{t("settingsOverview.stopRenewalHelp", { date: planEnd })}</s-text>
+                          <s-button
+                            slot="primary-action"
+                            variant="primary"
+                            tone="critical"
+                            loading={cancellation.state !== "idle" || undefined}
+                            disabled={cancellation.state !== "idle" || undefined}
+                            commandFor="stop-renewal-modal"
+                            command="--hide"
+                            onClick={() => cancellation.submit({ intent: "stop-renewal" }, { method: "post" })}
+                          >
+                            {t("settingsOverview.stopRenewal")}
+                          </s-button>
+                          <s-button
+                            slot="secondary-actions"
+                            variant="secondary"
+                            commandFor="stop-renewal-modal"
+                            command="--hide"
+                          >
+                            {t("common.cancel")}
+                          </s-button>
+                        </s-modal>
+                      )}
                     </>
                   )}
                 </>
