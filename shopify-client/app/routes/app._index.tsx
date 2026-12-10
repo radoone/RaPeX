@@ -1,4 +1,5 @@
 import { LocalDateTime, useHydrated } from "../components/LocalDateTime";
+import exampleCharger from "../example-charger.jpg";
 import { interfaceLanguageFromCookie, normalizeInterfaceLanguage, preferredInterfaceLanguage } from "../services/interface-language";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { randomUUID } from "node:crypto";
@@ -1025,10 +1026,13 @@ function Overview({ data, sections, shopifyLocale }: {
             </s-section>
           )}
           <s-section heading={t("firstAudit.exampleTitle")}>
-            <s-stack gap="small">
-              <s-text type="strong">{t("firstAudit.exampleProduct")}</s-text>
-              <s-text>{t("firstAudit.exampleEvidence")}</s-text>
-            </s-stack>
+            <div className="first-audit-example">
+              <img src={exampleCharger} alt="" />
+              <div>
+                <p><strong>{t("firstAudit.exampleProduct")}</strong></p>
+                <p>{t("firstAudit.exampleEvidence")}</p>
+              </div>
+            </div>
           </s-section>
         </s-stack>
       </s-page>

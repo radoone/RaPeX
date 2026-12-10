@@ -490,6 +490,46 @@ body {
   accent-color: var(--primary);
 }
 
+.first-audit-example {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #d5e5db;
+  border-radius: 12px;
+  background: #f0f7f2;
+}
+
+.first-audit-example img {
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.first-audit-example p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.first-audit-example p + p {
+  margin-top: 6px;
+  color: #43564a;
+}
+
+@media (max-width: 480px) {
+  .first-audit-example {
+    align-items: flex-start;
+  }
+
+  .first-audit-example img {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+}
+
 /* ===== Review Queue & Match Table ===== */
 .review-queue-summary {
   display: flex;
