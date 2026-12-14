@@ -22,6 +22,7 @@ import { handleFreeScanOwnerCreated } from "./free-scan-owner-notification.js";
 import {
   handleBrevoWebhook,
   handleImmediateAlertCreated,
+  resolveWeeklySummaryEnd,
   runWeeklyClearSummaries,
 } from "./email-notifications.js";
 import {
@@ -386,8 +387,11 @@ export const weeklyClearSafetyGateSummary = onSchedule(
     secrets: ["BREVO_API_KEY"],
   },
   async (event) => {
-    const end = event.scheduleTime ? new Date(event.scheduleTime) : new Date();
-    logger.info("Starting weekly Safety Gate clear summaries", { end: end.toISOString() });
+    const end = resolveWeeklySummaryEnd(event.scheduleTime);
+    logger.info("Starting weekly Safety Gate clear summaries", {
+      end: end.toISOString(),
+      scheduleTime: event.scheduleTime ?? null,
+    });
     const result = await runWeeklyClearSummaries(end);
     logger.info("Weekly Safety Gate clear summaries completed", result);
   },

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sourceFunction, Timestamp, FieldValue, collections, logger } from './helpers/isolated-source.mjs';
-import { weeklyWindow } from '../lib/email-notifications.js';
+import { resolveWeeklySummaryEnd, weeklyWindow } from '../lib/email-notifications.js';
 
 test('weekly metrics count newly added checked products once and imports by ingestion, not publication', async () => {
   const shop = 'weekly.myshopify.com', root = `merchants/${shop}`;
@@ -55,4 +55,24 @@ test('weekly metrics count newly added checked products once and imports by inge
   assert.equal(captured[0].checks, 3);
   assert.equal(captured[0].newProductsChecked, 1);
   assert.equal(captured[0].safetyGateRecords, 2);
+});
+
+test('resolveWeeklySummaryEnd keeps past/equal scheduleTime and clamps future or invalid values to now', () => {
+  const now = new Date('2026-12-14T09:18:00.000Z');
+  assert.equal(
+    resolveWeeklySummaryEnd('2026-12-14T07:00:00.000Z', now).toISOString(),
+    '2026-12-14T07:00:00.000Z',
+  );
+  assert.equal(
+    resolveWeeklySummaryEnd(now.toISOString(), now).toISOString(),
+    now.toISOString(),
+  );
+  assert.equal(
+    resolveWeeklySummaryEnd('2026-12-21T07:00:02.648Z', now).toISOString(),
+    now.toISOString(),
+  );
+  assert.equal(resolveWeeklySummaryEnd(undefined, now).toISOString(), now.toISOString());
+  assert.equal(resolveWeeklySummaryEnd(null, now).toISOString(), now.toISOString());
+  assert.equal(resolveWeeklySummaryEnd('', now).toISOString(), now.toISOString());
+  assert.equal(resolveWeeklySummaryEnd('not-a-date', now).toISOString(), now.toISOString());
 });

@@ -316,6 +316,15 @@ function zonedDateTimeToUtc(parts: Record<string, number>): Date {
   return candidate;
 }
 
+export function resolveWeeklySummaryEnd(scheduleTime?: string | null, now = new Date()): Date {
+  if (!scheduleTime) return now;
+  const scheduled = new Date(scheduleTime);
+  if (!Number.isFinite(scheduled.getTime()) || scheduled.getTime() > now.getTime()) {
+    return now;
+  }
+  return scheduled;
+}
+
 export function weeklyWindow(end: Date): { start: Date; end: Date } {
   const endParts = zonedParts(end);
   const previousDate = new Date(Date.UTC(endParts.year, endParts.month - 1, endParts.day - 7));
