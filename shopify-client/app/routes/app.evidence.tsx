@@ -167,7 +167,7 @@ function ScanHistory({ data }: { data: Extract<HistoryData, { view: "scans" }> }
                   })}
                 </s-table-body>
               </s-table>
-            ) : <s-text tone="subdued">{t("redesign.noScans")}</s-text>}
+            ) : <s-text color="subdued">{t("redesign.noScans")}</s-text>}
           </s-section>
         )}
       </s-stack>

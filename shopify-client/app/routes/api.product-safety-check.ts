@@ -13,7 +13,22 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
-  const { admin, billing, session, cors } = await authenticate.admin(request);
+  let adminContext: Awaited<ReturnType<typeof authenticate.admin>>;
+  try {
+    adminContext = await authenticate.admin(request);
+  } catch (thrown) {
+    if (thrown instanceof Response && thrown.status === 200) {
+      const authHeader = request.headers.get("authorization");
+      console.warn("product-safety-check bounced without session token", {
+        method: request.method,
+        hasAuthorization: Boolean(authHeader),
+        authPrefix: authHeader ? authHeader.slice(0, 7) : null,
+        origin: request.headers.get("origin"),
+      });
+    }
+    throw thrown;
+  }
+  const { admin, billing, session, cors } = adminContext;
   if (request.method !== "POST") {
     return cors(new Response(null, { status: 405, headers: { Allow: "OPTIONS, POST" } }));
   }

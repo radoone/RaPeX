@@ -207,7 +207,7 @@ export default function AuditReportPage() {
         <AdminCard className="admin-card">
           {records.length === 0 ? (
             <s-box padding="large">
-              <s-text tone="subdued">{t("workspace.reportEmpty")}</s-text>
+              <s-text color="subdued">{t("workspace.reportEmpty")}</s-text>
             </s-box>
           ) : (
             <div

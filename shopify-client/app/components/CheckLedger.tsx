@@ -74,7 +74,7 @@ export function CheckLedger({ ledger }: { ledger: Awaited<ReturnType<typeof chec
           </s-table-header-row>
           <s-table-body>{ledger.records.map(record => <s-table-row key={record.id}>
             <s-table-cell>{record.title}<p className="admin-helper">{record.id}</p></s-table-cell>
-            <s-table-cell><s-badge tone={record.state === "changed" ? "warning" : "subdued"}>{t(`checkLedger.states.${record.state}`)}</s-badge></s-table-cell>
+            <s-table-cell><s-badge tone={record.state === "changed" ? "warning" : "neutral"}>{t(`checkLedger.states.${record.state}`)}</s-badge></s-table-cell>
             <s-table-cell>{date(record.checkedAt)}</s-table-cell>
             <s-table-cell>{date(record.productVersion)}</s-table-cell>
             <s-table-cell>{date(record.checkedVersion)}</s-table-cell>

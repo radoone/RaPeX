@@ -8,7 +8,22 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     return new Response(null, { status: 204 });
   }
 
-  const { admin, session, cors } = await authenticate.admin(request);
+  let adminContext: Awaited<ReturnType<typeof authenticate.admin>>;
+  try {
+    adminContext = await authenticate.admin(request);
+  } catch (thrown) {
+    if (thrown instanceof Response && thrown.status === 200) {
+      const authHeader = request.headers.get("authorization");
+      console.warn("product-safety-status bounced without session token", {
+        method: request.method,
+        hasAuthorization: Boolean(authHeader),
+        authPrefix: authHeader ? authHeader.slice(0, 7) : null,
+        origin: request.headers.get("origin"),
+      });
+    }
+    throw thrown;
+  }
+  const { admin, session, cors } = adminContext;
   const url = new URL(request.url);
   const productId = url.searchParams.get("productId");
 

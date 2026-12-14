@@ -697,7 +697,7 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
                       onInput={(event: any) =>
                         change("vendors", event.currentTarget.value)
                       }
-                      helpText={t("settingsAdmin.exclusions.vendorsDescription")}
+                      details={t("settingsAdmin.exclusions.vendorsDescription")}
                     />
                     <s-text-field
                       label={t("settingsAdmin.exclusions.typesTitle")}
@@ -705,7 +705,7 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
                       onInput={(event: any) =>
                         change("types", event.currentTarget.value)
                       }
-                      helpText={t("settingsAdmin.exclusions.typesDescription")}
+                      details={t("settingsAdmin.exclusions.typesDescription")}
                     />
                     {previewFetcher.state !== "idle" && !previewFetcher.data && (
                       <p role="status" className="admin-helper">{t("common.loading")}</p>

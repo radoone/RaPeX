@@ -459,9 +459,9 @@ function AlertRow({
             >
               <span>{alert.productTitle}</span>
             </s-link>
-            {alert.productSku && <s-text tone="subdued" size="small">SKU {alert.productSku}</s-text>}
+            {alert.productSku && <s-text color="subdued" fontSize="small">SKU {alert.productSku}</s-text>}
             {hasAlertType && (
-              <s-text tone="subdued" size="small">
+              <s-text color="subdued" fontSize="small">
                 {localizeRisk(alertType, t)}
               </s-text>
             )}
@@ -497,7 +497,7 @@ function AlertRow({
               {localizeRisk(alert.riskLevel, t)}
             </s-badge>
           </s-stack>
-          {alert.warningsCount > 1 && <s-text tone="subdued" size="small">{warningsLabel}</s-text>}
+          {alert.warningsCount > 1 && <s-text color="subdued" fontSize="small">{warningsLabel}</s-text>}
         </s-stack>
       </s-table-cell>
 

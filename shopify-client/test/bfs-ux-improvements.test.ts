@@ -28,7 +28,8 @@ describe("Built for Shopify & UX improvements", () => {
       "utf8",
     );
     expect(src).toMatch(/status\.state\s*===\s*["']safe["']\s*\|\|\s*status\.state\s*===\s*["']unchecked["'][\s\S]*?\?\s*["']info["']/);
-    expect(src).toContain('title={translate("name")}');
+    expect(src).toContain('heading={translate("name")}');
+    expect(src).not.toContain("idToken");
     expect(src).toContain("app:/alerts?open=");
     expect(src).toContain("target={status?.alertId ? undefined : \"_blank\"}");
   });
@@ -38,6 +39,7 @@ describe("Built for Shopify & UX improvements", () => {
       path.join(ROOT, "extensions/safety-gate-product-action/src/ActionExtension.jsx"),
       "utf8",
     );
+    expect(src).not.toContain("idToken");
     expect(src).toContain("app:/alerts?open=");
     expect(src).toContain("target={alertId ? undefined : \"_blank\"}");
     expect(src).toContain("shopify:admin/charges/safety-gate-monitor-eu/pricing_plans");

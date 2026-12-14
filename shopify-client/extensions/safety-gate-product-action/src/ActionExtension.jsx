@@ -49,12 +49,10 @@ function Extension() {
       setPricingUrl(null);
       setExcluded(false);
 
-      const token = await shopify.auth?.idToken?.();
       const response = await fetch("/api/product-safety-check", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ productId }),
       });
@@ -183,12 +181,12 @@ function ResultDetails({ result }) {
 
   return (
     <s-stack direction="block" gap="small-200">
-      <s-stack direction="inline" gap="small" blockAlign="center">
+      <s-stack direction="inline" gap="small" alignItems="center">
         <s-badge tone={stateTone}>{labelForState(status.state)}</s-badge>
         {riskLevel ? <s-badge tone={"warning"}>{`${translate("risk")}: ${riskLevel}`}</s-badge> : null}
       </s-stack>
       {status.checkedAt ? (
-        <s-text tone="subdued" size="small">
+        <s-text color="subdued" fontSize="small">
           {translate("checked")}: {shopify.i18n.formatDate(new Date(status.checkedAt), { dateStyle: "medium", timeStyle: "short" })}
         </s-text>
       ) : null}

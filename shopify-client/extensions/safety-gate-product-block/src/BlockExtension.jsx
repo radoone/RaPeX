@@ -30,10 +30,8 @@ function Extension() {
         setLoading(true);
         setError("");
       }
-      const token = await shopify.auth?.idToken?.();
       const response = await fetch(
         `/api/product-safety-status?productId=${encodeURIComponent(productId)}`,
-        token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
       );
       const contentType = response.headers.get("content-type") || "";
       const payload = contentType.includes("application/json")
@@ -107,7 +105,7 @@ function Extension() {
       : null;
 
   return (
-    <s-admin-block title={translate("name")}>
+    <s-admin-block heading={translate("name")}>
       <s-box padding="base">
         <s-stack direction="block" gap="base">
           {error ? (

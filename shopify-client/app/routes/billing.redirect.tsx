@@ -51,7 +51,7 @@ export default function BillingRedirect() {
           ) : (
             <>
               <s-spinner size="large" suppressHydrationWarning />
-              <s-text tone="subdued">{t("billingRedirect.opening")}</s-text>
+              <s-text color="subdued">{t("billingRedirect.opening")}</s-text>
               {target ? <s-link href={target} target="_top">{t("billingRedirect.openPricingPlans")}</s-link> : null}
             </>
           )}

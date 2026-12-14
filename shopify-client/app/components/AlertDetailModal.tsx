@@ -603,7 +603,7 @@ export function AlertDetailModal({
                             {t("analysis.reviewLayout.identifiers.mismatch")}
                           </s-badge>
                         ) : (
-                          <s-badge tone="subdued">
+                          <s-badge tone="neutral">
                             {t("workspace.cannotCompare")}
                           </s-badge>
                         )}
@@ -784,7 +784,7 @@ export function AlertDetailModal({
                           >
                             <s-text fontWeight="semibold">{t(stateKey)}</s-text>
                             {eventOutcome && <s-text>{eventOutcome}</s-text>}
-                            <s-text tone="subdued" size="small">
+                            <s-text color="subdued" fontSize="small">
                               <LocalDateTime value={event.createdAt} locale={i18n.language} />
                             </s-text>
                           </s-stack>
@@ -988,11 +988,10 @@ function WarningCard({
         {/* HEADER: Risk badges + source link */}
         <s-stack
           direction="inline"
-          align="space-between"
-          blockAlign="center"
-          wrap
+          justifyContent="space-between"
+          alignItems="center"
         >
-          <s-stack direction="inline" gap="small" wrap blockAlign="center">
+          <s-stack direction="inline" gap="small" alignItems="center">
             {alertLevel && (
               <AlertBadge alertLevel={alertLevel} showSeverity={true} />
             )}
@@ -1016,7 +1015,7 @@ function WarningCard({
 
         {/* Alert number */}
         {caseNumber && (
-          <s-text tone="subdued" size="small">
+          <s-text color="subdued" fontSize="small">
             {t("analysis.alertNumber", { number: caseNumber })} •{" "}
             {formattedDate}
           </s-text>
@@ -1112,10 +1111,10 @@ function WarningCard({
             background="subdued"
           >
             <s-stack gap="small-100">
-              <s-text tone="subdued" size="small">
+              <s-text color="subdued" fontSize="small">
                 {t("analysis.fields.productDescription")}
               </s-text>
-              <s-text size="small">{productDescription}</s-text>
+              <s-text fontSize="small">{productDescription}</s-text>
             </s-stack>
           </s-box>
         )}
