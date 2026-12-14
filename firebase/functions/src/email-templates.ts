@@ -196,6 +196,67 @@ function weeklyGrowth(language: string, metrics: WeeklyEmailMetrics): string {
   return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#edf2ec" style="margin:0 0 32px;table-layout:fixed;background:#edf2ec;border-radius:12px">${rows.map(([label, count], index) => `<tr><td width="35%" valign="middle" style="padding:24px 0 24px 24px;${index ? "border-top:1px solid #d6e1d5;" : ""}font-size:48px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;color:${GREEN};overflow-wrap:anywhere">${count === null ? `<span aria-label="${escapeEmailHtml(emailText(language, "not_available"))}">—</span>` : escapeEmailHtml(new Intl.NumberFormat(language).format(count))}</td><td valign="middle" style="padding:24px;${index ? "border-top:1px solid #d6e1d5;" : ""}font-size:18px;line-height:1.5;font-weight:700;color:${GREEN};overflow-wrap:anywhere">${escapeEmailHtml(label)}${count === null ? `<p style="margin:4px 0 0;font-size:13px;line-height:1.5;font-weight:400">${escapeEmailHtml(emailText(language, "not_available"))}</p>` : ""}</td></tr>`).join("")}</table>`;
 }
 
+function compactWeeklyEmail(
+  language: string, shop: string, start: Date, end: Date, metrics: WeeklyEmailMetrics, url: string, settingsUrl: string,
+): string {
+  const label = (key: string) => escapeEmailHtml(emailText(language, key));
+  const number = new Intl.NumberFormat(language);
+  const actionUrl = httpsUrl(url);
+  if (!actionUrl) throw new Error("Email action must use an absolute HTTPS URL");
+  const settings = httpsUrl(settingsUrl);
+  const home = escapeEmailHtml(marketingUrl(language));
+  const period = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "Europe/Bratislava" }).formatRange(start, end);
+  const status = label("no_new_findings");
+  const lastRun = metrics.lastSuccessfulRun ? escapeEmailHtml(formatDate(metrics.lastSuccessfulRun, language)) : label("not_confirmed");
+  const newProducts = metrics.newProductsChecked == null ? "" : `<br>${label("new_products_checked")} <strong>${number.format(metrics.newProductsChecked)}</strong>`;
+  const caveat = language === "sk"
+    ? "Kontroly zahŕňajú aj opakované a čiastkové behy. Nula nových nálezov nepotvrdzuje bezpečnosť celého katalógu."
+    : label("catalog_products_and_completed_checks_are_different_measures_z");
+  const action = language === "sk" ? "Otvoriť prehľad v Shopify" : label("open_dashboard");
+  const activity: Array<[string, number]> = [
+    ["monitored_products", metrics.products],
+    ["checks_completed", metrics.checks],
+    ["new_safety_gate_records", metrics.safetyGateRecords],
+  ];
+  return `<!doctype html>
+<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>ZeroRecall · ${label("weekly_monitoring_summary")}</title></head>
+<body style="margin:0;background:#f8f7f2;color:#192820;font-family:${FONT}">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${status} · ${escapeEmailHtml(shop)}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#f8f7f2"><tr><td align="center" style="padding:20px 14px">
+<!--[if mso]><table role="presentation" width="580" cellspacing="0" cellpadding="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px">
+<tr><td style="padding:0 2px 12px;font-size:13px;line-height:1.55">
+  <a href="${home}" style="color:#192820;font-size:21px;font-weight:700;letter-spacing:-.7px;text-decoration:none">ZeroRecall</a><span style="color:#526257">&nbsp;·&nbsp; ${label("weekly_monitoring_summary")}</span>
+  <div style="margin-top:5px;color:#192820;font-size:19px;font-weight:700;line-height:1.28;overflow-wrap:anywhere">${escapeEmailHtml(shop)}</div>
+  <div style="margin-top:2px;color:#526257">${escapeEmailHtml(period)}</div>
+</td></tr>
+<tr><td bgcolor="#e6efe7" style="padding:16px 16px 15px;border:1px solid #d5e3d8;border-radius:12px">
+  <h1 style="margin:0 0 11px;color:#204b39;font-size:27px;line-height:1.17;letter-spacing:-.5px">${status}</h1>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed"><tr>
+    <td width="50%" valign="top" style="padding:6px 10px 0 0;border-top:1px solid #c9dbcd;font-size:13px;line-height:1.5;color:#2f5342"><strong style="font-size:20px;line-height:1.2;color:#204b39">${number.format(metrics.newFindings)}</strong><br>${label("new_findings")}</td>
+    <td width="50%" valign="top" style="padding:6px 0 0 10px;border-top:1px solid #c9dbcd;border-left:1px solid #c9dbcd;font-size:13px;line-height:1.5;color:#2f5342"><strong style="font-size:20px;line-height:1.2;color:#204b39">${number.format(metrics.openFindings)}</strong><br>${label("open_findings")}</td>
+  </tr></table>
+</td></tr>
+<tr><td style="padding-top:10px">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="table-layout:fixed;border:1px solid #e0e4dc;border-radius:12px"><tr>
+    ${activity.map(([key, count], index) => `<td width="${index === 2 ? 34 : 33}%" valign="top" style="padding:11px 8px 11px 10px;${index ? "border-left:1px solid #e0e4dc;" : ""}font-size:12px;line-height:1.4;color:#526257;overflow-wrap:break-word"><strong style="font-size:24px;line-height:1.2;color:#192820">${number.format(count)}</strong><br>${label(key)}</td>`).join("")}
+  </tr></table>
+</td></tr>
+<tr><td style="padding:9px 2px 0;font-size:12px;line-height:1.45;color:#526257">${label("last_successful_run")} <strong style="color:#192820">${lastRun}</strong>${newProducts}</td></tr>
+<tr><td style="padding-top:12px">
+  <table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="${GREEN}" style="border-radius:8px;mso-padding-alt:11px 17px">
+    <a class="button" href="${escapeEmailHtml(actionUrl)}" style="display:block;padding:11px 17px;color:#fff;text-decoration:none;font-size:14px;line-height:20px;font-weight:700">${action}</a>
+  </td></tr></table>
+</td></tr>
+<tr><td style="padding-top:14px"><div style="padding:9px 2px 0;border-top:1px solid #dce1d8;font-size:12px;line-height:1.7;color:#526257">
+  ${label("you_receive_this_email_based_on_your_store_s_notification_sett")}<br>
+  ${settings ? `<a href="${escapeEmailHtml(settings)}" style="color:${GREEN}">${label("email_preferences")}</a> &nbsp;·&nbsp; ` : ""}<a href="mailto:info@zerorecall.online" style="color:${GREEN}">info@zerorecall.online</a>
+  <p style="margin:8px 0 0;font-size:11px;line-height:1.5;color:#5a675e">${caveat}${newProducts ? ` ${label("weekly_new_products_explanation")}` : ""}</p>
+</div></td></tr>
+</table><!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>`;
+}
+
 export function renderWeeklyEmail(language: string, shop: string, start: Date, end: Date, metrics: WeeklyEmailMetrics, url: string, settingsUrl: string): EmailContent {
   language = normalizeEmailLanguage(language);
   const title = metrics.monitoringComplete ? (emailText(language, "your_week_in_review")) : (emailText(language, "monitoring_was_incomplete"));
@@ -220,6 +281,7 @@ export function renderWeeklyEmail(language: string, shop: string, start: Date, e
   ];
   const caveat = `${emailText(language, "weekly_new_products_explanation")} ${emailText(language, "catalog_products_and_completed_checks_are_different_measures_z")}`;
   const findings = (metrics.findings || []).slice(0, 5);
+  const useCompactLayout = metrics.monitoringComplete && metrics.newFindings === 0 && metrics.openFindings === 0 && !findings.length;
   const stateLabels = { needs_review: emailText(language, "state_needs_review"), waiting_for_supplier: emailText(language, "state_waiting_for_supplier"), resolved: emailText(language, "state_resolved"), dismissed: emailText(language, "state_dismissed"), unknown: emailText(language, "state_unknown") };
   const reviewGuidance = emailText(language, "compare_the_model_brand_and_batch_with_the_official_record_sav");
   const findingList = findings.length ? `<h2 style="margin:30px 0 8px;font-size:23px">${emailText(language, "selected_findings")}</h2>${findings.map(finding => {
@@ -235,7 +297,9 @@ export function renderWeeklyEmail(language: string, shop: string, start: Date, e
   }).join("\n\n");
   return {
     subject: `ZeroRecall: ${metrics.monitoringComplete ? (emailText(language, "weekly_monitoring_summary")) : title} – ${shop}`,
-    htmlContent: shell({ language, title, status, earlyAction: true, repeatAction: findings.length > 0, warning: !metrics.monitoringComplete || metrics.newFindings > 0 || hasOpenFindings, preheader: `${shop} · ${status}`, intro: `<p style="margin:0 0 28px;font-size:14px;line-height:1.6;color:#606a64;overflow-wrap:anywhere">${escapeEmailHtml(shop)}<br>${escapeEmailHtml(period)}</p>` + (!metrics.monitoringComplete ? paragraph(summary) : "") + weeklyGrowth(language, metrics) + weeklyFindingsChart(language, metrics) + (metrics.monitoringComplete ? paragraph(summary) : ""), body: weeklyActivity(language, metrics) + findingList, action: emailText(language, "open_dashboard"), url: actionUrl, settingsUrl, after: note(emailText(language, "how_to_read_this_summary"), caveat) }),
+    htmlContent: useCompactLayout
+      ? compactWeeklyEmail(language, shop, start, end, metrics, actionUrl, settingsUrl)
+      : shell({ language, title, status, earlyAction: true, repeatAction: findings.length > 0, warning: !metrics.monitoringComplete || metrics.newFindings > 0 || hasOpenFindings, preheader: `${shop} · ${status}`, intro: `<p style="margin:0 0 28px;font-size:14px;line-height:1.6;color:#606a64;overflow-wrap:anywhere">${escapeEmailHtml(shop)}<br>${escapeEmailHtml(period)}</p>` + (!metrics.monitoringComplete ? paragraph(summary) : "") + weeklyGrowth(language, metrics) + weeklyFindingsChart(language, metrics) + (metrics.monitoringComplete ? paragraph(summary) : ""), body: weeklyActivity(language, metrics) + findingList, action: emailText(language, "open_dashboard"), url: actionUrl, settingsUrl, after: note(emailText(language, "how_to_read_this_summary"), caveat) }),
     textContent: `${title}\n${shop}\n${summary}\n${hasOpenFindings ? `${emailText(language, "open_findings")}: ${metrics.openFindings}\n` : ""}${actionUrl}\n${period}\n${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}${findingText ? `\n\n${emailText(language, "selected_findings_up_to_5")}\n${findingText}` : ""}\n\n${caveat}\n\n${actionUrl}${plainFooter(language, settingsUrl)}`,
   };
 }

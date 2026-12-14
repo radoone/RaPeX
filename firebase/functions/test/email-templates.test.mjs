@@ -123,6 +123,30 @@ test("weekly zero findings never certifies safety and incomplete monitoring take
   }
 });
 
+test("completed weeks without findings show the shop, activity and one dashboard button before the footnote", () => {
+  const shop = "example<shop>.myshopify.com";
+  const start = new Date("2026-11-30T07:00:00Z");
+  const end = new Date("2026-12-07T07:00:00Z");
+  const metrics = {
+    products: 50, checks: 70, safetyGateRecords: 101, newFindings: 0, openFindings: 0,
+    monitoringComplete: true, lastSuccessfulRun: end,
+  };
+  for (const language of EMAIL_LANGUAGES) {
+    const { htmlContent: html } = renderWeeklyEmail(language, shop, start, end, metrics, app, `${app}/settings`);
+    assert.match(html, /font-size:19px;font-weight:700[^>]*>example&lt;shop&gt;\.myshopify\.com/);
+    assert.equal((html.match(/class="button"/g) || []).length, 1);
+    const button = html.indexOf('class="button"');
+    assert.ok(html.indexOf(emailText(language, "open_findings")) < button);
+    assert.ok(html.indexOf(emailText(language, "new_safety_gate_records")) < button);
+    assert.ok(html.indexOf('href="mailto:info@zerorecall.online"') < html.indexOf("font-size:11px"));
+    assert.ok(!html.includes(emailText(language, "new_products_checked")));
+  }
+  const { htmlContent: html } = renderWeeklyEmail("sk", shop, start, end, { ...metrics, newProductsChecked: 0 }, app, app);
+  assert.match(html, /Nové skontrolované produkty <strong>0<\/strong>/);
+  assert.match(html, /Otvoriť prehľad v Shopify/);
+  assert.match(html, /Nula nových nálezov nepotvrdzuje bezpečnosť celého katalógu/);
+});
+
 test("weekly findings include safe photos, escaped details and individual links in HTML and text", () => {
   const finding = { productTitle: "Product <example>", safetyGateProduct: "Alert & toy", riskLevel: "High", overallSimilarity: 92, reason: "Compare <model>", safetyGateImage: "https://example.com/toy.jpg", url: `${app}/alerts?open=a&source=weekly`, reviewState: "resolved", isNew: true };
   const metrics = { products: 100, checks: 24, safetyGateRecords: 6, newFindings: 7, openFindings: 2, monitoringComplete: true, lastSuccessfulRun: null, findings: [finding, { ...finding, productTitle: "No image", safetyGateImage: "data:text/html,bad", reviewState: "needs_review", isNew: false }, ...Array.from({ length: 5 }, (_, i) => ({ ...finding, productTitle: `Extra ${i}` }))] };
