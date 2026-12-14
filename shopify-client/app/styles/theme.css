@@ -626,33 +626,20 @@ body {
   margin-top: 4px;
 }
 
-.floating-bulk-actions {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(120px);
-  z-index: 999;
-  background: #1e1e1f;
-  color: #ffffff;
-  padding: 12px 20px;
-  border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28), 0 4px 10px rgba(0, 0, 0, 0.18);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-  opacity: 0;
+.alert-bulk-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  pointer-events: none;
+  gap: 8px 16px;
+  padding: 0 16px 12px;
 }
 
-.floating-bulk-actions.is-visible {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.floating-bulk-actions span {
-  color: #ffffff;
+.alert-row-checkbox {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--text);
 }
 
 .bulk-review-products {

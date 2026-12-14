@@ -267,6 +267,15 @@ export function AlertTable({
         </s-stack>
       </s-box>
 
+      {visibleSelectedIds.length > 0 && onBulkAction && (
+        <div className="alert-bulk-actions" role="region" aria-label={t("reviewUx.bulkTitle")}>
+          <span role="status">{t("uxEnhancements.alerts.floating.selectedCount", { count: visibleSelectedIds.length })}</span>
+          <s-button variant="secondary" commandFor={bulkModalId} command="--show" disabled={isLoading}>
+            {t("reviewUx.bulkTitle")}
+          </s-button>
+        </div>
+      )}
+
       {filtersPending ? (
         <s-box padding="large">
           <p role="status">{t("loadingPage")}</p>
@@ -349,14 +358,6 @@ export function AlertTable({
         </s-table>
       )}
 
-      {visibleSelectedIds.length > 0 && onBulkAction && (
-        <div className="floating-bulk-actions is-visible" role="region" aria-label={t("reviewUx.bulkTitle")}>
-          <span role="status">{t("uxEnhancements.alerts.floating.selectedCount", { count: visibleSelectedIds.length })}</span>
-          <s-button variant="secondary" commandFor={bulkModalId} command="--show" disabled={isLoading}>
-            {t("reviewUx.bulkTitle")}
-          </s-button>
-        </div>
-      )}
       {hydrated && (
         <s-modal id={bulkModalId} heading={t("reviewUx.bulkTitle")} size="base">
           <s-stack gap="base">
@@ -435,8 +436,10 @@ function AlertRow({
   return (
     <s-table-row selected={isSelected || undefined}>
       <s-table-cell>
-        <s-checkbox
-          accessibilityLabel={t("alerts.table.selectProduct", {
+        <input
+          type="checkbox"
+          className="alert-row-checkbox"
+          aria-label={t("alerts.table.selectProduct", {
             title: alert.productTitle,
           })}
           checked={isSelected}
