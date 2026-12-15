@@ -22,5 +22,6 @@
   "noMatchHelp": "Kontrola v Safety Gate nepotvrzuje bezpečnost produktu.",
   "waiting": "Čeká na dodavatele",
   "changed": "Změněno od poslední kontroly",
-  "retry": "Opakovat kontrolu"
+  "retry": "Opakovat kontrolu",
+  "seriousRisk": "Vážné"
 }

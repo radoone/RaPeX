@@ -24,5 +24,7 @@
   "viewPlans": "Visualizza i piani Shopify",
   "planRequired": "Scegli un piano Shopify attivo per eseguire le verifiche dei prodotti.",
   "retry": "Riprova verifica",
-  "excluded": "Questo prodotto è stato escluso in base alle tue regole per le verifiche manuali."
+  "excluded": "Questo prodotto è stato escluso in base alle tue regole per le verifiche manuali.",
+  "seriousRisk": "Grave",
+  "changed": "Modificato dall'ultima verifica"
 }

@@ -24,5 +24,7 @@
   "viewPlans": "View Shopify plans",
   "planRequired": "Choose an active Shopify plan to run product checks.",
   "retry": "Retry check",
-  "excluded": "This product was skipped by your manual check exclusion rules."
+  "excluded": "This product was skipped by your manual check exclusion rules.",
+  "seriousRisk": "Serious",
+  "changed": "Changed since last check"
 }

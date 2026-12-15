@@ -24,5 +24,7 @@
   "viewPlans": "Ver planes de Shopify",
   "planRequired": "Elija un plan activo de Shopify para ejecutar comprobaciones de productos.",
   "retry": "Reintentar comprobación",
-  "excluded": "Este producto se omitió según sus reglas de exclusión para comprobaciones manuales."
+  "excluded": "Este producto se omitió según sus reglas de exclusión para comprobaciones manuales.",
+  "seriousRisk": "Grave",
+  "changed": "Modificado desde la última comprobación"
 }

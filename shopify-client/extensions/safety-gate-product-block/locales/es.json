@@ -22,5 +22,6 @@
   "noMatchHelp": "Una comprobación de Safety Gate no certifica la seguridad del producto.",
   "waiting": "Esperando al proveedor",
   "changed": "Modificado desde la última comprobación",
-  "retry": "Reintentar comprobación"
+  "retry": "Reintentar comprobación",
+  "seriousRisk": "Grave"
 }

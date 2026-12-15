@@ -24,5 +24,7 @@
   "viewPlans": "Shopify-Pläne ansehen",
   "planRequired": "Wählen Sie einen aktiven Shopify-Plan, um Produktprüfungen auszuführen.",
   "retry": "Prüfung wiederholen",
-  "excluded": "Dieses Produkt wurde durch Ihre Ausschlussregeln für manuelle Prüfungen übersprungen."
+  "excluded": "Dieses Produkt wurde durch Ihre Ausschlussregeln für manuelle Prüfungen übersprungen.",
+  "seriousRisk": "Ernst",
+  "changed": "Seit letzter Prüfung geändert"
 }

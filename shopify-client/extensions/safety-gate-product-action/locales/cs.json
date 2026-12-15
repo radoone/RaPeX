@@ -24,5 +24,7 @@
   "viewPlans": "Zobrazit plány Shopify",
   "planRequired": "Pro spouštění kontrol produktů vyberte aktivní plán Shopify.",
   "retry": "Opakovat kontrolu",
-  "excluded": "Tento produkt byl přeskočen podle vašich pravidel vyloučení pro ruční kontroly."
+  "excluded": "Tento produkt byl přeskočen podle vašich pravidel vyloučení pro ruční kontroly.",
+  "seriousRisk": "Vážné",
+  "changed": "Změněno od poslední kontroly"
 }

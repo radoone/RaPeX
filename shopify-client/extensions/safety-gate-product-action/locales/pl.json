@@ -24,5 +24,7 @@
   "viewPlans": "Zobacz plany Shopify",
   "planRequired": "Wybierz aktywny plan Shopify, aby uruchamiać kontrole produktów.",
   "retry": "Ponów kontrolę",
-  "excluded": "Ten produkt został pominięty zgodnie z regułami wykluczeń dla kontroli ręcznych."
+  "excluded": "Ten produkt został pominięty zgodnie z regułami wykluczeń dla kontroli ręcznych.",
+  "seriousRisk": "Poważne",
+  "changed": "Zmieniono od ostatniej kontroli"
 }

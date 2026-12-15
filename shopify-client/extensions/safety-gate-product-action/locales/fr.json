@@ -24,5 +24,7 @@
   "viewPlans": "Voir les forfaits Shopify",
   "planRequired": "Choisissez un forfait Shopify actif pour vérifier les produits.",
   "retry": "Réessayer le contrôle",
-  "excluded": "Ce produit a été ignoré selon vos règles d'exclusion pour les contrôles manuels."
+  "excluded": "Ce produit a été ignoré selon vos règles d'exclusion pour les contrôles manuels.",
+  "seriousRisk": "Grave",
+  "changed": "Modifié depuis le dernier contrôle"
 }

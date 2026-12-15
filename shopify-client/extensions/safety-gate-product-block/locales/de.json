@@ -22,5 +22,6 @@
   "noMatchHelp": "Eine Safety-Gate-Prüfung bestätigt nicht die Produktsicherheit.",
   "waiting": "Warten auf Lieferanten",
   "changed": "Seit letzter Prüfung geändert",
-  "retry": "Prüfung wiederholen"
+  "retry": "Prüfung wiederholen",
+  "seriousRisk": "Ernst"
 }

@@ -1,7 +1,7 @@
 /** @jsxImportSource preact */
 import "@shopify/ui-extensions/preact";
 import { render } from "preact";
-import { useCallback, useState } from "preact/hooks";
+import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 
 export default async function () {
   render(<Extension />, document.body);
@@ -19,6 +19,43 @@ function Extension() {
   const [error, setError] = useState("");
   const [pricingUrl, setPricingUrl] = useState(null);
   const [excluded, setExcluded] = useState(false);
+
+  const [reading, setReading] = useState(Boolean(productId));
+  const request = useRef(0);
+
+  // Opening the action is read-only. Only a deliberate click runs a new check.
+  useEffect(() => {
+    const current = ++request.current;
+    setResult(null);
+    setError("");
+    setPricingUrl(null);
+    setExcluded(false);
+    setRunning(false);
+    setReading(Boolean(productId));
+    if (!productId) return;
+    const timeout = setTimeout(() => {
+      if (current !== request.current) return;
+      request.current++;
+      setError(translate("loadFailed"));
+      setReading(false);
+    }, 10000);
+    fetch(`/api/product-safety-status?productId=${encodeURIComponent(productId)}`)
+      .then(async response => {
+        if (!response.ok) throw new Error();
+        const status = await response.json();
+        if (typeof status?.state !== "string") throw new Error();
+        if (current !== request.current || status.state === "unchecked") return;
+        setResult({ status, reviewUrl: status.alertId ? status.reviewUrl : null });
+      })
+      .catch(() => {
+        if (current === request.current) setError(translate("loadFailed"));
+      })
+      .finally(() => {
+        clearTimeout(timeout);
+        if (current === request.current) setReading(false);
+      });
+    return () => { clearTimeout(timeout); request.current++; };
+  }, [productId]);
 
   const notifyUpdate = useCallback(() => {
     try {
@@ -40,7 +77,8 @@ function Extension() {
   }, [productId]);
 
   const runCheck = useCallback(async () => {
-    if (!productId || running) return;
+    if (!productId || running || reading) return;
+    const current = ++request.current;
 
     try {
       setRunning(true);
@@ -61,6 +99,7 @@ function Extension() {
         ? await response.json().catch(() => null)
         : null;
 
+      if (current !== request.current) return;
       if (!response.ok) {
         if (payload?.excluded) {
           setExcluded(true);
@@ -80,11 +119,11 @@ function Extension() {
       setResult(payload);
       notifyUpdate();
     } catch {
-      setError(translate("checkFailed"));
+      if (current === request.current) setError(translate("checkFailed"));
     } finally {
-      setRunning(false);
+      if (current === request.current) setRunning(false);
     }
-  }, [productId, running, notifyUpdate]);
+  }, [productId, running, reading, notifyUpdate]);
 
   const hasResult = Boolean(result);
   const alertId = result?.status?.alertId || result?.alertId;
@@ -135,11 +174,11 @@ function Extension() {
           <s-button
             slot="primary-action"
             variant="primary"
-            disabled={running || !productId}
+            disabled={running || reading || !productId}
             loading={running}
             onClick={runCheck}
           >
-            {running ? translate("checking") : error ? translate("retry") : translate("runCheck")}
+            {reading ? translate("loading") : running ? translate("checking") : error === translate("checkFailed") ? translate("retry") : translate("runCheck")}
           </s-button>
           <s-button slot="secondary-actions" onClick={close}>{translate("close")}</s-button>
         </>
@@ -183,7 +222,7 @@ function ResultDetails({ result }) {
     <s-stack direction="block" gap="small-200">
       <s-stack direction="inline" gap="small" alignItems="center">
         <s-badge tone={stateTone}>{labelForState(status.state)}</s-badge>
-        {riskLevel ? <s-badge tone={"warning"}>{`${translate("risk")}: ${riskLevel}`}</s-badge> : null}
+        {riskLevel ? <s-badge tone={"warning"}>{`${translate("risk")}: ${/^serious$/i.test(riskLevel) ? translate("seriousRisk") : riskLevel}`}</s-badge> : null}
       </s-stack>
       {status.checkedAt ? (
         <s-text color="subdued" fontSize="small">
@@ -197,6 +236,8 @@ function ResultDetails({ result }) {
 
 function labelForState(state) {
   switch (state) {
+    case "changed":
+      return translate("changed");
     case "unsafe":
     case "needs-review":
       return translate("needsReview");

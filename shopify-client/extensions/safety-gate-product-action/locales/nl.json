@@ -24,5 +24,7 @@
   "viewPlans": "Shopify-abonnementen bekijken",
   "planRequired": "Kies een actief Shopify-abonnement om productcontroles uit te voeren.",
   "retry": "Controle opnieuw proberen",
-  "excluded": "Dit product is overgeslagen door uw uitsluitingsregels voor handmatige controles."
+  "excluded": "Dit product is overgeslagen door uw uitsluitingsregels voor handmatige controles.",
+  "seriousRisk": "Ernstig",
+  "changed": "Gewijzigd sinds laatste controle"
 }

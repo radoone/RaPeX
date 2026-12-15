@@ -24,5 +24,7 @@
   "viewPlans": "Zobraziť plány v Shopify",
   "planRequired": "Na kontrolu produktov potrebujete aktívny plán Shopify.",
   "retry": "Zopakovať kontrolu",
-  "excluded": "Tento produkt sa nekontroloval pre pravidlá vylúčenia z ručnej kontroly."
+  "excluded": "Tento produkt sa nekontroloval pre pravidlá vylúčenia z ručnej kontroly.",
+  "seriousRisk": "Vážne",
+  "changed": "Zmenené od poslednej kontroly"
 }

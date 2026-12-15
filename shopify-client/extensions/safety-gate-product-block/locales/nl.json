@@ -22,5 +22,6 @@
   "noMatchHelp": "Een Safety Gate-controle certificeert geen productveiligheid.",
   "waiting": "Wachten op leverancier",
   "changed": "Gewijzigd sinds laatste controle",
-  "retry": "Controle opnieuw proberen"
+  "retry": "Controle opnieuw proberen",
+  "seriousRisk": "Ernstig"
 }

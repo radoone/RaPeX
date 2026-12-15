@@ -22,5 +22,6 @@
   "noMatchHelp": "Kontrola Safety Gate nie potwierdza bezpieczeństwa produktu.",
   "waiting": "Oczekiwanie na dostawcę",
   "changed": "Zmieniono od ostatniej kontroli",
-  "retry": "Ponów kontrolę"
+  "retry": "Ponów kontrolę",
+  "seriousRisk": "Poważne"
 }
