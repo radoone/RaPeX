@@ -1641,6 +1641,7 @@
     "exampleTitle": "Przykładowe dopasowanie",
     "exampleProduct": "Ładowarka ścienna USB",
     "exampleEvidence": "ZeroRecall znalazło ten sam kod kreskowy w alercie EU Safety Gate. Przed podjęciem decyzji porównaj model i partię produktu.",
+    "notify": "Pierwsza pełna kontrola jest bezpłatna. Możesz zamknąć Shopify. Wynik wyślemy e-mailem.",
     "waitForImport": "Importowanie produktów z Shopify. Kontrole Safety Gate rozpoczną się zaraz po zakończeniu importu.",
     "addProduct": "Dodaj produkty w Shopify"
   }

@@ -1659,6 +1659,7 @@
     "exampleTitle": "Eżempju ta' taqbila",
     "exampleProduct": "Ċarġer tal-ħajt USB",
     "exampleEvidence": "ZeroRecall sab l-istess barcode f'twissija ta' Safety Gate tal-UE. Qabbel il-mudell u l-lott affettwat qabel ma tirreġistra d-deċiżjoni tiegħek.",
+    "notify": "L-ewwel verifika sħiħa hija bla ħlas. Tista’ tagħlaq Shopify. Nibagħtulek ir-riżultat bl-email.",
     "waitForImport": "Qed nimportaw il-prodotti Shopify tiegħek. Il-kontrolli ta' Safety Gate jibdew hekk kif tintemm l-importazzjoni.",
     "addProduct": "Żid prodotti f'Shopify"
   }

@@ -1642,6 +1642,7 @@
     "exampleTitle": "Beispielhafter Treffer",
     "exampleProduct": "USB-Wandladegerät",
     "exampleEvidence": "ZeroRecall hat denselben Barcode in einer EU-Safety-Gate-Warnmeldung gefunden. Vergleichen Sie das Modell und die betroffene Charge, bevor Sie Ihre Entscheidung treffen.",
+    "notify": "Die erste vollständige Prüfung ist kostenlos. Sie können Shopify schließen. Wir senden Ihnen das Ergebnis per E-Mail.",
     "waitForImport": "Ihre Shopify-Produkte werden importiert. Die Safety-Gate-Prüfungen beginnen, sobald der Import abgeschlossen ist.",
     "addProduct": "Produkte in Shopify hinzufügen"
   }

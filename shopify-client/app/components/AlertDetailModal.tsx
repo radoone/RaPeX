@@ -478,6 +478,9 @@ export function AlertDetailModal({
             <section>
               <h3>{t("findingOverview.matches")}</h3>
               <div className="review-evidence-summary__content">
+              {primaryWarning?.matchBasis !== "gtin" && typeof primaryWarning?.reason === "string" && primaryWarning.reason.trim() && (
+                <p><strong>{t("analysis.originalReason")}</strong><br />{primaryWarning.reason}</p>
+              )}
               <p>{matchingFields.length ? listFormat.format(matchingFields) : t("findingOverview.noConfirmedIdentifiers")}</p>
               {primaryWarning?.matchBasis === "gtin" && <p>{t("barcodeMatch.help")}</p>}
               {primaryWarning?.matchBasis !== "gtin" && (canExplainImageScoring || textOnly) && (
@@ -539,12 +542,7 @@ export function AlertDetailModal({
                       <span>{t("analysis.imageMatchShort", { count: imageSimilarity })}</span>
                     )}
                   </div>
-                  {primaryWarning?.reason && (
-                    <details className="review-evidence-risk-details">
-                      <summary>{t("analysis.originalReason")}</summary>
-                      <p>{primaryWarning.reason}</p>
-                    </details>
-                  )}
+
                 </details>
               )}
             <div style={{ marginTop: "16px" }}>
@@ -952,6 +950,7 @@ function WarningCard({
     fields.country_of_origin;
   const alertLevel = fields.level || fields.alert_level || fields.risk_level;
   const alertType = fields.riskType || fields.alert_type;
+  const legalProvision = String(fields.risk_legal_provision || "").replace(/^(?:(?:null|undefined)\s*)+/i, "").trim();
   const { danger: dangerDescription, measures: measuresDescription } = officialRiskDetails(fields);
   const productDescription = fields.description || fields.product_description;
 
@@ -1000,7 +999,7 @@ function WarningCard({
                 alertLevel={alertLevel}
                 alertType={alertType}
                 riskDescription={
-                  dangerDescription || fields.risk_legal_provision
+                  dangerDescription || legalProvision
                 }
               />
             )}
@@ -1120,10 +1119,10 @@ function WarningCard({
         )}
 
         {/* Legal Provision */}
-        {fields.risk_legal_provision &&
-          fields.risk_legal_provision !== dangerDescription && (
+        {legalProvision &&
+          legalProvision !== dangerDescription?.trim() && (
             <s-banner tone="warning" heading={t("analysis.legalProvision")}>
-              <s-text>{fields.risk_legal_provision}</s-text>
+              <s-text>{legalProvision}</s-text>
             </s-banner>
           )}
       </s-stack>

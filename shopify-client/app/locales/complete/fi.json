@@ -1628,6 +1628,7 @@
     "exampleTitle": "Esimerkki vastaavuudesta",
     "exampleProduct": "USB-seinälaturi",
     "exampleEvidence": "ZeroRecall löysi saman viivakoodin EU:n Safety Gate -hälytyksestä. Vertaa mallia ja kyseistä erää ennen päätöksesi tallentamista.",
+    "notify": "Ensimmäinen koko luettelon tarkistus on maksuton. Voit sulkea Shopifyn. Lähetämme tuloksen sähköpostitse.",
     "waitForImport": "Tuodaan Shopify-tuotteitasi. Safety Gate -tarkistukset alkavat heti, kun tuonti on valmis.",
     "addProduct": "Lisää tuotteita Shopifyssa"
   }

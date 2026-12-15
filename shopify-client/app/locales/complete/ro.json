@@ -1632,6 +1632,7 @@
     "exampleTitle": "Potențială potrivire",
     "exampleProduct": "Încărcător de perete USB",
     "exampleEvidence": "ZeroRecall a găsit același cod de bare într-o alertă EU Safety Gate. Compară modelul și lotul afectat înainte de a înregistra decizia.",
+    "notify": "Prima verificare completă este gratuită. Poți închide Shopify. Îți vom trimite rezultatul prin e-mail.",
     "waitForImport": "Se importă produsele tale Shopify. Verificările Safety Gate vor începe imediat ce importul este finalizat.",
     "addProduct": "Adaugă produse în Shopify"
   }

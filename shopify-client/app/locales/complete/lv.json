@@ -1651,6 +1651,7 @@
     "exampleTitle": "Piemēra atbilstība",
     "exampleProduct": "USB sienas lādētājs",
     "exampleEvidence": "ZeroRecall atrada to pašu svītrkodu EU Safety Gate brīdinājumā. Pirms lēmuma pieņemšanas salīdziniet modeli un skarto partiju.",
+    "notify": "Pirmā pilnā pārbaude ir bez maksas. Varat aizvērt Shopify. Rezultātu nosūtīsim e-pastā.",
     "waitForImport": "Notiek jūsu Shopify produktu importēšana. Safety Gate pārbaudes sāksies, tiklīdz imports būs pabeigts.",
     "addProduct": "Pievienojiet produktus Shopify"
   }

@@ -1632,6 +1632,7 @@
     "exampleTitle": "Ejemplo de coincidencia",
     "exampleProduct": "Cargador de pared USB",
     "exampleEvidence": "ZeroRecall encontró el mismo código de barras en una alerta de Safety Gate de la UE. Compare el modelo y el lote afectado antes de registrar su decisión.",
+    "notify": "El primer análisis completo es gratuito. Puedes cerrar Shopify. Te enviaremos el resultado por correo electrónico.",
     "waitForImport": "Importando sus productos de Shopify. Las comprobaciones de Safety Gate comenzarán tan pronto como finalice la importación.",
     "addProduct": "Añadir productos en Shopify"
   }

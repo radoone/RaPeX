@@ -489,7 +489,7 @@ function AlertRow({
         {alert.matchBasis === "gtin"
           ? <s-badge>{t("barcodeMatch.label")}</s-badge>
           : typeof alert.overallSimilarity === "number"
-            ? `${t("redesign.aiSimilarity")} · ${t("redesign.percent", { value: alert.overallSimilarity })}`
+            ? t("redesign.aiSimilarity")
             : "—"}
       </s-table-cell>
       {/* Risk Cell */}

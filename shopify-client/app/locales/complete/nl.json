@@ -1628,6 +1628,7 @@
     "exampleTitle": "Mogelijke match",
     "exampleProduct": "USB-wandlader",
     "exampleEvidence": "ZeroRecall heeft dezelfde barcode gevonden in een EU Safety Gate-melding. Vergelijk het model en de betreffende batch voordat u een beslissing neemt.",
+    "notify": "De eerste volledige controle is gratis. Je kunt Shopify sluiten. We mailen je het resultaat.",
     "waitForImport": "Uw Shopify-producten worden geïmporteerd. De Safety Gate-controles starten zodra het importeren is voltooid.",
     "addProduct": "Producten toevoegen in Shopify"
   }

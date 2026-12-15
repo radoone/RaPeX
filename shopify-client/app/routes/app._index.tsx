@@ -171,7 +171,6 @@ async function loadOverviewSummary(
         caseNumber: evidence.caseNumber,
         sourceUrl: evidence.url,
         riskLevel: evidence.riskLevel,
-        similarity: typeof evidence.overallSimilarity === "number" ? evidence.overallSimilarity : null,
         matchBasis: evidence.matchBasis,
       };
     }),
@@ -196,7 +195,7 @@ async function initializeOverviewSettings({ session, admin }: DashboardContext, 
       where: { shop: session.shop },
       update: {
         ...(settings?.emailNotifications === undefined
-          ? { emailNotifications: true }
+          ? { emailNotifications: true, ...(settings?.weeklySummaryEmails === undefined && !settings?.initialScanStatus ? { weeklySummaryEmails: false } : {}) }
           : {}),
         ...(shopifyEmail
           ? {
@@ -211,6 +210,7 @@ async function initializeOverviewSettings({ session, admin }: DashboardContext, 
         similarityThreshold: 70,
         autoDraftHighRisk: false,
         emailNotifications: true,
+        weeklySummaryEmails: false,
         notificationEmail: shopifyEmail,
         notificationEmailSource: "shopify",
       },
@@ -710,9 +710,9 @@ function Overview({ data, sections, shopifyLocale }: {
   const nextAutomaticCheckAt = automaticStatus && plannedMonitoringAt(hasMonitoringBaseline, automaticStatus, observedAt);
   const monitoringNeedsRefresh = access === null || automaticStatus === "unknown" || automaticStatus === "unverified";
   const pricingPlansUrl = automaticStatus === "paused" ? billingStatus?.pricingPlansUrl : null;
-  const needsFirstPlan = automaticStatus === "paused" && !lastMonitoringAt && !lastAuditAt;
+  const needsFirstPlan = settings?.freeScanUsed === true && automaticStatus === "paused" && !lastMonitoringAt && !lastAuditAt;
   const emptyCatalog = catalog?.totalProducts === 0;
-  const showEmptyCatalogSetup = emptyCatalog && automaticStatus !== "paused" && automaticStatus !== "unverified";
+  const showEmptyCatalogSetup = emptyCatalog && !needsFirstPlan && automaticStatus !== "unverified";
   const number = new Intl.NumberFormat(language);
   const scanDateFormat = new Intl.DateTimeFormat(language, {
     day: "2-digit",
@@ -979,7 +979,7 @@ function Overview({ data, sections, shopifyLocale }: {
     </s-banner>
   );
 
-  if (isScanning || needsFirstPlan || (showEmptyCatalogSetup && !hasMonitoringBaseline && scanStatus !== "failed")) {
+  if (isScanning || (needsFirstPlan && scanStatus !== "failed") || (showEmptyCatalogSetup && !hasMonitoringBaseline && scanStatus !== "failed")) {
     const checkedLabel = t("dashboard.liveScan.checkingLabel");
     const checkedCount = t("catalogOverview.coverage", {
       checked: number.format(auditChecked), total: number.format(auditTotal),
@@ -1000,6 +1000,9 @@ function Overview({ data, sections, shopifyLocale }: {
                 <s-text color="subdued">{auditIsChecking
                   ? t("catalogOverview.auditBackground")
                   : t("firstAudit.waitForImport")}</s-text>
+                {settings?.notificationEmail && !settings.freeScanUsed && settings.emailNotifications !== false && (
+                  <s-text>{t("firstAudit.notify")}</s-text>
+                )}
                 {auditProgress?.runStatus === "retrying" && (
                   <s-banner tone="warning" heading={t("dashboard.liveScan.retryingHeading")}>
                     {t("dashboard.liveScan.retrying")}
@@ -1050,7 +1053,7 @@ function Overview({ data, sections, shopifyLocale }: {
         </>
       ) : (
         access !== undefined && (runCheckAvailable ? (
-          runDeltaButton("primary-action", "primary")
+          runDeltaButton("secondary-actions", "secondary")
         ) : mayCheckManually && catalog && !emptyCatalog ? (
           <s-button slot="primary-action" variant="primary" icon="search" href="/app/manual-check">
             {t("actions.checkOneProduct")}
@@ -1148,7 +1151,7 @@ function Overview({ data, sections, shopifyLocale }: {
                   {t("catalogOverview.refreshStatus")}
                 </s-button>
               )}
-              {pricingPlansUrl && <s-button variant="primary" href={pricingPlansUrl} target="_top">{monitoringActionLabel}</s-button>}
+              {pricingPlansUrl && (lastAuditAt || settings?.freeScanUsed) && <s-button variant="primary" href={pricingPlansUrl} target="_top">{monitoringActionLabel}</s-button>}
               <s-button variant="secondary" href="/app/settings">{t("settings.title")}</s-button>
             </div>
           </section>
@@ -1162,7 +1165,7 @@ function Overview({ data, sections, shopifyLocale }: {
         )}
         {!isScanning && (
           <s-section>
-            <details className="overview-activity">
+            <details className="overview-activity" open={stats.activeAlerts === 0 && Boolean(history?.monitoringActivity)}>
               <summary>{t("catalogOverview.activityTitle")}</summary>
               {history === undefined && (
                 <div className="overview-loading__facts" role="status" aria-label={t("loadingOverview")}>
@@ -1314,11 +1317,7 @@ function Overview({ data, sections, shopifyLocale }: {
                         </s-table-cell>
                         <s-table-cell>
                           {finding.matchBasis === "gtin" ? <s-badge tone="info">{t("barcodeMatch.label")}</s-badge>
-                            : finding.similarity == null ? "—" : (
-                              <s-badge tone="neutral">
-                                {t("redesign.aiSimilarity")} · {t("redesign.percent", { value: finding.similarity })}
-                              </s-badge>
-                            )}
+                            : <Link to={href}>{t("analysis.whyThisMatched")}</Link>}
                         </s-table-cell>
                         <s-table-cell><AlertBadge alertLevel={String(finding.riskLevel || "")} showSeverity /></s-table-cell>
                         <s-table-cell>

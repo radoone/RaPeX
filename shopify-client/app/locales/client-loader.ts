@@ -7,6 +7,7 @@ const supported = new Set<string>(EU_LANGUAGES.map(language => language.code));
 const pendingBundles = new Map<string, Promise<Record<string, unknown> | null>>();
 const firstAuditCopy = {
   en: {
+    notify: "Your first full scan is free. You can close Shopify. We’ll email you when the results are ready.",
     exampleTitle: "Example match",
     exampleProduct: "USB wall charger",
     exampleEvidence: "ZeroRecall found the same barcode in an EU Safety Gate alert. Compare the model and affected batch before recording your decision.",
@@ -14,6 +15,7 @@ const firstAuditCopy = {
     addProduct: "Add products in Shopify",
   },
   sk: {
+    notify: "Prvá kontrola celého katalógu je bezplatná. Shopify môžete zavrieť. Po dokončení vám pošleme výsledok e-mailom.",
     exampleTitle: "Ukážka možnej zhody",
     exampleProduct: "USB nabíjačka do zásuvky",
     exampleEvidence: "ZeroRecall našiel rovnaký čiarový kód v hlásení EU Safety Gate. Pred zaznamenaním rozhodnutia porovnajte model a dotknutú šaržu.",

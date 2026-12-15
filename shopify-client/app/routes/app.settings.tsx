@@ -112,7 +112,7 @@ async function loadSettingsPage(
           ? { immediateAlertEmails: settings?.emailNotifications !== false }
           : {}),
         ...(settings?.weeklySummaryEmails === undefined
-          ? { weeklySummaryEmails: settings?.emailNotifications !== false }
+          ? { weeklySummaryEmails: settings?.initialScanStatus ? settings.emailNotifications !== false : false }
           : {}),
         ...(shopifyContactEmail
           ? {
@@ -127,7 +127,7 @@ async function loadSettingsPage(
         autoDraftHighRisk: false,
         emailNotifications: true,
         immediateAlertEmails: true,
-        weeklySummaryEmails: true,
+        weeklySummaryEmails: false,
         notificationEmail: shopifyContactEmail,
         notificationEmailSource: "shopify",
         excludeVendors: null,
@@ -145,7 +145,7 @@ async function loadSettingsPage(
       autoDraftHighRisk: false,
       emailNotifications: true,
       immediateAlertEmails: true,
-      weeklySummaryEmails: true,
+      weeklySummaryEmails: false,
       notificationEmail: shopifyContactEmail,
       notificationEmailSource: "shopify",
       excludeVendors: null,

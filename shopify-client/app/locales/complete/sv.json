@@ -1628,6 +1628,7 @@
     "exampleTitle": "Exempel på matchning",
     "exampleProduct": "USB-väggladdare",
     "exampleEvidence": "ZeroRecall hittade samma streckkod i en varning från EU Safety Gate. Jämför modell och berörd batch innan du fattar ditt beslut.",
+    "notify": "Den första fullständiga kontrollen är gratis. Du kan stänga Shopify. Vi mejlar dig resultatet.",
     "waitForImport": "Importerar dina Shopify-produkter. Safety Gate-kontroller startar så snart importen är klar.",
     "addProduct": "Lägg till produkter i Shopify"
   },

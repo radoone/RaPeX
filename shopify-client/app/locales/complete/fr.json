@@ -1640,6 +1640,7 @@
     "exampleTitle": "Exemple de correspondance",
     "exampleProduct": "Chargeur mural USB",
     "exampleEvidence": "ZeroRecall a trouvé le même code-barres dans une alerte du Safety Gate de l'UE. Comparez le modèle et le lot concerné avant d'enregistrer votre décision.",
+    "notify": "La première analyse complète est gratuite. Vous pouvez fermer Shopify. Nous vous enverrons le résultat par e-mail.",
     "waitForImport": "Importation de vos produits Shopify en cours. Les vérifications Safety Gate commenceront dès la fin de l'importation.",
     "addProduct": "Ajouter des produits dans Shopify"
   }
