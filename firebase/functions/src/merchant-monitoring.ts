@@ -803,7 +803,11 @@ export async function runMerchantCatalogProductPage(shop: string, runId: string,
       transaction.set(checkRef, { shop, productId: input.productId!, productTitle: input.name, sourceUpdatedAt: input.sourceUpdatedAt!,
         isSafe: result.isSafe, checkedAt: new Date(result.checkedAt), createdAt: FieldValue.serverTimestamp(),
         expireAt: Timestamp.fromMillis(Date.now() + AI_CONFIG.checkHistoryTtlDays * 86400_000) }, { merge: true });
-      transaction.set(doc.ref, { lastCheckedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+      // Retries overwrite one marker per product. The UI counts only this in-flight page.
+      transaction.set(doc.ref, {
+        initialAuditPage: JSON.stringify([runId, after || null]),
+        lastCheckedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
+      }, { merge: true });
       return true;
     });
     if (applied && warnings.length) alertsCreated += await upsertAlertForProduct({ shop, productId: input.productId!, productTitle: input.name,

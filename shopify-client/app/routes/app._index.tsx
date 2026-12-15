@@ -20,6 +20,7 @@ import { authenticate } from "../shopify.server";
 import { formatRouteErrorMessage, renderShopifyBoundaryError } from "../utils/shopify-boundary";
 import db, { safetySettingFromSnapshot, type SafetySettingRecord } from "../merchant-db.server";
 import { firestore } from "../firestore.server";
+import { auditEstimateLabel, estimateAuditSeconds } from "../utils/audit-estimate";
 import { AlertBadge } from "../components/AlertBadge";
 import { compareReviewPriority } from "../services/review-priority";
 import { isWaitingForSupplier, parseEvidence } from "../services/review-evidence";
@@ -70,6 +71,7 @@ type ActionResponse = {
 };
 
 type CatalogAuditProgress = {
+  phaseElapsed: number | null;
   phase: "import" | "monitor" | null;
   runStatus: string | null;
   status: string | null;
@@ -982,9 +984,18 @@ function Overview({ data, sections, shopifyLocale }: {
   );
 
   if (isScanning || (needsFirstPlan && scanStatus !== "failed") || (showEmptyCatalogSetup && !hasMonitoringBaseline && scanStatus !== "failed")) {
-    const checkedLabel = t("dashboard.liveScan.checkingLabel");
+    const checkedLabel = t(auditIsChecking
+      ? "dashboard.liveScan.checkingLabel"
+      : "dashboard.liveScan.importingLabel");
+    const phaseCount = auditIsChecking ? auditChecked : auditImported;
+    // The first page may take a while. Keep the count honest while work is in flight.
+    const estimate = estimateAuditSeconds(
+      auditProgress?.phase ?? null, auditTotal, phaseCount,
+      auditProgress?.phaseElapsed ?? null, auditProgress?.runStatus === "retrying",
+    );
+    const measurable = phaseCount > 0 && auditTotal > 0;
     const checkedCount = t("catalogOverview.coverage", {
-      checked: number.format(auditChecked), total: number.format(auditTotal),
+      checked: number.format(phaseCount), total: number.format(auditTotal),
     });
     return (
       <s-page inlineSize="base" heading={t("redesign.overview")}>
@@ -993,14 +1004,19 @@ function Overview({ data, sections, shopifyLocale }: {
             <s-section heading={t("catalogOverview.auditTitle")}>
               <s-stack gap="small">
                 <div role="status" className="live-scan-progress-heading">
-                  <span>{checkedLabel}</span>
+                  <span>{auditIsChecking ? "2/2" : "1/2"} · {checkedLabel}</span>
                   {auditTotal > 0 && <strong>{checkedCount}</strong>}
                 </div>
-                <progress className="live-scan-progress-bar" aria-label={checkedLabel}
-                  aria-valuetext={auditTotal > 0 ? checkedCount : undefined}
-                  max={auditTotal || undefined} value={auditTotal > 0 ? auditChecked : undefined} />
+                <div className="live-scan-progress-bar" role="progressbar"
+                  aria-label={checkedLabel} aria-valuemin={0}
+                  aria-valuemax={auditTotal || undefined}
+                  aria-valuenow={measurable ? phaseCount : undefined}
+                  aria-valuetext={auditTotal > 0 ? checkedCount : undefined}>
+                  <span style={{ width: measurable ? `${100 * phaseCount / auditTotal}%` : "0%" }} />
+                </div>
+                {estimate && <s-text>{auditEstimateLabel(language, estimate)}</s-text>}
                 <s-text color="subdued">{auditIsChecking
-                  ? t("catalogOverview.auditBackground")
+                  ? t("dashboard.liveScan.checkingNote")
                   : t("firstAudit.waitForImport")}</s-text>
                 {settings?.notificationEmail && !settings.freeScanUsed && settings.emailNotifications !== false && (
                   <s-text>{t("firstAudit.notify")}</s-text>

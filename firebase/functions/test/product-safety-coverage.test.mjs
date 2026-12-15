@@ -145,12 +145,18 @@ test('first audit checks a bounded product page against the global index once, a
     toProductInput: value => value, checkProductSafety: input => check(input, async () => { modelCalls++; return result(); }),
     monitoringTaskId: (_shop, key) => key.replaceAll(':', '_'), AI_CONFIG: { checkHistoryTtlDays: 90 },
   });
+  const progress = cursor => [...db.rows.values()].filter(
+    row => row.initialAuditPage === JSON.stringify(['audit', cursor]),
+  ).length;
   const first = await page(shop, 'audit', null);
+  assert.equal(progress(null), 8);
   assert.equal(first.productsScanned, 8); assert.equal(first.hasMore, true); assert.equal(first.lastProductId, '8');
   await page(shop, 'audit', null);
   assert.equal(modelCalls, 8);
   assert.equal([...db.rows.keys()].filter(path => path.includes('/checks/')).length, 8);
   const last = await page(shop, 'audit', first.lastProductId);
+  assert.equal(progress(null), 8, 'retry does not double-count finished products');
+  assert.equal(progress('8'), 1, 'a page advance counts only new product markers');
   assert.equal(last.productsScanned, 1);
   assert.equal(last.hasMore, false);
   assert.equal(modelCalls, 9);
