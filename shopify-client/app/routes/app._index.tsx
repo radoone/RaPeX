@@ -925,6 +925,8 @@ function Overview({ data, sections, shopifyLocale }: {
     ? `dashboard.admin.monitoringRunStatus.${latestMonitoringStatus}`
     : `catalogOverview.monitoring.${automaticStatus}`);
   const monitoringActive = automaticStatus === "enabled";
+  const firstMonitoringOffer = automaticStatus === "paused" && Boolean(lastAuditAt) && !lastMonitoringAt;
+  const neutralMonitor = automaticChecksExpected || firstMonitoringOffer;
   const verifiedPlanName =
     billingStatus &&
     billingStatus.billingVerified &&
@@ -1123,16 +1125,18 @@ function Overview({ data, sections, shopifyLocale }: {
         {showFirstAuditResult && firstAuditResult}
         {!isScanning && automaticStatus && !showEmptyCatalogSetup &&
           !(showFirstAuditResult && automaticStatus === "starting") && (
-          <section className="overview-monitor" data-status={monitoringActive ? "active" : automaticChecksExpected ? "pending" : "warning"}>
+          <section className="overview-monitor" data-status={monitoringActive ? "active" : neutralMonitor ? "pending" : "warning"}>
             <s-icon
-              type={monitoringActive ? "check-circle" : automaticChecksExpected ? "clock" : "alert-circle"}
-              tone={monitoringActive ? "success" : automaticChecksExpected ? "info" : "warning"}
+              type={monitoringActive ? "check-circle" : firstMonitoringOffer ? "info" : automaticChecksExpected ? "clock" : "alert-circle"}
+              tone={monitoringActive ? "success" : neutralMonitor ? "info" : "warning"}
               aria-hidden="true"
             />
             <div className="overview-monitor__copy">
-              <h2>{monitoringActive ? t("dashboard.admin.monitoringStatusAllClear") : monitorStatusText}</h2>
+              <h2>{monitoringActive ? t("dashboard.admin.monitoringStatusAllClear") : firstMonitoringOffer ? t("experience.valueTitle") : monitorStatusText}</h2>
               {monitoringActive ? (
                 monitorMetaLine
+              ) : firstMonitoringOffer ? (
+                <p>{t("experience.valueBody")}</p>
               ) : automaticStatus === "starting" ? (
                 <>
                   <p>{t("billing.planActiveDescription")}</p>
