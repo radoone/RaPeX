@@ -163,3 +163,17 @@ test("weekly findings include safe photos, escaped details and individual links 
     assert.doesNotMatch(content.htmlContent, /data:text|Extra 3|Extra 4/);
   }
 });
+
+test("installed catalog result is localized, scoped and separate from the public scan", async () => {
+  const { renderFirstCatalogResult } = await import("../lib/email-templates.js");
+  for (const language of EMAIL_LANGUAGES) {
+    for (const count of [0, 3]) {
+      const result = renderFirstCatalogResult(language, "example.myshopify.com", 92, count, app, app + "/settings");
+      assert.ok(result.htmlContent.includes(app));
+      assert.ok(result.textContent.includes(emailText(language, count ? "possible_matches_to_review" : "no_matches_found")));
+      assert.ok(result.textContent.includes("92"));
+      assert.ok(!result.textContent.includes(emailText(language, "entire_public_catalog")));
+    }
+  }
+  assert.throws(() => renderFirstCatalogResult("en", "example", 0, 0, app, app));
+});

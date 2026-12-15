@@ -137,7 +137,7 @@ test('regrouping previously checked candidates invokes the model only for the ne
 
 test('first audit checks a bounded product page against the global index once, and retry reuses coverage', async () => {
   const { db, check } = fixture();
-  for (const id of ['2', '3', '4', '5']) db.rows.set(`${root}/products/${id}`, { ...product, productId: id });
+  for (const id of ['2', '3', '4', '5', '6', '7', '8', '9']) db.rows.set(`${root}/products/${id}`, { ...product, productId: id });
   let modelCalls = 0;
   const page = sourceFunction('merchant-monitoring', 'runMerchantCatalogProductPage', {
     db, FieldValue, Timestamp, FieldPath: { documentId: () => '__name__' }, MONITORING_PRODUCT_FIELDS, processMonitoringProducts,
@@ -146,21 +146,31 @@ test('first audit checks a bounded product page against the global index once, a
     monitoringTaskId: (_shop, key) => key.replaceAll(':', '_'), AI_CONFIG: { checkHistoryTtlDays: 90 },
   });
   const first = await page(shop, 'audit', null);
-  assert.equal(first.productsScanned, 4); assert.equal(first.hasMore, true); assert.equal(first.lastProductId, '4');
+  assert.equal(first.productsScanned, 8); assert.equal(first.hasMore, true); assert.equal(first.lastProductId, '8');
   await page(shop, 'audit', null);
-  assert.equal(modelCalls, 4);
-  assert.equal([...db.rows.keys()].filter(path => path.includes('/checks/')).length, 4);
+  assert.equal(modelCalls, 8);
+  assert.equal([...db.rows.keys()].filter(path => path.includes('/checks/')).length, 8);
+  const last = await page(shop, 'audit', first.lastProductId);
+  assert.equal(last.productsScanned, 1);
+  assert.equal(last.hasMore, false);
+  assert.equal(modelCalls, 9);
 });
 
 test('only a completed initial audit publishes the original baseline and clears an obsolete change cursor', async () => {
   const { db } = fixture();
   Object.assign(db.rows.get(root), { initialScanRunId: 'audit', lastRapexChangeAt: Timestamp.fromMillis(5), lastRapexChangeId: 'old' });
   const run = db.doc(`${root}/initial_catalog_runs/audit`), baselineAt = Timestamp.fromMillis(1000);
-  db.rows.set(run.path, { baselineAt });
+  db.rows.set(run.path, { baselineAt, productsImported: 9 });
   const complete = sourceFunction('merchant-catalog-audit', 'completeAudit', {
     db, FieldValue, Timestamp, merchantRef: () => db.doc(root), FIRESTORE_COLLECTIONS: { subActivityLogs: 'activity_logs' },
   });
-  await complete(shop, run);
+  const finalPage = { productsScanned: 9, rapexAlertsScanned: 17, alertsCreated: 0, catalogProductCursor: '9' };
+  await assert.rejects(complete(shop, run, { ...finalPage, productsScanned: 8 }), /incomplete/);
+  assert.notEqual(db.rows.get(root).freeScanUsed, true);
+  await complete(shop, run, finalPage);
+  assert.equal(db.rows.get(root).initialScanProductsScanned, 9);
+  assert.equal(db.rows.get(root).initialScanAlertsScanned, 17);
+  assert.equal(db.rows.get(run.path).notifyFirstResult, true);
   assert.equal(db.rows.get(root).monitoringBaselineAt, baselineAt);
   assert.equal(db.rows.get(root).lastRapexChangeId, undefined);
   assert.equal(db.rows.get(root).initialScanStatus, 'completed');

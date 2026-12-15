@@ -22,6 +22,7 @@ import { handleFreeScanOwnerCreated } from "./free-scan-owner-notification.js";
 import { handleAppFeedbackRequest } from "./app-feedback.js";
 import {
   handleBrevoWebhook,
+  handleFirstCatalogResult,
   handleImmediateAlertCreated,
   resolveWeeklySummaryEnd,
   runWeeklyClearSummaries,
@@ -369,6 +370,16 @@ export const merchantMonitoringTask = onTaskDispatched(
   async (request) => {
     await handleMerchantMonitoringTask(request.data, request.context.retryCount);
   },
+);
+
+export const sendFirstCatalogResult = onDocumentUpdated(
+  {
+    document: "merchants/{shopId}/initial_catalog_runs/{runId}",
+    region: "europe-west1",
+    retry: true,
+    secrets: ["BREVO_API_KEY"],
+  },
+  handleFirstCatalogResult,
 );
 
 export const sendImmediateSafetyGateAlertEmail = onDocumentCreated(

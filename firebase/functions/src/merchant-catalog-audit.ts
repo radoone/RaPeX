@@ -288,13 +288,23 @@ async function setRootProgress(shop: string, values: Record<string, unknown>, ru
   });
 }
 
-async function completeAudit(shop: string, run: DocumentReference): Promise<void> {
+async function completeAudit(shop: string, run: DocumentReference, finalPage: {
+  productsScanned: number; rapexAlertsScanned: number; alertsCreated: number; catalogProductCursor: string | null;
+}): Promise<void> {
   const activityRef = merchantRef(shop).collection(FIRESTORE_COLLECTIONS.subActivityLogs).doc();
   await db.runTransaction(async (transaction) => {
     const [merchant, audit] = await Promise.all([transaction.get(merchantRef(shop)), transaction.get(run)]);
     if (!merchant.exists || merchant.get("installationRetiredAt") || merchant.get("initialScanRunId") !== run.id) return;
     if (!(audit.get("baselineAt") instanceof Timestamp)) throw new Error("Catalog baseline is missing");
+    const imported = audit.get("productsImported");
+    const scanned = finalPage.productsScanned;
+    if (!Number.isSafeInteger(imported) || imported < 1 || imported !== scanned) {
+      throw new Error("Cannot finish an incomplete catalog audit");
+    }
     transaction.set(run, {
+      ...finalPage,
+      heartbeatAt: FieldValue.serverTimestamp(),
+      notifyFirstResult: !merchant.get("freeScanUsed") && !merchant.get("initialScanCompletedAt"),
       status: "completed",
       completedAt: FieldValue.serverTimestamp(),
       leaseExpiresAt: FieldValue.delete(),
@@ -302,6 +312,9 @@ async function completeAudit(shop: string, run: DocumentReference): Promise<void
     }, { merge: true });
     transaction.set(merchantRef(shop), {
       initialScanStatus: "completed",
+      initialScanProductsImported: imported,
+      initialScanProductsScanned: scanned,
+      initialScanAlertsScanned: finalPage.rapexAlertsScanned,
       initialScanCompletedAt: FieldValue.serverTimestamp(),
       freeScanUsed: true,
       freeScanCompletedAt: FieldValue.serverTimestamp(),
@@ -413,12 +426,10 @@ export async function handleMerchantCatalogAuditTask(payload: MerchantCatalogAud
           heartbeatAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
         });
       } else {
-        await setRun({
+        await completeAudit(shop, ref, {
           rapexAlertsScanned: alertsScanned, productsScanned, alertsCreated,
-          catalogProductCursor: result.lastProductId, leaseExpiresAt: FieldValue.delete(),
-          heartbeatAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
+          catalogProductCursor: result.lastProductId,
         });
-        await completeAudit(shop, ref);
         logger.info("Initial Shopify catalog audit completed", { shop, runId, productsImported: data.productsImported, productsScanned, alertsScanned, alertsCreated });
         return;
       }

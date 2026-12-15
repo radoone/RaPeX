@@ -782,8 +782,10 @@ export async function runMerchantCatalogProductPage(shop: string, runId: string,
   const installation = installationKey(merchant.data() || {});
   let query = merchantRef.collection(FIRESTORE_COLLECTIONS.subProducts).orderBy(FieldPath.documentId()).select(...MONITORING_PRODUCT_FIELDS);
   if (after) query = query.startAfter(after);
-  const page = await query.limit(5).get();
-  const products = page.docs.slice(0, 4);
+  // Keep the existing two-product concurrency while halving queue transitions.
+  const pageSize = 8;
+  const page = await query.limit(pageSize + 1).get();
+  const products = page.docs.slice(0, pageSize);
   let productsScanned = 0, alertsCreated = 0, rapexAlertsScanned = 0;
   await processMonitoringProducts(products, async doc => {
     const data = doc.data();
@@ -810,7 +812,7 @@ export async function runMerchantCatalogProductPage(shop: string, runId: string,
     productsScanned++;
     rapexAlertsScanned += result.analysis.candidateAlertsConsidered;
   });
-  return { hasMore: page.size > 4, lastProductId: products.at(-1)?.id || after, productsScanned, alertsCreated, rapexAlertsScanned };
+  return { hasMore: page.size > pageSize, lastProductId: products.at(-1)?.id || after, productsScanned, alertsCreated, rapexAlertsScanned };
 }
 
 export async function runMerchantDeltaMonitoringForShop(params: {

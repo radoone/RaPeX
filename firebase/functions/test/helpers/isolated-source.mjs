@@ -43,14 +43,14 @@ export function database() {
   const doc = path => ({ path, id: path.split('/').at(-1), collection: name => collection(`${path}/${name}`), get: async () => snapshot(path), set: async data => merge(path, data) });
   const snapshot = path => { const exists = rows.has(path), data = exists ? { ...rows.get(path) } : undefined; return { id: path.split('/').at(-1), ref: doc(path), exists, readTime: Timestamp.now(), data: () => data && { ...data }, get: key => key.split('.').reduce((v, k) => v?.[k], data) }; };
   const collection = (path, filters = [], cap = Infinity) => ({
-    orderBy: () => collection(path, filters, cap), startAfter: () => collection(path, filters, cap),
+    orderBy: () => collection(path, filters, cap), startAfter: cursor => collection(path, typeof cursor === "string" ? [...filters, ["__name__", ">", cursor]] : filters, cap),
     select: () => collection(path, filters, cap),
     count: () => ({ get: async () => ({ data: () => ({ count: [...rows.keys()].filter(key => key.startsWith(`${path}/`) && !key.slice(path.length + 1).includes('/')).slice(0, cap).length }) }) }),
     stream: () => Readable.from((async function* () { yield* (await collection(path, filters, cap).get()).docs; })()),
     doc: id => doc(`${path}/${id}`), where: (k, op, v) => collection(path, [...filters, [k, op, v]], cap), limit: n => collection(path, filters, n),
     get: async () => {
       const docs = [...rows.keys()].filter(k => k.startsWith(`${path}/`) && !k.slice(path.length + 1).includes('/'))
-        .map(snapshot).filter(d => filters.every(([k, op, v]) => op === 'in' ? v.includes(d.get(k)) : op === 'array-contains-any' ? (d.get(k) || []).some(x => v.includes(x)) : op === '>' ? d.get(k) > v : d.get(k) === v)).slice(0, cap);
+        .map(snapshot).filter(d => filters.every(([k, op, v]) => op === 'in' ? v.includes(d.get(k)) : op === 'array-contains-any' ? (d.get(k) || []).some(x => v.includes(x)) : op === '>' ? (k === '__name__' ? d.id : d.get(k)) > v : d.get(k) === v)).slice(0, cap);
       return { docs, empty: !docs.length, size: docs.length };
     },
     add: async data => { const ref = doc(`${path}/auto-${++sequence}`); await ref.set(data); return ref; },

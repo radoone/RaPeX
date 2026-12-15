@@ -9,10 +9,10 @@ import { db } from "./firebase-admin.js";
 import { mapBounded } from "./matching-work.js";
 import { emailAttemptPolicy, emailIdempotencyKey, EMAIL_LEASE_MS, EMAIL_TERMINAL, EmailProviderRejection } from "./email-delivery.js";
 import { FIRESTORE_COLLECTIONS } from "./safety-gate-config.js";
-import { escapeEmailHtml as escapeHtml, renderAlertEmail, renderWeeklyEmail } from "./email-templates.js";
+import { escapeEmailHtml as escapeHtml, renderAlertEmail, renderWeeklyEmail, renderFirstCatalogResult } from "./email-templates.js";
 import type { AlertEmailDetails, EmailContent, WeeklyEmailMetrics, WeeklyEmailFinding } from "./email-templates.js";
 
-export type EmailNotificationType = "immediate_alert" | "weekly_summary";
+export type EmailNotificationType = "first_catalog_result" | "immediate_alert" | "weekly_summary";
 export type EmailNotificationStatus = "pending" | "accepted" | "delivered" | "bounced" | "blocked" | "failed";
 
 type ResponseShape = {
@@ -245,6 +245,30 @@ async function createAndSendNotification(params: {
     // Both the immediate event and weekly scheduler must retry a failed submission.
     throw error;
   }
+}
+
+export async function handleFirstCatalogResult(
+  event: FirestoreEvent<import("firebase-functions/v2/firestore").Change<QueryDocumentSnapshot> | undefined, { shopId: string; runId: string }>,
+): Promise<void> {
+  const change = event.data;
+  if (!change || change.before.get("status") === "completed" ||
+      change.after.get("status") !== "completed" || change.after.get("notifyFirstResult") !== true) return;
+  const shop = decodeURIComponent(event.params.shopId);
+  const runId = event.params.runId;
+  const run = change.after.data();
+  if (run.shop !== shop || run.runId !== runId || !Number.isSafeInteger(run.productsScanned) ||
+      run.productsScanned < 1 || run.productsScanned !== run.productsImported) return;
+  const merchant = (await getMerchantRef(shop).get()).data();
+  if (!merchant || merchant.installationRetiredAt || merchant.initialScanRunId !== runId ||
+      merchant.initialScanStatus !== "completed" || merchant.emailNotifications === false) return;
+  const settings = readMerchantSettings(shop, merchant);
+  if (!settings.notificationEmail) return;
+  const active = await getMerchantRef(shop).collection(FIRESTORE_COLLECTIONS.subAlerts)
+    .where("status", "==", "active").count().get();
+  const content = renderFirstCatalogResult(settings.notificationLanguage, shop, run.productsScanned,
+    active.data().count, shopifyAdminAppUrl(shop, "app"), shopifyAdminAppUrl(shop, "app/settings"));
+  await createAndSendNotification({ shop, notificationId: `first_catalog_result__${runId}`,
+    type: "first_catalog_result", recipient: settings.notificationEmail, content });
 }
 
 export async function handleImmediateAlertCreated(

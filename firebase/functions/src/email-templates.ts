@@ -379,3 +379,24 @@ export function renderFreeScanOwnerEmail(data: { domain: string; email: string; 
     textContent: `${title}\n\n${explanation}\n\n${rows.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\n${url}${plainFooter("sk")}`,
   };
 }
+
+export function renderFirstCatalogResult(language: string, shop: string, checked: number, open: number, url: string, settingsUrl: string): EmailContent {
+  if (!Number.isSafeInteger(checked) || checked <= 0 || !Number.isSafeInteger(open) || open < 0) {
+    throw new Error("Invalid completed catalog metrics");
+  }
+  const title = emailText(language, "your_scan_results_are_ready");
+  const status = emailText(language, open ? "possible_matches_to_review" : "no_matches_found");
+  const rows: Array<[string, string]> = [
+    [emailText(language, "store"), shop],
+    [emailText(language, "products_checked"), String(checked)],
+    [emailText(language, "potential_matches_to_review"), String(open)],
+  ];
+  const action = emailText(language, "open_dashboard");
+  const guidance = emailText(language, "these_are_indicative_results_check_any_potential_match_against");
+  return {
+    subject: `ZeroRecall: ${emailText(language, "catalog_scan_result")} – ${shop}`,
+    htmlContent: shell({ language, title, status, warning: open > 0, preheader: status, action, url, settingsUrl,
+      body: facts(rows), after: paragraph(guidance) }),
+    textContent: [title, status, ...rows.map(([key, value]) => `${key}: ${value}`), action, url, guidance, plainFooter(language, settingsUrl)].join("\n"),
+  };
+}
