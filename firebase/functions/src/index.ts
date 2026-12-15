@@ -19,6 +19,7 @@ import { handleScanPublicShopifyStoreRequest } from "./public-store-scanner.js";
 import { handleFreeScanRequest, processFreeScanRequest } from "./free-scan.js";
 import { handleFreeScanCatalogTask } from "./free-scan-worker.js";
 import { handleFreeScanOwnerCreated } from "./free-scan-owner-notification.js";
+import { handleAppFeedbackRequest } from "./app-feedback.js";
 import {
   handleBrevoWebhook,
   handleImmediateAlertCreated,
@@ -37,6 +38,11 @@ import {
 } from "./merchant-catalog-audit.js";
 import { requireOperationsKey } from "./api-auth.js";
 import { handleCatalogReconciliationTask, reconcileMerchantCatalogs } from "./merchant-catalog-reconciliation.js";
+
+export const sendAppFeedbackAPI = onRequest(
+  { region: "europe-west1", memory: "256MiB", maxInstances: 2, timeoutSeconds: 30, secrets: ["SAFETY_GATE_API_KEY", "BREVO_API_KEY"] },
+  handleAppFeedbackRequest,
+);
 
 export const dailyMerchantCatalogReconciliation = onSchedule({
   region: "europe-west1", schedule: "17 2 * * *", timeZone: "Europe/Bratislava",

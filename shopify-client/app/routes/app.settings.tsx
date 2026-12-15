@@ -1,4 +1,5 @@
 import { AdminCard } from "../components/AdminCard";
+import { AppFeedbackForm } from "../components/AppFeedbackForm";
 import type { LoaderFunctionArgs, ActionFunctionArgs } from "react-router";
 import { data as json, redirect } from "react-router";
 import {
@@ -731,18 +732,19 @@ export function SettingsContent({ data }: { data: Awaited<ReturnType<typeof load
                 </details>
               </div>
           </s-section>
-          <s-section heading={t("settingsUx.supportTitle")}>
-            <s-stack gap="small">
-              <p className="admin-helper">{t("settingsUx.supportBody")}</p>
-              <s-stack direction="inline" gap="base" wrap>
-                <s-link href="mailto:info@zerorecall.online">info@zerorecall.online</s-link>
-                <s-link href="https://ec.europa.eu/safety-gate-alerts/screen/home" target="_blank">
-                  {t("viewExternalSource")}
-                </s-link>
-              </s-stack>
-            </s-stack>
-          </s-section>
         </Form>
+        <s-section heading={t("settingsUx.supportTitle")}>
+          <s-stack gap="small">
+            <p className="admin-helper">{t("settingsUx.supportBody")}</p>
+            <AppFeedbackForm />
+            <s-stack direction="inline" gap="base" wrap>
+              <s-link href="mailto:info@zerorecall.online">info@zerorecall.online</s-link>
+              <s-link href="https://ec.europa.eu/safety-gate-alerts/screen/home" target="_blank">
+                {t("viewExternalSource")}
+              </s-link>
+            </s-stack>
+          </s-stack>
+        </s-section>
       </div>
     </s-page>
   );

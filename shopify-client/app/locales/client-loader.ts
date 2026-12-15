@@ -1,6 +1,7 @@
 import enTranslation from "./complete/en.json";
 import { EU_LANGUAGES } from "./languages";
 import { loadCompleteLocale } from "./complete-loader";
+import { appFeedbackCopy } from "./app-feedback";
 
 const supported = new Set<string>(EU_LANGUAGES.map(language => language.code));
 const pendingBundles = new Map<string, Promise<Record<string, unknown> | null>>();
@@ -46,7 +47,7 @@ function deepMerge<T extends Record<string, unknown>>(
 
 export const englishResources = {
   en: {
-    translation: { ...enTranslation, firstAudit: firstAuditCopy.en } as Record<string, unknown>,
+    translation: { ...enTranslation, firstAudit: firstAuditCopy.en, appFeedback: appFeedbackCopy.en } as Record<string, unknown>,
   },
 };
 
@@ -61,7 +62,11 @@ export async function loadLocaleBundle(language: string): Promise<Record<string,
       ]);
       const base = (localizedResources[code]?.translation || enTranslation) as Record<string, unknown>;
       const catalog = completeCatalog ? deepMerge(base, completeCatalog) : base;
-      return code === "sk" ? { ...catalog, firstAudit: firstAuditCopy.sk } : catalog;
+      return {
+        ...catalog,
+        ...(code === "sk" ? { firstAudit: firstAuditCopy.sk } : {}),
+        appFeedback: appFeedbackCopy[code] ?? appFeedbackCopy.en,
+      };
     })().catch(error => {
       pendingBundles.delete(code);
       throw error;

@@ -34,6 +34,7 @@ declare module "react" {
 
       // Forms
       "s-text-field": any;
+      "s-email-field": any;
       "s-number-field": any;
       "s-search-field": any;
       "s-select": any;

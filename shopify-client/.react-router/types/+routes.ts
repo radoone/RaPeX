@@ -56,6 +56,9 @@ type Pages = {
   "/api/product-images": {
     params: {};
   };
+  "/api/app-feedback": {
+    params: {};
+  };
   "/billing/redirect": {
     params: {};
   };
@@ -111,7 +114,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/webhooks/customers/data_request" | "/webhooks/app/scopes_update" | "/api/notification-language" | "/api/product-safety-status" | "/webhooks/customers/redact" | "/api/catalog-audit-status" | "/api/product-safety-check" | "/webhooks/app/uninstalled" | "/webhooks/products/create" | "/webhooks/products/delete" | "/webhooks/products/update" | "/api/exclusion-preview" | "/webhooks/shop/redact" | "/api/product-images" | "/billing/redirect" | "/audit-report" | "/manual-check" | "/auth/login" | "/evidence" | "/settings" | "/alerts" | "/auth/*" | "/app" | "/app/audit-report.csv" | "/app/check-ledger.csv" | "/app/audit-report" | "/app/manual-check" | "/app/evidence" | "/app/settings" | "/app/alerts";
+    page: "/" | "/webhooks/customers/data_request" | "/webhooks/app/scopes_update" | "/api/notification-language" | "/api/product-safety-status" | "/webhooks/customers/redact" | "/api/catalog-audit-status" | "/api/product-safety-check" | "/webhooks/app/uninstalled" | "/webhooks/products/create" | "/webhooks/products/delete" | "/webhooks/products/update" | "/api/exclusion-preview" | "/webhooks/shop/redact" | "/api/product-images" | "/api/app-feedback" | "/billing/redirect" | "/audit-report" | "/manual-check" | "/auth/login" | "/evidence" | "/settings" | "/alerts" | "/auth/*" | "/app" | "/app/audit-report.csv" | "/app/check-ledger.csv" | "/app/audit-report" | "/app/manual-check" | "/app/evidence" | "/app/settings" | "/app/alerts";
   };
   "routes/webhooks.customers.data_request.tsx": {
     id: "routes/webhooks.customers.data_request";
@@ -168,6 +171,10 @@ type RouteFiles = {
   "routes/api.product-images.ts": {
     id: "routes/api.product-images";
     page: "/api/product-images";
+  };
+  "routes/api.app-feedback.ts": {
+    id: "routes/api.app-feedback";
+    page: "/api/app-feedback";
   };
   "routes/billing.redirect.tsx": {
     id: "routes/billing.redirect";
@@ -259,6 +266,7 @@ type RouteModules = {
   "routes/api.exclusion-preview": typeof import("./app/routes/api.exclusion-preview.ts");
   "routes/webhooks.shop.redact": typeof import("./app/routes/webhooks.shop.redact.tsx");
   "routes/api.product-images": typeof import("./app/routes/api.product-images.ts");
+  "routes/api.app-feedback": typeof import("./app/routes/api.app-feedback.ts");
   "routes/billing.redirect": typeof import("./app/routes/billing.redirect.tsx");
   "routes/audit-report": typeof import("./app/routes/audit-report.tsx");
   "routes/manual-check": typeof import("./app/routes/manual-check.tsx");
