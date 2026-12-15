@@ -127,7 +127,7 @@ function Extension() {
 
   const hasResult = Boolean(result);
   const alertId = result?.status?.alertId || result?.alertId;
-  const reviewHref = alertId ? `app:/alerts?open=${encodeURIComponent(alertId)}` : result?.reviewUrl;
+  const reviewHref = result?.reviewUrl || (alertId ? `app:/alerts?open=${encodeURIComponent(alertId)}` : null);
   const pricingHref = pricingUrl ? "shopify:admin/charges/safety-gate-monitor-eu/pricing_plans" : null;
 
   return (
@@ -139,7 +139,7 @@ function Extension() {
               slot="primary-action"
               variant="primary"
               href={reviewHref}
-              target={alertId ? undefined : "_blank"}
+              target={result?.reviewUrl ? "_blank" : undefined}
             >
               {translate("openReview")}
             </s-button>

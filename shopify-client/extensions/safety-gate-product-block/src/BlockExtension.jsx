@@ -98,11 +98,8 @@ function Extension() {
     };
   }, [productId, loadStatus]);
 
-  const reviewHref = !error && status?.alertId
-    ? `app:/alerts?open=${encodeURIComponent(status.alertId)}`
-    : !error && status?.reviewUrl
-      ? status.reviewUrl
-      : null;
+  const reviewHref = error ? null : status?.reviewUrl ||
+    (status?.alertId ? `app:/alerts?open=${encodeURIComponent(status.alertId)}` : null);
 
   return (
     <s-admin-block heading={translate("name")}>
@@ -131,7 +128,7 @@ function Extension() {
               <s-button
                 variant="primary"
                 href={reviewHref}
-                target={status?.alertId ? undefined : "_blank"}
+                target={status?.reviewUrl ? "_blank" : undefined}
               >
                 {translate("openReview")}
               </s-button>

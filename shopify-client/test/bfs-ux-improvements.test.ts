@@ -31,7 +31,8 @@ describe("Built for Shopify & UX improvements", () => {
     expect(src).toContain('heading={translate("name")}');
     expect(src).not.toContain("idToken");
     expect(src).toContain("app:/alerts?open=");
-    expect(src).toContain("target={status?.alertId ? undefined : \"_blank\"}");
+    expect(src).toContain('target={status?.reviewUrl ? "_blank" : undefined}');
+    expect(src).toContain("status?.reviewUrl ||");
   });
 
   it("uses in-Admin app:/ and shopify:admin/charges links in ActionExtension", () => {
@@ -41,7 +42,8 @@ describe("Built for Shopify & UX improvements", () => {
     );
     expect(src).not.toContain("idToken");
     expect(src).toContain("app:/alerts?open=");
-    expect(src).toContain("target={alertId ? undefined : \"_blank\"}");
+    expect(src).toContain('target={result?.reviewUrl ? "_blank" : undefined}');
+    expect(src).toContain("result?.reviewUrl ||");
     expect(src).toContain("shopify:admin/charges/safety-gate-monitor-eu/pricing_plans");
     expect(src).toContain('href={pricingHref}>');
   });
