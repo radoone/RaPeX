@@ -106,3 +106,46 @@ test("weekly previews prioritise new findings, deduplicate and preserve closed r
   assert.equal(findings[1].isNew, false);
   assert.match(findings[1].url, /\/store\/example\/.*open=older$/);
 });
+
+test("first result only notifies the current completed installation and reuses the same delivery key", async () => {
+  const { sourceFunction } = await import("./helpers/isolated-source.mjs");
+  const shop = "demo.myshopify.com", runId = "run-12345";
+  const merchant = { initialScanRunId: runId, initialScanStatus: "completed", notificationEmail: "owner@example.com" };
+  const sent = [];
+  const handler = sourceFunction("email-notifications", "handleFirstCatalogResult", {
+    getMerchantRef: () => ({
+      get: async () => ({ data: () => merchant }),
+      collection: () => ({ where: () => ({ count: () => ({ get: async () => ({ data: () => ({ count: 2 }) }) }) }) }),
+    }),
+    FIRESTORE_COLLECTIONS: { subAlerts: "alerts" },
+    readMerchantSettings: () => merchant,
+    shopifyAdminAppUrl: (domain, path) => domain + "/" + path,
+    renderFirstCatalogResult: (_, domain, checked, open, url) => ({ domain, checked, open, url }),
+    createAndSendNotification: async item => sent.push(item),
+  });
+  const result = { runId, shop, status: "completed", productsScanned: 8, productsImported: 8, notifyFirstResult: true };
+  const dispatch = (overrides = {}, before = "processing") => {
+    const row = { ...result, ...overrides };
+    return handler({ params: { shopId: shop, runId }, data: {
+      before: { get: () => before }, after: { get: key => row[key], data: () => row },
+    } });
+  };
+  await dispatch({ status: "failed" });
+  await dispatch({ productsScanned: 7 });
+  await dispatch({ shop: "other.myshopify.com" });
+  await dispatch({ notifyFirstResult: false });
+  await dispatch({}, "completed");
+  merchant.installationRetiredAt = new Date();
+  await dispatch();
+  delete merchant.installationRetiredAt;
+  merchant.emailNotifications = false;
+  await dispatch();
+  merchant.emailNotifications = true;
+  assert.equal(sent.length, 0);
+  await dispatch();
+  await dispatch();
+  assert.equal(sent.length, 2);
+  assert.equal(sent[0].notificationId, sent[1].notificationId);
+  assert.equal(sent[0].recipient, merchant.notificationEmail);
+  assert.deepEqual(sent[0].content, { domain: shop, checked: 8, open: 2, url: shop + "/app" });
+});

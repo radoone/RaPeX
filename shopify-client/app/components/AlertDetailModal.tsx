@@ -9,6 +9,8 @@ import { StatusBadge } from "./StatusBadge";
 import type { ResolutionType } from "./AlertTable";
 import {
   officialRiskDetails,
+  photoReviewClues,
+  distinctLegalProvision,
   officialSource,
   isWaitingForSupplier,
 } from "../services/review-evidence";
@@ -207,8 +209,12 @@ export function AlertDetailModal({
   const scoringMode =
     primaryWarning?.scoreBreakdown?.scoringMode ?? parsed?.analysis?.scoringMode;
   const imageLed = scoringMode === "image-first" && imageSimilarity !== null;
-  const textOnly = parsed?.analysis?.mode === "text-only";
-  const canExplainImageScoring = imageLed && !textOnly && merchantPictures.length > 0;
+  const textOnly = scoringMode === "text-only" || parsed?.analysis?.mode === "text-only";
+  const canExplainImageScoring = imageLed && !textOnly && merchantPictures.length > 0 && pictures.length > 0;
+  const clues = photoReviewClues(primaryWarning?.reason, canExplainImageScoring);
+  const titleEvidence = [safetyTitle, safetyModel].filter((value): value is string =>
+    typeof value === "string" && value.trim().length >= 5 &&
+    String(alert.productTitle || "").toLowerCase().includes(value.trim().toLowerCase()));
   const isActive = alert.status === "active";
   const isWaiting = isWaitingForSupplier(alert);
   const isDismissOutcome =
@@ -478,14 +484,14 @@ export function AlertDetailModal({
             <section>
               <h3>{t("findingOverview.matches")}</h3>
               <div className="review-evidence-summary__content">
-              {primaryWarning?.matchBasis !== "gtin" && typeof primaryWarning?.reason === "string" && primaryWarning.reason.trim() && (
-                <p><strong>{t("analysis.originalReason")}</strong><br />{primaryWarning.reason}</p>
-              )}
               <p>{matchingFields.length ? listFormat.format(matchingFields) : t("findingOverview.noConfirmedIdentifiers")}</p>
+              {titleEvidence.length > 0 && <p><strong>{t("analysis.whyThisMatched")}</strong><br />
+                {t("analysis.reviewLayout.identifiers.yourProduct")} · {titleEvidence.map(value => <q key={value}>{value} </q>)}
+              </p>}
               {primaryWarning?.matchBasis === "gtin" && <p>{t("barcodeMatch.help")}</p>}
               {primaryWarning?.matchBasis !== "gtin" && (canExplainImageScoring || textOnly) && (
                 <p>
-                  <strong>{t("analysis.whyThisMatched")}</strong><br />
+                  {!titleEvidence.length && <><strong>{t("analysis.whyThisMatched")}</strong><br /></>}
                   {t(canExplainImageScoring ? "analysis.imageDominated" : "manualCheck.banners.textOnlyDescription")}
                 </p>
               )}
@@ -494,6 +500,8 @@ export function AlertDetailModal({
             <section>
               <h3>{t("findingOverview.verify")}</h3>
               <div className="review-evidence-summary__content">
+              {clues.length > 0 && <><strong>{t("redesign.aiSimilarity")}</strong>
+                <ul>{clues.map(clue => <li key={clue}>{clue}</li>)}</ul></>}
               {differentFields.length > 0 && (
                 <p>{t("workspace.differentIdentifiers", { fields: listFormat.format(differentFields) })}</p>
               )}
@@ -950,8 +958,8 @@ function WarningCard({
     fields.country_of_origin;
   const alertLevel = fields.level || fields.alert_level || fields.risk_level;
   const alertType = fields.riskType || fields.alert_type;
-  const legalProvision = String(fields.risk_legal_provision || "").replace(/^(?:(?:null|undefined)\s*)+/i, "").trim();
   const { danger: dangerDescription, measures: measuresDescription } = officialRiskDetails(fields);
+  const legalProvision = distinctLegalProvision(fields.risk_legal_provision, dangerDescription);
   const productDescription = fields.description || fields.product_description;
 
   // Determine card border color based on similarity

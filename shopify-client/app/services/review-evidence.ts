@@ -117,3 +117,22 @@ export function formatActorId(actorId?: string | null, fallback = ""): string {
   if (!actorId) return fallback;
   return actorId.replace(/^(?:offline|online)_/i, "").trim() || fallback;
 }
+
+// Older free-form explanations sometimes claimed a photo match for text-only inputs.
+// Only extract the comparison clues from the server-generated evidence envelope.
+export function photoReviewClues(reason: unknown, compared: boolean): string[] {
+  if (!compared || typeof reason !== "string") return [];
+  const details = /The model scored similarity between the supplied product and alert photographs at [\d.]+%\. Model-reported details to verify in both photographs: ([^\n]+)\. Verify the actual product identifiers and affected batch against the official notice\.$/.exec(reason)?.[1];
+  if (!details) return [];
+  const clues = [...new Set(details.split("; ").map(s => s.trim()).filter(Boolean))];
+  return clues.length >= 2 ? clues : [];
+}
+
+export function distinctLegalProvision(raw: unknown, danger: string) {
+  const clean = (s: string) => s.replace(/^(?:(?:null|undefined)\b\s*)+/i, "").trim();
+  const provision = typeof raw === "string" ? clean(raw.trim()) : "";
+  const risk = clean(danger);
+  if (!risk) return provision;
+  if (provision.startsWith(risk)) return provision.slice(risk.length).trim();
+  return risk.replace(/\s/g, "").includes(provision.replace(/\s/g, "")) ? "" : provision;
+}

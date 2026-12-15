@@ -318,3 +318,13 @@ it("keeps supplier waits separate and filters both kinds of closed findings", ()
   expect(records.filter(record => matchesReviewFilters(record, { ...filters, status: "waiting_for_supplier" }))).toEqual([records[1]]);
   expect(records.filter(record => matchesReviewFilters(record, { ...filters, status: "closed" }))).toEqual(records.slice(2));
 });
+
+it("keeps unsubstantiated historical photo claims and repeated risk text out of evidence", async () => {
+  const { photoReviewClues, distinctLegalProvision } = await import("../app/services/review-evidence");
+  const saved = "The model scored similarity between the supplied product and alert photographs at 95%. Model-reported details to verify in both photographs: blue seam; square clip. Verify the actual product identifiers and affected batch against the official notice.";
+  expect(photoReviewClues(saved, false)).toEqual([]);
+  expect(photoReviewClues("Visuals confirm the product and packaging identity.", true)).toEqual([]);
+  expect(photoReviewClues(saved, true)).toEqual(["blue seam", "square clip"]);
+  expect(distinctLegalProvision("null Risk text", "Risk text")).toBe("");
+  expect(distinctLegalProvision("null Risk text\nDirective", "Risk text")).toBe("Directive");
+});
