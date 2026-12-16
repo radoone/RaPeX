@@ -7,14 +7,14 @@ type Check = {
   isSafe?: boolean;
 };
 export function productCheckState(checks: Check[], updatedAt?: string | null) {
-  const latest =
-    [...checks].sort(
-      (a, b) =>
-        new Date(b.checkedAt || 0).getTime() -
-        new Date(a.checkedAt || 0).getTime(),
-    )[0] || null;
+  const sorted = [...checks].sort(
+    (a, b) =>
+      new Date(b.checkedAt || 0).getTime() -
+      new Date(a.checkedAt || 0).getTime(),
+  );
+  const latest = sorted[0] || null;
   const current =
-    checks.find((check) =>
+    sorted.find((check) =>
       checkCoversCurrentProductVersion(check, updatedAt),
     ) || null;
   return {

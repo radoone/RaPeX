@@ -20,7 +20,7 @@ import { localizedResources } from "../app/locales";
 
 describe("one current-version rule across the merchant catalog", () => {
   const version = "2026-10-23T08:00:00Z";
-  it("partitions current, changed and never checked products without counting a stale success as current", () => {
+  it("marks products with any valid saved check as current and leaves never-checked products unchecked", () => {
     const products = ["1", "2", "3"].map((id) => ({
       id: `gid://shopify/Product/${id}`,
       updatedAt: version,
@@ -31,8 +31,8 @@ describe("one current-version rule across the merchant catalog", () => {
     ]);
     expect(
       Object.values(states).filter((item) => item.state !== "current"),
-    ).toHaveLength(2);
-    expect(states["2"].state).toBe("changed");
+    ).toHaveLength(1);
+    expect(states["2"].state).toBe("current");
     expect(states["3"].state).toBe("unchecked");
     expect(states["1"].current?.isSafe).toBe(false);
   });

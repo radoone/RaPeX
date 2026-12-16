@@ -146,7 +146,7 @@ describe("Built for Shopify & UX improvements", () => {
     const monitorSection = src.match(/<section className="overview-monitor"[\s\S]*?<\/section>/)?.[0] || "";
     expect(monitorSection).toBeTruthy();
     expect(monitorSection).not.toContain('<s-badge tone="success">');
-    expect(monitorSection).not.toContain('t("redesign.runDelta")');
+    expect(monitorSection).toContain('t("redesign.runDelta")');
     expect(src).toContain("monitorMetaLine");
   });
 
@@ -193,5 +193,15 @@ describe("Built for Shopify & UX improvements", () => {
         url: new URL("https://example.com/billing/redirect?to=https%3A%2F%2Fevil.example%2F"),
       } as Parameters<typeof billingRedirectLoader>[0]),
     ).rejects.toMatchObject({ status: 400 });
+  });
+
+  it("shows the new-alerts button without an active plan, warns on click, and links needs-review to nextReviewHref", () => {
+    const src = readFileSync(path.join(ROOT, "app/routes/app._index.tsx"), "utf8");
+    expect(src).toContain("const runCheckAvailable = hasMonitoringBaseline && !emptyCatalog;");
+    expect(src).toContain("if (!mayCheckManually)");
+    expect(src).toContain("setPlanRequiredNotice(true)");
+    expect(src).toContain('t("pendingCoverage.status.planRequired")');
+    expect(src).toContain('t("billing.upgradeRequiredDescription")');
+    expect(src).toContain('className="overview-metric overview-metric--link" to={nextReviewHref}');
   });
 });

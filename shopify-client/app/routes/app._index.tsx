@@ -796,6 +796,7 @@ function Overview({ data, sections, shopifyLocale }: {
   const hasAutoStartedScan = useRef(false);
   const refreshedAfterAudit = useRef(false);
   const [retryRequested, setRetryRequested] = useState(false);
+  const [planRequiredNotice, setPlanRequiredNotice] = useState(false);
   const loadAuditProgress = progressFetcher.load;
   const startsFirstAudit = stats.totalProducts > 0 && canRetryAudit &&
     !hasMonitoringBaseline && !settings?.initialScanStatus && !fetcher.data;
@@ -940,19 +941,35 @@ function Overview({ data, sections, shopifyLocale }: {
     (billingStatus.hasActivePayment && billingStatus.billingVerified) ||
     billingStatus.developmentBypass
   ));
-  const runCheckAvailable = hasMonitoringBaseline && mayCheckManually && !emptyCatalog;
+  const runCheckAvailable = hasMonitoringBaseline && !emptyCatalog;
 
   const nextReviewHref = reviewPreview[0]
     ? `/app/alerts?status=active&open=${encodeURIComponent(reviewPreview[0].id)}`
     : null;
+  const runDeltaDisabled = isScanning || automaticStatus === "processing" || monitoringFetcher.state !== "idle";
+  const runDeltaLoading = monitoringFetcher.state !== "idle";
+  const handleRunDeltaClick = () => {
+    if (!mayCheckManually) {
+      setPlanRequiredNotice(true);
+      shopify.toast.show(
+        billingStatus && !billingStatus.billingVerified
+          ? t("billing.verificationError")
+          : t("pendingCoverage.status.planRequired"),
+        { isError: true },
+      );
+      return;
+    }
+    setPlanRequiredNotice(false);
+    monitoringFetcher.submit({ action: "bulkCheck", monitoringMode: "since-last-check" }, { method: "POST" });
+  };
   const runDeltaButton = (slot: "primary-action" | "secondary-actions", variant: "primary" | "secondary") => (
     <s-button
       slot={slot}
       variant={variant}
       icon="play"
-      disabled={isScanning || automaticStatus === "processing" || monitoringFetcher.state !== "idle"}
-      loading={monitoringFetcher.state !== "idle"}
-      onClick={() => monitoringFetcher.submit({ action: "bulkCheck", monitoringMode: "since-last-check" }, { method: "POST" })}
+      disabled={runDeltaDisabled}
+      loading={runDeltaLoading}
+      onClick={handleRunDeltaClick}
     >
       {t("redesign.runDelta")}
     </s-button>
@@ -1082,6 +1099,26 @@ function Overview({ data, sections, shopifyLocale }: {
         <div className="overview-header__title">
           {purpose}
         </div>
+        {planRequiredNotice && !mayCheckManually && (
+          <s-banner tone="warning" heading={t("pendingCoverage.status.planRequired")}>
+            <s-stack gap="small">
+              <s-text>
+                {billingStatus && !billingStatus.billingVerified
+                  ? t("billing.verificationError")
+                  : t("billing.upgradeRequiredDescription")}
+              </s-text>
+              <div>
+                <s-button
+                  variant="primary"
+                  href={pricingPlansUrl || "/app/settings#subscription"}
+                  target={pricingPlansUrl ? "_top" : undefined}
+                >
+                  {monitoringActionLabel}
+                </s-button>
+              </div>
+            </s-stack>
+          </s-banner>
+        )}
 
         <div className="overview-metrics">
           <div className="overview-metric">
@@ -1105,13 +1142,24 @@ function Overview({ data, sections, shopifyLocale }: {
               )}
             </div>
           </div>
-          <div className="overview-metric">
-            <s-icon type="alert-triangle" tone={stats.activeAlerts ? "warning" : "neutral"} aria-hidden="true" />
-            <div>
-              <div className="overview-metric-value">{number.format(stats.activeAlerts)}</div>
-              <div>{t("status.needsReview")}</div>
+          {stats.activeAlerts > 0 && nextReviewHref ? (
+            <Link className="overview-metric overview-metric--link" to={nextReviewHref}>
+              <s-icon type="alert-triangle" tone="warning" aria-hidden="true" />
+              <div>
+                <div className="overview-metric-value">{number.format(stats.activeAlerts)}</div>
+                <div>{t("status.needsReview")}</div>
+                <span className="overview-inline-link">{t("catalogOverview.reviewNext")}</span>
+              </div>
+            </Link>
+          ) : (
+            <div className="overview-metric">
+              <s-icon type="alert-triangle" tone={stats.activeAlerts ? "warning" : "neutral"} aria-hidden="true" />
+              <div>
+                <div className="overview-metric-value">{number.format(stats.activeAlerts)}</div>
+                <div>{t("status.needsReview")}</div>
+              </div>
             </div>
-          </div>
+          )}
           <div className="overview-metric">
             <s-icon type="calendar" aria-hidden="true" />
             <div>
@@ -1169,6 +1217,17 @@ function Overview({ data, sections, shopifyLocale }: {
               {monitoringNeedsRefresh && (
                 <s-button variant="secondary" loading={revalidator.state !== "idle"} onClick={() => revalidator.revalidate()}>
                   {t("catalogOverview.refreshStatus")}
+                </s-button>
+              )}
+              {runCheckAvailable && (
+                <s-button
+                  variant="secondary"
+                  icon="play"
+                  disabled={runDeltaDisabled}
+                  loading={runDeltaLoading}
+                  onClick={handleRunDeltaClick}
+                >
+                  {t("redesign.runDelta")}
                 </s-button>
               )}
               {pricingPlansUrl && (lastAuditAt || settings?.freeScanUsed) && <s-button variant="primary" href={pricingPlansUrl} target="_top">{monitoringActionLabel}</s-button>}

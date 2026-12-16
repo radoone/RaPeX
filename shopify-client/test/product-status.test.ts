@@ -17,7 +17,7 @@ const shop = "fixture.myshopify.com";
 
 afterEach(() => vi.unstubAllGlobals());
 
-it("keeps an older no-match result from being shown for an edited product", async () => {
+it("keeps a saved no-match result valid until the next scan", async () => {
   db.safetyAlert.findFirst.mockResolvedValue(null);
   db.safetyAlert.findMany.mockResolvedValue([]);
   db.safetyCheck.findMany.mockResolvedValue([{
@@ -26,7 +26,7 @@ it("keeps an older no-match result from being shown for an edited product", asyn
     isSafe: true,
   }]);
   expect((await getProductSafetyStatus(shop, "1", "2026-11-19T10:00:00Z")).state).toBe("safe");
-  expect((await getProductSafetyStatus(shop, "1", "2026-11-20T10:00:00Z")).state).toBe("changed");
+  expect((await getProductSafetyStatus(shop, "1", "2026-11-20T10:00:00Z")).state).toBe("safe");
 });
 
 it("links a specific finding through Shopify Admin App Home", () => {

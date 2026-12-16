@@ -220,6 +220,16 @@ body {
   font-size: 13px;
 }
 
+.overview-metric--link {
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.overview-metric--link:is(:hover, :focus-visible) {
+  border-color: var(--p-color-border-emphasis, #005bd3);
+}
+
 .overview-metric > s-icon,
 .overview-monitor > s-icon {
   margin-inline: 4px;
