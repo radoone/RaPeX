@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Ellenőrizze a kiválasztott megoldást és a jegyzeteket.",
       "reviewedStepReactivate": "Csak akkor aktiválja újra, ha új termékbizonyíték jelenik meg.",
       "reviewedTitle": "Felülvizsgálat már befejeződött",
-      "safeLead": "A jelenlegi eredmény biztonságos. Folytassa a termékfrissítések figyelését.",
+      "safeLead": "Nem található valószínű Safety Gate-egyezés. Folytassa a termékfrissítések figyelését.",
       "safeStepClose": "Zárja be ezt a részletet, és folytassa a többi aktív riasztással.",
       "safeStepMonitor": "Tartsa ezt a terméket automatikus felügyelet alatt.",
       "safeStepRecheck": "Futtasson új ellenőrzést, ha a képek, a csomagolás vagy a beszállító megváltozik.",
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "Ez egy teljes ellenőrzést futtat az összes {{count}} termékre.",
       "bulkCheckDescription": "Először ellenőrizze a nem ellenőrzött termékeket, vagy vegye fel a teljes katalógust, ha friss ellenőrzést szeretne.",
       "bulkCheckSummary": "Tömeges katalógus ellenőrzés összefoglalója",
-      "bulkCheckSummaryDescription": "Tartsa ezt az összefoglalót tömörnek, hogy a kereskedők megerősíthessék az eredményeket anélkül, hogy egy második képernyőt nyitnának meg.",
+      "bulkCheckSummaryDescription": "Tekintse át alább a legutóbbi tömeges ellenőrzés számait és eredményeit.",
       "bulkCheckTitle": "Tömeges katalógus ellenőrzés",
       "bulkCheckUncheckedSummary": "Ez ellenőrzi a(z) {{count}} fennmaradó terméket, és kihagyja a(z) {{skip}} már áttekintett elemet.",
       "catalogCoverageDescription": "A Safety Gate ellen már ellenőrzött katalógus aránya.",
@@ -523,7 +523,7 @@
           "emptyCatalogDescription": "Adjon hozzá termékeket a Shopify katalógusához, és a ZeroRecall készen áll majd a lefedésükre.",
           "emptyCatalogTitle": "Még nincsenek ellenőrizendő termékek",
           "eyebrow": "Aktuális Safety Gate állapot",
-          "title": "Nincs szükség beavatkozásra"
+          "title": "Nincs felülvizsgálatra váró egyezés"
         },
         "none": "Nincs",
         "reviewNeeded": {
@@ -554,7 +554,7 @@
         "openDecisions": "Nyitott döntések",
         "productsCovered": "Ellenőrzött termékek"
       },
-      "valueProofDescription": "Mutassa meg a csapatnak, hogy az előfizetés nem egyszeri ellenőrzés: a katalógus lefedettsége, az ellenőrzések, a döntések és a csak olvasható Shopify hozzáférés aktív marad.",
+      "valueProofDescription": "A folyamatos felügyelet aktívan tartja a katalógus lefedettségét, az ellenőrzéseket, a döntéseket és a csak olvasható Shopify-hozzáférést.",
       "valueProofDescriptionComplete": "Ezek a számok az aktuális katalógus rögzített ellenőrzési tevékenységét mutatják.",
       "valueProofDescriptionIncomplete": "Futtasson ellenőrzéseket a fennmaradó termékekre, hogy hozzáadja az eredményeket az aktuális katalógusrekordhoz.",
       "valueProofEyebrow": "Lefedettségi művelet",
@@ -584,8 +584,8 @@
       "started": "Elindítva {{date}}",
       "title": "Tömeges biztonsági ellenőrzés",
       "totalProducts": "Összes termék",
-      "willCheckAll": "Ellenőrizni fogja mind a {{count}} terméket",
-      "willCheckUnchecked": "Ellenőrizni fogja a {{count}} nem ellenőrzött terméket (kihagyja a {{skip}} már ellenőrzöttet)"
+      "willCheckAll": "Ellenőrizni fogja mind a(z) {{count}} terméket",
+      "willCheckUnchecked": "Ellenőrizni fogja a(z) {{count}} nem ellenőrzött terméket (kihagyja a(z) {{skip}} már ellenőrzöttet)"
     },
     "bulkResults": {
       "success": "Tömeges ellenőrzés befejezve: {{processed}} feldolgozva, {{checked}} ellenőrizve, {{alertsCreated}} riasztás létrehozva."
@@ -660,11 +660,11 @@
     "safetyBreakdown": {
       "actionDesc": "Az EU Safety Gate jelentésekkel talált egyezések, amelyek felülvizsgálatot és megoldást igényelnek.",
       "actionLabel": "Művelet szükséges",
-      "description": "Termékkatalógusának áttekintése az európai biztonsági listák és a GPSR irányelv alapján.",
+      "description": "Termékkatalógusának áttekintése az európai biztonsági listák és a GPSR-rendelet alapján.",
       "eyebrow": "Katalógusvédelem állapota",
       "protectedDesc": "Azok a termékek, amelyek legutóbbi ellenőrzése során nem találtak valószínű egyezést.",
       "protectedLabel": "Ellenőrzött termékek nyitott megállapítások nélkül",
-      "protectRemainingAction": "Hátralévő ellenőrzése ({{count}})",
+      "protectRemainingAction": "Hátralévő termékek ellenőrzése ({{count}})",
       "reviewAlertsAction": "Riasztások áttekintése",
       "scanAllAction": "Teljes katalógus ellenőrzés futtatása",
       "title": "Termékbiztonsági állapot",
@@ -848,7 +848,7 @@
       "all": "Összes ({{count}})",
       "needsReview": "Lehetséges egyezés ({{count}})",
       "safe": "Nincs egyezés ({{count}})",
-      "unprotected": "Nincs ellenőrizve vagy módosítva ({{count}})"
+      "unprotected": "Ellenőrizetlen vagy módosított ({{count}})"
     },
     "modal": {
       "unknown": "Ismeretlen",
@@ -1088,7 +1088,7 @@
     "automationStatusEyebrow": "Automatikus felügyelet",
     "automationStatusTitle": "A Safety Gate felügyelet működik ebben az üzletben",
     "configuration": "Konfiguráció",
-    "configurationDescription": "Tartsa az oldalt egy kereskedői döntésre összpontosítva: mennyire szigorúnak kell lennie az ellenőrzőnek a termékek és a Safety Gate riasztások összehasonlításakor.",
+    "configurationDescription": "Válassza ki, mennyire legyen szigorú az ellenőrző a termékek és a Safety Gate-riasztások összehasonlításakor.",
     "currentThreshold": "Jelenlegi küszöb",
     "currentThresholdDescription": "Az alacsonyabb értékek több lehetséges egyezést találnak. A magasabb értékek csökkentik a téves riasztásokat.",
     "environmentDefault": "Környezeti alapértelmezés",
@@ -1101,7 +1101,7 @@
       "typesPlaceholder": "Ajándékkártya, szolgáltatás, ...",
       "typesTitle": "Kizárt terméktípusok",
       "vendorsDescription": "Írjon be egy szállítónevet, majd nyomja meg az Entert vagy a vesszőt a hozzáadáshoz.",
-      "vendorsPlaceholder": "A szállító, B szállító, ...",
+      "vendorsPlaceholder": "Szállító A, Szállító B, ...",
       "vendorsTitle": "Kizárt szállítók"
     },
     "fallback": "Tartalék",
@@ -1109,9 +1109,9 @@
     "guidanceItems": {
       "balancedDescription": "A legtöbb katalógushoz ajánlott (65-70%). Elkapja a valószínű kockázatokat, miközben alacsonyan tartja a téves riasztásokat.",
       "balancedTitle": "Kiegyensúlyozott alapértelmezett",
-      "broadDescription": "Használja körülbelül 50%-ban, ha több lehetséges egyezést szeretne elkapni, és kényelmesen áttekint több riasztást.",
+      "broadDescription": "Használjon körülbelül 50%-os értéket, ha kevesebb találatot szeretne kihagyni és hajlandó többet átnézni.",
       "broadTitle": "Széleskörű felügyelet",
-      "strictDescription": "Használja 80%+-ban, ha a katalógusa stabil, és kevesebb manuális áttekintést szeretne.",
+      "strictDescription": "Használjon 80% feletti értéket, ha a kevesebb, magabiztosabb találatot részesíti előnyben.",
       "strictTitle": "Szigorú egyeztetés"
     },
     "included": {
@@ -1484,7 +1484,7 @@
     "initialAudit": "Kezdeti katalógusellenőrzés",
     "lastCheck": "Utolsó sikeres katalógusellenőrzés",
     "monitoring": {
-      "delayed": "Ellenőrzés esedékes",
+      "delayed": "Késedelmes ellenőrzés",
       "enabled": "Bekapcsolva · a következő ellenőrzésre vár",
       "failed": "Az utolsó ellenőrzés sikertelen",
       "paused": "Szüneteltetve",

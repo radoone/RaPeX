@@ -394,7 +394,7 @@
     "clearTitle": "Nie znaleziono możliwego dopasowania",
     "clearBody": "Zakończona kontrola nie znalazła możliwego dopasowania w zindeksowanych rekordach, które sprawdziła. Nie jest to certyfikat bezpieczeństwa. Nowe alerty i zmiany produktów mogą później zmienić wynik.",
     "audienceTitle": "Dla sklepów sprzedających produkty fizyczne w UE",
-    "audienceBody": "Szczególnie przydatne dla zabawek, produktów dla dzieci, elektroniki, kosmetyków, artykułów gospodarstwa domowego oraz produktów importowanych lub marek własnych. Porównanie zdjęć AI może pomóc, gdy listy dostawców mają niekompletne identyfikatory. Safety Gate obejmuje niebezpieczne produkty nieżywnościowe.",
+    "audienceBody": "Szczególnie przydatne dla zabawek, produktów dla dzieci, elektroniki, kosmetyków, artykułów gospodarstwa domowego oraz produktów importowanych lub marek własnych. Porównanie zdjęć AI może pomóc, gdy oferty dostawców mają niekompletne identyfikatory. Safety Gate obejmuje niebezpieczne produkty nieżywnościowe.",
     "caseTitle": "Przykład: zmieniony tytuł, a następnie kontrola dostawcy",
     "caseBody": "Ilustracyjny scenariusz: dostawca wystawia rowerek biegowy pod inną nazwą i pomija model. Szczegóły wizualne prowadzą do możliwego dopasowania. Sprzedawca porównuje alert i prosi dostawcę o model. Jeśli dowody wskazują na inny produkt, odrzuca zgłoszenie z notatką; jeśli potwierdzają produkt objęty alertem, podejmuje odpowiednie działania i je rejestruje. Jest to przykład przepływu pracy, a nie przypadek klienta ani wynik na żywo."
   }

@@ -164,7 +164,7 @@
       "notePlaceholder": "Fügen Sie hinzu, was Sie geprüft haben, Lieferantennachweise oder warum dies verworfen wurde."
     },
     "candidateAlerts": "Kandidatenwarnungen: {{count}}",
-    "decisionContextDesc": "Das Aufzeichnen einer Entscheidung dokumentiert, dass diese Sicherheitsübereinstimmung geprüft wurde und bewahrt Ihren Audit-Trail. Es ändert Ihr Shopify-Produkt nicht automatisch oder hebt die Veröffentlichung in Ihrem Shop nicht auf.",
+    "decisionContextDesc": "Das Aufzeichnen einer Entscheidung dokumentiert, dass diese Sicherheitsübereinstimmung geprüft wurde, und bewahrt Ihren Audit-Trail. Ihr Shopify-Produkt wird dadurch weder automatisch geändert noch aus Ihrem Shop entfernt.",
     "decisionContextTitle": "Aufzeichnen von Compliance-Entscheidungen",
     "decisionRecorded": "Entscheidung aufgezeichnet",
     "editInShopify": "Produkt in Shopify bearbeiten",
@@ -193,7 +193,7 @@
       "reviewedStepAudit": "Überprüfen Sie die ausgewählte Lösung und die Notizen.",
       "reviewedStepReactivate": "Reaktivieren Sie nur, wenn neue Produktnachweise auftauchen.",
       "reviewedTitle": "Prüfung bereits abgeschlossen",
-      "safeLead": "Aktuelles Ergebnis ist sicher. Überwachen Sie weiterhin Produktaktualisierungen.",
+      "safeLead": "Es wurde keine wahrscheinliche Safety-Gate-Übereinstimmung gefunden. Überwachen Sie weiterhin Produktaktualisierungen.",
       "safeStepClose": "Schließen Sie dieses Detail und fahren Sie mit anderen aktiven Warnungen fort.",
       "safeStepMonitor": "Behalten Sie dieses Produkt in der automatischen Überwachung.",
       "safeStepRecheck": "Führen Sie eine neue Prüfung durch, wenn sich Bilder, Verpackung oder Lieferant ändern.",
@@ -218,7 +218,7 @@
     "overallMatch": "Gesamtübereinstimmung",
     "overallMatchShort": "{{count}}% gesamt",
     "potentialRisk": "Potenzielles Sicherheitsrisiko",
-    "primaryRiskFocus": "Primärer Risikofokus: {{category}} auf Stufe {{level}}. Bestätigen Sie dies zuerst, bevor Sie eine Entscheidung treffen.",
+    "primaryRiskFocus": "Primärer Risikofokus: {{category}} (Risikostufe: {{level}}). Bestätigen Sie dies zuerst, bevor Sie eine Entscheidung treffen.",
     "productImagesUsed": "Produktbilder: {{used}} / {{provided}}",
     "reviewLayout": {
       "actionNeeded": "Aktion erforderlich",
@@ -391,7 +391,7 @@
       "bulkCheckAllSummary": "Dies führt einen vollständigen Durchlauf für alle {{count}} Produkte aus.",
       "bulkCheckDescription": "Scannen Sie zuerst ungeprüfte Produkte, oder schließen Sie den gesamten Katalog ein, wenn Sie einen neuen Durchlauf wünschen.",
       "bulkCheckSummary": "Zusammenfassung der Massenprüfung",
-      "bulkCheckSummaryDescription": "Halten Sie diese Zusammenfassung kompakt, damit Händler Ergebnisse bestätigen können, ohne einen zweiten Bildschirm öffnen zu müssen.",
+      "bulkCheckSummaryDescription": "Prüfen Sie unten die Zahlen und Ergebnisse der letzten Sammelprüfung.",
       "bulkCheckTitle": "Massenprüfung des Katalogs",
       "bulkCheckUncheckedSummary": "Dies prüft {{count}} verbleibende Produkte und überspringt {{skip}} bereits überprüfte Artikel.",
       "catalogCoverageDescription": "Anteil des Katalogs, der bereits mit Safety Gate abgeglichen wurde.",
@@ -562,7 +562,7 @@
         "openDecisions": "Offene Entscheidungen",
         "productsCovered": "Geprüfte Produkte"
       },
-      "valueProofDescription": "Zeigen Sie dem Team, dass das Abonnement kein einmaliger Scan ist: Katalogabdeckung, Prüfungen, Entscheidungen und schreibgeschützter Shopify-Zugriff bleiben aktiv.",
+      "valueProofDescription": "Die laufende Überwachung hält Katalogabdeckung, Prüfungen, Entscheidungen und den schreibgeschützten Shopify-Zugriff aktiv.",
       "valueProofDescriptionComplete": "Diese Zählungen zeigen die erfasste Prüfaktivität für den aktuellen Katalog.",
       "valueProofDescriptionIncomplete": "Führen Sie Prüfungen für die verbleibenden Produkte durch, um Ergebnisse zum aktuellen Katalogdatensatz hinzuzufügen.",
       "valueProofEyebrow": "Abdeckungsaktion",
@@ -670,7 +670,7 @@
     "safetyBreakdown": {
       "actionDesc": "Übereinstimmungen mit EU-Safety-Gate-Berichten, die eine Überprüfung und Behebung erfordern.",
       "actionLabel": "Aktion erforderlich",
-      "description": "Übersicht über die Überprüfung Ihres Produktkatalogs anhand europäischer Sicherheitslisten und der GPSR-Richtlinie.",
+      "description": "Übersicht über die Überprüfung Ihres Produktkatalogs anhand europäischer Sicherheitslisten und der GPSR-Verordnung.",
       "eyebrow": "Status des Katalogschutzes",
       "protectedDesc": "Produkte, bei denen die letzte aufgezeichnete Überprüfung keine wahrscheinliche Übereinstimmung ergab.",
       "protectedLabel": "Geprüfte Produkte ohne offene Befunde",
@@ -1102,7 +1102,7 @@
     "automationStatusEyebrow": "Automatische Überwachung",
     "automationStatusTitle": "Safety-Gate-Überwachung funktioniert für diesen Shop",
     "configuration": "Konfiguration",
-    "configurationDescription": "Konzentrieren Sie die Seite auf eine Händlerentscheidung: wie streng der Checker beim Vergleich von Produkten mit Safety-Gate-Warnungen sein soll.",
+    "configurationDescription": "Legen Sie fest, wie streng der Prüfer Produkte mit Safety-Gate-Meldungen abgleichen soll.",
     "currentThreshold": "Aktuelle Schwelle",
     "currentThresholdDescription": "Niedrigere Werte erfassen mehr mögliche Übereinstimmungen. Höhere Werte reduzieren Fehlalarme.",
     "environmentDefault": "Umgebungsstandard",
@@ -1137,7 +1137,7 @@
       "monitoringTitle": "Laufende EU-Überwachung",
       "teamDescription": "Priorisierte Überprüfung, Lieferantendokumentation und Filter helfen Ihrem Team, echte Entscheidungen schneller zu treffen.",
       "teamTitle": "Überprüfungs-Workflow",
-      "title": "Was Ihr Shop abdeckt"
+      "title": "Was für Ihren Shop abgedeckt bleibt"
     },
     "matchingStrictness": "Strenge der Übereinstimmung",
     "mode": {
@@ -1248,12 +1248,12 @@
       "floating": {
         "dismissSelected": "Ausgewählte verwerfen",
         "resolveSelected": "Ausgewählte lösen",
-        "selectedCount": "{{count}} ausgewählter Alarm",
-        "selectedCount_few": "{{count}} ausgewählte Alarme",
-        "selectedCount_many": "{{count}} ausgewählte Alarme",
-        "selectedCount_one": "{{count}} ausgewählter Alarm",
-        "selectedCount_other": "{{count}} ausgewählte Alarme",
-        "selectedCount_plural": "{{count}} ausgewählte Alarme"
+        "selectedCount": "{{count}} ausgewählte Meldung",
+        "selectedCount_few": "{{count}} ausgewählte Meldungen",
+        "selectedCount_many": "{{count}} ausgewählte Meldungen",
+        "selectedCount_one": "{{count}} ausgewählte Meldung",
+        "selectedCount_other": "{{count}} ausgewählte Meldungen",
+        "selectedCount_plural": "{{count}} ausgewählte Meldungen"
       },
       "quickFilters": {
         "allAlerts": "Alle Datensätze",
@@ -1382,7 +1382,7 @@
     "outcomeLabels": {
       "contactedSupplier": "Warten auf Lieferanten",
       "falsePositive": "Fehlalarm",
-      "modifiedProduct": "Geändertes Produkt",
+      "modifiedProduct": "Produkt geändert",
       "notMyProduct": "Nicht mein Produkt",
       "other": "Sonstiges",
       "removedFromSale": "Aus dem Verkauf genommen",
@@ -1543,11 +1543,11 @@
     "matches": "Was übereinstimmt",
     "missing": "Fehlende Informationen: {{fields}}.",
     "noConfirmedIdentifiers": "Keine übereinstimmenden Identifikatoren bestätigt.",
-    "officialRisk": "Risiko im Safety-Gate-Alarm",
-    "riskUnavailable": "Risikodetails sind in diesem gespeicherten Alarm nicht verfügbar.",
+    "officialRisk": "Risiko in der Safety-Gate-Meldung",
+    "riskUnavailable": "Risikodetails sind in dieser gespeicherten Meldung nicht verfügbar.",
     "saveFailed": "Die Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
     "verify": "Was zu überprüfen ist",
-    "verifyApplicability": "Überprüfen Sie, ob der offizielle Alarm für Ihr Produkt zutrifft."
+    "verifyApplicability": "Überprüfen Sie, ob die offizielle Meldung für Ihr Produkt zutrifft."
   },
   "pendingCoverage": {
     "automaticCount_few": "{{count}} Produkte haben automatische Überprüfungen in der Warteschlange.",

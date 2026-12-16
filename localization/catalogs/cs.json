@@ -26,14 +26,14 @@
     "hero": {
       "badge": "PRO SHOPIFY OBCHODY PRODÁVAJÍCÍ V EU",
       "title": "Upozorníme vás na možné shody s nebezpečnými výrobky.",
-      "subtitle": "Umělá inteligence porovnává vaše produkty Shopify s výstrahami EU Safety Gate pomocí podrobností o produktech a fotografií. Dokáže odhalit možné shody, i když se názvy liší nebo chybí EAN, takže víte, co zkontrolovat.",
+      "subtitle": "Porovnáváme fotografie a údaje z vašeho katalogu Shopify s výstrahami EU Safety Gate, i když se názvy produktů liší. U každé možné shody uvidíte, co si je podobné a které údaje o modelu je třeba ověřit.",
       "inputPlaceholder": "vas-obchod.myshopify.com",
       "emailPlaceholder": "vas-email@obchod.com",
       "ctaButton": "Bezplatná kontrola",
       "subtext": "Bez kreditní karty • Výsledky e-mailem",
       "successTitle": "Skenování probíhá",
       "successBody": "Kontrolujeme veřejné produkty. Výsledek vám zašleme e-mailem, jakmile skenování skončí.",
-      "installCta": "Nainstalovat z Shopify App Store",
+      "installCta": "Nainstalovat ze Shopify App Store",
       "exampleCta": "Zobrazit příklad výsledku",
       "scanLink": "Bezplatně prověřit můj obchod",
       "reassurance": "Jednorázová kontrola bez instalace a platební karty. Výsledek e-mailem.",
@@ -181,7 +181,7 @@
       "missionTitle": "Proč jsme aplikaci vytvořili",
       "missionP1": "Nebezpečný produkt může mít ve vašem obchodě jiný název nebo obal. Ruční porovnávání zabere čas.",
       "missionP2": "Aplikace najde možné shody a shromáždí důkazy na jednom místě v administraci Shopify.",
-      "missionP3": "Okamžitě vám zašleme e-mail o nových možných shodách. Pokud nejsou žádné nové nálezy, týdenní aktualizace přináší klid.",
+      "missionP3": "O nových možných shodách vás informujeme e-mailem. Týdenní souhrn je volitelný.",
       "principlesEyebrow": "Jak pracujeme",
       "principlesTitle": "Naše principy",
       "principle1Title": "Oficiální data",
@@ -253,7 +253,7 @@
       "confirmErrorTitle": "Skenování nebylo spuštěno",
       "confirmErrorBody": "Odkaz je neplatný nebo vypršel, nebo je denní limit plný. Požádejte o nové skenování později.",
       "noCatalogBody": "Tento obchod nemá žádné přístupné veřejné produkty. Skenování nebylo spuštěno.",
-      "invalidDomain": "Zadejte platnou doménu myshopify.com, například vas-obchod.myshopify.com.",
+      "invalidDomain": "Adresu Shopify se nepodařilo rozpoznat. V administraci Shopify otevřete Nastavení → Domény a zadejte adresu končící na myshopify.com.",
       "invalidEmail": "Zadejte platnou e-mailovou adresu.",
       "submittingTitle": "Odesílání vašeho požadavku…",
       "submittingBody": "Kontrola, zda můžeme požadavek zpracovat.",
@@ -287,16 +287,16 @@
     "quiet": {
       "eyebrow": "VÍCE KLIDU",
       "title": "Není třeba denně vyhledávat upozornění",
-      "body": "Po instalaci monitorujeme Safety Gate za vás. Nové možné shody spouštějí okamžitý e-mail; žádné nové nálezy znamenají týdenní aktualizaci.",
+      "body": "O nových možných shodách vás informujeme e-mailem. Týdenní souhrn je volitelný.",
       "note": "Můžete se soustředit na svůj obchod."
     },
     "pricing": {
       "eyebrow": "PRŮBĚŽNÉ MONITOROVÁNÍ PO INSTALACI",
       "title": "Pokračujte v kontrole po prvním skenování",
-      "body": "Bezplatná kontrola prověří veřejný katalog jednorázově. Placená Shopify aplikace pak sleduje nová upozornění Safety Gate i změněné produkty, posílá e-maily při nových možných shodách a uchovává vaše rozhodnutí.",
-      "period": "/ měsíc",
-      "scope": "Za obchod. Fakturováno přes Shopify po výběru plánu.",
-      "installCta": "Nainstalovat z Shopify App Store",
+      "body": "První kontrola celého katalogu Shopify je zdarma. Po zobrazení výsledků si můžete zapnout placené sledování nových hlášení Safety Gate a změn produktů.",
+      "period": "/ 30 dní",
+      "scope": "Za obchod. Napište nám e-mail a požádejte o přístup. Fakturace přes Shopify začíná po výběru plánu.",
+      "installCta": "Nainstalovat ze Shopify App Store",
       "cta": "Zobrazit jednorázové bezplatné skenování"
     },
     "privacy": {
@@ -356,7 +356,7 @@
       "bulkTitle": "Hromadná rozhodnutí pro rozsáhlý katalog",
       "bulkBody": "Vyřešte nebo zamítněte více zjištění najednou. Uchovávejte poznámky a historii rozhodnutí, aniž byste opakovali stejnou akci kontroly pro každý řádek.",
       "emailTitle": "E-mailová upozornění a týdenní souhrny",
-      "emailBody": "Získejte okamžitý e-mail pro nově vytvořené zjištění a týdenní souhrn, pokud nejsou žádná nová zjištění. Vyberte příjemce, jazyk a předvolby oznámení.",
+      "emailBody": "O nových možných shodách vás informujeme e-mailem. Týdenní souhrn je volitelný.",
       "auditTitle": "Záznam kontrol a rozhodnutí",
       "auditBody": "Uchovávejte výsledky kontrol s aktérem, časovým razítkem a poznámkami. Prohlédněte si historii rozhodnutí a exportujte kontroly a rozhodnutí ve zprávě CSV.",
       "languageTitle": "Rozhraní ve 24 jazycích EU",
@@ -368,7 +368,7 @@
       "body": "Když je vytvořen nový nález, ZeroRecall vám může e-mailem zaslat produkt, srovnání Safety Gate a odkaz pro jeho kontrolu ve vaší aplikaci Shopify. Abyste obdrželi oznámení, nemusíte mít aplikaci otevřenou.",
       "whatTitle": "Jasný další krok, nejen varování",
       "whatBody": "Otevřete nález, porovnejte fotografie a identifikátory a před rozhodnutím ověřte model. Příjemce oznámení, jazyk a preference lze upravit v Nastavení.",
-      "weeklyTitle": "Žádné nové nálezy? Přesto dostanete aktualizaci.",
+      "weeklyTitle": "Volitelný týdenní souhrn",
       "weeklyBody": "Pokud jsou povoleny týdenní souhrny, týden bez nových nálezů přinese souhrn. Existující otevřené nálezy mohou stále vyžadovat vaši pozornost; neúplný monitorovací běh je zobrazen jako neúplný.",
       "previewTitle": "Ilustrativní e-mail s upozorněním",
       "previewNote": "Příklad obsahu a ilustrace, ne skutečné upozornění ani odeslaný e-mail. Tlačítko náhledu otevře níže uvedený průvodce; skutečný e-mail odkazuje na ověřenou stránku pro kontrolu nálezů vašeho obchodu.",
@@ -395,7 +395,7 @@
       "clearTitle": "Nebyla nalezena žádná možná shoda",
       "clearBody": "Dokončená kontrola nenašla žádnou možnou shodu v indexovaných záznamech, které zkontrolovala. Toto není bezpečnostní certifikát. Nová upozornění a změny produktů mohou výsledek později změnit.",
       "audienceTitle": "Pro obchody prodávající fyzické produkty v EU",
-      "audienceBody": "Zvláště užitečné pro hračky, dětské výrobky, elektroniku, kosmetiku, domácí potřeby a dovážené nebo white-label produkty. Porovnání fotografií pomocí AI může pomoci, když seznamy dodavatelů mají neúplné identifikátory. Safety Gate pokrývá nebezpečné nepotravinářské výrobky.",
+      "audienceBody": "Zvláště užitečné pro hračky, dětské výrobky, elektroniku, kosmetiku, domácí potřeby a dovážené produkty nebo produkty pod vlastní značkou. Porovnání fotografií pomocí AI může pomoci, když nabídky dodavatelů mají neúplné identifikátory. Safety Gate pokrývá nebezpečné nepotravinářské výrobky.",
       "caseTitle": "Příklad: změněný název, poté kontrola dodavatele",
       "caseBody": "Ilustrativní scénář: dodavatel uvádí odrážecí kolo pod jiným názvem a vynechává model. Vizuální detaily vedou k možné shodě. Obchodník porovná upozornění a vyžádá si model od dodavatele. Pokud důkazy ukazují jiný produkt, zamítne nález s poznámkou; pokud potvrdí dotčený produkt, provede příslušné kroky a zaznamená je. Toto je příklad pracovního postupu, nikoli zákaznický případ nebo skutečný výsledek."
     }
@@ -436,7 +436,7 @@
     "value_new_findings_were_created_during_this_period_check_the_a": "Během tohoto období vznikly nové nálezy ({{value0}}). Jejich aktuální stav kontroly najdete v aplikaci.",
     "no_new_finding_was_created_during_this_period": "Během tohoto období nebyl vytvořen žádný nový nález.",
     "monitored_products": "Monitorované produkty",
-    "checks_completed": "Kontroly dokončeny",
+    "checks_completed": "Dokončené kontroly",
     "new_safety_gate_records": "Nové záznamy Safety Gate",
     "open_findings": "Otevřené nálezy",
     "last_successful_run": "Poslední úspěšný běh",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Vytvořené během tohoto období",
     "weekly_open_snapshot": "Otevřené nyní, i ze starších období",
     "new_products_checked": "Nové zkontrolované produkty",
-    "safety_gate_records_imported": "Nově importované záznamy RAPEX",
+    "safety_gate_records_imported": "Nově importované záznamy Safety Gate",
     "weekly_new_products_explanation": "Nové zkontrolované produkty jsou produkty přidané do monitoringu a úspěšně zkontrolované během tohoto období. Každý produkt se počítá pouze jednou."
   }
 }

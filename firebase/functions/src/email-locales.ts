@@ -91,7 +91,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Created during this period",
     "weekly_open_snapshot": "Open now, including earlier periods",
     "new_products_checked": "New products checked",
-    "safety_gate_records_imported": "New RAPEX records imported",
+    "safety_gate_records_imported": "New Safety Gate records imported",
     "weekly_new_products_explanation": "New products checked counts products added to monitoring and successfully checked during this period, once per product."
   },
   "bg": {
@@ -135,7 +135,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "open_findings": "Отворени открития",
     "last_successful_run": "Последно успешно изпълнение",
     "not_confirmed": "Не е потвърдено",
-    "catalog_products_and_completed_checks_are_different_measures_z": "Продуктите в каталога и завършените проверки са различни показатели (проверките включват повторни и частични изпълнения). Нулевите нови открития не сертифицират безопасността на целия ви каталог и не затварят по-стари отворени открития.",
+    "catalog_products_and_completed_checks_are_different_measures_z": "Каталожните продукти и завършените проверки са различни показатели (проверките включват повторни и частични изпълнения). Липсата на нови открития не сертифицира безопасността на целия ви каталог и не затваря по-стари отворени открития.",
     "selected_findings": "Избрани открития",
     "new_this_period": "НОВО ЗА ТОЗИ ПЕРИОД",
     "older_open_finding": "ПО-СТАРО ОТВОРЕНО ОТКРИТИЕ",
@@ -163,7 +163,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "no_matches_found": "Няма намерени съвпадения",
     "products_checked": "Проверени продукти",
     "potential_matches_to_review": "Потенциални съвпадения за преглед",
-    "these_are_indicative_results_check_any_potential_match_against": "Това са индикативни резултати. Проверете всяко потенциално съвпадение спрямо модела, снимката, партидата и официалния запис на Safety Gate. Нулевите съвпадения не сертифицират безопасността на целия ви каталог.",
+    "these_are_indicative_results_check_any_potential_match_against": "Това са ориентировъчни резултати. Проверете всяко потенциално съвпадение спрямо модела, снимката, партидата и официалния запис на Safety Gate. Липсата на съвпадения не сертифицира безопасността на целия ви каталог.",
     "we_completed_a_one_off_comparison_of_available_public_products": "Извършихме еднократно сравнение на наличните публични продукти спрямо базата данни на Safety Gate на ЕС.",
     "product": "Продукт",
     "products_to_review": "Продукти за преглед",
@@ -172,7 +172,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "this_scan_is_a_one_off_ongoing_monitoring_and_decision_history": "Това сканиране е еднократно. Постоянното наблюдение и историята на решенията са налични след инсталиране на приложението и активиране на план.",
     "open_the_official_safety_gate_portal": "Отворете официалния портал Safety Gate",
     "catalog_scan_result": "Резултат от сканиране на каталога",
-    "products_checked_2": "проверени продукти",
+    "products_checked_2": "проверени продукта",
     "how_to_interpret_the_result": "Как да интерпретирате резултата",
     "explore_ongoing_monitoring": "Разгледайте постоянното наблюдение",
     "what_comes_next": "Какво следва",
@@ -185,7 +185,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Създадени през този период",
     "weekly_open_snapshot": "Отворени сега, включително от предходни периоди",
     "new_products_checked": "Нови проверени продукти",
-    "safety_gate_records_imported": "Нови записи, импортирани от RAPEX",
+    "safety_gate_records_imported": "Нови записи, импортирани от Safety Gate",
     "weekly_new_products_explanation": "„Нови проверени продукти“ отчита продуктите, добавени към наблюдението и успешно проверени през този период, по веднъж на продукт."
   },
   "cs": {
@@ -224,7 +224,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "value_new_findings_were_created_during_this_period_check_the_a": "Během tohoto období vznikly nové nálezy ({{value0}}). Jejich aktuální stav kontroly najdete v aplikaci.",
     "no_new_finding_was_created_during_this_period": "Během tohoto období nebyl vytvořen žádný nový nález.",
     "monitored_products": "Monitorované produkty",
-    "checks_completed": "Kontroly dokončeny",
+    "checks_completed": "Dokončené kontroly",
     "new_safety_gate_records": "Nové záznamy Safety Gate",
     "open_findings": "Otevřené nálezy",
     "last_successful_run": "Poslední úspěšný běh",
@@ -279,14 +279,14 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Vytvořené během tohoto období",
     "weekly_open_snapshot": "Otevřené nyní, i ze starších období",
     "new_products_checked": "Nové zkontrolované produkty",
-    "safety_gate_records_imported": "Nově importované záznamy RAPEX",
+    "safety_gate_records_imported": "Nově importované záznamy Safety Gate",
     "weekly_new_products_explanation": "Nové zkontrolované produkty jsou produkty přidané do monitoringu a úspěšně zkontrolované během tohoto období. Každý produkt se počítá pouze jednou."
   },
   "da": {
     "serious": "Alvorlig",
     "high": "Høj",
     "not_available": "Ikke tilgængelig",
-    "if_the_button_does_not_work_open_this_link": "Hvis knappen ikke virker, åbn dette link:",
+    "if_the_button_does_not_work_open_this_link": "Hvis knappen ikke virker, så åbn dette link:",
     "product_safety_for_shopify": "Produktsikkerhed for Shopify",
     "you_receive_this_email_based_on_your_store_s_notification_sett": "Du modtager denne e-mail baseret på din butiks notifikationsindstillinger.",
     "this_email_relates_to_your_one_off_scan_request": "Denne e-mail vedrører din engangsanmodning om scanning.",
@@ -340,7 +340,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "link_expires": "Link udløber",
     "30_minutes_single_use": "30 minutter · engangsbrug",
     "after_confirmation_and_start_we_will_check_the_available_publi": "Efter bekræftelse og start tjekker vi det tilgængelige offentlige katalog. Vi sender resultatet via e-mail, når scanningen er færdig.",
-    "if_you_did_not_request_this_scan_ignore_this_email_the_scan_wi": "Hvis du ikke anmodede om denne scanning, ignorer denne e-mail. Scanningen starter ikke uden bekræftelse.",
+    "if_you_did_not_request_this_scan_ignore_this_email_the_scan_wi": "Hvis du ikke har anmodet om denne scanning, så ignorer denne e-mail. Scanningen starter ikke uden bekræftelse.",
     "confirm_the_scan_for": "Bekræft scanningen for",
     "email_confirmation": "E-mailbekræftelse",
     "confirm_the_scan_for_value_link_expires_in_30_minutes": "Bekræft scanningen for {{value0}}. Link udløber om 30 minutter.",
@@ -351,7 +351,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "no_matches_found": "Ingen matches fundet",
     "products_checked": "Produkter tjekket",
     "potential_matches_to_review": "Potentielle matches til gennemgang",
-    "these_are_indicative_results_check_any_potential_match_against": "Disse er vejledende resultater. Tjek ethvert potentielt match mod model, foto, batch og officiel Safety Gate-registrering. Nul matches certificerer ikke sikkerheden af hele dit katalog.",
+    "these_are_indicative_results_check_any_potential_match_against": "Dette er vejledende resultater. Sammenlign ethvert potentielt match med model, foto, batch og den officielle Safety Gate-registrering. Nul match certificerer ikke sikkerheden af hele dit katalog.",
     "we_completed_a_one_off_comparison_of_available_public_products": "Vi har gennemført en engangssammenligning af tilgængelige offentlige produkter mod EU Safety Gate-databasen.",
     "product": "Produkt",
     "products_to_review": "Produkter til gennemgang",
@@ -373,7 +373,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Oprettet i denne periode",
     "weekly_open_snapshot": "Åbne nu, inklusive tidligere perioder",
     "new_products_checked": "Nye kontrollerede produkter",
-    "safety_gate_records_imported": "Nye RAPEX-poster importeret",
+    "safety_gate_records_imported": "Nye Safety Gate-poster importeret",
     "weekly_new_products_explanation": "Nye kontrollerede produkter tæller produkter, der er tilføjet til overvågning og kontrolleret med succes i denne periode, én gang pr. produkt."
   },
   "de": {
@@ -467,7 +467,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "In diesem Zeitraum erstellt",
     "weekly_open_snapshot": "Derzeit offen, auch aus früheren Zeiträumen",
     "new_products_checked": "Neue geprüfte Produkte",
-    "safety_gate_records_imported": "Neue importierte RAPEX-Einträge",
+    "safety_gate_records_imported": "Neue importierte Safety-Gate-Einträge",
     "weekly_new_products_explanation": "„Neue geprüfte Produkte“ zählt Produkte, die in diesem Zeitraum zur Überwachung hinzugefügt und erfolgreich geprüft wurden – jeweils einmal pro Produkt."
   },
   "el": {
@@ -561,7 +561,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Δημιουργήθηκαν σε αυτή την περίοδο",
     "weekly_open_snapshot": "Ανοιχτά τώρα, και από προηγούμενες περιόδους",
     "new_products_checked": "Νέα ελεγμένα προϊόντα",
-    "safety_gate_records_imported": "Νέες εγγραφές RAPEX που εισήχθησαν",
+    "safety_gate_records_imported": "Νέες εισηγμένες εγγραφές Safety Gate",
     "weekly_new_products_explanation": "Ο δείκτης «Νέα ελεγμένα προϊόντα» μετρά τα προϊόντα που προστέθηκαν στην παρακολούθηση και ελέγχθηκαν επιτυχώς σε αυτή την περίοδο, μία φορά ανά προϊόν."
   },
   "es": {
@@ -655,7 +655,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Creados durante este período",
     "weekly_open_snapshot": "Abiertos ahora, incluidos períodos anteriores",
     "new_products_checked": "Nuevos productos comprobados",
-    "safety_gate_records_imported": "Nuevos registros de RAPEX importados",
+    "safety_gate_records_imported": "Nuevos registros de Safety Gate importados",
     "weekly_new_products_explanation": "«Nuevos productos comprobados» cuenta los productos añadidos a la monitorización y comprobados correctamente durante este período, una vez por producto."
   },
   "et": {
@@ -749,7 +749,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Loodud sellel perioodil",
     "weekly_open_snapshot": "Praegu avatud, sealhulgas varasematest perioodidest",
     "new_products_checked": "Uued kontrollitud tooted",
-    "safety_gate_records_imported": "RAPEXist imporditud uued kirjed",
+    "safety_gate_records_imported": "Safety Gate'ist imporditud uued kirjed",
     "weekly_new_products_explanation": "Uued kontrollitud tooted on sellel perioodil seiresse lisatud ja edukalt kontrollitud tooted. Iga toodet loendatakse üks kord."
   },
   "fi": {
@@ -793,7 +793,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "open_findings": "Avoimet löydökset",
     "last_successful_run": "Viimeisin onnistunut suoritus",
     "not_confirmed": "Ei vahvistettu",
-    "catalog_products_and_completed_checks_are_different_measures_z": "Luettelotuotteet ja suoritetut tarkistukset ovat eri mittareita (tarkistukset sisältävät toistuvat ja osittaiset ajot). Nolla uutta löydöstä ei sertifioi koko luettelosi turvallisuutta tai sulje vanhempia avoimia löydöksiä.",
+    "catalog_products_and_completed_checks_are_different_measures_z": "Luettelotuotteet ja suoritetut tarkistukset ovat eri mittareita (tarkistukset sisältävät toistuvat ja osittaiset ajot). Nolla uutta löydöstä ei sertifioi koko luettelosi turvallisuutta eikä sulje vanhempia avoimia löydöksiä.",
     "selected_findings": "Valitut löydökset",
     "new_this_period": "UUTTA TÄLLÄ AJANJAKSOLLA",
     "older_open_finding": "VANHEMPI AVOIN LÖYDÖS",
@@ -843,7 +843,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Luotu tällä ajanjaksolla",
     "weekly_open_snapshot": "Avoinna nyt, myös aiemmilta ajanjaksoilta",
     "new_products_checked": "Uudet tarkistetut tuotteet",
-    "safety_gate_records_imported": "Uudet tuodut RAPEX-tietueet",
+    "safety_gate_records_imported": "Uudet tuodut Safety Gate -tietueet",
     "weekly_new_products_explanation": "Uudet tarkistetut tuotteet laskee seurantaan lisätyt ja tällä ajanjaksolla onnistuneesti tarkistetut tuotteet, kerran tuotetta kohden."
   },
   "fr": {
@@ -937,7 +937,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Créés pendant cette période",
     "weekly_open_snapshot": "Ouverts actuellement, y compris les périodes précédentes",
     "new_products_checked": "Nouveaux produits contrôlés",
-    "safety_gate_records_imported": "Nouveaux enregistrements RAPEX importés",
+    "safety_gate_records_imported": "Nouveaux enregistrements Safety Gate importés",
     "weekly_new_products_explanation": "« Nouveaux produits contrôlés » comptabilise les produits ajoutés au suivi et contrôlés avec succès pendant cette période, une seule fois par produit."
   },
   "ga": {
@@ -981,14 +981,14 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "open_findings": "Torthaí oscailte",
     "last_successful_run": "An rith rathúil deireanach",
     "not_confirmed": "Gan deimhniú",
-    "catalog_products_and_completed_checks_are_different_measures_z": "Is bearta éagsúla iad táirgí catalóige agus seiceálacha críochnaithe. Ní dheimhníonn nialas torthaí nua sábháilteacht do chatalóige iomláine ná ní dhúnann sé torthaí oscailte níos sine.",
+    "catalog_products_and_completed_checks_are_different_measures_z": "Is bearta éagsúla iad táirgí catalóige agus seiceálacha críochnaithe (cuimsíonn seiceálacha ritheanna athdhéanta agus páirteacha). Ní dheimhníonn náid torthaí nua sábháilteacht do chatalóige iomláine ná ní dhúnann sé torthaí oscailte níos sine.",
     "selected_findings": "Torthaí roghnaithe",
     "new_this_period": "NUA AN TRÉIMHSE SEO",
     "older_open_finding": "AIMSIÚ OSCAILTE NÍOS SINE",
     "risk": "Riosca",
     "open_match_details": "Oscail sonraí meaitseála",
     "this_email_shows_up_to_five_findings_prioritising_new_ones_fin": "Taispeánann an ríomhphost seo suas le cúig aimsiú, ag tabhairt tosaíochta do na cinn nua. Faigh gach aimsiú agus a stádas reatha san aip.",
-    "weekly_monitoring_summary": "Achoimre monatóireachta seachtainiúil",
+    "weekly_monitoring_summary": "Achoimre sheachtainiúil monatóireachta",
     "open_dashboard": "Oscail an painéal",
     "how_to_read_this_summary": "Conas an achoimre seo a léamh",
     "selected_findings_up_to_5": "Torthaí roghnaithe (suas le 5)",
@@ -1009,7 +1009,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "no_matches_found": "Gan aon mheaitseálacha aimsithe",
     "products_checked": "Táirgí seiceáilte",
     "potential_matches_to_review": "Meaitseálacha féideartha le hathbhreithniú",
-    "these_are_indicative_results_check_any_potential_match_against": "Is torthaí táscacha iad seo. Seiceáil aon mheaitseáil fhéideartha i gcoinne na samhla, an ghrianghraif, an bhaisc agus an taifid oifigiúil Safety Gate. Ní dheimhníonn nialas meaitseálacha sábháilteacht do chatalóige iomláine.",
+    "these_are_indicative_results_check_any_potential_match_against": "Is torthaí táscacha iad seo. Seiceáil aon mheaitseáil fhéideartha i gcoinne na samhla, an ghrianghraif, na baisce agus an taifid oifigiúil Safety Gate. Ní dheimhníonn náid meaitseálacha sábháilteacht do chatalóige iomláine.",
     "we_completed_a_one_off_comparison_of_available_public_products": "Chríochnaíomar comparáid aon-uaire ar tháirgí poiblí atá ar fáil i gcoinne bhunachar sonraí Safety Gate an AE.",
     "product": "Táirge",
     "products_to_review": "Táirgí le hathbhreithniú",
@@ -1031,7 +1031,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Cruthaithe sa tréimhse seo",
     "weekly_open_snapshot": "Ar oscailt anois, lena n-áirítear tréimhsí roimhe seo",
     "new_products_checked": "Táirgí nua seiceáilte",
-    "safety_gate_records_imported": "Taifid nua RAPEX iompórtáilte",
+    "safety_gate_records_imported": "Taifid nua Safety Gate iompórtáilte",
     "weekly_new_products_explanation": "Is táirgí iad na táirgí nua seiceáilte a cuireadh leis an monatóireacht agus a seiceáladh go rathúil sa tréimhse seo. Ní chomhairtear gach táirge ach uair amháin."
   },
   "hr": {
@@ -1125,7 +1125,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Nastali u ovom razdoblju",
     "weekly_open_snapshot": "Trenutačno otvoreni, uključujući ranija razdoblja",
     "new_products_checked": "Novi provjereni proizvodi",
-    "safety_gate_records_imported": "Novi uvezeni zapisi iz RAPEX-a",
+    "safety_gate_records_imported": "Novi uvezeni zapisi iz Safety Gatea",
     "weekly_new_products_explanation": "„Novi provjereni proizvodi” broji proizvode dodane u praćenje i uspješno provjerene u ovom razdoblju, jednom po proizvodu."
   },
   "hu": {
@@ -1219,7 +1219,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Ebben az időszakban létrehozva",
     "weekly_open_snapshot": "Jelenleg nyitott, korábbi időszakokból is",
     "new_products_checked": "Új ellenőrzött termékek",
-    "safety_gate_records_imported": "Új importált RAPEX-rekordok",
+    "safety_gate_records_imported": "Új importált Safety Gate-rekordok",
     "weekly_new_products_explanation": "Az „Új ellenőrzött termékek” száma az ebben az időszakban figyeléshez adott és sikeresen ellenőrzött termékeket jelenti, termékenként egyszer számolva."
   },
   "it": {
@@ -1313,7 +1313,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Creati in questo periodo",
     "weekly_open_snapshot": "Aperti ora, inclusi i periodi precedenti",
     "new_products_checked": "Nuovi prodotti controllati",
-    "safety_gate_records_imported": "Nuovi record RAPEX importati",
+    "safety_gate_records_imported": "Nuovi record Safety Gate importati",
     "weekly_new_products_explanation": "«Nuovi prodotti controllati» indica i prodotti aggiunti al monitoraggio e controllati con successo durante questo periodo, una volta per prodotto."
   },
   "lt": {
@@ -1407,7 +1407,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Sukurti šiuo laikotarpiu",
     "weekly_open_snapshot": "Dabar atviri, įskaitant ankstesnius laikotarpius",
     "new_products_checked": "Nauji patikrinti produktai",
-    "safety_gate_records_imported": "Nauji importuoti RAPEX įrašai",
+    "safety_gate_records_imported": "Nauji importuoti „Safety Gate“ įrašai",
     "weekly_new_products_explanation": "Nauji patikrinti produktai šiuo laikotarpiu buvo įtraukti į stebėseną ir sėkmingai patikrinti. Kiekvienas produktas skaičiuojamas tik vieną kartą."
   },
   "lv": {
@@ -1501,7 +1501,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Izveidoti šajā periodā",
     "weekly_open_snapshot": "Pašlaik atvērti, arī no iepriekšējiem periodiem",
     "new_products_checked": "Jauni pārbaudītie produkti",
-    "safety_gate_records_imported": "Jauni RAPEX importētie ieraksti",
+    "safety_gate_records_imported": "Jauni importētie Safety Gate ieraksti",
     "weekly_new_products_explanation": "„Jauni pārbaudītie produkti” uzskaita produktus, kas šajā periodā pievienoti uzraudzībai un veiksmīgi pārbaudīti — katrs produkts tiek skaitīts tikai vienu reizi."
   },
   "mt": {
@@ -1559,7 +1559,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "confirm_email_and_start_scan": "Ikkonferma l-email tiegħek u ibda l-iskannjar",
     "choose_start_on_confirmation_page": "Iftaħ il-paġna tal-konferma u agħfas il-buttuna biex tikkonferma u tibda l-iskannjar.",
     "scan_scope": "Ambitu tal-iskannjar",
-    "link_expires": "Link tiskadi",
+    "link_expires": "Skadenza tal-link",
     "30_minutes_single_use": "30 minuta · użu wieħed",
     "after_confirmation_and_start_we_will_check_the_available_publi": "Wara l-konferma u l-bidu, aħna niċċekkjaw il-katalgu pubbliku disponibbli. Nibagħtulek ir-riżultat bl-email meta l-iskannjar jintemm.",
     "if_you_did_not_request_this_scan_ignore_this_email_the_scan_wi": "Jekk ma tlabtx dan l-iskannjar, injora din l-email. L-iskannjar ma jibdiex mingħajr konferma.",
@@ -1595,8 +1595,8 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Maħluqa matul dan il-perjodu",
     "weekly_open_snapshot": "Miftuħa bħalissa, inklużi perjodi preċedenti",
     "new_products_checked": "Prodotti ġodda ċċekkjati",
-    "safety_gate_records_imported": "Rekords ġodda ta' RAPEX importati",
-    "weekly_new_products_explanation": "Il-prodotti ġodda ċċekkjati ġew miżjuda mal-monitoraġġ u ċċekkjati b’suċċess matul dan il-perjodu. Kull prodott jingħadd darba biss."
+    "safety_gate_records_imported": "Rekords ġodda ta' Safety Gate importati",
+    "weekly_new_products_explanation": "\"Prodotti ġodda ċċekkjati\" jgħodd il-prodotti miżjuda mal-monitoraġġ u ċċekkjati b’suċċess matul dan il-perjodu, darba għal kull prodott."
   },
   "nl": {
     "serious": "Ernstig",
@@ -1689,7 +1689,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Aangemaakt in deze periode",
     "weekly_open_snapshot": "Nu open, inclusief eerdere perioden",
     "new_products_checked": "Nieuwe gecontroleerde producten",
-    "safety_gate_records_imported": "Nieuwe RAPEX-records geïmporteerd",
+    "safety_gate_records_imported": "Nieuwe Safety Gate-records geïmporteerd",
     "weekly_new_products_explanation": "Nieuwe gecontroleerde producten telt producten die in deze periode aan de monitoring zijn toegevoegd en succesvol zijn gecontroleerd, één keer per product."
   },
   "pl": {
@@ -1770,7 +1770,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "this_scan_is_a_one_off_ongoing_monitoring_and_decision_history": "To skanowanie jest jednorazowe. Ciągłe monitorowanie i historia decyzji są dostępne po zainstalowaniu aplikacji i aktywacji planu.",
     "open_the_official_safety_gate_portal": "Otwórz oficjalny portal Safety Gate",
     "catalog_scan_result": "Wynik skanowania katalogu",
-    "products_checked_2": "sprawdzono produktów",
+    "products_checked_2": "sprawdzonych produktów",
     "how_to_interpret_the_result": "Jak interpretować wynik",
     "explore_ongoing_monitoring": "Poznaj ciągłe monitorowanie",
     "what_comes_next": "Co dalej",
@@ -1783,8 +1783,8 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Utworzone w tym okresie",
     "weekly_open_snapshot": "Obecnie otwarte, także z wcześniejszych okresów",
     "new_products_checked": "Nowe sprawdzone produkty",
-    "safety_gate_records_imported": "Nowe zaimportowane rekordy RAPEX",
-    "weekly_new_products_explanation": "Nowe sprawdzone produkty dodano do monitorowania i pomyślnie sprawdzono w tym okresie. Każdy produkt jest liczony tylko raz."
+    "safety_gate_records_imported": "Nowe zaimportowane rekordy Safety Gate",
+    "weekly_new_products_explanation": "„Nowe sprawdzone produkty” zlicza produkty dodane do monitorowania i pomyślnie sprawdzone w tym okresie – każdy produkt liczony jest tylko raz."
   },
   "pt": {
     "serious": "Grave",
@@ -1827,9 +1827,9 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "open_findings": "Ocorrências em aberto",
     "last_successful_run": "Última execução bem-sucedida",
     "not_confirmed": "Não confirmado",
-    "catalog_products_and_completed_checks_are_different_measures_z": "Produtos do catálogo e verificações concluídas são medidas diferentes. Zero novas ocorrências não certifica a segurança de todo o seu catálogo nem fecha ocorrências em aberto mais antigas.",
+    "catalog_products_and_completed_checks_are_different_measures_z": "Produtos do catálogo e verificações concluídas são medidas diferentes (as verificações incluem execuções repetidas e parciais). Zero novas ocorrências não certifica a segurança de todo o seu catálogo nem fecha ocorrências em aberto mais antigas.",
     "selected_findings": "Ocorrências selecionadas",
-    "new_this_period": "NOVO NESTE PERÍODO",
+    "new_this_period": "NOVA NESTE PERÍODO",
     "older_open_finding": "OCORRÊNCIA EM ABERTO MAIS ANTIGA",
     "risk": "Risco",
     "open_match_details": "Abrir detalhes da correspondência",
@@ -1874,10 +1874,10 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "state_dismissed": "Ignorado",
     "state_unknown": "Verifique a aplicação para o estado atual",
     "entire_public_catalog": "Todo o catálogo público",
-    "weekly_new_period": "Criados neste período",
-    "weekly_open_snapshot": "Atualmente abertos, incluindo períodos anteriores",
+    "weekly_new_period": "Criadas neste período",
+    "weekly_open_snapshot": "Atualmente abertas, incluindo períodos anteriores",
     "new_products_checked": "Novos produtos verificados",
-    "safety_gate_records_imported": "Novos registos RAPEX importados",
+    "safety_gate_records_imported": "Novos registos Safety Gate importados",
     "weekly_new_products_explanation": "Novos produtos verificados contabiliza os produtos adicionados à monitorização e verificados com êxito neste período, uma vez por produto."
   },
   "ro": {
@@ -1971,8 +1971,8 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Create în această perioadă",
     "weekly_open_snapshot": "Deschise acum, inclusiv din perioade anterioare",
     "new_products_checked": "Produse noi verificate",
-    "safety_gate_records_imported": "Înregistrări RAPEX noi importate",
-    "weekly_new_products_explanation": "Produsele noi verificate au fost adăugate la monitorizare și verificate cu succes în această perioadă. Fiecare produs este numărat o singură dată."
+    "safety_gate_records_imported": "Înregistrări Safety Gate noi importate",
+    "weekly_new_products_explanation": "„Produse noi verificate” numără produsele adăugate la monitorizare și verificate cu succes în această perioadă, o singură dată per produs."
   },
   "sk": {
     "serious": "Závažná",
@@ -2065,7 +2065,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Vytvorené počas tohto obdobia",
     "weekly_open_snapshot": "Otvorené teraz, aj zo starších období",
     "new_products_checked": "Nové skontrolované produkty",
-    "safety_gate_records_imported": "Importované nové záznamy RAPEX",
+    "safety_gate_records_imported": "Importované nové záznamy Safety Gate",
     "weekly_new_products_explanation": "Nové skontrolované produkty sú produkty pridané do monitoringu a úspešne skontrolované počas tohto obdobia. Každý produkt sa počíta iba raz."
   },
   "sl": {
@@ -2159,14 +2159,14 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Ustvarjene v tem obdobju",
     "weekly_open_snapshot": "Trenutno odprte, tudi iz prejšnjih obdobij",
     "new_products_checked": "Novi preverjeni izdelki",
-    "safety_gate_records_imported": "Novi uvoženi zapisi RAPEX",
-    "weekly_new_products_explanation": "Novi preverjeni izdelki so bili v tem obdobju dodani v spremljanje in uspešno preverjeni. Vsak izdelek se šteje samo enkrat."
+    "safety_gate_records_imported": "Novi uvoženi zapisi Safety Gate",
+    "weekly_new_products_explanation": "»Novi preverjeni izdelki« šteje izdelke, ki so bili v tem obdobju dodani v spremljanje in uspešno preverjeni, enkrat na izdelek."
   },
   "sv": {
     "serious": "Allvarlig",
     "high": "Hög",
     "not_available": "Ej tillgänglig",
-    "if_the_button_does_not_work_open_this_link": "Om knappen inte fungerar, öppna denna länk:",
+    "if_the_button_does_not_work_open_this_link": "Om knappen inte fungerar, så öppna den här länken:",
     "product_safety_for_shopify": "Produktsäkerhet för Shopify",
     "you_receive_this_email_based_on_your_store_s_notification_sett": "Du får detta e-postmeddelande baserat på din butiks meddelandeinställningar.",
     "this_email_relates_to_your_one_off_scan_request": "Detta e-postmeddelande avser din engångsskanningsförfrågan.",
@@ -2220,7 +2220,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "link_expires": "Länken upphör att gälla",
     "30_minutes_single_use": "30 minuter · engångsanvändning",
     "after_confirmation_and_start_we_will_check_the_available_publi": "Efter bekräftelse och start kommer vi att kontrollera den tillgängliga offentliga katalogen. Vi skickar resultatet via e-post när skanningen är klar.",
-    "if_you_did_not_request_this_scan_ignore_this_email_the_scan_wi": "Om du inte begärde denna skanning, ignorera detta e-postmeddelande. Skanningen startar inte utan bekräftelse.",
+    "if_you_did_not_request_this_scan_ignore_this_email_the_scan_wi": "Om du inte begärde den här skanningen kan du ignorera detta e-postmeddelande. Skanningen startar inte utan bekräftelse.",
     "confirm_the_scan_for": "Bekräfta skanningen för",
     "email_confirmation": "E-postbekräftelse",
     "confirm_the_scan_for_value_link_expires_in_30_minutes": "Bekräfta skanningen för {{value0}}. Länken upphör att gälla om 30 minuter.",
@@ -2231,7 +2231,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "no_matches_found": "Inga matchningar hittades",
     "products_checked": "Kontrollerade produkter",
     "potential_matches_to_review": "Potentiella matchningar att granska",
-    "these_are_indicative_results_check_any_potential_match_against": "Dessa är vägledande resultat. Kontrollera alla potentiella matchningar mot modell, foto, batch och officiell Safety Gate-post. Noll matchningar intygar inte säkerheten för hela din katalog.",
+    "these_are_indicative_results_check_any_potential_match_against": "Detta är vägledande resultat. Kontrollera varje potentiell matchning mot modell, foto, batch och den officiella Safety Gate-posten. Noll matchningar intygar inte säkerheten för hela din katalog.",
     "we_completed_a_one_off_comparison_of_available_public_products": "Vi slutförde en engångsjämförelse av tillgängliga offentliga produkter mot EU Safety Gate-databasen.",
     "product": "Produkt",
     "products_to_review": "Produkter att granska",
@@ -2253,7 +2253,7 @@ export const EMAIL_LOCALES: Record<string, Record<string, string>> = {
     "weekly_new_period": "Skapade under denna period",
     "weekly_open_snapshot": "Öppna nu, även från tidigare perioder",
     "new_products_checked": "Nya kontrollerade produkter",
-    "safety_gate_records_imported": "Nya RAPEX-poster importerade",
+    "safety_gate_records_imported": "Nya Safety Gate-poster importerade",
     "weekly_new_products_explanation": "Nya kontrollerade produkter räknar produkter som lagts till i övervakningen och kontrollerats utan fel under denna period, en gång per produkt."
   }
 };

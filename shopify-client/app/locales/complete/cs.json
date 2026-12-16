@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Ověřte vybrané řešení a poznámky.",
       "reviewedStepReactivate": "Reaktivujte pouze v případě, že se objeví nové důkazy o produktu.",
       "reviewedTitle": "Kontrola již dokončena",
-      "safeLead": "Aktuální výsledek je bezpečný. Pokračujte v monitorování aktualizací produktu.",
+      "safeLead": "Nebyla nalezena žádná pravděpodobná shoda se Safety Gate. Pokračujte ve sledování změn produktu.",
       "safeStepClose": "Zavřete tento detail a pokračujte s dalšími aktivními upozorněními.",
       "safeStepMonitor": "Ponechte tento produkt v automatickém monitorování.",
       "safeStepRecheck": "Spusťte novou kontrolu, pokud se změní obrázky, balení nebo dodavatel.",
@@ -232,7 +232,7 @@
       "chooseOutcome": "Vyberte výsledek",
       "identifiers": {
         "barcode": "Čárový kód (GTIN/EAN)",
-        "batch": "Šarže / Lot",
+        "batch": "Šarže / Série",
         "brand": "Značka",
         "field": "Identifikátor",
         "match": "Shoda",
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "Tím se spustí úplná kontrola všech {{count}} produktů.",
       "bulkCheckDescription": "Nejprve naskenujte nezkontrolované produkty, nebo zahrňte celý katalog, když chcete novou kontrolu.",
       "bulkCheckSummary": "Souhrn hromadné kontroly",
-      "bulkCheckSummaryDescription": "Udržujte tento souhrn kompaktní, aby obchodníci mohli potvrdit výsledky bez otevření druhé obrazovky.",
+      "bulkCheckSummaryDescription": "Níže si prohlédněte počty a výsledky poslední hromadné kontroly.",
       "bulkCheckTitle": "Hromadná kontrola katalogu",
       "bulkCheckUncheckedSummary": "Tím se zkontroluje {{count}} zbývajících produktů a přeskočí se {{skip}} již zkontrolovaných položek.",
       "catalogCoverageDescription": "Podíl katalogu již zkontrolovaného proti Safety Gate.",
@@ -523,7 +523,7 @@
           "emptyCatalogDescription": "Přidejte produkty do svého katalogu Shopify a ZeroRecall bude připraven je pokrýt.",
           "emptyCatalogTitle": "Zatím žádné produkty k monitorování",
           "eyebrow": "Aktuální stav Safety Gate",
-          "title": "Není potřeba žádná akce"
+          "title": "Žádné shody nečekají na kontrolu"
         },
         "none": "Žádné",
         "reviewNeeded": {
@@ -554,7 +554,7 @@
         "openDecisions": "Otevřená rozhodnutí",
         "productsCovered": "Zkontrolované produkty"
       },
-      "valueProofDescription": "Ukažte týmu, že předplatné není jednorázové skenování: pokrytí katalogu, kontroly, rozhodnutí a přístup Shopify pouze pro čtení zůstávají aktivní.",
+      "valueProofDescription": "Průběžné sledování udržuje pokrytí katalogu, kontroly, rozhodnutí a přístup do Shopify pouze pro čtení aktivní.",
       "valueProofDescriptionComplete": "Tyto počty ukazují zaznamenanou aktivitu kontrol pro aktuální katalog.",
       "valueProofDescriptionIncomplete": "Spusťte kontroly pro zbývající produkty, abyste přidali výsledky do záznamu aktuálního katalogu.",
       "valueProofEyebrow": "Akce pokrytí",
@@ -617,7 +617,7 @@
       "checkingLabel": "Zkontrolované produkty",
       "checkingNote": "Kontroluje se importovaný katalog proti Safety Gate. Pokrok se aktualizuje po dokončení dávek.",
       "importingLabel": "Importované produkty",
-      "importingNote": "Importují se produkty z Shopify. Celkový počet bude znám po dokončení importu.",
+      "importingNote": "Importují se produkty ze Shopify. Celkový počet bude znám po dokončení importu.",
       "retrying": "Při kontrole došlo k problému a bude se opakovat. Dokončená práce je zachována.",
       "retryingHeading": "Při auditu došlo k problému"
     },
@@ -660,7 +660,7 @@
     "safetyBreakdown": {
       "actionDesc": "Nalezené shody se zprávami EU Safety Gate, které vyžadují kontrolu a řešení.",
       "actionLabel": "Vyžaduje se akce",
-      "description": "Přehled ověření vašeho katalogu produktů proti evropským bezpečnostním seznamům a směrnici GPSR.",
+      "description": "Přehled ověření vašeho katalogu produktů proti evropským bezpečnostním seznamům a nařízení GPSR.",
       "eyebrow": "Stav ochrany katalogu",
       "protectedDesc": "Produkty, u kterých poslední zaznamenaná kontrola nenašla žádnou pravděpodobnou shodu.",
       "protectedLabel": "Zkontrolované produkty bez otevřených nálezů",
@@ -972,7 +972,7 @@
     "pageOf": "Stránka {{current}} z {{total}} ({{count}} upozornění)"
   },
   "portal": {
-    "description": "Přístup k oficiální databázi European Safety Gate pro vyhledávání nebezpečných produktů a zobrazení podrobných bezpečnostních upozornění.",
+    "description": "Přístup k oficiální evropské databázi Safety Gate pro vyhledávání nebezpečných produktů a zobrazení podrobných bezpečnostních upozornění.",
     "home": "Domovská stránka Safety Gate",
     "homeDescription": "Přístup k oficiálnímu portálu Evropské komise",
     "searchDatabase": "Prohledat databázi",
@@ -1088,7 +1088,7 @@
     "automationStatusEyebrow": "Automatické monitorování",
     "automationStatusTitle": "Monitorování Safety Gate funguje pro tento obchod",
     "configuration": "Konfigurace",
-    "configurationDescription": "Udržujte stránku zaměřenou na jedno rozhodnutí obchodníka: jak přísný má být kontrolor při porovnávání produktů s upozorněními Safety Gate.",
+    "configurationDescription": "Zvolte, jak přísné má být porovnávání produktů s upozorněními Safety Gate.",
     "currentThreshold": "Aktuální práh",
     "currentThresholdDescription": "Nižší hodnoty zachytí více možných shod. Vyšší hodnoty snižují falešné poplachy.",
     "environmentDefault": "Výchozí nastavení prostředí",
@@ -1133,7 +1133,7 @@
     },
     "monitoringModeEyebrow": "Režim monitorování",
     "notifications": {
-      "emailHelp": "Původně převzato z Shopify. Můžete použít jinou adresu.",
+      "emailHelp": "Původně převzato ze Shopify. Můžete použít jinou adresu.",
       "emailLabel": "E-mail pro oznámení",
       "enabledDescription": "Zvolte, zda chcete dostávat naléhavá zjištění, týdenní souhrn, nebo obojí.",
       "enabledTitle": "E-mailová bezpečnostní upozornění",
@@ -1429,7 +1429,7 @@
     "viewRemainingProducts": "Zobrazit {{count}} produktů vyžadujících kontrolu",
     "viewShopify": "Otevřít produkt Shopify",
     "waiting": "Čeká se na dodavatele",
-    "when": "Zaznamenáno v",
+    "when": "Čas záznamu",
     "who": "Zaznamenal(a)",
     "whyMatch": "Proč se to může shodovat",
     "viewRemainingProducts_one": "Zobrazit {{count}} produkt vyžadující kontrolu",

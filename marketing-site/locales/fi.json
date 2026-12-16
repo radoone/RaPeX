@@ -25,7 +25,7 @@
   "hero": {
     "badge": "EU:SSA MYYVILLE SHOPIFY-KAUPOILLE",
     "title": "Löydä mahdolliset osumat EU-hälytysten kanssa jopa ilman EAN-koodia.",
-    "subtitle": "Tekoäly vertaa Shopify-tuotteitasi EU:n Safety Gate -hälytyksiin tuotetietojen ja kuvien perusteella. Se voi löytää mahdollisia vastaavuuksia, vaikka nimet eroaisivat tai EAN-koodi puuttuisi, jotta tiedät, mitä tarkistaa.",
+    "subtitle": "Vertaamme Shopify-tuoteluettelosi kuvia ja tietoja EU:n Safety Gate -hälytyksiin, vaikka tuotenimet eroaisivat. Kustakin mahdollisesta osumasta näet, mikä vaikuttaa samankaltaiselta ja mitkä mallitiedot tulee varmentaa.",
     "inputPlaceholder": "https://example.com",
     "emailPlaceholder": "sähköpostisi@kauppa.com",
     "ctaButton": "Ilmainen skannaus",
@@ -140,7 +140,7 @@
     "title": "Tuoteturvallisuus EU:ssa",
     "p1": "Safety Gate julkaisee hälytyksiä vaarallisista muista kuin elintarvikkeista. Yleinen tuoteturvallisuusasetus (GPSR) kattaa EU:ssa myytävät kuluttajatuotteet.",
     "p2": "Vaatimukset riippuvat tuotteesta ja maasta.",
-    "p3": "Sovellus tarjoaa todisteita tarkistettavaksi. Se ei tee oikeudellisia arvioita tai muuta tuotteitasi.",
+    "p3": "Sovellus tarjoaa todisteita tarkistettavaksi. Se ei tee oikeudellisia arvioita eikä muuta tuotteitasi.",
     "linkGpsr": "GPSR EUR-Lexissä ↗",
     "linkSafetyGate": "Virallinen Safety Gate ↗",
     "linkAuthority": "Kansallinen viranomainen ({{country}}): {{authority}} ↗",
@@ -281,7 +281,7 @@
     "detailsSummary": "Mitä tarkalleen tarkistamme ilmaisen tarkistuksen aikana?",
     "detailsStep1": "<strong>Julkinen Shopify-luettelo:</strong> Luemme kauppasi julkisesti saatavilla olevat otsikot, kuvaukset, tuotemerkit, kategoriat ja tuotekuvat (ilman ylläpitäjän oikeuksia).",
     "detailsStep2": "<strong>Teksti- ja kuvavertailu Safety Gate -tietokantaan:</strong> Muunnamme tekstit ja kuvat hakuvektoreiksi ja vertaamme niitä koko EU:n Safety Gate (aiemmin RAPEX) -tietokantaan.",
-    "detailsStep3": "<strong>Sähköpostiyhteenveto ja CSV-vienti:</strong> Valmistuttuaan saat sähköpostitse yhteenvedon mahdollisista osumista, tapausnumerot, viralliset EU-linkit ja CSV-latauksen."
+    "detailsStep3": "<strong>Sähköpostiyhteenveto ja CSV-vienti:</strong> Tarkistuksen valmistuttua saat sähköpostitse yhteenvedon mahdollisista osumista, tapausnumerot, linkit virallisiin EU-tietoihin ja ladattavan CSV-tiedoston tarkistusta varten."
   },
   "quiet": {
     "eyebrow": "LISÄÄ MIELENRAUHAA",
@@ -328,7 +328,7 @@
     "body": "Toimittajat muuttavat nimiä. Listauksista puuttuu mallinumeroita. ZeroRecall käyttää tekoälyä vertaamaan tuotetietoja ja kuvia virallisiin EU:n Safety Gate -tietoihin, auttaen sinua löytämään mahdolliset vastaavuudet, jotka tarkka tekstihaku voi jättää huomaamatta.",
     "exactTitle": "EAN ensin. Lisää todisteita, kun se puuttuu.",
     "exactBody": "Tarkka EAN- / GTIN-vastaavuus on vahvin merkki tuotteen identiteetistä. Kun tunnisteet ovat puutteellisia, tekoäly punnitsee brändiä, mallia, kuvausta ja erottuvia visuaalisia yksityiskohtia yhdessä. Pelkkä jaettu kategoria ei riitä.",
-    "visualTitle": "Kuvat lisäävät kontekstia, mitä otsikko ei voi.",
+    "visualTitle": "Kuvat antavat kontekstia, jota otsikko ei voi tarjota.",
     "visualBody": "Samankaltainen rakenne, pakkaus tai näkyvät mallimerkinnät voivat auttaa yhdistämään eri nimisiä listauksia. Ristiriitaiset tunnisteet ja puuttuvat todisteet ovat myös tärkeitä: epävarma vastaavuus jää tarkistettavaksi kysymykseksi.",
     "exampleTitle": "Katso, kuinka mahdollisesta vastaavuudesta tulee päätös",
     "missing": "EAN ja malli puuttuvat listauksesta",
@@ -337,7 +337,7 @@
     "reviewTitle": "Päätöksesi, todisteineen",
     "reviewBody": "Vertaa listaa ja virallista hälytystä, ja varmenna sitten malli toimittajasi kanssa. Tallenna asennetussa sovelluksessa ratkaisu, hylkää eri tuote tai pidä havainto avoinna odottaessasi toimittajaa.",
     "record": "Tarkistuspäätökset tallennetaan toimijan, ajan ja muistiinpanon kera sovellukseen.",
-    "limit": "Tekoäly ehdottaa mahdollisia vastaavuuksia. Se ei sertifioi turvallisuutta tai korvaa omaa tarkistustasi. Tämä esimerkki on havainnollistava; se ei ole todellinen takaisinkutsu tai reaaliaikainen skannaus."
+    "limit": "Tekoäly ehdottaa mahdollisia vastaavuuksia. Se ei sertifioi turvallisuutta eikä korvaa omaa tarkistustasi. Tämä esimerkki on havainnollistava; se ei ole todellinen takaisinkutsu tai reaaliaikainen skannaus."
   },
   "features": {
     "title": "Mitä kauppasi saa ZeroRecallilla",
@@ -360,17 +360,17 @@
     "auditBody": "Säilytä tarkistustulokset toimijan, aikaleiman ja muistiinpanojen kanssa. Tarkastele päätöshistoriaa ja vie tarkistukset ja päätökset CSV-raporttina.",
     "languageTitle": "Käyttöliittymä 24 EU-kielellä",
     "languageBody": "Valitse työkielesi sovelluksessa ja ilmoituskielesi sähköpostia varten. Alkuperäiset tuotetunnisteet ja viralliset lähdetiedot pysyvät ennallaan.",
-    "control": "Luettelosi pysyy hallinnassasi. Tarkistuspäätöksen tallentaminen ei automaattisesti poista tai muuta Shopify-tuotetta."
+    "control": "Luettelosi pysyy hallinnassasi. Tarkistuspäätöksen tallentaminen ei automaattisesti poista eikä muuta Shopify-tuotetta."
   },
   "notice": {
     "title": "Hälytys tulee sinulle",
-    "body": "Kun uusi havainto luodaan, ZeroRecall voi lähettää sähköpostitse tuotteen, Safety Gate -vertailun ja linkin tarkastellaksesi sitä Shopify-sovelluksessasi. Sinun ei tarvitse pitää sovellusta auki saadaksesi ilmoituksen.",
+    "body": "Kun uusi havainto luodaan, ZeroRecall voi lähettää sähköpostitse tuotteen, Safety Gate -vertailun ja linkin sen tarkasteluun Shopify-sovelluksessasi. Sinun ei tarvitse pitää sovellusta auki saadaksesi ilmoituksen.",
     "whatTitle": "Selkeä seuraava askel, ei vain varoitus",
     "whatBody": "Avaa havainto, vertaa kuvia ja tunnisteita ja varmenna sitten malli ennen päätöksentekoa. Ilmoituksen vastaanottaja, kieli ja asetukset ovat muokattavissa Asetuksissa.",
     "weeklyTitle": "Valinnainen viikkokooste",
     "weeklyBody": "Kun viikoittaiset yhteenvedot ovat käytössä, viikko ilman uusia havaintoja tuo yhteenvedon. Olemassa olevat avoimet havainnot saattavat edelleen vaatia huomiotasi; puutteellinen valvontakierros näytetään puutteellisena.",
     "previewTitle": "Havainnollistava hälytyssähköposti",
-    "previewNote": "Esimerkkisisältö ja kuvitus, ei todellinen hälytys tai lähetetty sähköposti. Esikatselupainike avaa alla olevan läpikäynnin; todellinen sähköposti linkittää kauppasi todennettuun tarkistussivulle.",
+    "previewNote": "Esimerkkisisältö ja kuvitus, ei todellinen hälytys tai lähetetty sähköposti. Esikatselupainike avaa alla olevan läpikäynnin; todellinen sähköposti linkittää kauppasi todennetulle tarkistussivulle.",
     "imageCaption": "Havainnollistava tuotekuva, ei virallinen Safety Gate -valokuva",
     "subject": "Löysimme mahdollisen osuman EU:n Safety Gate -hälytyksen kanssa.",
     "productLabel": "Tuotteesi",

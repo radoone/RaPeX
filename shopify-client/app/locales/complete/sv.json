@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Verifiera den valda lösningen och anteckningarna.",
       "reviewedStepReactivate": "Återaktivera endast om nya produktbevis dyker upp.",
       "reviewedTitle": "Granskning redan slutförd",
-      "safeLead": "Nuvarande resultat är säkert. Fortsätt övervaka produktuppdateringar.",
+      "safeLead": "Ingen sannolik träff i Safety Gate hittades. Fortsätt övervaka produktuppdateringar.",
       "safeStepClose": "Stäng denna detalj och fortsätt med andra aktiva varningar.",
       "safeStepMonitor": "Behåll denna produkt i automatisk övervakning.",
       "safeStepRecheck": "Kör en ny kontroll om bilder, förpackning eller leverantör ändras.",
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "Detta kommer att köra en fullständig genomgång för alla {{count}} produkter.",
       "bulkCheckDescription": "Skanna först okontrollerade produkter, eller inkludera hela katalogen när du vill ha en ny genomgång.",
       "bulkCheckSummary": "Sammanfattning av masskontroll",
-      "bulkCheckSummaryDescription": "Håll denna sammanfattning kompakt så att handlare kan bekräfta resultat utan att öppna en andra skärm.",
+      "bulkCheckSummaryDescription": "Granska de senaste antalen och resultaten från masskontrollen nedan.",
       "bulkCheckTitle": "Masskontroll av katalog",
       "bulkCheckUncheckedSummary": "Detta kommer att kontrollera {{count}} återstående produkter och hoppa över {{skip}} redan granskade artiklar.",
       "catalogCoverageDescription": "Andel av katalogen som redan kontrollerats mot Safety Gate.",
@@ -427,7 +427,7 @@
       "finishCoverage": "Slutför katalogtäckning",
       "highRiskMatchesDescription": "Allvarliga eller högrisk-Safety Gate-matchningar att granska först.",
       "highRiskMatchesTitle": "Högriskmatchningar",
-      "checkChangedProducts": "Granska ändrade produkter",
+      "checkChangedProducts": "Kontrollera ändrade produkter",
       "checksCompletedDescription": "Automatiska och manuella kontroller som minskar manuellt kataloggranskningsarbete.",
       "checksCompletedTitle": "Slutförda kontroller",
       "lastMonitoringRunDescription": "Senaste automatiska, manuella eller masskontrollen av Safety Gate.",
@@ -554,7 +554,7 @@
         "openDecisions": "Öppna beslut",
         "productsCovered": "Kontrollerade produkter"
       },
-      "valueProofDescription": "Visa teamet att prenumerationen inte är en engångsskanning: katalogtäckning, kontroller, beslut och skrivskyddad Shopify-åtkomst förblir aktiva.",
+      "valueProofDescription": "Löpande övervakning håller katalogtäckning, kontroller, beslut och skrivskyddad åtkomst till Shopify aktiv.",
       "valueProofDescriptionComplete": "Dessa antal visar registrerad kontrollaktivitet för den aktuella katalogen.",
       "valueProofDescriptionIncomplete": "Kör kontroller för återstående produkter för att lägga till resultat i den aktuella katalogposten.",
       "valueProofEyebrow": "Täckningsåtgärd",
@@ -660,7 +660,7 @@
     "safetyBreakdown": {
       "actionDesc": "Matchningar hittade med EU Safety Gate-rapporter som kräver granskning och lösning.",
       "actionLabel": "Åtgärd krävs",
-      "description": "Översikt över din produktkatalogs verifiering mot europeiska säkerhetslistor och GPSR-direktivet.",
+      "description": "Översikt över din produktkatalogs verifiering mot europeiska säkerhetslistor och GPSR-förordningen.",
       "eyebrow": "Katalogskyddsstatus",
       "protectedDesc": "Produkter vars senaste registrerade kontroll inte hittade någon trolig matchning.",
       "protectedLabel": "Kontrollerade produkter utan öppna fynd",
@@ -673,7 +673,7 @@
       "unprotectedLabel": "Inte kontrollerad ännu"
     },
     "setup": {
-      "description": "Gör din butik redo för EU:s produktsäkerhetsöverensstämmelse.",
+      "description": "Gör din butik redo att uppfylla EU:s produktsäkerhetskrav.",
       "progress": "{{completed}} av {{total}} steg slutförda",
       "steps": {
         "step1": {
@@ -1088,7 +1088,7 @@
     "automationStatusEyebrow": "Automatisk övervakning",
     "automationStatusTitle": "Safety Gate-övervakning fungerar för denna butik",
     "configuration": "Konfiguration",
-    "configurationDescription": "Håll sidan fokuserad på ett handlarbeslut: hur strikt kontrollen ska vara när produkter jämförs med Safety Gate-varningar.",
+    "configurationDescription": "Välj hur strikt kontrollen ska vara när produkter jämförs med Safety Gate-varningar.",
     "currentThreshold": "Nuvarande tröskel",
     "currentThresholdDescription": "Lägre värden fångar fler möjliga matchningar. Högre värden minskar falsklarm.",
     "environmentDefault": "Miljöstandard",
@@ -1123,7 +1123,7 @@
       "monitoringTitle": "Pågående EU-övervakning",
       "teamDescription": "Prioriterad granskning, leverantörsdokumentation och filter hjälper ditt team att hantera verkliga beslut snabbare.",
       "teamTitle": "Granskningsflöde",
-      "title": "Vad din butik håller täckt"
+      "title": "Vad som förblir täckt för din butik"
     },
     "matchingStrictness": "Matchningsstrikthet",
     "mode": {
@@ -1368,7 +1368,7 @@
     "outcomeLabels": {
       "contactedSupplier": "Väntar på leverantör",
       "falsePositive": "Falsklarm",
-      "modifiedProduct": "Modifierad produkt",
+      "modifiedProduct": "Produkt modifierad",
       "notMyProduct": "Inte min produkt",
       "other": "Annat",
       "removedFromSale": "Borttagen från försäljning",
@@ -1571,7 +1571,7 @@
     "viewAll": "Visa alla produkter"
   },
   "reviewOverview": {
-    "closed": "Stängd (löst eller avfärdat)",
+    "closed": "Stängd (löst eller avfärdad)",
     "current": "Aktuella resultat",
     "decisions": "Registrerade beslut",
     "emptyDecisions": "Inga beslut har registrerats ännu.",
@@ -1644,7 +1644,7 @@
     "groupEvidence": "Bedöm matchningen"
   },
   "settingsUx": {
-    "discard": "Kassera",
+    "discard": "Ignorera",
     "supportTitle": "Hjälp och support",
     "supportBody": "Har du frågor om Safety Gate-kontroller, fakturering eller varningar? Kontakta vårt supportteam eller öppna den officiella EU Safety Gate-portalen."
   },

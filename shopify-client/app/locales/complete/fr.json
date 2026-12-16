@@ -95,9 +95,13 @@
       "dismissedDescriptionZero": "Aucune alerte rejetée pour l'instant",
       "dismissedHeading": "Rejeté",
       "resolutionHeading": "Taux de résolution",
-      "resolved": "{{count}} résolu",
-      "resolvedAndDismissed": "{{resolved}} résolu • {{dismissed}} rejeté",
-      "totalRecorded": "{{count}} enregistré au total"
+      "resolved": "{{count}} résolu(s)",
+      "resolvedAndDismissed": "{{resolved}} résolu(s) • {{dismissed}} rejeté(s)",
+      "totalRecorded": "{{count}} enregistré(s) au total",
+      "resolved_one": "{{count}} résolu",
+      "resolved_other": "{{count}} résolus",
+      "totalRecorded_one": "{{count}} enregistré au total",
+      "totalRecorded_other": "{{count}} enregistrés au total"
     },
     "pagination": {
       "next": "Suivant",
@@ -123,7 +127,7 @@
         "asc": "Du plus ancien au plus récent",
         "desc": "Du plus récent au plus ancien"
       },
-      "reviewProduct": "Décision d’évaluation pour {{title}}",
+      "reviewProduct": "Examiner la décision pour {{title}}",
       "searchLabel": "Rechercher des alertes",
       "searchPlaceholder": "Rechercher par nom de produit...",
       "selectAll": "Sélectionner toutes les constatations visibles",
@@ -189,7 +193,7 @@
       "reviewedStepAudit": "Vérifiez la résolution et les notes sélectionnées.",
       "reviewedStepReactivate": "Réactivez uniquement si de nouvelles preuves de produit apparaissent.",
       "reviewedTitle": "Examen déjà terminé",
-      "safeLead": "Le résultat actuel est sûr. Continuez à surveiller les mises à jour du produit.",
+      "safeLead": "Aucune correspondance probable avec Safety Gate n’a été trouvée. Continuez à surveiller les mises à jour du produit.",
       "safeStepClose": "Fermez ce détail et continuez avec les autres alertes actives.",
       "safeStepMonitor": "Maintenez ce produit en surveillance automatique.",
       "safeStepRecheck": "Effectuez une nouvelle vérification si les images, l’emballage ou le fournisseur changent.",
@@ -387,7 +391,7 @@
       "bulkCheckAllSummary": "Ceci exécutera un passage complet pour tous les {{count}} produits.",
       "bulkCheckDescription": "Scannez d'abord les produits non vérifiés, ou incluez l'ensemble du catalogue lorsque vous souhaitez un nouveau passage.",
       "bulkCheckSummary": "Résumé de la vérification en masse",
-      "bulkCheckSummaryDescription": "Gardez ce résumé compact afin que les marchands puissent confirmer les résultats sans ouvrir un deuxième écran.",
+      "bulkCheckSummaryDescription": "Consultez ci-dessous les derniers chiffres et résultats de la vérification groupée.",
       "bulkCheckTitle": "Vérification en masse du catalogue",
       "bulkCheckUncheckedSummary": "Ceci vérifiera {{count}} produits restants et ignorera {{skip}} articles déjà examinés.",
       "catalogCoverageDescription": "Part du catalogue déjà vérifiée par rapport à Safety Gate.",
@@ -407,8 +411,8 @@
       "criticalBannerTitle_other": "{{count}} alertes actives incluent des correspondances à haut risque",
       "criticalBannerTitle_plural": "{{count}} alertes actives incluent des correspondances à haut risque",
       "daily": "Quotidien",
-      "dailyAtTime": "Quotidien à 03:47 Europe/Bratislava",
-      "dailyAtTimePlanned": "Planifié (quotidien à 03:47)",
+      "dailyAtTime": "Tous les jours à 03:47 Europe/Bratislava",
+      "dailyAtTimePlanned": "Planifié (tous les jours à 03:47)",
       "decisionsClosed": "Décisions clôturées",
       "demoAlert": {
         "action": "Résoudre, ignorer ou faire un suivi avec le fournisseur",
@@ -554,7 +558,7 @@
         "openDecisions": "Décisions en attente",
         "productsCovered": "Produits vérifiés"
       },
-      "valueProofDescription": "Montrez à l'équipe que l'abonnement n'est pas une analyse unique : la couverture du catalogue, les vérifications, les décisions et l'accès en lecture seule à Shopify restent actifs.",
+      "valueProofDescription": "La surveillance continue maintient actifs la couverture du catalogue, les contrôles, les décisions et l’accès Shopify en lecture seule.",
       "valueProofDescriptionComplete": "Ces chiffres montrent l'activité de vérification enregistrée pour le catalogue actuel.",
       "valueProofDescriptionIncomplete": "Exécutez des vérifications pour les produits restants afin d'ajouter les résultats à l'enregistrement du catalogue actuel.",
       "valueProofEyebrow": "Action de couverture",
@@ -627,10 +631,14 @@
       "activeAlertsHeading": "Alertes actives",
       "productsCheckedHeading": "Produits vérifiés",
       "resolutionHeading": "Taux de résolution",
-      "resolved": "{{count}} résolu",
-      "resolvedAndDismissed": "{{resolved}} résolu • {{dismissed}} rejeté",
+      "resolved": "{{count}} résolu(s)",
+      "resolvedAndDismissed": "{{resolved}} résolu(s) • {{dismissed}} rejeté(s)",
       "scans": "Analyses Safety Gate",
-      "totalRecorded": "{{count}} enregistré au total"
+      "totalRecorded": "{{count}} enregistré(s) au total",
+      "resolved_one": "{{count}} résolu",
+      "resolved_other": "{{count}} résolus",
+      "totalRecorded_one": "{{count}} enregistré au total",
+      "totalRecorded_other": "{{count}} enregistrés au total"
     },
     "monitorCard": {
       "description": "Suivez les alertes, exécutez les vérifications du catalogue et satisfaites les régulateurs.",
@@ -644,7 +652,7 @@
       "title": "Actions rapides"
     },
     "recentAlerts": {
-      "active": "{{count}} actives",
+      "active": "{{count}} active(s)",
       "active_one": "{{count}} active",
       "active_other": "{{count}} actives",
       "allResolved": "Tous résolus",
@@ -710,11 +718,13 @@
         "productsCheckedZero": "Effectuez une vérification en masse pour analyser votre catalogue actuel."
       },
       "newSetup": "Nouvelle configuration",
-      "open": "{{count}} ouvertes",
+      "open": "{{count}} ouverte(s)",
       "open_one": "{{count}} ouverte",
       "open_other": "{{count}} ouvertes",
       "productsChecked": "Produits vérifiés",
-      "resolved": "{{count}} résolu"
+      "resolved": "{{count}} résolu(s)",
+      "resolved_one": "{{count}} résolu",
+      "resolved_other": "{{count}} résolus"
     },
     "title": "ZeroRecall"
   },
@@ -843,7 +853,7 @@
       "lastProductNeedsReview": "La dernière vérification de produit a créé ou mis à jour un élément d'examen.",
       "lastProductSafe": "La dernière vérification de produit n'a trouvé aucune correspondance probable avec Safety Gate.",
       "lastRun": "Dernière vérification",
-      "lastRunResultWithCounts": "Vérifiés {{checked}}, ignorés {{skipped}} inchangés, {{alerts}} éléments d'examen créés, {{errors}} erreurs.",
+      "lastRunResultWithCounts": "{{checked}} vérifiés, {{skipped}} inchangés ignorés, {{alerts}} éléments d'examen créés, {{errors}} erreurs.",
       "noneRemaining": "Chaque produit actuel a un résultat de vérification enregistré.",
       "noRunYet": "Aucune vérification de catalogue ou de produit n'a encore été effectuée.",
       "percent": "{{percent}}% avec une vérification actuelle",
@@ -1012,7 +1022,7 @@
   },
   "resolveActions": {
     "actionTaken": "Action entreprise",
-    "contactedSupplier": "Fournisseur contacté (en attente de réponse)",
+    "contactedSupplier": "J’ai contacté le fournisseur",
     "contactPending": "En attente de la réponse du fournisseur",
     "falsePositive": "Faux positif",
     "menuLabel": "Actions de résolution",
@@ -1096,7 +1106,7 @@
     "automationStatusEyebrow": "Surveillance automatique",
     "automationStatusTitle": "La surveillance Safety Gate fonctionne pour cette boutique",
     "configuration": "Configuration",
-    "configurationDescription": "Gardez la page centrée sur une décision du marchand : la rigueur avec laquelle le vérificateur doit comparer les produits aux alertes Safety Gate.",
+    "configurationDescription": "Choisissez la rigueur avec laquelle le vérificateur doit comparer les produits aux alertes Safety Gate.",
     "currentThreshold": "Seuil actuel",
     "currentThresholdDescription": "Des valeurs plus basses détectent plus de correspondances possibles. Des valeurs plus élevées réduisent les faux positifs.",
     "environmentDefault": "Valeur par défaut de l'environnement",
@@ -1429,7 +1439,7 @@
     "sourceRisk": "Risque dans l'alerte officielle (enregistrement original de l'UE)",
     "status": "Statut de la constatation",
     "strictHelp": "Affiche moins de correspondances possibles et peut manquer des similarités moins évidentes.",
-    "to": "À ce jour",
+    "to": "Date de fin",
     "unconfirmedIdentifiers": "Les identifiants de catalogue disponibles ne confirment pas cette correspondance. Comparez l'emballage et demandez à votre fournisseur le modèle, le code-barres et le lot manquants.",
     "unchecked": "Pas encore vérifié",
     "unsaved": "Vous avez des modifications non enregistrées.",

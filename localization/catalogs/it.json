@@ -181,7 +181,7 @@
       "missionTitle": "Perché abbiamo creato l'app",
       "missionP1": "Un prodotto pericoloso potrebbe avere un nome o un imballaggio diverso nel tuo negozio. I confronti manuali richiedono tempo.",
       "missionP2": "L'app trova possibili corrispondenze e raccoglie prove in un unico posto nell'Admin di Shopify.",
-      "missionP3": "Ti inviamo immediatamente un'e-mail per nuove possibili corrispondenze. Quando non ci sono nuovi riscontri, un aggiornamento settimanale porta tranquillità.",
+      "missionP3": "Ti inviamo un’email per le nuove possibili corrispondenze. Il riepilogo settimanale è facoltativo.",
       "principlesEyebrow": "Come lavoriamo",
       "principlesTitle": "I nostri principi",
       "principle1Title": "Dati ufficiali",
@@ -281,20 +281,20 @@
       "reportError": "Rapporto non disponibile o link scaduto. Riprova o scrivi a info@zerorecall.online.",
       "detailsSummary": "Cosa controlliamo esattamente nella scansione gratuita?",
       "detailsStep1": "<strong>Catalogo pubblico Shopify:</strong> Leggiamo titoli, descrizioni, marchi, categorie e foto dei prodotti pubblicamente disponibili nel negozio (senza accesso admin).",
-      "detailsStep2": "<strong>Confronto di testo e immagini con Safety Gate:</strong> Convertiamo testi e immagini in vettori di ricerca e li confrontiamo con l’intero database UE Safety Gate (ex RAPEX).",
+      "detailsStep2": "<strong>Confronto di testo e immagini con Safety Gate:</strong> Convertiamo testi e immagini in vettori di ricerca e li confrontiamo con l’intero database UE Safety Gate (ex RAPEX), inclusi gli articoli elencati con un nome commerciale diverso.",
       "detailsStep3": "<strong>Riepilogo via e-mail ed esportazione CSV:</strong> Al termine ricevi via e-mail le possibili corrispondenze con numeri di caso, link ufficiali UE ed esportazione CSV."
     },
     "quiet": {
       "eyebrow": "MAGGIORE TRANQUILLITÀ",
       "title": "Non è necessario cercare avvisi ogni giorno",
-      "body": "Dopo l'installazione, monitoriamo Safety Gate per te. Nuove possibili corrispondenze attivano un'e-mail immediata; nessun nuovo riscontro significa un aggiornamento settimanale.",
+      "body": "Ti inviamo un’email per le nuove possibili corrispondenze. Il riepilogo settimanale è facoltativo.",
       "note": "Puoi concentrarti sul tuo negozio."
     },
     "pricing": {
       "eyebrow": "MONITORAGGIO CONTINUO DOPO L'INSTALLAZIONE",
       "title": "Continua a controllare dopo la prima scansione",
-      "body": "Il controllo gratuito verifica il catalogo pubblico una sola volta. L’app Shopify a pagamento monitora poi i nuovi avvisi Safety Gate e i prodotti modificati, invia e-mail sulle nuove possibili corrispondenze e conserva le tue decisioni.",
-      "period": "/ mese",
+      "body": "La prima verifica di tutto il catalogo Shopify è gratuita. Dopo i risultati puoi abbonarti per monitorare i nuovi avvisi Safety Gate e le modifiche ai prodotti.",
+      "period": "/ 30 giorni",
       "scope": "Per negozio. Scrivici per richiedere l'accesso. La fatturazione inizia tramite Shopify dopo aver scelto un piano.",
       "installCta": "Installa dall'App Store di Shopify",
       "cta": "Vedi la scansione gratuita una tantum"
@@ -356,7 +356,7 @@
       "bulkTitle": "Decisioni in blocco per un catalogo impegnativo",
       "bulkBody": "Risolvi o scarta più risultati insieme. Mantieni note e cronologia delle decisioni senza ripetere la stessa azione di revisione per ogni riga.",
       "emailTitle": "Avvisi via email e riepiloghi settimanali",
-      "emailBody": "Ricevi un'email immediata per un risultato appena creato e un riepilogo settimanale quando non ci sono nuovi risultati. Scegli il destinatario, la lingua e le preferenze di notifica.",
+      "emailBody": "Ti inviamo un’email per le nuove possibili corrispondenze. Il riepilogo settimanale è facoltativo.",
       "auditTitle": "Un registro di controlli e decisioni",
       "auditBody": "Conserva i risultati della revisione con un attore, un timestamp e delle note. Visualizza la cronologia delle decisioni ed esporta controlli e decisioni in un report CSV.",
       "languageTitle": "Un'interfaccia in 24 lingue dell'UE",
@@ -368,7 +368,7 @@
       "body": "Quando viene creato un nuovo rilevamento, ZeroRecall può inviare via email il prodotto, il confronto con Safety Gate e un link per esaminarlo nella tua app Shopify. Non è necessario tenere l'app aperta per ricevere la notifica.",
       "whatTitle": "Un chiaro passo successivo, non solo un avvertimento",
       "whatBody": "Apri il risultato, confronta le foto e gli identificatori, quindi verifica il modello prima di decidere. Il destinatario della notifica, la lingua e le preferenze sono modificabili in Impostazioni.",
-      "weeklyTitle": "Nessun nuovo rilevamento? Ricevi comunque un aggiornamento.",
+      "weeklyTitle": "Riepilogo settimanale facoltativo",
       "weeklyBody": "Con i riepiloghi settimanali abilitati, una settimana senza nuovi rilevamenti porta un riepilogo. I rilevamenti aperti esistenti potrebbero ancora richiedere la tua attenzione; un'esecuzione di monitoraggio incompleta viene mostrata come incompleta.",
       "previewTitle": "Email di avviso illustrativa",
       "previewNote": "Contenuto e illustrazione di esempio, non un avviso reale o un'email inviata. Il pulsante di anteprima apre la procedura guidata sottostante; un'email reale si collega alla pagina di revisione autenticata del tuo negozio.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Creati in questo periodo",
     "weekly_open_snapshot": "Aperti ora, inclusi i periodi precedenti",
     "new_products_checked": "Nuovi prodotti controllati",
-    "safety_gate_records_imported": "Nuovi record RAPEX importati",
+    "safety_gate_records_imported": "Nuovi record Safety Gate importati",
     "weekly_new_products_explanation": "«Nuovi prodotti controllati» indica i prodotti aggiunti al monitoraggio e controllati con successo durante questo periodo, una volta per prodotto."
   }
 }

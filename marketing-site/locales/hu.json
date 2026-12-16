@@ -280,7 +280,7 @@
     "reportError": "A jelentés nem érhető el vagy a hivatkozás lejárt. Próbálja újra, vagy írjon ide: info@zerorecall.online.",
     "detailsSummary": "Mit ellenőrzünk pontosan az ingyenes vizsgálat során?",
     "detailsStep1": "<strong>Nyilvános Shopify-katalógus:</strong> Beolvassuk a nyilvánosan elérhető címeket, leírásokat, márkákat, kategóriákat és termékfotókat az üzletből (adminisztrátori hozzáférés nélkül).",
-    "detailsStep2": "<strong>Szöveg- és képalapú összevetés a Safety Gate-tel:</strong> A szövegeket és képeket keresési vektorokká alakítjuk, és összevetjük a teljes EU Safety Gate (korábban RAPEX) adatbázissal.",
+    "detailsStep2": "<strong>Szöveg- és képösszehasonlítás a Safety Gate adatbázissal:</strong> A szövegeket és képeket keresési vektorokká alakítjuk, és összevetjük a teljes EU Safety Gate (korábban RAPEX) adatbázissal, beleértve az eltérő kereskedelmi néven szereplő termékeket is.",
     "detailsStep3": "<strong>E-mailes összefoglaló és CSV-export:</strong> A vizsgálat végén e-mailben megkapja a lehetséges egyezéseket ügyszámokkal, hivatalos EU-hivatkozásokkal és CSV-letöltéssel."
   },
   "quiet": {

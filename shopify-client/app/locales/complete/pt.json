@@ -99,8 +99,10 @@
       "resolved_one": "{{count}} resolvido",
       "resolved_other": "{{count}} resolvidos",
       "resolved_many": "{{count}} resolvidos",
-      "resolvedAndDismissed": "{{resolved}} resolvido • {{dismissed}} ignorado",
-      "totalRecorded": "{{count}} total registado"
+      "resolvedAndDismissed": "{{resolved}} resolvido(s) • {{dismissed}} ignorado(s)",
+      "totalRecorded": "{{count}} registado(s) no total",
+      "totalRecorded_one": "{{count}} registado no total",
+      "totalRecorded_other": "{{count}} registados no total"
     },
     "pagination": {
       "next": "Seguinte",
@@ -126,7 +128,7 @@
         "asc": "Mais antigo primeiro",
         "desc": "Mais recente primeiro"
       },
-      "reviewProduct": "Decisão de análise para {{title}}",
+      "reviewProduct": "Rever decisão para {{title}}",
       "searchLabel": "Pesquisar alertas",
       "searchPlaceholder": "Pesquisar por nome do produto...",
       "selectAll": "Selecionar todas as ocorrências visíveis",
@@ -195,7 +197,7 @@
       "reviewedStepAudit": "Verifique a resolução e as notas selecionadas.",
       "reviewedStepReactivate": "Reative apenas se surgirem novas evidências do produto.",
       "reviewedTitle": "Análise já concluída",
-      "safeLead": "O resultado atual é seguro. Continue a monitorizar as atualizações do produto.",
+      "safeLead": "Não foi encontrada nenhuma correspondência provável no Safety Gate. Continue a monitorizar as atualizações do produto.",
       "safeStepClose": "Feche este detalhe e continue com outros alertas ativos.",
       "safeStepMonitor": "Mantenha este produto em monitorização automática.",
       "safeStepRecheck": "Execute uma nova verificação se as imagens, embalagens ou fornecedor mudarem.",
@@ -316,7 +318,7 @@
     "eyebrow": "Registo pronto para exportação",
     "generated": "Gerado em {{date}}",
     "heading": "Ocorrências e decisões",
-    "needsReview": "Necessita de revisão",
+    "needsReview": "Necessitam de revisão",
     "notRecorded": "Não registado",
     "open": "Abrir relatório de auditoria",
     "product": "Produto",
@@ -393,7 +395,7 @@
       "bulkCheckAllSummary": "Isto executará uma passagem completa para todos os {{count}} produtos.",
       "bulkCheckDescription": "Verifique primeiro os produtos não verificados, ou inclua todo o catálogo quando quiser uma nova passagem.",
       "bulkCheckSummary": "Resumo da verificação em massa",
-      "bulkCheckSummaryDescription": "Mantenha este resumo compacto para que os comerciantes possam confirmar os resultados sem abrir um segundo ecrã.",
+      "bulkCheckSummaryDescription": "Reveja abaixo os últimos números e resultados da verificação em massa.",
       "bulkCheckTitle": "Verificação em massa do catálogo",
       "bulkCheckUncheckedSummary": "Isto verificará {{count}} produtos restantes e ignorará {{skip}} itens já revistos.",
       "catalogCoverageDescription": "Percentagem do catálogo já verificada em relação ao Safety Gate.",
@@ -413,7 +415,7 @@
       "criticalBannerTitle_other": "{{count}} alertas ativos incluem correspondências de alto risco",
       "criticalBannerTitle_plural": "{{count}} alertas ativos incluem correspondências de alto risco",
       "daily": "Diariamente",
-      "dailyAtTime": "Diariamente às 03:47 Europa/Bratislava",
+      "dailyAtTime": "Diariamente às 03:47 Europe/Bratislava",
       "dailyAtTimePlanned": "Agendado (diariamente às 03:47)",
       "decisionsClosed": "Decisões encerradas",
       "demoAlert": {
@@ -560,7 +562,7 @@
         "openDecisions": "Decisões em aberto",
         "productsCovered": "Produtos verificados"
       },
-      "valueProofDescription": "Mostre à equipa que a subscrição não é uma análise única: a cobertura do catálogo, as verificações, as decisões e o acesso de leitura à Shopify permanecem ativos.",
+      "valueProofDescription": "A monitorização contínua mantém ativos a cobertura do catálogo, as verificações, as decisões e o acesso só de leitura à Shopify.",
       "valueProofDescriptionComplete": "Estas contagens mostram a atividade de verificação registada para o catálogo atual.",
       "valueProofDescriptionIncomplete": "Execute verificações para os produtos restantes para adicionar resultados ao registo do catálogo atual.",
       "valueProofEyebrow": "Ação de cobertura",
@@ -636,9 +638,11 @@
       "resolved_one": "{{count}} resolvido",
       "resolved_other": "{{count}} resolvidos",
       "resolved_many": "{{count}} resolvidos",
-      "resolvedAndDismissed": "{{resolved}} resolvido • {{dismissed}} ignorado",
+      "resolvedAndDismissed": "{{resolved}} resolvido(s) • {{dismissed}} ignorado(s)",
       "scans": "Análises do Safety Gate",
-      "totalRecorded": "{{count}} total registado"
+      "totalRecorded": "{{count}} registado(s) no total",
+      "totalRecorded_one": "{{count}} registado no total",
+      "totalRecorded_other": "{{count}} registados no total"
     },
     "monitorCard": {
       "description": "Acompanhe alertas, execute verificações de catálogo e mantenha os reguladores satisfeitos.",
@@ -673,7 +677,7 @@
     "safetyBreakdown": {
       "actionDesc": "Correspondências encontradas com relatórios do EU Safety Gate que exigem revisão e resolução.",
       "actionLabel": "Ação Necessária",
-      "description": "Visão geral da verificação do seu catálogo de produtos em relação às listas de segurança europeias e à diretiva GPSR.",
+      "description": "Visão geral da verificação do seu catálogo de produtos em relação às listas de segurança europeias e ao regulamento GPSR.",
       "eyebrow": "Estado da Proteção do Catálogo",
       "protectedDesc": "Produtos cuja última verificação registada não encontrou correspondência provável.",
       "protectedLabel": "Produtos verificados sem resultados em aberto",
@@ -721,7 +725,9 @@
       "newSetup": "Nova configuração",
       "open": "{{count}} em aberto",
       "productsChecked": "Produtos verificados",
-      "resolved": "{{count}} resolvido"
+      "resolved": "{{count}} resolvido(s)",
+      "resolved_one": "{{count}} resolvido",
+      "resolved_other": "{{count}} resolvidos"
     },
     "title": "ZeroRecall"
   },
@@ -848,7 +854,7 @@
       "lastProductNeedsReview": "A última verificação do produto criou ou atualizou um item de revisão.",
       "lastProductSafe": "A última verificação do produto não encontrou nenhuma correspondência provável no Safety Gate.",
       "lastRun": "Última verificação",
-      "lastRunResultWithCounts": "Verificados {{checked}}, ignorados {{skipped}} inalterados, criados {{alerts}} itens de revisão, {{errors}} erros.",
+      "lastRunResultWithCounts": "{{checked}} verificados, {{skipped}} inalterados ignorados, {{alerts}} itens de revisão criados, {{errors}} erros.",
       "noneRemaining": "Todos os produtos atuais têm um resultado de verificação guardado.",
       "noRunYet": "Nenhuma verificação de catálogo ou produto foi executada ainda.",
       "percent": "{{percent}}% com uma verificação atual",
@@ -1017,7 +1023,7 @@
   },
   "resolveActions": {
     "actionTaken": "Ação tomada",
-    "contactedSupplier": "Fornecedor contactado (Resposta pendente)",
+    "contactedSupplier": "Contactei o fornecedor",
     "contactPending": "Aguardar resposta do fornecedor",
     "falsePositive": "Falso positivo",
     "menuLabel": "Ações de resolução",
@@ -1101,7 +1107,7 @@
     "automationStatusEyebrow": "Monitorização automática",
     "automationStatusTitle": "A monitorização do Safety Gate está a funcionar para esta loja",
     "configuration": "Configuração",
-    "configurationDescription": "Mantenha a página focada numa decisão do comerciante: quão rigoroso o verificador deve ser ao comparar produtos com alertas do Safety Gate.",
+    "configurationDescription": "Escolha o nível de rigor do verificador ao comparar produtos com os alertas do Safety Gate.",
     "currentThreshold": "Limiar atual",
     "currentThresholdDescription": "Valores mais baixos detetam mais correspondências possíveis. Valores mais altos reduzem os falsos positivos.",
     "environmentDefault": "Padrão do ambiente",
@@ -1434,7 +1440,7 @@
     "sourceRisk": "Risco no alerta oficial (registo original da UE)",
     "status": "Estado da ocorrência",
     "strictHelp": "Mostra menos correspondências possíveis e pode perder similaridades menos óbvias.",
-    "to": "Até à data",
+    "to": "Data até",
     "unconfirmedIdentifiers": "Os identificadores de catálogo disponíveis não confirmam esta correspondência. Compare a embalagem e peça ao seu fornecedor o modelo, código de barras e lote em falta.",
     "unchecked": "Ainda não verificado",
     "unsaved": "Tem alterações não guardadas.",

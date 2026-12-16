@@ -82,7 +82,7 @@
       "catalogTitle": "Weet welke producten nog gecontroleerd moeten worden",
       "catalogBody": "Doorzoek uw catalogus, bekijk opgeslagen resultaten en vind producten die nieuw zijn of gewijzigd.",
       "open": "Open screenshot op ware grootte",
-      "note": "Echte app-screenshots van een testwinkel. Interface getoond in het Engels. Productnamen, aantallen en bevindingen zijn testgegevens, geen klantcase study. Screenshots zijn bijgesneden tot de app; weergegeven resultaten zijn ongewijzigd."
+      "note": "Echte app-screenshots van een testwinkel. Interface getoond in het Engels. Productnamen, aantallen en bevindingen zijn testgegevens, geen praktijkvoorbeeld van een klant. Screenshots zijn bijgesneden tot de app; weergegeven resultaten zijn ongewijzigd."
     },
     "preview": {
       "adminStore": "uw-winkel.myshopify.com",
@@ -181,7 +181,7 @@
       "missionTitle": "Waarom we de app hebben gebouwd",
       "missionP1": "Een gevaarlijk product kan een andere naam of verpakking hebben in uw winkel. Handmatige vergelijkingen kosten tijd.",
       "missionP2": "De app vindt mogelijke overeenkomsten en verzamelt bewijsmateriaal op één plek in Shopify Admin.",
-      "missionP3": "We e-mailen u onmiddellijk over nieuwe mogelijke overeenkomsten. Wanneer er geen nieuwe bevindingen zijn, zorgt een wekelijkse update voor gemoedsrust.",
+      "missionP3": "We mailen je bij nieuwe mogelijke overeenkomsten. Het weekoverzicht is optioneel.",
       "principlesEyebrow": "Hoe we werken",
       "principlesTitle": "Onze principes",
       "principle1Title": "Officiële gegevens",
@@ -273,7 +273,7 @@
       "unavailableTitle": "De gratis scan is momenteel niet beschikbaar",
       "unavailableBody": "We kunnen nu geen scan starten. Bekijk een voorbeeldresultaat of neem contact met ons op.",
       "contactLink": "Neem contact met ons op",
-      "domainHelp": "Open in het Shopify-beheercentrum Instellingen → Domeinen en kopieer het adres dat eindigt op .myshopify.com. Gebruik dit in plaats van uw eigen domein.",
+      "domainHelp": "Voer de website van uw winkel, de Shopify-beheer-URL of het myshopify.com-adres in. Als we dit niet kunnen herkennen, vindt u het myshopify.com-adres in Shopify Admin → Instellingen → Domeinen.",
       "reportTitle": "Volledig controlerapport",
       "reportDownload": "Alle resultaten downloaden (CSV)",
       "reportBody": "Bevat alle producten met mogelijke overeenkomsten. Eenmalige controle. De privélink verloopt na 30 dagen.",
@@ -287,14 +287,14 @@
     "quiet": {
       "eyebrow": "MEER GEMOEDSRUST",
       "title": "U hoeft niet elke dag waarschuwingen te zoeken",
-      "body": "Na installatie monitoren wij Safety Gate voor u. Nieuwe mogelijke overeenkomsten activeren een directe e-mail; geen nieuwe bevindingen betekenen een wekelijkse update.",
+      "body": "We mailen je bij nieuwe mogelijke overeenkomsten. Het weekoverzicht is optioneel.",
       "note": "U kunt zich richten op uw winkel."
     },
     "pricing": {
       "eyebrow": "DOORLOPENDE MONITORING NA INSTALLATIE",
       "title": "Blijf controleren na uw eerste scan",
-      "body": "De gratis controle bekijkt uw openbare catalogus één keer. De betaalde Shopify-app volgt daarna nieuwe Safety Gate-waarschuwingen en gewijzigde producten, mailt over nieuwe mogelijke overeenkomsten en bewaart uw beslissingen.",
-      "period": "/ maand",
+      "body": "De eerste controle van je hele Shopify-catalogus is gratis. Na de resultaten kun je een abonnement nemen om nieuwe Safety Gate-meldingen en productwijzigingen te volgen.",
+      "period": "/ 30 dagen",
       "scope": "Per winkel. Mail ons om toegang aan te vragen. Facturering start via Shopify nadat u een abonnement hebt gekozen.",
       "installCta": "Installeren vanuit de Shopify App Store",
       "cta": "Bekijk de eenmalige gratis scan"
@@ -310,7 +310,7 @@
       "content08": "We verifiëren en voeren scans uit, vergelijken openbare producten met waarschuwingen van de Europese Commissie Safety Gate en sturen rapporten. Voor geïnstalleerde winkels voeren we doorlopende controles uit en bewaren we de beoordelingsgeschiedenis. We voorkomen ook misbruik en handhaven een betrouwbare service.",
       "content09": "We kunnen openbare zakelijke e-mailadressen en scanoverzichten opslaan in een interne leadlijst om potentiële app-klanten te beoordelen en te beheren. Dit e-mailadres is niet nodig om uw rapport te verzenden. Mogelijke overeenkomsten ondersteunen menselijke beoordeling, geen juridische of productveiligheidsbepalingen.",
       "content10": "Bewaring en verwijdering",
-      "content11": "<li><strong>Verzoek om gratis scan en rapportrecord:</strong> gepland voor verwijdering 30 dagen na het verzoek.</li>\n<li><strong>Rate-limit en dagelijkse gebruiksrecords:</strong> gepland voor verwijdering na 2 dagen.</li>\n<li><strong>Momentopname van openbare scancatalogus en zoekvectoren:</strong> gepland voor verwijdering 90 dagen na opslag of vernieuwing van elk record. Latere scans herstarten de timer voor hergebruikte records.</li>\n<li><strong>Shopify veiligheidscontrole geschiedenis:</strong> bewaard gedurende 90 dagen. Waarschuwingen, beslissingen en auditgeschiedenis blijven behouden zolang de app is geïnstalleerd. Na deïnstallatie activeert het shop/redact-verzoek van Shopify de verwijdering van app-gegevens en opgeslagen sessies.</li>\n<li><strong>Servicelogboeken en records van e-mailproviders:</strong> bewaard volgens de bewaarinstellingen en -beleidsregels van Google Cloud en Brevo.</li>",
+      "content11": "<li><strong>Verzoek om gratis scan en rapportrecord:</strong> gepland voor verwijdering 30 dagen na het verzoek.</li>\n<li><strong>Snelheidslimiet- en dagelijkse gebruiksrecords:</strong> gepland voor verwijdering na 2 dagen.</li>\n<li><strong>Momentopname van openbare scancatalogus en zoekvectoren:</strong> gepland voor verwijdering 90 dagen na opslag of vernieuwing van elk record. Latere scans herstarten de timer voor hergebruikte records.</li>\n<li><strong>Geschiedenis van Shopify-veiligheidscontroles:</strong> bewaard gedurende 90 dagen. Waarschuwingen, beslissingen en auditgeschiedenis blijven behouden zolang de app is geïnstalleerd. Na deïnstallatie activeert het shop/redact-verzoek van Shopify de verwijdering van app-gegevens en opgeslagen sessies.</li>\n<li><strong>Servicelogboeken en records van e-mailproviders:</strong> bewaard volgens de bewaarinstellingen en -beleidsregels van Google Cloud en Brevo.</li>",
       "content12": "Beleid voor het verlopen van clouddatabases regelt de verwijdering. Google Cloud kan verlopen records na de aangegeven deadline verwijderen.",
       "content13": "Serviceproviders en gegevensbronnen",
       "content14": "Shopify beheert de ingebedde app. Google Cloud en Firebase bieden hosting, opslag, achtergrondtaken en Vertex AI productvergelijking. Brevo verzendt bevestigings-, rapport- en meldings-e-mails. Cloudflare Turnstile beschermt het gratis scanformulier tegen geautomatiseerd misbruik.",
@@ -329,7 +329,7 @@
       "body": "Leveranciers wijzigen titels. Advertenties verliezen modelnummers. ZeroRecall gebruikt AI om productdetails en foto's te vergelijken met officiële EU Safety Gate-gegevens, zodat u mogelijke overeenkomsten kunt opsporen die een exacte tekstzoekopdracht kan missen.",
       "exactTitle": "EAN eerst. Meer bewijs wanneer het ontbreekt.",
       "exactBody": "Een exacte EAN / GTIN-overeenkomst is het sterkste signaal van productidentiteit. Wanneer identificatiegegevens onvolledig zijn, weegt AI het merk, model, de beschrijving en onderscheidende visuele details samen. Een gedeelde categorie alleen is niet voldoende.",
-      "visualTitle": "Foto's voegen context toe die een titel niet kan.",
+      "visualTitle": "Foto's voegen context toe die een titel niet kan bieden.",
       "visualBody": "Vergelijkbare constructie, verpakking of zichtbare modelmarkeringen kunnen helpen om anders benoemde advertenties te verbinden. Tegenstrijdige identificatiegegevens en ontbrekend bewijs zijn ook van belang: een onzekere overeenkomst blijft een vraag voor beoordeling.",
       "exampleTitle": "Zie een mogelijke overeenkomst een beslissing worden",
       "missing": "EAN en model ontbreken in de advertentie",
@@ -356,7 +356,7 @@
       "bulkTitle": "Bulkbeslissingen voor een drukke catalogus",
       "bulkBody": "Los meerdere bevindingen tegelijk op of negeer ze. Houd notities en beslissingsgeschiedenis bij zonder dezelfde beoordelingsactie voor elke rij te herhalen.",
       "emailTitle": "E-mailwaarschuwingen en wekelijkse samenvattingen",
-      "emailBody": "Ontvang een directe e-mail voor een nieuw gecreëerde bevinding en een wekelijkse samenvatting wanneer er geen nieuwe bevindingen zijn. Kies de ontvanger, taal en meldingsvoorkeuren.",
+      "emailBody": "We mailen je bij nieuwe mogelijke overeenkomsten. Het weekoverzicht is optioneel.",
       "auditTitle": "Een overzicht van controles en beslissingen",
       "auditBody": "Bewaar beoordelingsresultaten met een actor, tijdstempel en notities. Bekijk de beslissingsgeschiedenis en exporteer controles en beslissingen in een CSV-rapport.",
       "languageTitle": "Een interface in 24 EU-talen",
@@ -368,7 +368,7 @@
       "body": "Wanneer een nieuwe bevinding wordt gecreëerd, kan ZeroRecall een e-mail sturen met het product, de Safety Gate-vergelijking en een link om deze te bekijken in uw Shopify-app. U hoeft de app niet open te houden om de melding te ontvangen.",
       "whatTitle": "Een duidelijke volgende stap, niet zomaar een waarschuwing",
       "whatBody": "Open de bevinding, vergelijk de foto's en identificatiemiddelen, en verifieer vervolgens het model voordat u een beslissing neemt. Uw notificatieontvanger, taal en voorkeuren zijn bewerkbaar in Instellingen.",
-      "weeklyTitle": "Geen nieuwe bevindingen? U krijgt toch een update.",
+      "weeklyTitle": "Optioneel weekoverzicht",
       "weeklyBody": "Met wekelijkse samenvattingen ingeschakeld, brengt een week zonder nieuwe bevindingen een samenvatting. Bestaande openstaande bevindingen kunnen nog steeds uw aandacht nodig hebben; een onvolledige monitoringrun wordt als onvolledig weergegeven.",
       "previewTitle": "Illustratieve waarschuwings-e-mail",
       "previewNote": "Voorbeeldinhoud en illustratie, geen echte waarschuwing of verzonden e-mail. De preview-knop opent de walkthrough hieronder; een echte e-mail linkt naar de geauthenticeerde beoordelingspagina van uw winkel.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Aangemaakt in deze periode",
     "weekly_open_snapshot": "Nu open, inclusief eerdere perioden",
     "new_products_checked": "Nieuwe gecontroleerde producten",
-    "safety_gate_records_imported": "Nieuwe RAPEX-records geïmporteerd",
+    "safety_gate_records_imported": "Nieuwe Safety Gate-records geïmporteerd",
     "weekly_new_products_explanation": "Nieuwe gecontroleerde producten telt producten die in deze periode aan de monitoring zijn toegevoegd en succesvol zijn gecontroleerd, één keer per product."
   }
 }

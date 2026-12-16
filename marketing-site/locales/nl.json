@@ -81,7 +81,7 @@
     "catalogTitle": "Weet welke producten nog gecontroleerd moeten worden",
     "catalogBody": "Doorzoek uw catalogus, bekijk opgeslagen resultaten en vind producten die nieuw zijn of gewijzigd.",
     "open": "Open screenshot op ware grootte",
-    "note": "Echte app-screenshots van een testwinkel. Interface getoond in het Engels. Productnamen, aantallen en bevindingen zijn testgegevens, geen klantcase study. Screenshots zijn bijgesneden tot de app; weergegeven resultaten zijn ongewijzigd."
+    "note": "Echte app-screenshots van een testwinkel. Interface getoond in het Engels. Productnamen, aantallen en bevindingen zijn testgegevens, geen praktijkvoorbeeld van een klant. Screenshots zijn bijgesneden tot de app; weergegeven resultaten zijn ongewijzigd."
   },
   "preview": {
     "adminStore": "uw-winkel.myshopify.com",
@@ -272,7 +272,7 @@
     "unavailableTitle": "De gratis scan is momenteel niet beschikbaar",
     "unavailableBody": "We kunnen nu geen scan starten. Bekijk een voorbeeldresultaat of neem contact met ons op.",
     "contactLink": "Neem contact met ons op",
-    "domainHelp": "Open in het Shopify-beheercentrum Instellingen → Domeinen en kopieer het adres dat eindigt op .myshopify.com. Gebruik dit in plaats van uw eigen domein.",
+    "domainHelp": "Voer de website van uw winkel, de Shopify-beheer-URL of het myshopify.com-adres in. Als we dit niet kunnen herkennen, vindt u het myshopify.com-adres in Shopify Admin → Instellingen → Domeinen.",
     "reportTitle": "Volledig controlerapport",
     "reportDownload": "Alle resultaten downloaden (CSV)",
     "reportBody": "Bevat alle producten met mogelijke overeenkomsten. Eenmalige controle. De privélink verloopt na 30 dagen.",
@@ -309,7 +309,7 @@
     "content08": "We verifiëren en voeren scans uit, vergelijken openbare producten met waarschuwingen van de Europese Commissie Safety Gate en sturen rapporten. Voor geïnstalleerde winkels voeren we doorlopende controles uit en bewaren we de beoordelingsgeschiedenis. We voorkomen ook misbruik en handhaven een betrouwbare service.",
     "content09": "We kunnen openbare zakelijke e-mailadressen en scanoverzichten opslaan in een interne leadlijst om potentiële app-klanten te beoordelen en te beheren. Dit e-mailadres is niet nodig om uw rapport te verzenden. Mogelijke overeenkomsten ondersteunen menselijke beoordeling, geen juridische of productveiligheidsbepalingen.",
     "content10": "Bewaring en verwijdering",
-    "content11": "<li><strong>Verzoek om gratis scan en rapportrecord:</strong> gepland voor verwijdering 30 dagen na het verzoek.</li>\n<li><strong>Rate-limit en dagelijkse gebruiksrecords:</strong> gepland voor verwijdering na 2 dagen.</li>\n<li><strong>Momentopname van openbare scancatalogus en zoekvectoren:</strong> gepland voor verwijdering 90 dagen na opslag of vernieuwing van elk record. Latere scans herstarten de timer voor hergebruikte records.</li>\n<li><strong>Shopify veiligheidscontrole geschiedenis:</strong> bewaard gedurende 90 dagen. Waarschuwingen, beslissingen en auditgeschiedenis blijven behouden zolang de app is geïnstalleerd. Na deïnstallatie activeert het shop/redact-verzoek van Shopify de verwijdering van app-gegevens en opgeslagen sessies.</li>\n<li><strong>Servicelogboeken en records van e-mailproviders:</strong> bewaard volgens de bewaarinstellingen en -beleidsregels van Google Cloud en Brevo.</li>",
+    "content11": "<li><strong>Verzoek om gratis scan en rapportrecord:</strong> gepland voor verwijdering 30 dagen na het verzoek.</li>\n<li><strong>Snelheidslimiet- en dagelijkse gebruiksrecords:</strong> gepland voor verwijdering na 2 dagen.</li>\n<li><strong>Momentopname van openbare scancatalogus en zoekvectoren:</strong> gepland voor verwijdering 90 dagen na opslag of vernieuwing van elk record. Latere scans herstarten de timer voor hergebruikte records.</li>\n<li><strong>Geschiedenis van Shopify-veiligheidscontroles:</strong> bewaard gedurende 90 dagen. Waarschuwingen, beslissingen en auditgeschiedenis blijven behouden zolang de app is geïnstalleerd. Na deïnstallatie activeert het shop/redact-verzoek van Shopify de verwijdering van app-gegevens en opgeslagen sessies.</li>\n<li><strong>Servicelogboeken en records van e-mailproviders:</strong> bewaard volgens de bewaarinstellingen en -beleidsregels van Google Cloud en Brevo.</li>",
     "content12": "Beleid voor het verlopen van clouddatabases regelt de verwijdering. Google Cloud kan verlopen records na de aangegeven deadline verwijderen.",
     "content13": "Serviceproviders en gegevensbronnen",
     "content14": "Shopify beheert de ingebedde app. Google Cloud en Firebase bieden hosting, opslag, achtergrondtaken en Vertex AI productvergelijking. Brevo verzendt bevestigings-, rapport- en meldings-e-mails. Cloudflare Turnstile beschermt het gratis scanformulier tegen geautomatiseerd misbruik.",
@@ -328,7 +328,7 @@
     "body": "Leveranciers wijzigen titels. Advertenties verliezen modelnummers. ZeroRecall gebruikt AI om productdetails en foto's te vergelijken met officiële EU Safety Gate-gegevens, zodat u mogelijke overeenkomsten kunt opsporen die een exacte tekstzoekopdracht kan missen.",
     "exactTitle": "EAN eerst. Meer bewijs wanneer het ontbreekt.",
     "exactBody": "Een exacte EAN / GTIN-overeenkomst is het sterkste signaal van productidentiteit. Wanneer identificatiegegevens onvolledig zijn, weegt AI het merk, model, de beschrijving en onderscheidende visuele details samen. Een gedeelde categorie alleen is niet voldoende.",
-    "visualTitle": "Foto's voegen context toe die een titel niet kan.",
+    "visualTitle": "Foto's voegen context toe die een titel niet kan bieden.",
     "visualBody": "Vergelijkbare constructie, verpakking of zichtbare modelmarkeringen kunnen helpen om anders benoemde advertenties te verbinden. Tegenstrijdige identificatiegegevens en ontbrekend bewijs zijn ook van belang: een onzekere overeenkomst blijft een vraag voor beoordeling.",
     "exampleTitle": "Zie een mogelijke overeenkomst een beslissing worden",
     "missing": "EAN en model ontbreken in de advertentie",

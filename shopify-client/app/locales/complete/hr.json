@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Provjerite odabrano rješenje i bilješke.",
       "reviewedStepReactivate": "Ponovno aktivirajte samo ako se pojave novi dokazi o proizvodu.",
       "reviewedTitle": "Pregled je već dovršen",
-      "safeLead": "Trenutni rezultat je siguran. Nastavite pratiti ažuriranja proizvoda.",
+      "safeLead": "Nije pronađeno vjerojatno podudaranje sa sustavom Safety Gate. Nastavite pratiti ažuriranja proizvoda.",
       "safeStepClose": "Zatvorite ovaj detalj i nastavite s drugim aktivnim upozorenjima.",
       "safeStepMonitor": "Zadržite ovaj proizvod u automatskom praćenju.",
       "safeStepRecheck": "Pokrenite novu provjeru ako se promijene slike, pakiranje ili dobavljač.",
@@ -232,7 +232,7 @@
       "chooseOutcome": "Odaberite ishod",
       "identifiers": {
         "barcode": "Barkod (GTIN/EAN)",
-        "batch": "Serija / Lot",
+        "batch": "Serija / Šarža",
         "brand": "Marka",
         "field": "Identifikator",
         "match": "Podudarnost",
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "Ovo će pokrenuti potpunu provjeru za svih {{count}} proizvoda.",
       "bulkCheckDescription": "Prvo skenirajte neprovjerene proizvode ili uključite cijeli katalog kada želite svježu provjeru.",
       "bulkCheckSummary": "Sažetak skupne provjere",
-      "bulkCheckSummaryDescription": "Neka ovaj sažetak bude kompaktan kako bi trgovci mogli potvrditi ishode bez otvaranja drugog zaslona.",
+      "bulkCheckSummaryDescription": "Pregledajte u nastavku najnovije brojeve i rezultate skupne provjere.",
       "bulkCheckTitle": "Skupna provjera kataloga",
       "bulkCheckUncheckedSummary": "Ovo će provjeriti {{count}} preostalih proizvoda i preskočiti {{skip}} već pregledanih stavki.",
       "catalogCoverageDescription": "Udio kataloga već provjerenog u odnosu na Safety Gate.",
@@ -554,7 +554,7 @@
         "openDecisions": "Otvorene odluke",
         "productsCovered": "Provjereni proizvodi"
       },
-      "valueProofDescription": "Pokažite timu da pretplata nije jednokratno skeniranje: pokrivenost kataloga, provjere, odluke i pristup Shopifyju samo za čitanje ostaju aktivni.",
+      "valueProofDescription": "Stalno praćenje održava aktivnima pokrivenost kataloga, provjere, odluke i pristup Shopifyju samo za čitanje.",
       "valueProofDescriptionComplete": "Ovi brojevi prikazuju zabilježenu aktivnost provjere za trenutni katalog.",
       "valueProofDescriptionIncomplete": "Pokrenite provjere za preostale proizvode kako biste dodali rezultate u trenutni zapis kataloga.",
       "valueProofEyebrow": "Radnja pokrivenosti",
@@ -660,7 +660,7 @@
     "safetyBreakdown": {
       "actionDesc": "Pronađena podudaranja s izvješćima EU Safety Gatea koja zahtijevaju pregled i rješavanje.",
       "actionLabel": "Potrebna radnja",
-      "description": "Pregled provjere vašeg kataloga proizvoda u odnosu na europske sigurnosne popise i GPSR direktivu.",
+      "description": "Pregled provjere vašeg kataloga proizvoda u odnosu na europske sigurnosne popise i uredbu GPSR.",
       "eyebrow": "Status zaštite kataloga",
       "protectedDesc": "Proizvodi čija najnovija zabilježena provjera nije pronašla vjerojatno podudaranje.",
       "protectedLabel": "Provjereni proizvodi bez otvorenih nalaza",
@@ -917,7 +917,7 @@
         "title": "Korak 3: Automatsko praćenje i upozorenja",
         "webhooks": {
           "desc": "Proizvodi se automatski provjeravaju u EU bazi podataka kad god se stvore ili ažuriraju.",
-          "title": "Skeniranje web-kuka u stvarnom vremenu"
+          "title": "Skeniranje putem webhookova u stvarnom vremenu"
         }
       },
       "scan": {
@@ -1018,7 +1018,7 @@
   "settings": {
     "monitoring": {
       "automatic": {
-        "description": "Proizvodi se automatski provjeravaju kada se kreiraju ili ažuriraju putem web-kuka.",
+        "description": "Proizvodi se automatski provjeravaju prilikom izrade ili ažuriranja putem webhookova.",
         "enabled": "Omogućeno",
         "title": "Automatska provjera"
       },
@@ -1088,7 +1088,7 @@
     "automationStatusEyebrow": "Automatsko praćenje",
     "automationStatusTitle": "Praćenje Safety Gate radi za ovu trgovinu",
     "configuration": "Konfiguracija",
-    "configurationDescription": "Neka stranica bude usredotočena na jednu odluku trgovca: koliko stroga treba biti provjera pri usporedbi proizvoda s upozorenjima Safety Gate.",
+    "configurationDescription": "Odaberite koliko stroga treba biti provjera pri usporedbi proizvoda s upozorenjima Safety Gate.",
     "currentThreshold": "Trenutni prag",
     "currentThresholdDescription": "Niže vrijednosti hvataju više mogućih podudaranja. Više vrijednosti smanjuju lažne pozitivne rezultate.",
     "environmentDefault": "Zadana vrijednost okruženja",
@@ -1429,7 +1429,7 @@
     "viewRemainingProducts": "Prikaži {{count}} proizvoda koji trebaju provjeru",
     "viewShopify": "Otvori proizvod u Shopifyju",
     "waiting": "Čeka se dobavljač",
-    "when": "Zabilježeno u",
+    "when": "Vrijeme bilježenja",
     "who": "Zabilježio/la",
     "whyMatch": "Zašto se ovo može podudarati",
     "viewRemainingProducts_one": "Prikaži {{count}} proizvod koji treba provjeru",
@@ -1587,7 +1587,7 @@
     "active": "Aktivno",
     "activePlan": "Aktivni Shopify plan",
     "delivery": {
-      "paused": "Dostava je pauzirana dok se ne aktivira pristup nadzoru.",
+      "paused": "Slanje e-pošte je pauzirano dok se ne aktivira pristup nadzoru.",
       "unconfirmed": "Status dostave e-pošte je nepotvrđen."
     },
     "editEmail": "Uredi postavke e-pošte",

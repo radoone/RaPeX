@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Verifique la resolución y las notas seleccionadas.",
       "reviewedStepReactivate": "Reactivar solo si aparece nueva evidencia del producto.",
       "reviewedTitle": "Revisión ya completada",
-      "safeLead": "El resultado actual es seguro. Siga monitorizando las actualizaciones del producto.",
+      "safeLead": "No se encontró ninguna coincidencia probable con Safety Gate. Siga monitorizando las actualizaciones del producto.",
       "safeStepClose": "Cierre este detalle y continúe con otras alertas activas.",
       "safeStepMonitor": "Mantenga este producto en monitorización automática.",
       "safeStepRecheck": "Realice una nueva comprobación si las imágenes, el embalaje o el proveedor cambian.",
@@ -310,7 +310,7 @@
     "eyebrow": "Registro listo para exportar",
     "generated": "Generado el {{date}}",
     "heading": "Hallazgos y decisiones",
-    "needsReview": "Necesita revisión",
+    "needsReview": "Pendientes de revisión",
     "notRecorded": "No registrado",
     "open": "Abrir informe de auditoría",
     "product": "Producto",
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "Esto ejecutará un pase completo para los {{count}} productos.",
       "bulkCheckDescription": "Escanee primero los productos no verificados, o incluya todo el catálogo cuando desee un nuevo pase.",
       "bulkCheckSummary": "Resumen de verificación masiva",
-      "bulkCheckSummaryDescription": "Mantenga este resumen compacto para que los comerciantes puedan confirmar los resultados sin abrir una segunda pantalla.",
+      "bulkCheckSummaryDescription": "Revise a continuación los últimos recuentos y resultados de la comprobación masiva.",
       "bulkCheckTitle": "Verificación masiva del catálogo",
       "bulkCheckUncheckedSummary": "Esto verificará los {{count}} productos restantes y omitirá los {{skip}} artículos ya revisados.",
       "catalogCoverageDescription": "Porcentaje del catálogo ya verificado contra Safety Gate.",
@@ -422,7 +422,7 @@
       "emptyProofCoverage": "{{count}} productos tienen un resultado de comprobación registrado.",
       "emptyProofEvidence": "{{count}} decisiones cerradas se conservan para el historial de auditoría.",
       "emptyProofMonitoring": "La monitorización diaria de Safety Gate sigue en ejecución.",
-      "exportProof": "Exportar prueba",
+      "exportProof": "Exportar evidencia",
       "fallbackAlertDescription": "Coincide con una alerta de Safety Gate.",
       "finishCoverage": "Finalizar cobertura del catálogo",
       "highRiskMatchesDescription": "Coincidencias de Safety Gate de riesgo grave o alto para revisar primero.",
@@ -554,7 +554,7 @@
         "openDecisions": "Decisiones abiertas",
         "productsCovered": "Productos comprobados"
       },
-      "valueProofDescription": "Demuestre al equipo que la suscripción no es un escaneo único: la cobertura del catálogo, las comprobaciones, las decisiones y el acceso de solo lectura a Shopify permanecen activos.",
+      "valueProofDescription": "La supervisión continua mantiene activos la cobertura del catálogo, las comprobaciones, las decisiones y el acceso de solo lectura a Shopify.",
       "valueProofDescriptionComplete": "Estos recuentos muestran la actividad de comprobación registrada para el catálogo actual.",
       "valueProofDescriptionIncomplete": "Ejecute comprobaciones para los productos restantes para agregar resultados al registro del catálogo actual.",
       "valueProofEyebrow": "Acción de cobertura",
@@ -677,7 +677,7 @@
       "progress": "{{completed}} de {{total}} pasos completados",
       "steps": {
         "step1": {
-          "description": "Haga clic en \"Comprobar todos los productos\" para escanear todo su catálogo contra la base de datos Safety Gate de la UE.",
+          "description": "Haga clic en \"Revisar todos los productos\" para escanear todo su catálogo contra la base de datos Safety Gate de la UE.",
           "label": "Ejecute su primera comprobación masiva de productos"
         },
         "step2": {
@@ -1004,7 +1004,7 @@
   },
   "resolveActions": {
     "actionTaken": "Acción tomada",
-    "contactedSupplier": "Proveedor contactado (respuesta pendiente)",
+    "contactedSupplier": "Contacté con el proveedor",
     "contactPending": "Esperando respuesta del proveedor",
     "falsePositive": "Falso positivo",
     "menuLabel": "Acciones de resolución",
@@ -1088,7 +1088,7 @@
     "automationStatusEyebrow": "Monitorización automática",
     "automationStatusTitle": "La monitorización de Safety Gate está funcionando para esta tienda",
     "configuration": "Configuración",
-    "configurationDescription": "Mantenga la página enfocada en una decisión del comerciante: qué tan estricto debe ser el comprobador al comparar productos con las alertas de Safety Gate.",
+    "configurationDescription": "Elija qué tan estricto debe ser el comprobador al comparar productos con las alertas de Safety Gate.",
     "currentThreshold": "Umbral actual",
     "currentThresholdDescription": "Valores más bajos detectan más posibles coincidencias. Valores más altos reducen los falsos positivos.",
     "environmentDefault": "Valor predeterminado del entorno",
@@ -1232,8 +1232,8 @@
     },
     "alerts": {
       "floating": {
-        "dismissSelected": "Descartar seleccionados",
-        "resolveSelected": "Resolver seleccionados",
+        "dismissSelected": "Descartar seleccionadas",
+        "resolveSelected": "Resolver seleccionadas",
         "selectedCount": "{{count}} alerta seleccionada",
         "selectedCount_few": "{{count}} alertas seleccionadas",
         "selectedCount_many": "{{count}} alertas seleccionadas",
@@ -1378,7 +1378,7 @@
     "possibleMatchAtCheck": "Esta comprobación encontró una posible coincidencia con Safety Gate.",
     "print": "Imprimir / guardar PDF",
     "priority": "Prioridad de revisión",
-    "priorityHelp": "Primero las decisiones, luego la gravedad de la alerta oficial y los hallazgos más antiguos. Los artículos que esperan a los proveedores siguen.",
+    "priorityHelp": "Primero las decisiones, luego la gravedad de la alerta oficial y los hallazgos más antiguos. A continuación figuran los artículos a la espera del proveedor.",
     "productStatus": "Estado de Shopify",
     "productStatusActive": "Activo",
     "productStatusAll": "Todos los estados de Shopify",
@@ -1632,7 +1632,7 @@
     "exampleTitle": "Ejemplo de coincidencia",
     "exampleProduct": "Cargador de pared USB",
     "exampleEvidence": "ZeroRecall encontró el mismo código de barras en una alerta de Safety Gate de la UE. Compare el modelo y el lote afectado antes de registrar su decisión.",
-    "notify": "El primer análisis completo es gratuito. Puedes cerrar Shopify. Te enviaremos el resultado por correo electrónico.",
+    "notify": "La primera comprobación completa es gratuita. Puede cerrar Shopify. Le enviaremos el resultado por correo electrónico.",
     "waitForImport": "Importando sus productos de Shopify. Las comprobaciones de Safety Gate comenzarán tan pronto como finalice la importación.",
     "addProduct": "Añadir productos en Shopify"
   }

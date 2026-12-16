@@ -292,7 +292,7 @@
   "pricing": {
     "eyebrow": "LAUFENDE ÜBERWACHUNG NACH DER INSTALLATION",
     "title": "Nach dem ersten Scan weiter prüfen",
-    "body": "Die erste Prüfung Ihres gesamten Shopify-Katalogs ist kostenlos. Nach dem Ergebnis können Sie die Überwachung neuer Safety Gate-Meldungen und Produktänderungen abonnieren.",
+    "body": "Die erste Prüfung Ihres gesamten Shopify-Katalogs ist kostenlos. Wählen Sie nach Vorliegen der Ergebnisse einen Tarif, um neue Safety-Gate-Meldungen und Produktänderungen zu überwachen.",
     "period": "/ 30 Tage",
     "scope": "Pro Shop. Schreiben Sie uns eine E-Mail, um Zugang anzufordern. Die Abrechnung erfolgt über Shopify, nachdem Sie einen Plan ausgewählt haben.",
     "installCta": "Im Shopify App Store installieren",
@@ -326,9 +326,9 @@
   "ai": {
     "title": "Ein anderer Name. Ein bekanntes Produkt.",
     "body": "Lieferanten ändern Titel. Angebote verlieren Modellnummern. ZeroRecall nutzt KI, um Produktdetails und Fotos mit offiziellen EU-Safety-Gate-Datensätzen zu vergleichen. Dies hilft Ihnen, mögliche Übereinstimmungen zu erkennen, die eine exakte Textsuche übersehen könnte.",
-    "exactTitle": "EAN zuerst. Mehr Beweise, wenn sie fehlen.",
+    "exactTitle": "EAN zuerst. Weitere Nachweise, wenn sie fehlt.",
     "exactBody": "Eine exakte EAN / GTIN-Übereinstimmung ist das stärkste Signal für die Produktidentität. Wenn Identifikatoren unvollständig sind, berücksichtigt die KI Marke, Modell, Beschreibung und markante visuelle Details zusammen. Eine gemeinsame Kategorie allein ist nicht ausreichend.",
-    "visualTitle": "Fotos fügen Kontext hinzu, den ein Titel nicht kann.",
+    "visualTitle": "Fotos liefern Kontext, den ein Titel nicht geben kann.",
     "visualBody": "Ähnliche Konstruktion, Verpackung oder sichtbare Modellkennzeichnungen können helfen, unterschiedlich benannte Angebote zu verbinden. Widersprüchliche Identifikatoren und fehlende Beweise sind ebenfalls wichtig: Eine unsichere Übereinstimmung bleibt eine Frage zur Überprüfung.",
     "exampleTitle": "Sehen Sie, wie aus einer möglichen Übereinstimmung eine Entscheidung wird",
     "missing": "EAN und Modell fehlen im Angebot",

@@ -24,7 +24,7 @@
     "reviewActiveProducts": "Preglej aktivne izdelke",
     "reviewAlerts": "Preglej opozorila",
     "reviewDecision": "Primerjaj izdelke",
-    "reviewMultipleMatches": "Preglej {{count}} ujemanja",
+    "reviewMultipleMatches": "Preglej {{count}} ujemanj",
     "reviewOneMatch": "Preglej 1 ujemanje",
     "reviewProductsNeedingAction": "Preglej {{count}} izdelek, ki potrebuje ukrepanje",
     "reviewProductsNeedingAction_few": "Preglej {{count}} izdelke, ki potrebujejo ukrepanje",
@@ -39,7 +39,11 @@
     "view": "Ogled",
     "viewAlerts": "Ogled opozoril",
     "viewDetails": "Ogled podrobnosti",
-    "viewEvidence": "Ogled zgodovine odločitev"
+    "viewEvidence": "Ogled zgodovine odločitev",
+    "reviewMultipleMatches_one": "Preglej {{count}} ujemanje",
+    "reviewMultipleMatches_two": "Preglej {{count}} ujemanji",
+    "reviewMultipleMatches_few": "Preglej {{count}} ujemanja",
+    "reviewMultipleMatches_other": "Preglej {{count}} ujemanj"
   },
   "alerts": {
     "admin": {
@@ -194,7 +198,7 @@
       "reviewedStepAudit": "Preverite izbrano rešitev in opombe.",
       "reviewedStepReactivate": "Ponovno aktivirajte le, če se pojavijo novi dokazi o izdelku.",
       "reviewedTitle": "Pregled že zaključen",
-      "safeLead": "Trenutni rezultat je varen. Nadaljujte s spremljanjem posodobitev izdelkov.",
+      "safeLead": "Verjetnega ujemanja s sistemom Safety Gate ni bilo mogoče najti. Nadaljujte s spremljanjem posodobitev izdelkov.",
       "safeStepClose": "Zaprite to podrobnost in nadaljujte z drugimi aktivnimi opozorili.",
       "safeStepMonitor": "Ta izdelek naj ostane v samodejnem spremljanju.",
       "safeStepRecheck": "Ponovno preverite, če se spremenijo slike, embalaža ali dobavitelj.",
@@ -237,7 +241,7 @@
       "chooseOutcome": "Izberite izid",
       "identifiers": {
         "barcode": "Črtna koda (GTIN/EAN)",
-        "batch": "Serija / Lot",
+        "batch": "Serija / Šarža",
         "brand": "Blagovna znamka",
         "field": "Identifikator",
         "match": "Ujemanje",
@@ -394,7 +398,7 @@
       "bulkCheckAllSummary": "To bo izvedlo celoten pregled za vseh {{count}} izdelkov.",
       "bulkCheckDescription": "Najprej skenirajte nepreverjene izdelke ali vključite celoten katalog, ko želite nov pregled.",
       "bulkCheckSummary": "Povzetek skupne preverbe",
-      "bulkCheckSummaryDescription": "Naj bo ta povzetek kompakten, da lahko trgovci potrdijo rezultate, ne da bi odprli drugi zaslon.",
+      "bulkCheckSummaryDescription": "Spodaj preglejte najnovejše števce in rezultate množičnega preverjanja.",
       "bulkCheckTitle": "Skupna preverba kataloga",
       "bulkCheckUncheckedSummary": "To bo preverilo {{count}} preostalih izdelkov in preskočilo {{skip}} že pregledanih artiklov.",
       "catalogCoverageDescription": "Delež kataloga, ki je že preverjen glede na Safety Gate.",
@@ -567,7 +571,7 @@
         "openDecisions": "Odprte odločitve",
         "productsCovered": "Preverjeni izdelki"
       },
-      "valueProofDescription": "Pokažite ekipi, da naročnina ni enkratno skeniranje: pokritost kataloga, preverjanja, odločitve in dostop do Shopifyja samo za branje ostanejo aktivni.",
+      "valueProofDescription": "Stalno spremljanje ohranja aktivno pokritost kataloga, preverjanja, odločitve in dostop do Shopifyja samo za branje.",
       "valueProofDescriptionComplete": "Ti števci prikazujejo zabeleženo dejavnost preverjanja za trenutni katalog.",
       "valueProofDescriptionIncomplete": "Za preostale izdelke zaženite preverjanja, da dodate rezultate v trenutni zapis kataloga.",
       "valueProofEyebrow": "Dejanje pokritosti",
@@ -675,7 +679,7 @@
     "safetyBreakdown": {
       "actionDesc": "Najdena ujemanja s poročili EU Safety Gate, ki zahtevajo pregled in rešitev.",
       "actionLabel": "Zahtevana dejanja",
-      "description": "Pregled preverjanja kataloga izdelkov glede na evropske varnostne sezname in direktivo GPSR.",
+      "description": "Pregled preverjanja kataloga izdelkov glede na evropske varnostne sezname in uredbo GPSR.",
       "eyebrow": "Status zaščite kataloga",
       "protectedDesc": "Izdelki, pri katerih zadnji zabeleženi pregled ni našel verjetnega ujemanja.",
       "protectedLabel": "Preverjeni izdelki brez odprtih ugotovitev",
@@ -954,7 +958,7 @@
         "calibration": {
           "balancedDesc": "Standardna občutljivost. Optimizirano ravnovesje med natančnostjo in številom opozoril. Pregleduje naslove, opise in ujemanja ključnih blagovnih znamk ter modelnih struktur.",
           "balancedTitle": "Uravnotežen način zaznavanja",
-          "broadDesc": "Visoka občutljivost. Zazna tudi ohlapno povezane ujemanja. Priporočljivo, če prodajate visoko tvegane kategorije izdelkov (igrače, elektronika) in želite popolno pokritost, vendar pričakujte nekaj lažnih pozitivnih rezultatov.",
+          "broadDesc": "Visoka občutljivost. Zazna tudi ohlapno povezana ujemanja. Priporočljivo, če prodajate visoko tvegane kategorije izdelkov (igrače, elektronika) in želite popolno pokritost, vendar pričakujte nekaj lažnih pozitivnih rezultatov.",
           "broadTitle": "Širok način zaznavanja",
           "strictDesc": "Visoka natančnost. Filtrira manjše podobnosti. Opozorila se sprožijo le pri zelo jasnih ujemanjih imena blagovne znamke/modela. Nizka stopnja lažnih opozoril.",
           "strictTitle": "Strog način zaznavanja"
@@ -1103,7 +1107,7 @@
     "automationStatusEyebrow": "Samodejno spremljanje",
     "automationStatusTitle": "Spremljanje Safety Gate deluje za to trgovino",
     "configuration": "Konfiguracija",
-    "configurationDescription": "Osredotočite stran na eno odločitev trgovca: kako strogo naj preverjevalnik primerja izdelke z opozorili Safety Gate.",
+    "configurationDescription": "Izberite, kako strogo naj preverjevalnik primerja izdelke z opozorili Safety Gate.",
     "currentThreshold": "Trenutni prag",
     "currentThresholdDescription": "Nižje vrednosti zajamejo več možnih ujemanj. Višje vrednosti zmanjšajo lažne pozitivne rezultate.",
     "environmentDefault": "Privzeto okolje",
@@ -1610,7 +1614,7 @@
     "active": "Aktivno",
     "activePlan": "Aktiven načrt Shopify",
     "delivery": {
-      "paused": "Dostava je zaustavljena, dokler ni omogočen dostop do spremljanja.",
+      "paused": "Pošiljanje e-pošte je zaustavljeno, dokler ni omogočen dostop do spremljanja.",
       "unconfirmed": "Status dostave e-pošte je nepotrjen."
     },
     "editEmail": "Uredi nastavitve e-pošte",

@@ -181,7 +181,7 @@
       "missionTitle": "De ce am construit aplicația",
       "missionP1": "Un produs periculos poate avea un nume sau un ambalaj diferit în magazinul dvs. Comparațiile manuale necesită timp.",
       "missionP2": "Aplicația găsește posibile potriviri și colectează dovezi într-un singur loc în Shopify Admin.",
-      "missionP3": "Vă trimitem imediat un e-mail despre noile potriviri posibile. Când nu există noi constatări, o actualizare săptămânală aduce liniște sufletească.",
+      "missionP3": "Vă anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
       "principlesEyebrow": "Cum lucrăm",
       "principlesTitle": "Principiile noastre",
       "principle1Title": "Date oficiale",
@@ -287,14 +287,14 @@
     "quiet": {
       "eyebrow": "MAI MULTĂ LINIȘTE SUFLETEASCĂ",
       "title": "Nu este nevoie să căutați alerte în fiecare zi",
-      "body": "După instalare, monitorizăm Safety Gate pentru dvs. Noile potriviri posibile declanșează un e-mail imediat; nicio nouă constatare înseamnă o actualizare săptămânală.",
+      "body": "Vă anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
       "note": "Vă puteți concentra pe magazinul dvs."
     },
     "pricing": {
       "eyebrow": "MONITORIZARE CONTINUĂ DUPĂ INSTALARE",
       "title": "Continuați verificarea după prima scanare",
-      "body": "Verificarea gratuită acoperă catalogul public o singură dată. Aplicația Shopify plătită urmărește apoi noile alerte Safety Gate și produsele modificate, trimite e-mailuri despre noi posibile potriviri și păstrează deciziile dvs.",
-      "period": "/ lună",
+      "body": "Prima verificare completă a catalogului dvs. Shopify este gratuită. După ce vedeți rezultatele, puteți alege un plan pentru a monitoriza alertele noi Safety Gate și modificările produselor.",
+      "period": "/ 30 de zile",
       "scope": "Per magazin. Scrieți-ne pe e-mail pentru a solicita acces. Facturarea începe prin Shopify după ce alegeți un plan.",
       "installCta": "Instalați din Shopify App Store",
       "cta": "Vedeți scanarea gratuită unică"
@@ -356,7 +356,7 @@
       "bulkTitle": "Decizii în masă pentru un catalog aglomerat",
       "bulkBody": "Rezolvați sau respingeți mai multe constatări împreună. Păstrați note și istoricul deciziilor fără a repeta aceeași acțiune de revizuire pentru fiecare rând.",
       "emailTitle": "Alerte prin e-mail și rezumate săptămânale",
-      "emailBody": "Primiți un e-mail imediat pentru o constatare nou creată și un rezumat săptămânal atunci când nu există constatări noi. Alegeți destinatarul, limba și preferințele de notificare.",
+      "emailBody": "Vă anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
       "auditTitle": "O înregistrare a verificărilor și deciziilor",
       "auditBody": "Păstrați rezultatele revizuirii cu un actor, marcaj de timp și note. Vizualizați istoricul deciziilor și exportați verificările și deciziile într-un raport CSV.",
       "languageTitle": "O interfață în 24 de limbi UE",
@@ -368,7 +368,7 @@
       "body": "Atunci când este creată o nouă constatare, ZeroRecall poate trimite prin e-mail produsul, comparația Safety Gate și un link pentru a o revizui în aplicația dvs. Shopify. Nu trebuie să țineți aplicația deschisă pentru a primi notificarea.",
       "whatTitle": "Un pas clar, nu doar un avertisment",
       "whatBody": "Deschideți constatarea, comparați fotografiile și identificatorii, apoi verificați modelul înainte de a decide. Destinatarul notificării, limba și preferințele dumneavoastră sunt editabile în Setări.",
-      "weeklyTitle": "Nu sunt constatări noi? Primiți totuși o actualizare.",
+      "weeklyTitle": "Rezumat săptămânal opțional",
       "weeklyBody": "Cu rezumatele săptămânale activate, o săptămână fără constatări noi aduce un rezumat. Constatările deschise existente pot necesita în continuare atenția dvs.; o rulare incompletă de monitorizare este afișată ca incompletă.",
       "previewTitle": "E-mail de alertă ilustrativ",
       "previewNote": "Exemplu de conținut și ilustrație, nu o alertă reală sau un e-mail trimis. Butonul de previzualizare deschide ghidul de mai jos; un e-mail real face legătura către pagina de revizuire autentificată a magazinului dvs.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Create în această perioadă",
     "weekly_open_snapshot": "Deschise acum, inclusiv din perioade anterioare",
     "new_products_checked": "Produse noi verificate",
-    "safety_gate_records_imported": "Înregistrări RAPEX noi importate",
-    "weekly_new_products_explanation": "Produsele noi verificate au fost adăugate la monitorizare și verificate cu succes în această perioadă. Fiecare produs este numărat o singură dată."
+    "safety_gate_records_imported": "Înregistrări Safety Gate noi importate",
+    "weekly_new_products_explanation": "„Produse noi verificate” numără produsele adăugate la monitorizare și verificate cu succes în această perioadă, o singură dată per produs."
   }
 }

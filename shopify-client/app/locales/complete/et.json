@@ -160,7 +160,7 @@
       "notePlaceholder": "Lisage, mida kontrollisite, tarnija tõendid või miks see tagasi lükati."
     },
     "candidateAlerts": "Kandidaatteavitused: {{count}}",
-    "decisionContextDesc": "Otsuse salvestamine dokumenteerib, et see võimalik ohutusvaste on üle vaadatud ja säilitab teie auditi logi. See ei muuda automaatselt teie Shopify toodet ega eemalda seda teie poest.",
+    "decisionContextDesc": "Otsuse salvestamine dokumenteerib, et see võimalik ohutusvaste on üle vaadatud, ja säilitab teie auditilogi. See ei muuda automaatselt teie Shopify toodet ega peida seda teie poes avaldamisest.",
     "decisionContextTitle": "Vastavusotsuste salvestamine",
     "decisionRecorded": "Otsus salvestatud",
     "editInShopify": "Muuda toodet Shopifys",
@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Kontrollige valitud lahendust ja märkmeid.",
       "reviewedStepReactivate": "Aktiveerige uuesti ainult siis, kui ilmneb uus toote tõend.",
       "reviewedTitle": "Ülevaatus juba lõpetatud",
-      "safeLead": "Praegune tulemus on ohutu. Jätkake tooteuuenduste jälgimist.",
+      "safeLead": "Tõenäolist Safety Gate’i vastet ei leitud. Jätkake tooteuuenduste jälgimist.",
       "safeStepClose": "Sulgege see detail ja jätkake teiste aktiivsete teavitustega.",
       "safeStepMonitor": "Hoidke see toode automaatses jälgimises.",
       "safeStepRecheck": "Käivitage uus kontroll, kui pildid, pakend või tarnija muutuvad.",
@@ -199,7 +199,7 @@
     "checkedAt": "Kontrollitud: {{date}}",
     "imageDominated": "See vaste hinnati pildi esikohale seadmisega, nii et visuaalne pakendi sarnasus kaalus üles teksti mittevastavuse.",
     "imageMatch": "Pildi vaste",
-    "imageMatchShort": "{{count}}% pilt",
+    "imageMatchShort": "{{count}}% pildisarnasus",
     "legalProvision": "Õiguslik säte",
     "matchesHint": "Alustage alloleva ülemise vastavuskaardiga ja kinnitage esmalt visuaalne pakend, seejärel mudeli ja brändi üksikasjad.",
     "merchantRecommendation": {
@@ -212,7 +212,7 @@
     "noIssuesFound": "Ohutusprobleeme ei leitud",
     "openProductImage": "Ava pilt toote {{title}} kohta",
     "overallMatch": "Üldine vaste",
-    "overallMatchShort": "{{count}}% üldine",
+    "overallMatchShort": "{{count}}% kokku",
     "potentialRisk": "Võimalik ohutusrisk",
     "primaryRiskFocus": "Peamine riski fookus: {{category}} tasemel {{level}}. Kinnita see enne otsustamist.",
     "productImagesUsed": "Tootepildid: {{used}} / {{provided}}",
@@ -225,8 +225,8 @@
       "fullEvidence": "Täielik Safety Gate'i tõendusmaterjal ({{count}})",
       "groupHelp": {
         "action": "Sulge leid pärast toote müügilt eemaldamist või Shopify's värskendamist.",
-        "different": "Sulge või lükka leid tagasi, sest teie toode on erinev mudel, bränd või partii.",
-        "information": "Hoia leid avatuna, kuni küsite oma tarnijalt partii, mudeli või ohutusdokumente.",
+        "different": "Sulgege või lükake leid tagasi, sest teie toode on teine mudel, bränd või partii.",
+        "information": "Hoidke leid avatuna, sel ajal kui küsite oma tarnijalt partii, mudeli või ohutusdokumente.",
         "other": "Salvesta muu tulemus koos nõutava selgitava märkusega oma auditi jälgimiseks."
       },
       "chooseOutcome": "Vali tulemus",
@@ -284,11 +284,11 @@
       "reviewRecommended": "Ülevaatus soovitatav"
     },
     "supplierFollowUp": {
-      "copy": "Kopeeri tarnija järelkontroll",
+      "copy": "Kopeeri tarnija järelpäring",
       "template": "Tere, me vaatame üle toote {{product}}, sest see võib sobida Safety Gate'i hoiatusega {{alert}} (risk: {{risk}}). Palun kinnitage, kas tegemist on sama mudeli/partiiga, esitage tooteohutuse dokumendid ja selgitage kõiki erinevusi. Vaste põhjus: {{reason}}"
     },
     "technicalDetails": {
-      "description": "Tulemused ja otsingute arvud on siin sügavama ülevaatuse jaoks. Alustage tootefotode, brändi, mudeli ja ülaltoodud soovitatud tegevusega.",
+      "description": "Skoorid ja otsingute arvud on siin põhjalikumaks ülevaatuseks. Alustage tootefotode, brändi, mudeli ja ülaltoodud soovitatud tegevusega.",
       "hide": "Peida üksikasjad",
       "show": "Näita üksikasju",
       "title": "Tehnilised vaste üksikasjad"
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "See käivitab kõigi {{count}} toote täieliku läbivaatuse.",
       "bulkCheckDescription": "Skaneerige esmalt kontrollimata tooted või kaasake kogu kataloog, kui soovite värsket läbivaatust.",
       "bulkCheckSummary": "Hulgikontrolli kokkuvõte",
-      "bulkCheckSummaryDescription": "Hoidke see kokkuvõte kompaktne, et kaupmehed saaksid tulemusi kinnitada ilma teist ekraani avamata.",
+      "bulkCheckSummaryDescription": "Vaadake allpool viimase hulgikontrolli arve ja tulemusi.",
       "bulkCheckTitle": "Kataloogi hulgikontroll",
       "bulkCheckUncheckedSummary": "See kontrollib {{count}} ülejäänud toodet ja jätab vahele {{skip}} juba üle vaadatud üksust.",
       "catalogCoverageDescription": "Kataloogi osa, mis on juba Safety Gate'i vastu kontrollitud.",
@@ -475,7 +475,7 @@
       "recentAlertsTitle": "Kaupmehe otsust vajavad tooted",
       "recommendedAction": "Soovitatav tegevus: vaadake vaste üle ja salvestage otsus.",
       "resolvedRateDescription": "Kui suur osa logitud hoiatustegevusest on juba suletud.",
-      "resolvedRateTitle": "Lahendatud määr",
+      "resolvedRateTitle": "Lahendamise määr",
       "results": {
         "alertCreated": "Hoiatus loodud",
         "completed": "Lõpetatud",
@@ -554,9 +554,9 @@
         "openDecisions": "Avatud otsused",
         "productsCovered": "Kontrollitud tooted"
       },
-      "valueProofDescription": "Näidake meeskonnale, et tellimus ei ole ühekordne skaneerimine: kataloogi katvus, kontrollid, otsused ja ainult lugemiseks mõeldud Shopify juurdepääs jäävad aktiivseks.",
+      "valueProofDescription": "Pidev jälgimine hoiab kataloogi katvuse, kontrollid, otsused ja kirjutuskaitstud Shopify juurdepääsu aktiivsena.",
       "valueProofDescriptionComplete": "Need arvud näitavad praeguse kataloogi salvestatud kontrollitegevust.",
-      "valueProofDescriptionIncomplete": "Käivitage ülejäänud toodete kontrollid, et lisada tulemused praegusesse kataloogi kirjele.",
+      "valueProofDescriptionIncomplete": "Käivitage ülejäänud toodete kontrollid, et lisada tulemused praegusele kataloogikirjele.",
       "valueProofEyebrow": "Katvuse tegevus",
       "valueProofTitle": "Mida ZeroRecall edasi teeb",
       "valueProofTitleComplete": "Igal praegusel tootel on salvestatud kontroll",
@@ -660,7 +660,7 @@
     "safetyBreakdown": {
       "actionDesc": "Leitud vasted EL-i Safety Gate'i aruannetega, mis vajavad ülevaatamist ja lahendamist.",
       "actionLabel": "Nõuab tegevust",
-      "description": "Ülevaade teie tootekataloogi kontrollimisest Euroopa ohutusnimekirjade ja GPSR-direktiivi alusel.",
+      "description": "Ülevaade teie tootekataloogi kontrollimisest Euroopa ohutusnimekirjade ja GPSR-määruse alusel.",
       "eyebrow": "Kataloogi kaitse olek",
       "protectedDesc": "Tooted, mille viimane salvestatud kontroll ei leidnud tõenäolist vastet.",
       "protectedLabel": "Kontrollitud tooted ilma avatud leidudeta",
@@ -1088,7 +1088,7 @@
     "automationStatusEyebrow": "Automaatne jälgimine",
     "automationStatusTitle": "Safety Gate'i jälgimine töötab selle poe jaoks",
     "configuration": "Konfiguratsioon",
-    "configurationDescription": "Hoidke leht keskendunud ühele kaupmehe otsusele: kui range peaks kontrollija olema toodete võrdlemisel Safety Gate'i hoiatustega.",
+    "configurationDescription": "Valige, kui range peaks kontrollija olema toodete võrdlemisel Safety Gate’i hoiatustega.",
     "currentThreshold": "Praegune lävi",
     "currentThresholdDescription": "Madalamad väärtused tuvastavad rohkem võimalikke vasteid. Kõrgemad väärtused vähendavad valepositiivseid tulemusi.",
     "environmentDefault": "Keskkonna vaikeseade",
@@ -1226,7 +1226,7 @@
       "title": "Otsuste ja tõendusmaterjali ajalugu",
       "types": {
         "automatic": "Süsteemisündmus",
-        "bulk": "Hulgi sündmus",
+        "bulk": "Hulgisündmus",
         "manual": "Kaupmehe sündmus"
       }
     },
@@ -1274,7 +1274,7 @@
     "compareProduct": "Võrdle tooteid: {{title}}",
     "coverageFiltersHelp": "Katvus ja avatud leiud on eraldi: muudetud tootel võib olla ka leid, mis ootab ülevaatamist.",
     "coverageIncomplete": "{{count}} toodet vajab ajakohast kontrolli",
-    "coverageScope": "Näidatakse {{visible}} {{total}} kataloogi tootest.",
+    "coverageScope": "Näidatakse {{visible}} toodet kataloogi {{total}} tootest.",
     "csv": {
       "action": "Otsuse tegevus",
       "actor": "Salvestas",
@@ -1308,7 +1308,7 @@
     "download": "Laadi alla CSV",
     "emptyHelp": "Avatud leide pole registreeritud. See ei kinnita, et teie tooted on ohutud. Kontrollige kataloogi katvust ja viimast jälgimiskäivitust.",
     "eventCount": "{{count}} otsuse sündmust",
-    "excluded": "{{count}} {{total}} kataloogi tootest vastavad nendele reeglitele käsitsi kontrollimiseks. Automaatne jälgimine neid välistusi ei kasuta. Olemasolevad leiud jäävad kättesaadavaks.",
+    "excluded": "{{count}} kataloogi {{total}} tootest vastab nendele reeglitele käsitsi kontrollide puhul. Automaatne jälgimine neid välistusi ei kasuta. Olemasolevad leiud jäävad kättesaadavaks.",
     "excludeHelp": "Need reeglid kehtivad käsitsi kontrollidele. Kontrollige mõjutatud tooteid enne salvestamist.",
     "exportHelp": "CSV sisaldab kõiki valitud perioodi ja staatuse leide, sealhulgas ametlikke viiteid, ülevaatuse märkusi ja salvestatud otsuste sündmusi. See on kontrollide register, mitte ohutussertifikaat.",
     "exportReady": "CSV on ette valmistatud. Kui allalaadimine ei alanud, kasutage seda linki:",
@@ -1368,7 +1368,7 @@
     "outcomeLabels": {
       "contactedSupplier": "Ootan tarnijat",
       "falsePositive": "Valepositiivne",
-      "modifiedProduct": "Muudetud toode",
+      "modifiedProduct": "Toode muudetud",
       "notMyProduct": "Mitte minu toode",
       "other": "Muu",
       "removedFromSale": "Müügilt eemaldatud",
@@ -1412,7 +1412,7 @@
     "saveChanges": "Salvesta muudatused",
     "scope": "Leiud alates {{from}} kuni {{to}}",
     "scoreDetails": "Sarnasuse üksikasjad",
-    "scoreHelp": "Need on sarnasuse skoorid, mida kasutatakse ülevaatuse prioriseerimiseks, mitte tõenäosus, et teie toode on ohtlik.",
+    "scoreHelp": "Kasutage seda skoori ülevaatuste prioriseerimiseks. Kontrollige toodet ja mõjutatud partiid ülaltoodud tõendite põhjal. Salvestatud tehisintellekti selgitus võib sisaldada kontrollimata väiteid.",
     "settingsAdvanced": "Täpsem sobitamine ja välistused",
     "shop": "Pood",
     "showMore": "Näita rohkem tooteid",
@@ -1593,7 +1593,7 @@
     "on": "Sees",
     "planUnverified": "Pakett kinnitamata",
     "previousPlan": "Viimati kinnitatud pakett: {{plan}}",
-    "recipient": "Saadetud aadressile {{email}}",
+    "recipient": "Saadetakse aadressile {{email}}",
     "testAccess": "Omaniku testjuurdepääs",
     "weeklyHelp": "Saadetakse esmaspäeviti koos teie jälgimisoleku ja avatud leidudega.",
     "cancelError": {

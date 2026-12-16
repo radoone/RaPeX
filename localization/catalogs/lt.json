@@ -26,7 +26,7 @@
     "hero": {
       "badge": "ES PARDUODANČIOMS SHOPIFY PARDUOTUVĖMS",
       "title": "Raskite galimus atitikmenis su ES įspėjimais net ir be EAN.",
-      "subtitle": "Dirbtinis intelektas palygina jūsų Shopify produktus su ES Safety Gate įspėjimais, naudodamas produkto detales ir nuotraukas. Jis gali aptikti galimus atitikmenis net tada, kai pavadinimai skiriasi arba trūksta EAN, todėl žinote, ką peržiūrėti.",
+      "subtitle": "Palyginame jūsų „Shopify“ katalogo nuotraukas ir duomenis su ES „Safety Gate“ įspėjimais, net kai skiriasi produktų pavadinimai. Kiekviename galimame atitikmenyje matysite, kas panašu ir kokius modelio duomenis patikrinti.",
       "inputPlaceholder": "https://example.com",
       "emailPlaceholder": "jūsų-el.paštas@parduotuvė.com",
       "ctaButton": "Nemokamas skenavimas",
@@ -181,7 +181,7 @@
       "missionTitle": "Kodėl sukūrėme programėlę",
       "missionP1": "Pavojingas produktas jūsų parduotuvėje gali turėti kitą pavadinimą ar pakuotę. Rankinis palyginimas užima daug laiko.",
       "missionP2": "Programėlė randa galimus atitikmenis ir surenka įrodymus vienoje vietoje Shopify administratoriaus skydelyje.",
-      "missionP3": "Mes nedelsiant atsiunčiame jums el. laišką apie naujus galimus atitikmenis. Kai nėra naujų radinių, savaitinis atnaujinimas suteikia ramybės.",
+      "missionP3": "Apie naujus galimus atitikmenis pranešame el. paštu. Savaitės suvestinė neprivaloma.",
       "principlesEyebrow": "Kaip mes dirbame",
       "principlesTitle": "Mūsų principai",
       "principle1Title": "Oficialūs duomenys",
@@ -253,7 +253,7 @@
       "confirmErrorTitle": "Skenavimas nepradėtas",
       "confirmErrorBody": "Nuoroda neteisinga arba pasibaigęs jos galiojimo laikas, arba dienos limitas yra pilnas. Prašykite naujo skenavimo vėliau.",
       "noCatalogBody": "Ši parduotuvė neturi pasiekiamų viešų produktų. Skenavimas nepradėtas.",
-      "invalidDomain": "Įveskite galiojantį myshopify.com domeną, pvz., jūsų-parduotuvė.myshopify.com.",
+      "invalidDomain": "Nepavyko atpažinti „Shopify“ adreso. „Shopify“ administratoriuje atidarykite „Settings → Domains“ ir įveskite adresą, kuris baigiasi myshopify.com.",
       "invalidEmail": "Įveskite galiojantį el. pašto adresą.",
       "submittingTitle": "Siunčiame jūsų užklausą…",
       "submittingBody": "Tikrinama, ar galime apdoroti užklausą.",
@@ -287,14 +287,14 @@
     "quiet": {
       "eyebrow": "DAUGIAU RAMYBĖS",
       "title": "Nereikia kasdien ieškoti įspėjimų",
-      "body": "Po įdiegimo mes stebime Safety Gate už jus. Nauji galimi atitikmenys sukelia nedelsiamą el. laišką; jokių naujų radinių reiškia savaitinį atnaujinimą.",
+      "body": "Apie naujus galimus atitikmenis pranešame el. paštu. Savaitės suvestinė neprivaloma.",
       "note": "Galite sutelkti dėmesį į savo parduotuvę."
     },
     "pricing": {
       "eyebrow": "NUOLATINIS STEBĖJIMAS PO ĮDIEGIMO",
       "title": "Tęskite tikrinimą po pirmojo skenavimo",
-      "body": "Nemokama patikra apima viešą katalogą vieną kartą. Mokama Shopify programėlė vėliau stebi naujus Safety Gate įspėjimus ir pakeistus produktus, siunčia el. laiškus apie naujus galimus sutapimus ir išsaugo jūsų sprendimus.",
-      "period": "/ mėn.",
+      "body": "Pirmoji viso „Shopify“ katalogo patikra nemokama. Gavę rezultatus galite užsisakyti naujų „Safety Gate“ pranešimų ir produktų pakeitimų stebėjimą.",
+      "period": "/ 30 dienų",
       "scope": "Vienai parduotuvei. Parašykite mums el. laišką, kad paprašytumėte prieigos. Apmokestinimas pradedamas per „Shopify“ pasirinkus planą.",
       "installCta": "Įdiegti iš Shopify App Store",
       "cta": "Peržiūrėti vienkartinį nemokamą skenavimą"
@@ -332,7 +332,7 @@
       "visualTitle": "Nuotraukos suteikia kontekstą, kurio pavadinimas negali.",
       "visualBody": "Panaši konstrukcija, pakuotė ar matomi modelio žymėjimai gali padėti susieti skirtingai pavadintus sąrašus. Svarbu ir prieštaringi identifikatoriai bei trūkstami įrodymai: neaiškus atitikimas lieka klausimu peržiūrai.",
       "exampleTitle": "Pažiūrėkite, kaip galimas atitikimas tampa sprendimu",
-      "missing": "EAN ir modelis trūksta sąraše",
+      "missing": "Sąraše trūksta EAN ir modelio",
       "detailTitle": "Ką dirbtinis intelektas pažymėtų peržiūrai",
       "detailBody": "Šioje iliustracijoje: panašus rėmas, vairo jungtis ir ratų dizainas. Šios detalės patvirtina galimą atitikimą; jos nepatvirtina tikslaus modelio.",
       "reviewTitle": "Jūsų sprendimas su pridėtais įrodymais",
@@ -356,7 +356,7 @@
       "bulkTitle": "Masiniai sprendimai užimtam katalogui",
       "bulkBody": "Išspręskite arba atmeskite kelis radinius kartu. Išsaugokite pastabas ir sprendimų istoriją, nekartodami to paties peržiūros veiksmo kiekvienai eilutei.",
       "emailTitle": "El. pašto įspėjimai ir savaitės suvestinės",
-      "emailBody": "Gaukite tiesioginį el. laišką apie naujai sukurtą radinį ir savaitės suvestinę, kai nėra naujų radinių. Pasirinkite gavėją, kalbą ir pranešimų nuostatas.",
+      "emailBody": "Apie naujus galimus atitikmenis pranešame el. paštu. Savaitės suvestinė neprivaloma.",
       "auditTitle": "Patikrinimų ir sprendimų įrašas",
       "auditBody": "Išsaugokite peržiūros rezultatus su veikėju, laiko žyma ir pastabomis. Peržiūrėkite sprendimų istoriją ir eksportuokite patikrinimus bei sprendimus CSV ataskaitoje.",
       "languageTitle": "Sąsaja 24 ES kalbomis",
@@ -368,7 +368,7 @@
       "body": "Kai sukuriama nauja išvada, ZeroRecall gali atsiųsti el. laišką apie produktą, Safety Gate palyginimą ir nuorodą, kad galėtumėte peržiūrėti jį savo Shopify programėlėje. Jums nereikia laikyti programėlės atidarytos, kad gautumėte pranešimą.",
       "whatTitle": "Aiškus kitas žingsnis, o ne tik įspėjimas",
       "whatBody": "Atidarykite radinį, palyginkite nuotraukas ir identifikatorius, tada patikrinkite modelį prieš priimdami sprendimą. Jūsų pranešimo gavėjas, kalba ir nuostatos yra redaguojami Nustatymuose.",
-      "weeklyTitle": "Nėra naujų išvadų? Vis tiek gausite atnaujinimą.",
+      "weeklyTitle": "Pasirenkama savaitės suvestinė",
       "weeklyBody": "Įjungus savaitines suvestines, savaitė be naujų išvadų atneša suvestinę. Esamos atviros išvados vis dar gali reikalauti jūsų dėmesio; nebaigtas stebėjimo vykdymas rodomas kaip nebaigtas.",
       "previewTitle": "Iliustracinis įspėjimo el. laiškas",
       "previewNote": "Pavyzdinis turinys ir iliustracija, o ne tikras įspėjimas ar išsiųstas el. laiškas. Peržiūros mygtukas atidaro toliau pateiktą apžvalgą; tikras el. laiškas nukreipia į jūsų parduotuvės autentifikuotą peržiūros puslapį.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Sukurti šiuo laikotarpiu",
     "weekly_open_snapshot": "Dabar atviri, įskaitant ankstesnius laikotarpius",
     "new_products_checked": "Nauji patikrinti produktai",
-    "safety_gate_records_imported": "Nauji importuoti RAPEX įrašai",
+    "safety_gate_records_imported": "Nauji importuoti „Safety Gate“ įrašai",
     "weekly_new_products_explanation": "Nauji patikrinti produktai šiuo laikotarpiu buvo įtraukti į stebėseną ir sėkmingai patikrinti. Kiekvienas produktas skaičiuojamas tik vieną kartą."
   }
 }

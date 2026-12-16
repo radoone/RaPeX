@@ -97,7 +97,10 @@
       "resolutionHeading": "Rata de rezolvare",
       "resolved": "{{count}} rezolvate",
       "resolvedAndDismissed": "{{resolved}} rezolvate • {{dismissed}} respinse",
-      "totalRecorded": "{{count}} înregistrate în total"
+      "totalRecorded": "{{count}} înregistrate în total",
+      "resolved_one": "{{count}} rezolvată",
+      "resolved_few": "{{count}} rezolvate",
+      "resolved_other": "{{count}} de rezolvate"
     },
     "pagination": {
       "next": "Următorul",
@@ -123,7 +126,7 @@
         "asc": "Cel mai vechi mai întâi",
         "desc": "Cel mai nou mai întâi"
       },
-      "reviewProduct": "Decizie de revizuire pentru {{title}}",
+      "reviewProduct": "Examinați decizia pentru {{title}}",
       "searchLabel": "Căutare alerte",
       "searchPlaceholder": "Căutare după numele produsului...",
       "selectAll": "Selectează toate constatările vizibile",
@@ -180,16 +183,16 @@
     },
     "focus": {
       "criticalLead": "Acest produs are o potrivire cu încredere ridicată. Înregistrează o decizie numai după revizuire.",
-      "criticalStepCompare": "Compară fotografia produsului tău cu prima potrivire Safety Gate de mai jos.",
-      "criticalStepDecide": "Alegeți un rezultat din meniul Înregistrați decizia pe baza revizuirii dvs.",
-      "criticalStepDocument": "Adaugă note interne pentru trasabilitate și urmărire cu furnizorul.",
+      "criticalStepCompare": "Comparați fotografia produsului dvs. cu prima potrivire Safety Gate de mai jos.",
+      "criticalStepDecide": "Alegeți un rezultat din meniul Înregistrează decizia pe baza revizuirii dvs.",
+      "criticalStepDocument": "Adăugați note interne pentru trasabilitate și urmărire cu furnizorul.",
       "criticalTitle": "Acțiune necesară acum",
       "recordedOutcome": "Rezultat înregistrat: {{outcome}}",
       "reviewedLead": "Această alertă nu este activă. Păstrează înregistrările clare pentru audituri.",
       "reviewedStepAudit": "Verifică rezoluția și notele selectate.",
       "reviewedStepReactivate": "Reactivează numai dacă apar noi dovezi ale produsului.",
       "reviewedTitle": "Revizuire deja finalizată",
-      "safeLead": "Rezultatul actual este sigur. Continuă monitorizarea actualizărilor produsului.",
+      "safeLead": "Nu a fost găsită nicio potrivire probabilă în Safety Gate. Continuați să monitorizați actualizările produsului.",
       "safeStepClose": "Închide acest detaliu și continuă cu alte alerte active.",
       "safeStepMonitor": "Păstrează acest produs în monitorizare automată.",
       "safeStepRecheck": "Rulează o nouă verificare dacă se schimbă imaginile, ambalajul sau furnizorul.",
@@ -387,7 +390,7 @@
       "bulkCheckAllSummary": "Aceasta va rula o verificare completă pentru toate cele {{count}} produse.",
       "bulkCheckDescription": "Scanați mai întâi produsele neverificate sau includeți întregul catalog atunci când doriți o nouă verificare.",
       "bulkCheckSummary": "Sumar verificare în masă",
-      "bulkCheckSummaryDescription": "Păstrați acest sumar compact, astfel încât comercianții să poată confirma rezultatele fără a deschide un al doilea ecran.",
+      "bulkCheckSummaryDescription": "Verificați mai jos cele mai recente valori și rezultate ale verificării în bloc.",
       "bulkCheckTitle": "Verificare în masă a catalogului",
       "bulkCheckUncheckedSummary": "Aceasta va verifica {{count}} produse rămase și va sări peste {{skip}} articole deja revizuite.",
       "catalogCoverageDescription": "Ponderea catalogului deja verificată în raport cu Safety Gate.",
@@ -407,7 +410,7 @@
       "criticalBannerTitle_other": "{{count}} de alerte active includ potriviri cu risc ridicat",
       "criticalBannerTitle_plural": "{{count}} alerte active includ potriviri cu risc ridicat",
       "daily": "Zilnic",
-      "dailyAtTime": "Zilnic la 03:47 Europa/Bratislava",
+      "dailyAtTime": "Zilnic la 03:47 Europe/Bratislava",
       "dailyAtTimePlanned": "Programat (zilnic la 03:47)",
       "decisionsClosed": "Decizii închise",
       "demoAlert": {
@@ -554,7 +557,7 @@
         "openDecisions": "Decizii deschise",
         "productsCovered": "Produse verificate"
       },
-      "valueProofDescription": "Arată echipei că abonamentul nu este o scanare unică: acoperirea catalogului, verificările, deciziile și accesul Shopify doar în citire rămân active.",
+      "valueProofDescription": "Monitorizarea continuă menține active acoperirea catalogului, verificările, deciziile și accesul doar în citire la Shopify.",
       "valueProofDescriptionComplete": "Aceste numărători arată activitatea de verificare înregistrată pentru catalogul curent.",
       "valueProofDescriptionIncomplete": "Rulează verificări pentru produsele rămase pentru a adăuga rezultate în înregistrarea curentă a catalogului.",
       "valueProofEyebrow": "Acțiune de acoperire",
@@ -568,7 +571,10 @@
       "warningBannerTitle_one": "{{count}} alertă activă necesită o decizie din partea comerciantului",
       "warningBannerTitle_other": "{{count}} de alerte active necesită decizii din partea comercianților",
       "warningBannerTitle_plural": "{{count}} alerte active necesită decizii din partea comercianților",
-      "withReadOnlyShopifyAccess": "Acces Shopify doar în citire"
+      "withReadOnlyShopifyAccess": "Acces Shopify doar în citire",
+      "valueProofTitleIncomplete_one": "{{count}} produs are o verificare înregistrată",
+      "valueProofTitleIncomplete_few": "{{count}} produse au o verificare înregistrată",
+      "valueProofTitleIncomplete_other": "{{count}} de produse au o verificare înregistrată"
     },
     "bulkCheck": {
       "action": "Verifică toate produsele",
@@ -628,7 +634,10 @@
       "resolved": "{{count}} rezolvate",
       "resolvedAndDismissed": "{{resolved}} rezolvate • {{dismissed}} respinse",
       "scans": "Scanări Safety Gate",
-      "totalRecorded": "{{count}} înregistrate în total"
+      "totalRecorded": "{{count}} înregistrate în total",
+      "resolved_one": "{{count}} rezolvată",
+      "resolved_few": "{{count}} rezolvate",
+      "resolved_other": "{{count}} de rezolvate"
     },
     "monitorCard": {
       "description": "Urmărește alertele, rulează verificări ale catalogului și menține autoritățile de reglementare mulțumite.",
@@ -655,12 +664,15 @@
       "matchCount_one": "{{count}} potrivire găsită",
       "matchCount_other": "{{count}} de potriviri găsite",
       "matchCount_plural": "{{count}} potriviri găsite",
-      "title": "Alerte de siguranță recente"
+      "title": "Alerte de siguranță recente",
+      "active_one": "{{count}} activă",
+      "active_few": "{{count}} active",
+      "active_other": "{{count}} de active"
     },
     "safetyBreakdown": {
       "actionDesc": "Potriviri găsite cu rapoartele EU Safety Gate care necesită examinare și rezolvare.",
       "actionLabel": "Acțiune necesară",
-      "description": "Prezentare generală a verificării catalogului de produse în raport cu listele europene de siguranță și directiva GPSR.",
+      "description": "Prezentare generală a verificării catalogului de produse în raport cu listele europene de siguranță și regulamentul GPSR.",
       "eyebrow": "Starea protecției catalogului",
       "protectedDesc": "Produse a căror ultimă verificare înregistrată nu a găsit nicio potrivire probabilă.",
       "protectedLabel": "Produse verificate fără constatări deschise",
@@ -708,7 +720,13 @@
       "newSetup": "Configurare nouă",
       "open": "{{count}} deschise",
       "productsChecked": "Produse verificate",
-      "resolved": "{{count}} rezolvate"
+      "resolved": "{{count}} rezolvate",
+      "resolved_one": "{{count}} rezolvată",
+      "resolved_few": "{{count}} rezolvate",
+      "resolved_other": "{{count}} de rezolvate",
+      "open_one": "{{count}} deschisă",
+      "open_few": "{{count}} deschise",
+      "open_other": "{{count}} de deschise"
     },
     "title": "ZeroRecall"
   },
@@ -835,7 +853,7 @@
       "lastProductNeedsReview": "Ultima verificare a produsului a creat sau a actualizat un element de revizuire.",
       "lastProductSafe": "Ultima verificare a produsului nu a găsit nicio potrivire probabilă Safety Gate.",
       "lastRun": "Ultima verificare",
-      "lastRunResultWithCounts": "Verificate {{checked}}, {{skipped}} omise neschimbate, {{alerts}} elemente de revizuire create, {{errors}} erori.",
+      "lastRunResultWithCounts": "{{checked}} verificate, {{skipped}} neschimbate omise, {{alerts}} elemente de revizuire create, {{errors}} erori.",
       "noneRemaining": "Fiecare produs actual are un rezultat de verificare salvat.",
       "noRunYet": "Nicio verificare de catalog sau produs nu a fost rulată încă.",
       "percent": "{{percent}}% cu o verificare curentă",
@@ -863,7 +881,7 @@
       "prioritise": "Prioritizează aceste produse pentru acțiune.",
       "productsDescription": "Cele mai recente produse din magazinul tău.",
       "productsFlagged": "Produse semnalate",
-      "productsInScope": "Produse în scop",
+      "productsInScope": "Produse vizate",
       "productsNeedingReview": "Produse care necesită revizuire",
       "title": "Prezentare generală a verificărilor"
     },
@@ -907,11 +925,11 @@
     "stepIndicator": "Pasul {{current}} din {{total}}",
     "steps": {
       "automation": {
-        "description": "Configurează revizuirea priorității și regulile automate de siguranță pentru magazinul tău.",
+        "description": "Configurează revizuirea prioritară și regulile automate de siguranță pentru magazinul tău.",
         "label": "Automatizare siguranță",
         "quarantine": {
           "desc": "Marchează automat produsele pentru revizuire prioritară atunci când se potrivesc cu alertele Safety Gate cu risc serios (prag >= 95%).",
-          "label": "Activează revizuirea priorității",
+          "label": "Activează revizuirea prioritară",
           "title": "Prioritizați riscurile grave"
         },
         "title": "Pasul 3: Monitorizare automată și alerte",
@@ -1004,7 +1022,7 @@
   },
   "resolveActions": {
     "actionTaken": "Acțiune întreprinsă",
-    "contactedSupplier": "Furnizor contactat (în așteptarea răspunsului)",
+    "contactedSupplier": "Am contactat furnizorul",
     "contactPending": "Se așteaptă răspunsul furnizorului",
     "falsePositive": "Fals pozitiv",
     "menuLabel": "Acțiuni de rezolvare",
@@ -1088,7 +1106,7 @@
     "automationStatusEyebrow": "Monitorizare automată",
     "automationStatusTitle": "Monitorizarea Safety Gate funcționează pentru acest magazin",
     "configuration": "Configurație",
-    "configurationDescription": "Păstrați pagina concentrată pe o singură decizie a comerciantului: cât de strict ar trebui să fie verificatorul atunci când compară produsele cu alertele Safety Gate.",
+    "configurationDescription": "Alegeți cât de strict ar trebui să fie verificatorul atunci când compară produsele cu alertele Safety Gate.",
     "currentThreshold": "Prag curent",
     "currentThresholdDescription": "Valorile mai mici surprind mai multe potriviri posibile. Valorile mai mari reduc rezultatele fals pozitive.",
     "environmentDefault": "Valoare implicită a mediului",
@@ -1233,7 +1251,7 @@
     "alerts": {
       "floating": {
         "dismissSelected": "Respinge selecția",
-        "resolveSelected": "Rezolvare selectate",
+        "resolveSelected": "Rezolvă selecția",
         "selectedCount": "{{count}} alertă selectată",
         "selectedCount_few": "{{count}} alerte selectate",
         "selectedCount_many": "{{count}} de alerte selectate",
@@ -1382,7 +1400,7 @@
     "productStatus": "Stare Shopify",
     "productStatusActive": "Activ",
     "productStatusAll": "Toate stările Shopify",
-    "productStatusArchived": "Arhivate",
+    "productStatusArchived": "Arhivat",
     "productStatusDraft": "Ciornă",
     "productStatusUnknown": "Necunoscut",
     "recommended": "Setare recomandată",
@@ -1423,7 +1441,7 @@
     "strictHelp": "Afișează mai puține potriviri posibile și poate rata similitudini mai puțin evidente.",
     "to": "Până la data",
     "unconfirmedIdentifiers": "Identificatorii de catalog disponibili nu confirmă această potrivire. Comparați ambalajul și cereți furnizorului modelul, codul de bare și lotul lipsă.",
-    "unchecked": "Încă neverificate",
+    "unchecked": "Încă neverificat",
     "unsaved": "Aveți modificări nesalvate.",
     "verifyScope": "Rezultatele catalogului se aplică versiunii produsului care a fost verificată. Produsele modificate necesită o nouă verificare.",
     "viewRemainingProducts": "Vizualizați {{count}} produse care necesită o verificare",

@@ -180,7 +180,7 @@
     "missionTitle": "De ce am construit aplicația",
     "missionP1": "Un produs periculos poate avea un nume sau un ambalaj diferit în magazinul dvs. Comparațiile manuale necesită timp.",
     "missionP2": "Aplicația găsește posibile potriviri și colectează dovezi într-un singur loc în Shopify Admin.",
-    "missionP3": "Te anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
+    "missionP3": "Vă anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
     "principlesEyebrow": "Cum lucrăm",
     "principlesTitle": "Principiile noastre",
     "principle1Title": "Date oficiale",
@@ -286,13 +286,13 @@
   "quiet": {
     "eyebrow": "MAI MULTĂ LINIȘTE SUFLETEASCĂ",
     "title": "Nu este nevoie să căutați alerte în fiecare zi",
-    "body": "Te anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
+    "body": "Vă anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
     "note": "Vă puteți concentra pe magazinul dvs."
   },
   "pricing": {
     "eyebrow": "MONITORIZARE CONTINUĂ DUPĂ INSTALARE",
     "title": "Continuați verificarea după prima scanare",
-    "body": "Prima verificare a întregului catalog Shopify este gratuită. După rezultate, te poți abona la monitorizarea alertelor noi Safety Gate și a modificărilor produselor.",
+    "body": "Prima verificare completă a catalogului dvs. Shopify este gratuită. După ce vedeți rezultatele, puteți alege un plan pentru a monitoriza alertele noi Safety Gate și modificările produselor.",
     "period": "/ 30 de zile",
     "scope": "Per magazin. Scrieți-ne pe e-mail pentru a solicita acces. Facturarea începe prin Shopify după ce alegeți un plan.",
     "installCta": "Instalați din Shopify App Store",
@@ -355,7 +355,7 @@
     "bulkTitle": "Decizii în masă pentru un catalog aglomerat",
     "bulkBody": "Rezolvați sau respingeți mai multe constatări împreună. Păstrați note și istoricul deciziilor fără a repeta aceeași acțiune de revizuire pentru fiecare rând.",
     "emailTitle": "Alerte prin e-mail și rezumate săptămânale",
-    "emailBody": "Te anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
+    "emailBody": "Vă anunțăm prin e-mail despre posibile potriviri noi. Rezumatul săptămânal este opțional.",
     "auditTitle": "O înregistrare a verificărilor și deciziilor",
     "auditBody": "Păstrați rezultatele revizuirii cu un actor, marcaj de timp și note. Vizualizați istoricul deciziilor și exportați verificările și deciziile într-un raport CSV.",
     "languageTitle": "O interfață în 24 de limbi UE",

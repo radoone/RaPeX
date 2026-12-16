@@ -181,7 +181,7 @@
       "missionTitle": "Pourquoi nous avons créé l'application",
       "missionP1": "Un produit dangereux peut avoir un nom ou un emballage différent dans votre boutique. Les comparaisons manuelles prennent du temps.",
       "missionP2": "L'application trouve les correspondances possibles et rassemble les preuves en un seul endroit dans l'administration Shopify.",
-      "missionP3": "Nous vous envoyons un e-mail immédiatement pour les nouvelles correspondances possibles. Lorsqu'il n'y a pas de nouveaux signalements, une mise à jour hebdomadaire apporte la tranquillité d'esprit.",
+      "missionP3": "Nous vous signalons les correspondances possibles par e-mail. Le bilan hebdomadaire est facultatif.",
       "principlesEyebrow": "Comment nous travaillons",
       "principlesTitle": "Nos principes",
       "principle1Title": "Données officielles",
@@ -287,14 +287,14 @@
     "quiet": {
       "eyebrow": "PLUS DE TRANQUILLITÉ D'ESPRIT",
       "title": "Pas besoin de rechercher les alertes tous les jours",
-      "body": "Après l'installation, nous surveillons Safety Gate pour vous. Les nouvelles correspondances possibles déclenchent un e-mail immédiat ; l'absence de nouveaux signalements signifie une mise à jour hebdomadaire.",
+      "body": "Nous vous signalons les correspondances possibles par e-mail. Le bilan hebdomadaire est facultatif.",
       "note": "Vous pouvez vous concentrer sur votre boutique."
     },
     "pricing": {
       "eyebrow": "SURVEILLANCE CONTINUE APRÈS L'INSTALLATION",
       "title": "Continuez à vérifier après votre premier scan",
-      "body": "La vérification gratuite couvre votre catalogue public une seule fois. L’application Shopify payante surveille ensuite les nouvelles alertes Safety Gate et les produits modifiés, vous envoie un e-mail en cas de nouvelle correspondance possible et conserve vos décisions.",
-      "period": "/ mois",
+      "body": "La première analyse de tout votre catalogue Shopify est gratuite. Après les résultats, un abonnement permet de suivre les nouvelles alertes Safety Gate et les modifications de produits.",
+      "period": "/ 30 jours",
       "scope": "Par boutique. Écrivez-nous par e-mail pour demander l'accès. La facturation commence via Shopify après le choix d'un forfait.",
       "installCta": "Installer depuis l'App Store Shopify",
       "cta": "Voir le scan gratuit unique"
@@ -356,7 +356,7 @@
       "bulkTitle": "Décisions en masse pour un catalogue volumineux",
       "bulkBody": "Résolvez ou rejetez plusieurs constatations ensemble. Conservez des notes et l'historique des décisions sans répéter la même action de révision pour chaque ligne.",
       "emailTitle": "Alertes par e-mail et résumés hebdomadaires",
-      "emailBody": "Recevez un e-mail immédiat pour une nouvelle constatation et un résumé hebdomadaire lorsqu'il n'y a pas de nouvelles constatations. Choisissez le destinataire, la langue et les préférences de notification.",
+      "emailBody": "Nous vous signalons les correspondances possibles par e-mail. Le bilan hebdomadaire est facultatif.",
       "auditTitle": "Un registre des vérifications et des décisions",
       "auditBody": "Conservez les résultats des révisions avec l'auteur, l'horodatage et des notes. Consultez l'historique des décisions et exportez les vérifications et les décisions dans un rapport CSV.",
       "languageTitle": "Une interface en 24 langues de l'UE",
@@ -368,7 +368,7 @@
       "body": "Lorsqu'une nouvelle constatation est créée, ZeroRecall peut vous envoyer par e-mail le produit, la comparaison Safety Gate et un lien pour l'examiner dans votre application Shopify. Vous n'avez pas besoin de garder l'application ouverte pour recevoir la notification.",
       "whatTitle": "Une prochaine étape claire, pas seulement un avertissement",
       "whatBody": "Ouvrez la constatation, comparez les photos et les identifiants, puis vérifiez le modèle avant de prendre une décision. Votre destinataire de notification, la langue et les préférences sont modifiables dans les paramètres.",
-      "weeklyTitle": "Pas de nouvelles constatations ? Vous recevez quand même une mise à jour.",
+      "weeklyTitle": "Bilan hebdomadaire facultatif",
       "weeklyBody": "Avec les résumés hebdomadaires activés, une semaine sans nouvelles constatations apporte un résumé. Les constatations ouvertes existantes peuvent toujours nécessiter votre attention ; une exécution de surveillance incomplète est affichée comme incomplète.",
       "previewTitle": "Exemple d'e-mail d'alerte",
       "previewNote": "Contenu et illustration à titre d'exemple, il ne s'agit pas d'une alerte réelle ni d'un e-mail envoyé. Le bouton d'aperçu ouvre la procédure ci-dessous ; un véritable e-mail renvoie à la page d'examen authentifiée de votre boutique.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Créés pendant cette période",
     "weekly_open_snapshot": "Ouverts actuellement, y compris les périodes précédentes",
     "new_products_checked": "Nouveaux produits contrôlés",
-    "safety_gate_records_imported": "Nouveaux enregistrements RAPEX importés",
+    "safety_gate_records_imported": "Nouveaux enregistrements Safety Gate importés",
     "weekly_new_products_explanation": "« Nouveaux produits contrôlés » comptabilise les produits ajoutés au suivi et contrôlés avec succès pendant cette période, une seule fois par produit."
   }
 }

@@ -25,7 +25,7 @@
   "hero": {
     "badge": "GĦAL ĦWIENET SHOPIFY LI JBIGĦU FL-UE",
     "title": "Sib tqabbil possibbli ma' twissijiet tal-UE anke mingħajr EAN.",
-    "subtitle": "L-AI tqabbel il-prodotti Shopify tiegħek ma' twissijiet tal-EU Safety Gate billi tuża dettalji u ritratti tal-prodott. Tista' tidentifika tqabbil possibbli anke meta l-ismijiet ivarjaw jew meta jkun nieqes EAN, sabiex tkun taf x'għandek tirrevedi.",
+    "subtitle": "Aħna nqabblu r-ritratti u d-dettalji mill-katalgu Shopify tiegħek ma' twissijiet ta' Safety Gate tal-UE, anke meta l-ismijiet tal-prodotti jkunu differenti. Għal kull taqbila possibbli, ara x'jidher simili u liema dettalji tal-mudell għandek tivverifika.",
     "inputPlaceholder": "your-store.myshopify.com",
     "emailPlaceholder": "l-email-tieghek@hanut.com",
     "ctaButton": "Skannjar b'xejn",
@@ -146,7 +146,7 @@
     "linkAuthority": "Awtorità nazzjonali ({{country}}): {{authority}} ↗",
     "linkAllAuthorities": "Awtoritajiet għall-pajjiżi kollha tal-UE ↗",
     "marketNote": "Il-lingwa ma tiddeterminax il-liġi applikabbli. Iċċekkja l-awtorità għas-suq fejn tbigħ.",
-    "remedies": "Għal recall ta' sigurtà, l-Artikolu 37 tal-GPSR jirrikjedi rimedju effettiv, bla ħlas u f'waqtu, normalment għażla ta' mill-inqas tnejn minn tiswija, sostituzzjoni jew rifużjoni. Ir-regoli nazzjonali jiddeterminaw is-sanzjonijiet; ir-rekwiżiti jvarjaw skont il-prodott u s-suq tal-bejgħ.",
+    "remedies": "Għal irtirar ta' sigurtà, l-Artikolu 37 tal-GPSR jirrikjedi rimedju effettiv, bla ħlas u f'waqtu, normalment għażla ta' mill-inqas tnejn minn tiswija, sostituzzjoni jew rifużjoni. Ir-regoli nazzjonali jiddeterminaw is-sanzjonijiet; ir-rekwiżiti jvarjaw skont il-prodott u s-suq tal-bejgħ.",
     "detailsLabel": "Kuntest legali u sorsi uffiċjali"
   },
   "faq": {
@@ -172,7 +172,7 @@
   },
   "about": {
     "metaTitle": "Dwar ZeroRecall – Monitoraġġ tas-Sigurtà tal-Prodott għal Shopify",
-    "metaDescription": "Aħna ngħinu lill-bejjiegħa ta' Shopify jirrevvedu tqabbil possibbli ma' prodotti perikolużi f'Safety Gate.",
+    "metaDescription": "Aħna ngħinu lill-bejjiegħa ta' Shopify jirrevedu tqabbil possibbli ma' prodotti perikolużi f'Safety Gate.",
     "eyebrow": "Dwarna",
     "title": "Aktar ħin għall-ħanut tiegħek. Aktar serħan il-moħħ.",
     "subtitle": "Irridu li tiffoka fuq il-ħanut tiegħek. Aħna nqabblu l-prodotti tiegħek ma' twissijiet ta' Safety Gate dwar prodotti perikolużi għalik.",
@@ -243,7 +243,7 @@
     "challengeRequired": "Imla l-kontroll tal-bot qabel ma tissottometti.",
     "challengeUnavailable": "Il-kontroll tal-bot mhux disponibbli. Ebda skannjar ma beda; ipprova aktar tard.",
     "verifyEmailTitle": "Iċċekkja l-inbox tiegħek",
-    "verifyEmailBody": "Bgħatnielek link valida għal 30 minuta. Iftaħha u kkonferma fuq is-sit tagħna biex tibda l-iskennjar.",
+    "verifyEmailBody": "Iftaħ ir-riżultat tas-sejba tat-tqabbil fl-email tiegħek biex tibda l-iskannjar.",
     "confirmTitle": "Ikkonferma l-email tiegħek u ibda l-iskannjar",
     "confirmBody": "Aħna niċċekkjaw il-katalgu pubbliku ta' Shopify u nibagħtu r-riżultat bl-email.",
     "confirmButton": "Ikkonferma u ibda l-iskannjar",
@@ -252,7 +252,7 @@
     "confirmErrorTitle": "Skannjar ma bediex",
     "confirmErrorBody": "Il-link hija invalida jew skadiet, jew il-limitu ta' kuljum huwa mimli. Itlob skannjar ġdid aktar tard.",
     "noCatalogBody": "Dan il-ħanut m'għandux prodotti pubbliċi aċċessibbli. Ebda skannjar ma beda.",
-    "invalidDomain": "Ma stajniex nidentifikaw l-indirizz ta' Shopify. Fl-Amministrazzjoni ta' Shopify, iftaħ Settings → Domains u daħħal l-indirizz li jispiċċa b'.myshopify.com.",
+    "invalidDomain": "Ma stajniex nidentifikaw l-indirizz ta' Shopify. Fl-Amministrazzjoni ta' Shopify, iftaħ Settings → Domains u daħħal l-indirizz li jispiċċa b'myshopify.com.",
     "invalidEmail": "Daħħal indirizz email validu.",
     "submittingTitle": "Qed nibagħtu t-talba tiegħek…",
     "submittingBody": "Iċċekkjar jekk nistgħux nipproċessaw it-talba.",
@@ -272,7 +272,7 @@
     "unavailableTitle": "L-iskannjar b'xejn bħalissa mhux disponibbli",
     "unavailableBody": "Ma nistgħux nibdew skannjar bħalissa. Ara riżultat eżempju jew ikkuntattjana.",
     "contactLink": "Ikkuntattjana",
-    "domainHelp": "Daħħal is-sit web tal-ħanut tiegħek, il-URL tal-Amministratur ta' Shopify, jew l-indirizz .myshopify.com. Jekk ma nistgħux nidentifikawh, sib l-indirizz .myshopify.com f'Shopify Admin → Settings → Domains.",
+    "domainHelp": "Daħħal is-sit web tal-ħanut tiegħek, il-URL tal-Amministratur ta' Shopify, jew l-indirizz myshopify.com. Jekk ma nistgħux nidentifikawh, sib l-indirizz myshopify.com f'Shopify Admin → Settings → Domains.",
     "reportTitle": "Rapport sħiħ tal-kontroll",
     "reportDownload": "Niżżel ir-riżultati kollha (CSV)",
     "reportBody": "Jinkludi l-prodotti kollha b’taqbil possibbli. Kontroll ta’ darba. Il-link privata tiskadi wara 30 jum.",
@@ -304,10 +304,10 @@
     "content03": "X'nipproċessaw għal skannjar b'xejn u l-app Shopify, u kemm inżommuha.",
     "content04": "Aġġornat: 19 ta' Ottubru 2026. Aħna proġett indipendenti. Mistoqsijiet u talbiet dwar il-privatezza: <a href=\"mailto:info@zerorecall.online\">info@zerorecall.online</a>.",
     "content05": "Informazzjoni li nipproċessaw",
-    "content06": "<li><strong>Talba għal skannjar b'xejn:</strong> dominju tal-ħanut, l-email tiegħek, lingwa, status tat-talba u rapport. L-email tiegħek tikkonferma t-talba u tirċievi r-rapport.</li>\n<li><strong>Skannjar tal-katalgu pubbliku:</strong> titli tal-prodotti pubbliċi, deskrizzjonijiet, marki, kategoriji, stampi u URLs. Nistgħu wkoll niġbru l-email tan-negozju fuq paġni ta' kuntatt pubbliċi. It-test tal-prodott isir vettori ta' tfittxija għat-tqabbil ma' twissijiet ta' Safety Gate.</li>\n<li><strong>App Shopify installata:</strong> dominju tal-ħanut, snapshots u stampi tal-prodotti, riżultati tal-kontroll, tqabbil possibbli, deċiżjonijiet ta' reviżjoni, settings, preferenzi ta' notifika u dejta meħtieġa tas-sessjoni tal-app.</li>\n<li><strong>Rekords tekniċi:</strong> logs ta' sigurtà u servizz għall-operazzjoni, issolvi l-problemi u protezzjoni.</li>",
+    "content06": "<li><strong>Talba għal skannjar b'xejn:</strong> dominju tal-ħanut, l-email tiegħek, lingwa, status tat-talba u rapport. L-email tiegħek tikkonferma t-talba u tirċievi r-rapport.</li>\n<li><strong>Skannjar tal-katalgu pubbliku:</strong> titli tal-prodotti pubbliċi, deskrizzjonijiet, marki, kategoriji, stampi u URLs. Nistgħu wkoll niġbru l-email tan-negozju fuq paġni ta' kuntatt pubbliċi. It-test tal-prodott isir vettori ta' tfittxija għat-tqabbil ma' twissijiet ta' Safety Gate.</li>\n<li><strong>App Shopify installata:</strong> dominju tal-ħanut, immaġini u ritratti tal-prodotti, riżultati tal-kontroll, tqabbil possibbli, deċiżjonijiet ta' reviżjoni, issettjar, preferenzi ta' notifika u dejta meħtieġa tas-sessjoni tal-app.</li>\n<li><strong>Rekords tekniċi:</strong> reġistri ta' sigurtà u servizz għall-operazzjoni, soluzzjoni ta' problemi u protezzjoni.</li>",
     "content07": "Għaliex u kif nużawha",
     "content08": "Aħna nivverifikaw u nħaddmu skannjar, inqabblu prodotti pubbliċi ma' twissijiet ta' Safety Gate tal-Kummissjoni Ewropea u nibagħtu rapporti. Għal ħwienet installati, aħna nħaddmu kontrolli kontinwi u nżommu l-istorja tar-reviżjoni. Aħna wkoll nipprevjenu l-abbuż u nżommu servizz affidabbli.",
-    "content09": "Nistgħu naħżnu emails tan-negozju pubbliċi u sommarji tal-iskannjar f'lista interna ta' leads biex nivvalutaw u nimmaniġġjaw klijenti potenzjali tal-app. Din l-email mhix meħtieġa biex tibgħat ir-rapport tiegħek. Tqabbil possibbli jappoġġja r-reviżjoni umana, mhux determinazzjonijiet legali jew ta' sigurtà tal-prodott.",
+    "content09": "Nistgħu naħżnu emails tan-negozju pubbliċi u sommarji tal-iskannjar f'lista interna ta' kuntatti kummerċjali biex nivvalutaw u nimmaniġġjaw klijenti potenzjali tal-app. Din l-email mhix meħtieġa biex jintbagħat ir-rapport tiegħek. Tqabbil possibbli jappoġġja r-reviżjoni umana, mhux determinazzjonijiet legali jew ta' sigurtà tal-prodott.",
     "content10": "Żamma u tħassir",
     "content11": "<li><strong>Talba għal skannjar b'xejn u rekord tar-rapport:</strong> skedat għat-tħassir 30 jum wara t-talba.</li>\n<li><strong>Rekords tal-limitu tar-rata u tal-użu ta' kuljum:</strong> skedati għat-tħassir wara 2 ijiem.</li>\n<li><strong>Snapshot tal-katalgu tal-iskannjar pubbliku u vettori ta' tfittxija:</strong> skedati għat-tħassir 90 jum wara li jiġi ssejvjat jew aġġornat kull rekord. Skannjar aktar tard jerġa' jibda t-tajmer għal rekords użati mill-ġdid.</li>\n<li><strong>Storja tal-kontroll tas-sigurtà ta' Shopify:</strong> miżmuma għal 90 jum. Twissijiet, deċiżjonijiet u storja tal-awditjar jibqgħu waqt li l-app tkun installata. Wara d-diżinstallazzjoni, it-talba shop/redact ta' Shopify tikkawża t-tħassir tad-dejta tal-app u s-sessjonijiet maħżuna.</li>\n<li><strong>Logs tas-servizz u rekords tal-fornitur tal-email:</strong> miżmuma skont is-settings u l-politiki ta' żamma ta' Google Cloud u Brevo.</li>",
     "content12": "Il-politiki ta' skadenza tad-database tal-cloud jimmaniġġjaw it-tħassir. Google Cloud jista' jneħħi rekords skaduti wara l-iskadenza ddikjarata.",
@@ -396,6 +396,6 @@
     "audienceTitle": "Għal ħwienet li jbigħu prodotti fiżiċi fl-UE",
     "audienceBody": "Speċjalment utli għal ġugarelli, prodotti tat-trabi, elettronika, kożmetiċi, oġġetti tad-dar u prodotti importati jew white-label. It-tqabbil tar-ritratti bl-AI jista' jgħin meta l-listi tal-fornituri jkollhom identifikaturi mhux kompluti. Safety Gate ikopri prodotti perikolużi mhux tal-ikel.",
     "caseTitle": "Eżempju: titolu mibdul, imbagħad kontroll tal-fornitur",
-    "caseBody": "Xenarju illustrattiv: fornitur jelenka rota tal-bilanċ taħt isem differenti u jħalli barra l-mudell. Dettalji viżwali jwasslu għal taqbila possibbli. Il-merkant iqabbel l-allert u jitlob il-mudell mingħand il-fornitur. Jekk l-evidenza turi prodott differenti, huma jiċħdu s-sejba b'nota; jekk tikkonferma l-prodott affettwat, huma jieħdu l-azzjoni xierqa u jirreġistrawha. Dan huwa eżempju ta' fluss tax-xogħol, mhux każ ta' klijent jew riżultat dirett."
+    "caseBody": "Xenarju illustrattiv: fornitur jelenka rota tal-bilanċ taħt isem differenti u jħalli barra l-mudell. Dettalji viżwali jwasslu għal taqbila possibbli. Il-merkant iqabbel l-allert u jitlob il-mudell mingħand il-fornitur. Jekk l-evidenza turi prodott differenti, hu jiċħad is-sejba b'nota; jekk tikkonferma l-prodott affettwat, jieħu l-azzjoni xierqa u jirreġistrawha. Dan huwa eżempju ta' fluss tax-xogħol, mhux każ ta' klijent jew riżultat dirett."
   }
 }

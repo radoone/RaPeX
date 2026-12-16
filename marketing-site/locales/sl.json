@@ -25,7 +25,7 @@
   "hero": {
     "badge": "ZA TRGOVINE SHOPIFY, KI PRODAJAJO V EU",
     "title": "Poiščite morebitna ujemanja z opozorili EU tudi brez kode EAN.",
-    "subtitle": "AI primerja vaše izdelke Shopify z opozorili EU Safety Gate z uporabo podrobnosti o izdelku in fotografij. Lahko prikaže morebitna ujemanja, tudi če se imena razlikujejo ali manjka EAN, tako da veste, kaj morate pregledati.",
+    "subtitle": "Primerjamo fotografije in podrobnosti iz vašega kataloga Shopify z opozorili EU Safety Gate, tudi če se imena izdelkov razlikujejo. Pri vsakem možnem ujemanju vidite, kaj je podobno in katere podrobnosti modela morate preveriti.",
     "inputPlaceholder": "https://primer.si",
     "emailPlaceholder": "vasa-e-posta@trgovina.com",
     "ctaButton": "Brezplačno skeniranje",
@@ -53,7 +53,7 @@
   },
   "showcase": {
     "eyebrow": "ILUSTRATIVNI PREDOGLEDI",
-    "title": "ZeroRecall v Shopifyu",
+    "title": "Oglejte si ZeroRecall v Shopifyju",
     "intro": "Ti primeri uporabljajo izmišljene izdelke in sporočila.",
     "sample": "Ilustracija",
     "scanKicker": "Skeniranje po potrditvi e-pošte",
@@ -84,11 +84,11 @@
     "note": "Dejanski posnetki zaslona aplikacije iz testne trgovine. Vmesnik je prikazan v angleščini. Imena izdelkov, število in ugotovitve so testni podatki, ne študija primera stranke. Posnetki zaslona so obrezani na aplikacijo; prikazani rezultati so nespremenjeni."
   },
   "preview": {
-    "adminStore": "vaša-trgovina.myshopify.com",
+    "adminStore": "vasa-trgovina.myshopify.com",
     "adminSearch": "Iskanje izdelkov, naročil, aplikacij (⌘K)",
     "breadcrumb": "Izdelki",
     "badgeActive": "Aktivno",
-    "badge": "Predogled skrbnika Shopify",
+    "badge": "Predogled skrbniškega vmesnika Shopify",
     "status": "Potrebno ukrepanje • 92% ujemanje",
     "yourProduct": "Izdelek iz vašega kataloga",
     "yourProductTitle": "Otroški skiro za ravnotežje",
@@ -100,10 +100,10 @@
     "riskHeading": "Resno tveganje: Odpadanje kolesa in nevarnost padca",
     "riskDescription": "Zatič sprednje osi se lahko med normalno uporabo zrahlja, kar predstavlja tveganje za padec in poškodbe.",
     "actionAdvice": "Priporočeno dejanje: Zaustavite prodajo izdelka in preverite certifikat pri dobavitelju.",
-    "btnReview": "Pregled v skrbniku",
+    "btnReview": "Pregled v skrbniškem vmesniku",
     "btnDismiss": "Zavrni opozorilo",
     "btnResolve": "Reši",
-    "caption": "Primerjajte izdelke in zabeležite svojo odločitev v skrbniku Shopify.",
+    "caption": "Primerjajte izdelke in zabeležite svojo odločitev v skrbniškem vmesniku Shopify.",
     "tabReview": "Modal za pregled",
     "tabDashboard": "Nadzorna plošča pokritosti",
     "auditNote": "Odločitve o pregledu so shranjene z datumom in časom."
@@ -157,7 +157,7 @@
     "q2": "Zakaj stalni pregledi?",
     "a2": "Vsak teden se pojavijo nova opozorila. Po namestitvi jih primerjamo z vašimi izdelki.",
     "q3": "Ali aplikacija spreminja moje izdelke?",
-    "a3": "Ne. Prikazuje morebitna ujemanja in dokaze v skrbniku Shopify. Vi se odločite, kaj storiti.",
+    "a3": "Ne. Prikazuje morebitna ujemanja in dokaze v skrbniškem vmesniku Shopify. Vi se odločite, kaj storiti.",
     "q4": "Kaj vključuje brezplačno skeniranje?",
     "a4": "Vsi razpoložljivi izdelki v javnem katalogu Shopify vaše trgovine in povzetek možnih ujemanj po e-pošti. Zasebne ponudbe so izključene; pregled ni potrdilo o varnosti.",
     "q5": "Kaj če ni najdenih možnih ujemanj?",
@@ -179,7 +179,7 @@
     "proofLabel": "Načela izdelka",
     "missionTitle": "Zakaj smo ustvarili aplikacijo",
     "missionP1": "Nevaren izdelek ima lahko v vaši trgovini drugačno ime ali embalažo. Ročne primerjave vzamejo čas.",
-    "missionP2": "Aplikacija najde morebitna ujemanja in zbira dokaze na enem mestu v skrbniku Shopify.",
+    "missionP2": "Aplikacija najde morebitna ujemanja in zbira dokaze na enem mestu v skrbniškem vmesniku Shopify.",
     "missionP3": "O novih možnih ujemanjih vas obvestimo po e-pošti. Tedenski povzetek je izbiren.",
     "principlesEyebrow": "Kako delamo",
     "principlesTitle": "Naša načela",
@@ -280,7 +280,7 @@
     "reportError": "Poročilo ni na voljo ali je povezava potekla. Poskusite znova ali pišite na info@zerorecall.online.",
     "detailsSummary": "Kaj natančno preverimo pri brezplačnem pregledu?",
     "detailsStep1": "<strong>Javni katalog Shopify:</strong> Preberemo javno dostopne nazive, opise, znamke, kategorije in fotografije izdelkov iz vaše trgovine (brez skrbniškega dostopa).",
-    "detailsStep2": "<strong>Primerjava besedila in slik s Safety Gate:</strong> Besedilo in slike pretvorimo v iskalne vektorje ter jih primerjamo s celotno zbirko EU Safety Gate (prej RAPEX).",
+    "detailsStep2": "<strong>Primerjava besedila in slik s Safety Gate:</strong> Besedilo in slike pretvorimo v iskalne vektorje ter jih primerjamo s celotno zbirko EU Safety Gate (prej RAPEX), vključno z izdelki pod drugim prodajnim imenom.",
     "detailsStep3": "<strong>Povzetek po e-pošti in izvoz CSV:</strong> Po zaključku prejmete e-poštni povzetek možnih ujemanj s številkami zadev, uradnimi povezavami EU in datoteko CSV."
   },
   "quiet": {
@@ -394,7 +394,7 @@
     "clearTitle": "Ni bilo najdeno možno ujemanje",
     "clearBody": "Dokončan pregled ni našel možnega ujemanja v indeksiranih zapisih, ki jih je preveril. To ni varnostni certifikat. Nova opozorila in spremembe izdelkov lahko pozneje spremenijo rezultat.",
     "audienceTitle": "Za trgovine, ki prodajajo fizične izdelke v EU",
-    "audienceBody": "Posebej uporabno za igrače, otroške izdelke, elektroniko, kozmetiko, gospodinjske izdelke ter uvožene izdelke ali izdelke pod lastno blagovno znamko. Primerjava fotografij z umetno inteligenco lahko pomaga, ko imajo seznami dobaviteljev nepopolne identifikatorje. Safety Gate pokriva nevarne neživilske izdelke.",
+    "audienceBody": "Posebej uporabno za igrače, otroške izdelke, elektroniko, kozmetiko, gospodinjske izdelke ter uvožene izdelke ali izdelke pod lastno blagovno znamko. Primerjava fotografij z umetno inteligenco lahko pomaga, ko imajo ponudbe dobaviteljev nepopolne identifikatorje. Safety Gate pokriva nevarne neživilske izdelke.",
     "caseTitle": "Primer: spremenjen naslov, nato preverjanje dobavitelja",
     "caseBody": "Ilustrativni scenarij: dobavitelj objavi poganjalec pod drugim imenom in izpusti model. Vizualni detajli vodijo do možnega ujemanja. Trgovec primerja opozorilo in zahteva model od dobavitelja. Če dokazi kažejo na drug izdelek, zavrže ugotovitev z opombo; če potrjujejo prizadeti izdelek, sprejme ustrezne ukrepe in jih zabeleži. To je primer poteka dela, ne primer stranke ali dejanski rezultat."
   }

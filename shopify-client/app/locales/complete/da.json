@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Bekræft den valgte løsning og noter.",
       "reviewedStepReactivate": "Genaktiver kun, hvis der dukker nye produktbeviser op.",
       "reviewedTitle": "Gennemgang allerede afsluttet",
-      "safeLead": "Nuværende resultat er sikkert. Fortsæt med at overvåge produktopdateringer.",
+      "safeLead": "Der blev ikke fundet noget sandsynligt match i Safety Gate. Fortsæt med at overvåge produktopdateringer.",
       "safeStepClose": "Luk denne detalje og fortsæt med andre aktive advarsler.",
       "safeStepMonitor": "Hold dette produkt under automatisk overvågning.",
       "safeStepRecheck": "Kør en ny kontrol, hvis billeder, emballage eller leverandør ændres.",
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "Dette vil køre en fuld gennemgang for alle {{count}} produkter.",
       "bulkCheckDescription": "Scan først ukontrollerede produkter, eller inkluder hele kataloget, når du ønsker en frisk gennemgang.",
       "bulkCheckSummary": "Oversigt over massekontrol",
-      "bulkCheckSummaryDescription": "Hold denne oversigt kompakt, så forhandlere kan bekræfte resultater uden at åbne en anden skærm.",
+      "bulkCheckSummaryDescription": "Se de seneste antal og resultater fra massekontrollen nedenfor.",
       "bulkCheckTitle": "Massekatalogkontrol",
       "bulkCheckUncheckedSummary": "Dette vil kontrollere {{count}} resterende produkter og springe {{skip}} allerede gennemgåede varer over.",
       "catalogCoverageDescription": "Andel af kataloget, der allerede er kontrolleret mod Safety Gate.",
@@ -492,7 +492,7 @@
         "errors": "Fejl",
         "checked": "Tjekket",
         "skipped": "Sprunget over",
-        "stillUnchecked": "Stadig utjekket",
+        "stillUnchecked": "Endnu ikke kontrolleret",
         "totalProducts": "Samlet antal produkter"
       },
       "status": {
@@ -535,7 +535,7 @@
           "criticalTitle_one": "{{count}} muligt match med en alvorlig risiko-advarsel kræver gennemgang",
           "criticalTitle_other": "{{count}} mulige match med en alvorlig risiko-advarsel kræver gennemgang",
           "criticalTitle_plural": "{{count}} mulige match med en alvorlig risiko-advarsel kræver gennemgang",
-          "description": "Potentielle Safety Gate-match kræver en beslutning fra forhandleren. Gennemgå først match; tjek resultater for andre produkter, der forbliver tilgængelige i kataloget.",
+          "description": "Potentielle Safety Gate-match kræver en beslutning fra forhandleren. Gennemgå match først; kontrolresultater for andre produkter forbliver tilgængelige i kataloget.",
           "eyebrow": "Gennemgang påkrævet",
           "title": "{{count}} muligt match kræver gennemgang",
           "title_few": "{{count}} mulige match kræver gennemgang",
@@ -554,7 +554,7 @@
         "openDecisions": "Åbne beslutninger",
         "productsCovered": "Kontrollerede produkter"
       },
-      "valueProofDescription": "Vis teamet, at abonnementet ikke er en engangsscanning: katalogdækning, tjek, beslutninger og skrivebeskyttet Shopify-adgang forbliver aktive.",
+      "valueProofDescription": "Løbende overvågning holder katalogdækning, kontroller, beslutninger og skrivebeskyttet Shopify-adgang aktiv.",
       "valueProofDescriptionComplete": "Disse tællinger viser registreret tjekaktivitet for det aktuelle katalog.",
       "valueProofDescriptionIncomplete": "Kør tjek for de resterende produkter for at tilføje resultater til den aktuelle katalogpost.",
       "valueProofEyebrow": "Dækningshandling",
@@ -662,7 +662,7 @@
     "safetyBreakdown": {
       "actionDesc": "Match fundet med EU Safety Gate-rapporter, der kræver gennemgang og løsning.",
       "actionLabel": "Handling påkrævet",
-      "description": "Oversigt over din produktkatalogverificering i forhold til europæiske sikkerhedslister og GPSR-direktivet.",
+      "description": "Oversigt over din produktkatalogverificering i forhold til europæiske sikkerhedslister og GPSR-forordningen.",
       "eyebrow": "Katalogbeskyttelsesstatus",
       "protectedDesc": "Produkter, hvor det seneste registrerede tjek ikke fandt et sandsynligt match.",
       "protectedLabel": "Kontrollerede produkter uden åbne fund",
@@ -976,7 +976,7 @@
   "portal": {
     "description": "Få adgang til den officielle europæiske Safety Gate-database for at søge efter farlige produkter og se detaljerede sikkerhedsadvarsler.",
     "home": "Safety Gate-startside",
-    "homeDescription": "Få adgang til den officielle Europa-Kommissionens portal",
+    "homeDescription": "Få adgang til Europa-Kommissionens officielle portal",
     "searchDatabase": "Søg i database",
     "searchDescription": "Søg i EU Safety Gate efter farlige produkter",
     "title": "Safety Gate-portal"
@@ -1090,7 +1090,7 @@
     "automationStatusEyebrow": "Automatisk overvågning",
     "automationStatusTitle": "Safety Gate-overvågning fungerer for denne butik",
     "configuration": "Konfiguration",
-    "configurationDescription": "Hold siden fokuseret på én forhandlerbeslutning: hvor streng kontrollen skal være, når produkter sammenlignes med Safety Gate-advarsler.",
+    "configurationDescription": "Vælg, hvor streng kontrollen skal være, når produkter sammenlignes med Safety Gate-advarsler.",
     "currentThreshold": "Nuværende tærskel",
     "currentThresholdDescription": "Lavere værdier fanger flere mulige match. Højere værdier reducerer falske positiver.",
     "environmentDefault": "Miljøstandard",
@@ -1370,7 +1370,7 @@
     "outcomeLabels": {
       "contactedSupplier": "Venter på leverandør",
       "falsePositive": "Falsk positiv",
-      "modifiedProduct": "Ændret produkt",
+      "modifiedProduct": "Produkt ændret",
       "notMyProduct": "Ikke mit produkt",
       "other": "Andet",
       "removedFromSale": "Fjernet fra salg",
@@ -1409,7 +1409,7 @@
       "serious": "Alvorlig risiko",
       "unknown": "Risiko i Safety Gate-advarsel"
     },
-    "runScope": "Produktkontroller: {{products}} · Safety Gate-registreringer overvejet: {{records}} · Nye konstateringer: {{findings}}",
+    "runScope": "Produktkontroller: {{products}} · Behandlede Safety Gate-registreringer: {{records}} · Nye fund: {{findings}}",
     "saved": "Indstillinger gemt.",
     "saveChanges": "Gem ændringer",
     "scope": "Konstateringer fra {{from}} til {{to}}",
@@ -1454,7 +1454,7 @@
   },
   "monitorEvidence": {
     "title": "Overvågningsstatus på rapporteringstidspunktet",
-    "explanation": "Disse operationelle værdier er et øjebliksbillede; filterne nedenfor ændrer dem ikke.",
+    "explanation": "Disse operationelle værdier er et øjebliksbillede; filtrene nedenfor ændrer dem ikke.",
     "initialStatus": "Indledende katalogrevision",
     "imported": "Produkter importeret under indledende revision",
     "monitorStatus": "Seneste overvågningskørsel",

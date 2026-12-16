@@ -457,7 +457,7 @@ const sk = {
           "withReadOnlyShopifyAccess": "Prístup do Shopify iba na čítanie",
           "valueProofEyebrow": "Akcia pre pokrytie",
           "valueProofTitle": "Čo ZeroRecall priebežne robí",
-          "valueProofDescription": "Ukážte tímu, že predplatné nie je jednorazový sken: pokrytie katalógu, kontroly, rozhodnutia a read-only prístup k produktom ostávajú aktívne.",
+          "valueProofDescription": "Priebežný monitoring udržiava pokrytie katalógu, kontroly, rozhodnutia a prístup k produktom iba na čítanie aktívne.",
           "valueProofTitleComplete": "Každý aktuálny produkt má zaznamenanú kontrolu",
           "valueProofTitleIncomplete": "{{count}} produktov má zaznamenanú kontrolu",
           "valueProofDescriptionComplete": "Tieto počty zobrazujú zaznamenané kontroly aktuálneho katalógu.",
@@ -481,7 +481,7 @@ const sk = {
           "emptyProofEvidence": "{{count}} uzavretých rozhodnutí ostáva uložených pre audit.",
           "emptyProofCoverage": "{{count}} produktov má zaznamenaný výsledok kontroly.",
           "demoAlert": {
-            "badge": "Ukážkový workflow",
+            "badge": "Ukážkový postup",
             "sample": "Čo obchodník vidí pri zhode",
             "title": "Nájdená pravdepodobná zhoda so Safety Gate",
             "description": "Aplikácia ukáže Shopify produkt, záznam zo Safety Gate, dôvod zhody a akciu na zaznamenanie rozhodnutia.",
@@ -498,7 +498,7 @@ const sk = {
           "bulkCheckUncheckedSummary": "Skontroluje sa zostávajúcich {{count}} produktov a preskočí sa {{skip}} už skontrolovaných položiek.",
           "latestRun": "Posledný beh",
           "bulkCheckSummary": "Súhrn hromadnej kontroly",
-          "bulkCheckSummaryDescription": "Súhrn ostáva kompaktný, aby obchodník vedel potvrdiť výsledky bez otvárania ďalšej obrazovky.",
+          "bulkCheckSummaryDescription": "Pozrite si nižšie počty a výsledky poslednej hromadnej kontroly.",
           "stats": {
             "totalProducts": "Všetky produkty",
             "alreadyChecked": "Už skontrolované",
@@ -675,7 +675,7 @@ const sk = {
             "brand": "Značka",
             "model": "Model",
             "barcode": "Čiarový kód (GTIN/EAN)",
-            "batch": "Šarža (Batch)"
+            "batch": "Šarža / Séria"
           },
           "groupHelp": {
             "information": "Nález zostane otvorený, kým od dodávateľa zistíte šaržu, model alebo dokumentáciu.",
@@ -781,7 +781,7 @@ const sk = {
           "criticalStepDecide": "Vyberte výsledok v menu Zaznamenať rozhodnutie podľa kontroly.",
           "criticalStepDocument": "Doplňte internú poznámku kvôli dohľadateľnosti a komunikácii s dodávateľom.",
           "safeTitle": "Nie je potrebná urgentná akcia",
-          "safeLead": "Aktuálny výsledok je bezpečný. Pokračujte v monitorovaní zmien produktu.",
+          "safeLead": "Nenašla sa žiadna pravdepodobná zhoda so Safety Gate. Pokračujte v sledovaní zmien produktu.",
           "safeStepMonitor": "Nechajte produkt v automatickom monitorovaní.",
           "safeStepRecheck": "Spustite novú kontrolu pri zmene obrázkov, obalu alebo dodávateľa.",
           "safeStepClose": "Zatvorte detail a pokračujte na ďalšie aktívne upozornenia.",
@@ -1092,7 +1092,7 @@ const sk = {
       },
       "settingsAdmin": {
         "configuration": "Konfigurácia",
-        "configurationDescription": "Stránka je zameraná na jedno rozhodnutie obchodníka: aké prísne má byť porovnávanie produktov s upozorneniami Safety Gate.",
+        "configurationDescription": "Nastavte, aké prísne má byť porovnávanie produktov s upozorneniami Safety Gate.",
         "currentThreshold": "Aktuálny prah",
         "storeSetting": "Nastavenie obchodu",
         "currentThresholdDescription": "Nižšie hodnoty zachytia viac možných zhôd. Vyššie hodnoty znižujú počet falošných poplachov.",
@@ -1215,7 +1215,7 @@ const sk = {
           "monitorTitle": "Platený plán: denný monitoring a reporty",
           "monitorDescription": "Porovnávajte nové Safety Gate alerty s katalógom, exportujte CSV audit reporty a udržiavajte históriu rozhodnutí.",
           "advancedTitle": "Pokročilé: automatizácia a viacjazyčné postupy",
-          "advancedDescription": "Pridajte prioritnú kontrolu, správu dodávateľovi a workflow v jazykoch EÚ."
+          "advancedDescription": "Pridajte prioritnú kontrolu, správu dodávateľovi a postupy v jazykoch EÚ."
         },
         "valueItems": {
           "dailyTitle": "Denný monitoring katalógu",

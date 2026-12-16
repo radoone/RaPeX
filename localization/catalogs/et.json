@@ -24,7 +24,7 @@
       "home": "Avaleht"
     },
     "hero": {
-      "badge": "ELIS MÜÜVATELE SHOPIFY POODIDELE",
+      "badge": "EL-IS MÜÜVATELE SHOPIFY POODIDELE",
       "title": "Leidke võimalikud vasted EL-i hoiatustega isegi ilma EAN-koodita.",
       "subtitle": "Võrdleme teie Shopify kataloogi fotosid ja üksikasju EL-i Safety Gate'i hoiatustega isegi siis, kui tootenimed erinevad. Iga võimaliku vaste puhul näete, mis tundub sarnane ja milliseid mudeli andmeid kontrollida.",
       "inputPlaceholder": "https://example.com",
@@ -181,7 +181,7 @@
       "missionTitle": "Miks me rakenduse ehitasime",
       "missionP1": "Ohtlikul tootel võib teie poes olla teine nimi või pakend. Käsitsi võrdlused võtavad aega.",
       "missionP2": "Rakendus leiab võimalikud vasted ja kogub tõendid ühte kohta Shopify adminis.",
-      "missionP3": "Saadame teile koheselt e-kirja uute võimalike vastete kohta. Kui uusi leide pole, toob iganädalane uuendus meelerahu.",
+      "missionP3": "Teavitame uutest võimalikest vastetest e-postiga. Nädalakokkuvõte on valikuline.",
       "principlesEyebrow": "Kuidas me töötame",
       "principlesTitle": "Meie põhimõtted",
       "principle1Title": "Ametlikud andmed",
@@ -222,7 +222,7 @@
       "alertTitle": "Sarnane toode EL-i hoiatusteates",
       "alertDetail": "Pildid ja tooteandmed viitavad kontrollimist väärt vastele.",
       "decisionTitle": "Teie järgmine samm",
-      "decisionBody": "Võrdle mudelit ja fotosid. Otsusta, kas hoiatus kehtib sinu toote kohta.",
+      "decisionBody": "Võrrelge mudelit ja fotosid. Otsustage, kas hoiatus kehtib teie toote kohta.",
       "disclaimer": "Illustratsioon, mitte tegelik leid.",
       "previewLabel": "Illustreeriv leiu eelvaade",
       "status": "Vajab ülevaatamist",
@@ -287,14 +287,14 @@
     "quiet": {
       "eyebrow": "ROHKEM MEELERAHU",
       "title": "Hoiatusi pole vaja iga päev otsida",
-      "body": "Pärast installimist jälgime Safety Gate'i teie eest. Uued võimalikud vasted käivitavad kohese e-kirja; uute leidude puudumine tähendab iganädalast uuendust.",
+      "body": "Teavitame uutest võimalikest vastetest e-postiga. Nädalakokkuvõte on valikuline.",
       "note": "Saate keskenduda oma poele."
     },
     "pricing": {
       "eyebrow": "PIDEV JÄLGIMINE PÄRAST INSTALLIMIST",
       "title": "Jätka kontrollimist pärast esimest skaneerimist",
-      "body": "Tasuta kontroll hõlmab avalikku kataloogi üks kord. Tasuline Shopify rakendus jälgib seejärel uusi Safety Gate’i teateid ja muudetud tooteid, saadab uute võimalike vastete kohta e-kirju ning säilitab teie otsused.",
-      "period": "/ kuu",
+      "body": "Kogu Shopify kataloogi esimene kontroll on tasuta. Pärast tulemuste nägemist saate tellida uute Safety Gate’i teadete ja tootemuudatuste jälgimise.",
+      "period": "/ 30 päeva",
       "scope": "Poe kohta. Juurdepääsu taotlemiseks saatke meile e-kiri. Arveldamine algab Shopify kaudu pärast paketi valimist.",
       "installCta": "Installi Shopify App Store'ist",
       "cta": "Vaata ühekordset tasuta skaneerimist"
@@ -329,7 +329,7 @@
       "body": "Tarnijad muudavad pealkirju. Kirjetest kaovad mudelinumbrid. ZeroRecall kasutab tehisintellekti, et võrrelda toote üksikasju ja fotosid ametlike EL-i Safety Gate'i andmetega, aidates teil leida võimalikke vasteid, mida täpne tekstotsing võib mööda lasta.",
       "exactTitle": "EAN kõigepealt. Rohkem tõendeid, kui see puudub.",
       "exactBody": "Täpne EAN / GTIN vaste on toote identiteedi tugevaim signaal. Kui identifikaatorid on puudulikud, kaalub AI koos kaubamärki, mudelit, kirjeldust ja eristavaid visuaalseid detaile. Ainuüksi jagatud kategooriast ei piisa.",
-      "visualTitle": "Fotod lisavad konteksti, mida pealkiri ei suuda.",
+      "visualTitle": "Fotod lisavad konteksti, mida pealkiri edasi anda ei suuda.",
       "visualBody": "Sarnane konstruktsioon, pakend või nähtavad mudelimärgistused võivad aidata ühendada erinevalt nimetatud kirjeid. Olulised on ka vastuolulised identifikaatorid ja puuduvad tõendid: ebakindel vaste jääb ülevaatamiseks küsimuseks.",
       "exampleTitle": "Vaadake, kuidas võimalikust vastest saab otsus",
       "missing": "EAN ja mudel puuduvad kirjest",
@@ -353,10 +353,10 @@
       "productBody": "Otsi ühte toodet, käivita käsitsi kontroll või vaata selle viimast Safety Gate'i olekut ja taotle kontrolli otse Shopify tootelehelt.",
       "reviewTitle": "Ülevaatuse järjekord selgete tulemustega",
       "reviewBody": "Võrdle tõendeid, lükka tagasi teine toode, registreeri tehtud toiming või hoia leid avatuna, oodates oma tarnijat. Vaata fotogaleriisid ja linke ametlikele hoiatustele.",
-      "bulkTitle": "Hulgiotsused hõivatud kataloogi jaoks",
+      "bulkTitle": "Hulgiotsused mahuka kataloogi jaoks",
       "bulkBody": "Lahenda või lükka tagasi mitu leidu korraga. Hoia märkmeid ja otsuste ajalugu, kordamata sama ülevaatuse toimingut iga rea jaoks.",
       "emailTitle": "E-posti teavitused ja iganädalased kokkuvõtted",
-      "emailBody": "Saada kohene e-kiri uue leiu kohta ja iganädalane kokkuvõte, kui uusi leide ei ole. Vali saaja, keel ja teavituste eelistused.",
+      "emailBody": "Teavitame uutest võimalikest vastetest e-postiga. Nädalakokkuvõte on valikuline.",
       "auditTitle": "Kontrollide ja otsuste register",
       "auditBody": "Hoia ülevaatuse tulemusi koos tegija, ajatempli ja märkmetega. Vaata otsuste ajalugu ja ekspordi kontrollid ja otsused CSV-aruandena.",
       "languageTitle": "Liides 24 EL-i keeles",
@@ -368,7 +368,7 @@
       "body": "Kui luuakse uus leid, saab ZeroRecall saata e-kirjaga toote, Safety Gate'i võrdluse ja lingi selle ülevaatamiseks sinu Shopify rakenduses. Sa ei pea hoidma rakendust avatuna, et teavitust saada.",
       "whatTitle": "Selge järgmine samm, mitte ainult hoiatus",
       "whatBody": "Ava leid, võrdle fotosid ja identifikaatoreid, seejärel kontrolli mudelit enne otsustamist. Sinu teavituse saaja, keel ja eelistused on seadetes muudetavad.",
-      "weeklyTitle": "Uusi leide pole? Saate siiski uuenduse.",
+      "weeklyTitle": "Valikuline nädalakokkuvõte",
       "weeklyBody": "Kui iganädalased kokkuvõtted on lubatud, toob nädal ilma uute leidudeta kokkuvõtte. Olemasolevad avatud leiud võivad siiski vajada sinu tähelepanu; mittetäielik jälgimiskäik kuvatakse mittetäielikuna.",
       "previewTitle": "Illustreeriv hoiatusteade",
       "previewNote": "Näidissisu ja illustratsioon, mitte tegelik hoiatus ega saadetud e-kiri. Eelvaate nupp avab alloleva ülevaate; tegelik e-kiri lingib sinu poe autentitud ülevaatamislehele.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Loodud sellel perioodil",
     "weekly_open_snapshot": "Praegu avatud, sealhulgas varasematest perioodidest",
     "new_products_checked": "Uued kontrollitud tooted",
-    "safety_gate_records_imported": "RAPEXist imporditud uued kirjed",
+    "safety_gate_records_imported": "Safety Gate'ist imporditud uued kirjed",
     "weekly_new_products_explanation": "Uued kontrollitud tooted on sellel perioodil seiresse lisatud ja edukalt kontrollitud tooted. Iga toodet loendatakse üks kord."
   }
 }

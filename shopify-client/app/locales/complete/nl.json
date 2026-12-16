@@ -189,7 +189,7 @@
       "reviewedStepAudit": "Controleer de geselecteerde oplossing en notities.",
       "reviewedStepReactivate": "Alleen opnieuw activeren als er nieuw productbewijs verschijnt.",
       "reviewedTitle": "Beoordeling al voltooid",
-      "safeLead": "Huidig resultaat is veilig. Blijf productupdates monitoren.",
+      "safeLead": "Er is geen waarschijnlijke Safety Gate-overeenkomst gevonden. Blijf productupdates monitoren.",
       "safeStepClose": "Sluit dit detail en ga verder met andere actieve waarschuwingen.",
       "safeStepMonitor": "Houd dit product in automatische monitoring.",
       "safeStepRecheck": "Voer een nieuwe controle uit als afbeeldingen, verpakking of leverancier veranderen.",
@@ -211,8 +211,8 @@
     "modalHeading": "Safety Gate-match beoordelen",
     "noIssuesFound": "Geen veiligheidsproblemen gevonden",
     "openProductImage": "Afbeelding openen voor {{title}}",
-    "overallMatch": "Algemene match",
-    "overallMatchShort": "{{count}}% algemeen",
+    "overallMatch": "Totale match",
+    "overallMatchShort": "{{count}}% totaal",
     "potentialRisk": "Potentieel veiligheidsrisico",
     "primaryRiskFocus": "Primaire risicofocus: {{category}} op {{level}}-niveau. Bevestig dit eerst voordat u een beslissing neemt.",
     "productImagesUsed": "Productafbeeldingen: {{used}} / {{provided}}",
@@ -280,7 +280,7 @@
       "matchType": "Type overeenkomst",
       "nextStep": "Volgende stap",
       "noLikelyMatch": "Geen waarschijnlijke overeenkomst",
-      "overallMatch": "Algemene score",
+      "overallMatch": "Totaalscore",
       "reviewRecommended": "Beoordeling aanbevolen"
     },
     "supplierFollowUp": {
@@ -387,7 +387,7 @@
       "bulkCheckAllSummary": "Dit voert een volledige controle uit voor alle {{count}} producten.",
       "bulkCheckDescription": "Scan eerst ongecontroleerde producten, of neem de hele catalogus op wanneer u een nieuwe controle wilt uitvoeren.",
       "bulkCheckSummary": "Samenvatting bulkcontrole",
-      "bulkCheckSummaryDescription": "Houd deze samenvatting compact, zodat handelaars de resultaten kunnen bevestigen zonder een tweede scherm te openen.",
+      "bulkCheckSummaryDescription": "Bekijk hieronder de nieuwste aantallen en resultaten van de bulkcontrole.",
       "bulkCheckTitle": "Bulk cataloguscontrole",
       "bulkCheckUncheckedSummary": "Dit controleert {{count}} resterende producten en slaat {{skip}} reeds beoordeelde items over.",
       "catalogCoverageDescription": "Aandeel van de catalogus dat al is gecontroleerd tegen Safety Gate.",
@@ -554,7 +554,7 @@
         "openDecisions": "Openstaande beslissingen",
         "productsCovered": "Gecontroleerde producten"
       },
-      "valueProofDescription": "Laat het team zien dat het abonnement geen eenmalige scan is: catalogusdekking, controles, beslissingen en alleen-lezen Shopify-toegang blijven actief.",
+      "valueProofDescription": "Doorlopende monitoring houdt de catalogusdekking, controles, beslissingen en alleen-lezentoegang tot Shopify actief.",
       "valueProofDescriptionComplete": "Deze tellingen tonen de vastgelegde controleactiviteit voor de huidige catalogus.",
       "valueProofDescriptionIncomplete": "Voer controles uit voor de resterende producten om resultaten toe te voegen aan het huidige catalogusrecord.",
       "valueProofEyebrow": "Dekkingsactie",
@@ -660,7 +660,7 @@
     "safetyBreakdown": {
       "actionDesc": "Overeenkomsten gevonden met EU Safety Gate-rapporten die beoordeling en oplossing vereisen.",
       "actionLabel": "Actie vereist",
-      "description": "Overzicht van de verificatie van uw productcatalogus aan de hand van Europese veiligheidslijsten en de GPSR-richtlijn.",
+      "description": "Overzicht van de verificatie van uw productcatalogus aan de hand van Europese veiligheidslijsten en de GPSR-verordening.",
       "eyebrow": "Status catalogusbeveiliging",
       "protectedDesc": "Producten waarbij de laatst geregistreerde controle geen waarschijnlijke overeenkomst heeft gevonden.",
       "protectedLabel": "Gecontroleerde producten zonder openstaande bevindingen",
@@ -1088,7 +1088,7 @@
     "automationStatusEyebrow": "Automatische monitoring",
     "automationStatusTitle": "Safety Gate-monitoring werkt voor deze winkel",
     "configuration": "Configuratie",
-    "configurationDescription": "Houd de pagina gericht op één beslissing van de handelaar: hoe strikt de controleur moet zijn bij het vergelijken van producten met Safety Gate-waarschuwingen.",
+    "configurationDescription": "Kies hoe strikt de controleur moet zijn bij het vergelijken van producten met Safety Gate-meldingen.",
     "currentThreshold": "Huidige drempel",
     "currentThresholdDescription": "Lagere waarden vangen meer mogelijke overeenkomsten. Hogere waarden verminderen vals-positieven.",
     "environmentDefault": "Omgevingsstandaard",
@@ -1123,7 +1123,7 @@
       "monitoringTitle": "Doorlopende EU-monitoring",
       "teamDescription": "Prioriteitsbeoordeling, leveranciersdocumentatie en filters helpen uw team sneller echte beslissingen te nemen.",
       "teamTitle": "Beoordelingsworkflow",
-      "title": "Wat uw winkel gedekt houdt"
+      "title": "Wat voor uw winkel gedekt blijft"
     },
     "matchingStrictness": "Striktheid van overeenkomst",
     "mode": {
@@ -1247,7 +1247,7 @@
         "highRisk": "Alleen hoog risico",
         "highRiskDesc": "Ernstige risiconiveaus die actie vereisen.",
         "needsReview": "Moet worden beoordeeld",
-        "needsReviewDesc": "In afwachting van veiligheidswaarschuwingen.",
+        "needsReviewDesc": "Openstaande veiligheidswaarschuwingen.",
         "resolved": "Opgelost/genegeerd",
         "resolvedDesc": "Eerdere waarschuwingen bewaard voor auditing.",
         "title": "Snelfilters"
@@ -1268,7 +1268,7 @@
     "broadHelp": "Omvat meer mogelijke overeenkomsten en vereist mogelijk meer handmatige beoordeling.",
     "cannotCompare": "Kan niet vergelijken",
     "catalogGlobalAction": "Controleer {{count}} producten in de catalogus",
-    "catalogScopeHelp": "Dekking omvat alle Shopify-catalogusproducten, inclusief actieve, concept- en gearchiveerde items. Filters wijzigen alleen deze lijst, niet de dekking of monitoringbereik.",
+    "catalogScopeHelp": "De dekking omvat alle producten in de Shopify-catalogus, inclusief actieve, concept- en gearchiveerde artikelen. Filters wijzigen alleen deze lijst, niet de dekking of het monitoringbereik.",
     "clearFilters": "Filters wissen",
     "compare": "Producten vergelijken",
     "compareProduct": "Producten vergelijken: {{title}}",
@@ -1368,7 +1368,7 @@
     "outcomeLabels": {
       "contactedSupplier": "Wachten op leverancier",
       "falsePositive": "Vals-positief",
-      "modifiedProduct": "Gewijzigd product",
+      "modifiedProduct": "Product gewijzigd",
       "notMyProduct": "Niet mijn product",
       "other": "Overig",
       "removedFromSale": "Uit de verkoop gehaald",
@@ -1407,7 +1407,7 @@
       "serious": "Ernstig risico",
       "unknown": "Risico in Safety Gate-waarschuwing"
     },
-    "runScope": "Productcontroles: {{products}} · Overwogen Safety Gate-records: {{records}} · Nieuwe bevindingen: {{findings}}",
+    "runScope": "Productcontroles: {{products}} · Beoordeelde Safety Gate-records: {{records}} · Nieuwe bevindingen: {{findings}}",
     "saved": "Instellingen opgeslagen.",
     "saveChanges": "Wijzigingen opslaan",
     "scope": "Bevindingen van {{from}} tot {{to}}",

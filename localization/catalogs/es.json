@@ -181,7 +181,7 @@
       "missionTitle": "Por qué creamos la aplicación",
       "missionP1": "Un producto peligroso puede tener un nombre o embalaje diferente en su tienda. Las comparaciones manuales llevan tiempo.",
       "missionP2": "La aplicación encuentra posibles coincidencias y reúne pruebas en un solo lugar en Shopify Admin.",
-      "missionP3": "Le enviamos un correo electrónico inmediatamente sobre nuevas posibles coincidencias. Cuando no hay nuevos hallazgos, una actualización semanal le brinda tranquilidad.",
+      "missionP3": "Le avisamos por correo electrónico de nuevas posibles coincidencias. Los resúmenes semanales son opcionales.",
       "principlesEyebrow": "Cómo trabajamos",
       "principlesTitle": "Nuestros principios",
       "principle1Title": "Datos oficiales",
@@ -281,20 +281,20 @@
       "reportError": "Informe no disponible o enlace caducado. Inténtelo de nuevo o escriba a info@zerorecall.online.",
       "detailsSummary": "¿Qué comprobamos exactamente en el escaneo gratuito?",
       "detailsStep1": "<strong>Catálogo público de Shopify:</strong> Leemos títulos, descripciones, marcas, categorías y fotos públicas de su tienda (sin acceso al panel de administración).",
-      "detailsStep2": "<strong>Comparación de texto e imagen con Safety Gate:</strong> Convertimos textos e imágenes en vectores de búsqueda y los comparamos con toda la base de datos Safety Gate de la UE (antes RAPEX).",
+      "detailsStep2": "<strong>Comparación de texto e imagen con Safety Gate:</strong> Convertimos textos e imágenes en vectores de búsqueda y los comparamos con toda la base de datos Safety Gate de la UE (antes RAPEX), incluidos los artículos publicados con un nombre comercial diferente.",
       "detailsStep3": "<strong>Resumen por correo y exportación CSV:</strong> Al finalizar, recibirá por correo las posibles coincidencias con números de caso, enlaces oficiales de la UE y descarga en CSV."
     },
     "quiet": {
       "eyebrow": "MÁS TRANQUILIDAD",
       "title": "No es necesario buscar alertas todos los días",
-      "body": "Después de la instalación, monitorizamos Safety Gate por usted. Las nuevas posibles coincidencias activan un correo electrónico inmediato; la ausencia de nuevos hallazgos significa una actualización semanal.",
+      "body": "Le avisamos por correo electrónico de nuevas posibles coincidencias. Los resúmenes semanales son opcionales.",
       "note": "Puede concentrarse en su tienda."
     },
     "pricing": {
       "eyebrow": "MONITORIZACIÓN CONTINUA DESPUÉS DE LA INSTALACIÓN",
       "title": "Siga comprobando después de su primer escaneo",
-      "body": "La revisión gratuita cubre su catálogo público una sola vez. La aplicación Shopify de pago sigue las nuevas alertas Safety Gate y los productos modificados, envía correos sobre nuevas posibles coincidencias y conserva sus decisiones de revisión.",
-      "period": "/ mes",
+      "body": "El primer análisis de todo su catálogo de Shopify es gratuito. Tras ver los resultados, puede elegir un plan para seguir las nuevas alertas de Safety Gate y los cambios de productos.",
+      "period": "/ 30 días",
       "scope": "Por tienda. Escríbanos por correo electrónico para solicitar acceso. La facturación comienza a través de Shopify después de elegir un plan.",
       "installCta": "Instalar desde Shopify App Store",
       "cta": "Ver el escaneo gratuito único"
@@ -356,7 +356,7 @@
       "bulkTitle": "Decisiones masivas para un catálogo ajetreado",
       "bulkBody": "Resuelva o descarte múltiples hallazgos juntos. Mantenga notas e historial de decisiones sin repetir la misma acción de revisión para cada fila.",
       "emailTitle": "Alertas por correo electrónico y resúmenes semanales",
-      "emailBody": "Reciba un correo electrónico inmediato para un hallazgo recién creado y un resumen semanal cuando no haya nuevos hallazgos. Elija el destinatario, el idioma y las preferencias de notificación.",
+      "emailBody": "Le avisamos por correo electrónico de nuevas posibles coincidencias. Los resúmenes semanales son opcionales.",
       "auditTitle": "Un registro de comprobaciones y decisiones",
       "auditBody": "Conserve los resultados de la revisión con un actor, marca de tiempo y notas. Vea el historial de decisiones y exporte comprobaciones y decisiones en un informe CSV.",
       "languageTitle": "Una interfaz en 24 idiomas de la UE",
@@ -368,7 +368,7 @@
       "body": "Cuando se crea un nuevo hallazgo, ZeroRecall puede enviarle por correo electrónico el producto, la comparación de Safety Gate y un enlace para revisarlo en su aplicación de Shopify. No tiene que mantener la aplicación abierta para recibir la notificación.",
       "whatTitle": "Un siguiente paso claro, no solo una advertencia",
       "whatBody": "Abra el hallazgo, compare las fotos y los identificadores, luego verifique el modelo antes de decidir. Su destinatario de notificación, idioma y preferencias son editables en Configuración.",
-      "weeklyTitle": "¿No hay nuevos hallazgos? Aún recibirá una actualización.",
+      "weeklyTitle": "Resumen semanal opcional",
       "weeklyBody": "Con los resúmenes semanales habilitados, una semana sin nuevos hallazgos trae un resumen. Los hallazgos abiertos existentes aún pueden necesitar su atención; una ejecución de monitorización incompleta se muestra como incompleta.",
       "previewTitle": "Correo electrónico de alerta ilustrativo",
       "previewNote": "Contenido e ilustración de ejemplo, no una alerta real ni un correo electrónico enviado. El botón de vista previa abre el tutorial a continuación; un correo electrónico real enlaza a la página de revisión autenticada de su tienda.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "Creados durante este período",
     "weekly_open_snapshot": "Abiertos ahora, incluidos períodos anteriores",
     "new_products_checked": "Nuevos productos comprobados",
-    "safety_gate_records_imported": "Nuevos registros de RAPEX importados",
+    "safety_gate_records_imported": "Nuevos registros de Safety Gate importados",
     "weekly_new_products_explanation": "«Nuevos productos comprobados» cuenta los productos añadidos a la monitorización y comprobados correctamente durante este período, una vez por producto."
   }
 }

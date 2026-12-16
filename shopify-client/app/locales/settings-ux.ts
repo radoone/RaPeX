@@ -15,7 +15,7 @@ export const settingsUxCopy = {
     supportBody: "Máte dotazy ke kontrolám Safety Gate, fakturaci nebo upozorněním? Kontaktujte naši podporu nebo otevřete oficiální portál EU Safety Gate.",
   },
   da: {
-    discard: "Kassér",
+    discard: "Fortryd",
     supportTitle: "Hjælp og support",
     supportBody: "Spørgsmål om Safety Gate-kontroller, fakturering eller advarsler? Kontakt vores supportteam, eller åbn den officielle EU Safety Gate-portal.",
   },

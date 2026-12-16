@@ -181,7 +181,7 @@
       "missionTitle": "Warum wir die App entwickelt haben",
       "missionP1": "Ein gefährliches Produkt kann in Ihrem Shop einen anderen Namen oder eine andere Verpackung haben. Manuelle Vergleiche kosten Zeit.",
       "missionP2": "Die App findet mögliche Übereinstimmungen und sammelt Nachweise an einem Ort im Shopify Admin.",
-      "missionP3": "Wir senden Ihnen sofort eine E-Mail über neue mögliche Übereinstimmungen. Wenn es keine neuen Befunde gibt, sorgt ein wöchentliches Update für Sorgenfreiheit.",
+      "missionP3": "Bei neuen möglichen Übereinstimmungen erhalten Sie eine E-Mail. Wochenberichte sind optional.",
       "principlesEyebrow": "So arbeiten wir",
       "principlesTitle": "Unsere Prinzipien",
       "principle1Title": "Offizielle Daten",
@@ -287,14 +287,14 @@
     "quiet": {
       "eyebrow": "MEHR SORGENFREIHEIT",
       "title": "Sie müssen nicht jeden Tag nach Warnungen suchen",
-      "body": "Nach der Installation überwachen wir Safety Gate für Sie. Neue mögliche Übereinstimmungen lösen eine sofortige E-Mail aus; keine neuen Befunde bedeuten ein wöchentliches Update.",
+      "body": "Bei neuen möglichen Übereinstimmungen erhalten Sie eine E-Mail. Wochenberichte sind optional.",
       "note": "Sie können sich auf Ihren Shop konzentrieren."
     },
     "pricing": {
       "eyebrow": "LAUFENDE ÜBERWACHUNG NACH DER INSTALLATION",
       "title": "Nach dem ersten Scan weiter prüfen",
-      "body": "Die kostenlose Prüfung erfasst Ihren öffentlichen Katalog einmalig. Die kostenpflichtige Shopify-App überwacht anschließend neue Safety-Gate-Warnmeldungen und geänderte Produkte, informiert per E-Mail über neue mögliche Übereinstimmungen und speichert Ihre Prüfentscheidungen.",
-      "period": "/ Monat",
+      "body": "Die erste Prüfung Ihres gesamten Shopify-Katalogs ist kostenlos. Wählen Sie nach Vorliegen der Ergebnisse einen Tarif, um neue Safety-Gate-Meldungen und Produktänderungen zu überwachen.",
+      "period": "/ 30 Tage",
       "scope": "Pro Shop. Schreiben Sie uns eine E-Mail, um Zugang anzufordern. Die Abrechnung erfolgt über Shopify, nachdem Sie einen Plan ausgewählt haben.",
       "installCta": "Im Shopify App Store installieren",
       "cta": "Den einmaligen kostenlosen Scan ansehen"
@@ -327,9 +327,9 @@
     "ai": {
       "title": "Ein anderer Name. Ein bekanntes Produkt.",
       "body": "Lieferanten ändern Titel. Angebote verlieren Modellnummern. ZeroRecall nutzt KI, um Produktdetails und Fotos mit offiziellen EU-Safety-Gate-Datensätzen zu vergleichen. Dies hilft Ihnen, mögliche Übereinstimmungen zu erkennen, die eine exakte Textsuche übersehen könnte.",
-      "exactTitle": "EAN zuerst. Mehr Beweise, wenn sie fehlen.",
+      "exactTitle": "EAN zuerst. Weitere Nachweise, wenn sie fehlt.",
       "exactBody": "Eine exakte EAN / GTIN-Übereinstimmung ist das stärkste Signal für die Produktidentität. Wenn Identifikatoren unvollständig sind, berücksichtigt die KI Marke, Modell, Beschreibung und markante visuelle Details zusammen. Eine gemeinsame Kategorie allein ist nicht ausreichend.",
-      "visualTitle": "Fotos fügen Kontext hinzu, den ein Titel nicht kann.",
+      "visualTitle": "Fotos liefern Kontext, den ein Titel nicht geben kann.",
       "visualBody": "Ähnliche Konstruktion, Verpackung oder sichtbare Modellkennzeichnungen können helfen, unterschiedlich benannte Angebote zu verbinden. Widersprüchliche Identifikatoren und fehlende Beweise sind ebenfalls wichtig: Eine unsichere Übereinstimmung bleibt eine Frage zur Überprüfung.",
       "exampleTitle": "Sehen Sie, wie aus einer möglichen Übereinstimmung eine Entscheidung wird",
       "missing": "EAN und Modell fehlen im Angebot",
@@ -356,7 +356,7 @@
       "bulkTitle": "Massenentscheidungen für einen umfangreichen Katalog",
       "bulkBody": "Lösen oder verwerfen Sie mehrere Befunde zusammen. Führen Sie Notizen und eine Entscheidungshistorie, ohne dieselbe Überprüfungsaktion für jede Zeile zu wiederholen.",
       "emailTitle": "E-Mail-Benachrichtigungen und wöchentliche Zusammenfassungen",
-      "emailBody": "Erhalten Sie eine sofortige E-Mail für einen neu erstellten Befund und eine wöchentliche Zusammenfassung, wenn keine neuen Befunde vorliegen. Wählen Sie Empfänger, Sprache und Benachrichtigungseinstellungen.",
+      "emailBody": "Bei neuen möglichen Übereinstimmungen erhalten Sie eine E-Mail. Wochenberichte sind optional.",
       "auditTitle": "Eine Aufzeichnung von Prüfungen und Entscheidungen",
       "auditBody": "Halten Sie Überprüfungsergebnisse mit Akteur, Zeitstempel und Notizen fest. Zeigen Sie die Entscheidungshistorie an und exportieren Sie Prüfungen und Entscheidungen in einem CSV-Bericht.",
       "languageTitle": "Eine Benutzeroberfläche in 24 EU-Sprachen",
@@ -368,7 +368,7 @@
       "body": "Wenn ein neuer Befund erstellt wird, kann ZeroRecall das Produkt, den Safety-Gate-Vergleich und einen Link zur Überprüfung in Ihrer Shopify-App per E-Mail senden. Sie müssen die App nicht geöffnet lassen, um die Benachrichtigung zu erhalten.",
       "whatTitle": "Ein klarer nächster Schritt, nicht nur eine Warnung",
       "whatBody": "Öffnen Sie den Befund, vergleichen Sie die Fotos und Identifikatoren und überprüfen Sie dann das Modell, bevor Sie sich entscheiden. Ihr Benachrichtigungsempfänger, die Sprache und die Präferenzen können in den Einstellungen bearbeitet werden.",
-      "weeklyTitle": "Keine neuen Befunde? Sie erhalten trotzdem ein Update.",
+      "weeklyTitle": "Optionaler Wochenbericht",
       "weeklyBody": "Wenn wöchentliche Zusammenfassungen aktiviert sind, erhalten Sie in einer Woche ohne neue Befunde eine Zusammenfassung. Bestehende offene Befunde können weiterhin Ihre Aufmerksamkeit erfordern; ein unvollständiger Überwachungslauf wird als unvollständig angezeigt.",
       "previewTitle": "Illustrative Benachrichtigungs-E-Mail",
       "previewNote": "Beispielinhalt und Illustration, keine echte Warnung oder gesendete E-Mail. Die Vorschau-Schaltfläche öffnet die unten stehende Anleitung; eine echte E-Mail verlinkt zu Ihrer authentifizierten Überprüfungsseite des Shops.",
@@ -491,7 +491,7 @@
     "weekly_new_period": "In diesem Zeitraum erstellt",
     "weekly_open_snapshot": "Derzeit offen, auch aus früheren Zeiträumen",
     "new_products_checked": "Neue geprüfte Produkte",
-    "safety_gate_records_imported": "Neue importierte RAPEX-Einträge",
+    "safety_gate_records_imported": "Neue importierte Safety-Gate-Einträge",
     "weekly_new_products_explanation": "„Neue geprüfte Produkte“ zählt Produkte, die in diesem Zeitraum zur Überwachung hinzugefügt und erfolgreich geprüft wurden – jeweils einmal pro Produkt."
   }
 }
