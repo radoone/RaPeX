@@ -26,5 +26,6 @@
   "retry": "Réessayer le contrôle",
   "excluded": "Ce produit a été ignoré selon vos règles d'exclusion pour les contrôles manuels.",
   "seriousRisk": "Grave",
-  "changed": "Modifié depuis le dernier contrôle"
+  "changed": "Modifié depuis le dernier contrôle",
+  "otherRisk": "Autre risque"
 }

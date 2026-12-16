@@ -26,5 +26,6 @@
   "retry": "Zopakovať kontrolu",
   "excluded": "Tento produkt sa nekontroloval pre pravidlá vylúčenia z ručnej kontroly.",
   "seriousRisk": "Vážne",
-  "changed": "Zmenené od poslednej kontroly"
+  "changed": "Zmenené od poslednej kontroly",
+  "otherRisk": "Iné riziko"
 }

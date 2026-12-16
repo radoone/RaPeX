@@ -33,26 +33,9 @@ export function AlertBadge({
     );
   }
 
-  let displayText = cleanRiskLabel(alertType || alertLevel || "Unknown");
-
-  if (!alertType && alertLevel && alertLevel !== "Unknown") {
-    const normalized = alertLevel.toLowerCase();
-    if (normalized.includes("chemical")) {
-      displayText = "Chemical";
-    } else if (normalized.includes("injuries")) {
-      displayText = "Injuries";
-    } else if (normalized.includes("fire")) {
-      displayText = "Fire";
-    } else if (normalized.includes("electric")) {
-      displayText = "Electric shock";
-    } else {
-      displayText = cleanRiskLabel(alertLevel);
-    }
-  }
-
   return (
     <s-badge tone={tone} title={riskDescription || undefined}>
-      {localizeRisk(displayText, t)}
+      {localizeRisk(alertType || alertLevel, t)}
     </s-badge>
   );
 }
@@ -60,10 +43,10 @@ export function AlertBadge({
 export function cleanRiskLabel(value?: string | null): string {
   const cleaned = (value || "Unknown")
     .replace(/\s*\/\s*other\b/gi, "")
-    .replace(/\bother risk\b/gi, "Safety risk")
+    .replace(/\bother risk(?:\s+levels?)?\b/gi, "Other risk")
     .trim();
 
-  return cleaned || "Safety risk";
+  return cleaned || "Other risk";
 }
 
 function getAlertTone(
@@ -79,26 +62,55 @@ function getAlertTone(
   return "info";
 }
 
+function matchRiskLabelKey(normalized: string): string | undefined {
+  if (normalized.includes("serious") || normalized === "1") return "serious";
+  if (normalized.includes("high") || normalized === "2") return "high";
+  if (normalized.includes("medium") || normalized === "3") return "medium";
+  if (normalized.includes("low") || normalized === "4") return "low";
+  if (normalized.includes("chemical")) return "chemical";
+  if (normalized.includes("injur")) return "injuries";
+  if (normalized.includes("fire")) return "fire";
+  if (normalized.includes("electric")) return "electric";
+  if (normalized.includes("burn")) return "burns";
+  if (normalized.includes("strangul")) return "strangulation";
+  if (normalized.includes("asphyx") || normalized.includes("suffocat")) return "suffocation";
+  if (normalized.includes("chok")) return "choking";
+  if (normalized.includes("environment")) return "environment";
+  if (normalized.includes("sight")) return "sight";
+  if (normalized.includes("hearing")) return "hearing";
+  if (/\bcuts?\b/.test(normalized)) return "cuts";
+  if (normalized.includes("drown")) return "drowning";
+  if (normalized.includes("microbiolog")) return "microbiological";
+  if (normalized.includes("entrap")) return "entrapment";
+  if (normalized.includes("health")) return "health";
+  if (normalized.includes("other risk") || normalized === "other") return "otherRisk";
+  return undefined;
+}
+
+function localizeSingleRisk(
+  part: string,
+  t: (key: string) => string,
+): string {
+  const normalized = part.replace(/\s*\/\s*other\b/gi, "").trim().toLowerCase();
+  if (!normalized || ["unknown", "not specified", "n/a"].includes(normalized)) {
+    return t("workspace.riskLabels.unknown");
+  }
+  const key = matchRiskLabelKey(normalized);
+  return key ? t(`workspace.riskLabels.${key}`) : cleanRiskLabel(part);
+}
+
 export function localizeRisk(
   value: string | null | undefined,
   t: (key: string) => string,
 ): string {
-  const normalized = (value || "").toLowerCase();
-  const key = [
-    "serious",
-    "high",
-    "medium",
-    "low",
-    "chemical",
-    "injuries",
-    "fire",
-    "electric",
-    "health",
-    "choking",
-  ].find((name) => normalized.includes(name));
-  return key
-    ? t(`workspace.riskLabels.${key}`)
-    : value && value !== "Unknown"
-      ? cleanRiskLabel(value)
-      : t("workspace.riskLabels.unknown");
+  const trimmed = (value || "").trim();
+  if (!trimmed || ["unknown", "not specified", "n/a"].includes(trimmed.toLowerCase())) {
+    return t("workspace.riskLabels.unknown");
+  }
+  if (trimmed.includes(",")) {
+    const parts = trimmed.split(",").map(part => part.trim()).filter(Boolean);
+    const localized = [...new Set(parts.map(part => localizeSingleRisk(part, t)))];
+    return localized.length > 0 ? localized.join(", ") : t("workspace.riskLabels.unknown");
+  }
+  return localizeSingleRisk(trimmed, t);
 }

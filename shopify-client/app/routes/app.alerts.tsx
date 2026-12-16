@@ -29,7 +29,7 @@ const riskFilterAliases = new Map([
   ["high", ["High", "high risk", "High risk", "2"]],
   ["medium", ["Medium", "medium risk", "Medium risk", "3"]],
   ["low", ["Low", "low risk", "Low risk", "4"]],
-  ["other risk", ["Other risk", "Other Risk"]],
+  ["other risk", ["Other risk", "Other Risk", "Other risk level", "Other risk levels", "other risk levels", "Other Risk Levels"]],
 ]);
 
 export const headers = boundary.headers;

@@ -23,5 +23,6 @@
   "waiting": "En attente du fournisseur",
   "changed": "Modifié depuis le dernier contrôle",
   "retry": "Réessayer le contrôle",
-  "seriousRisk": "Grave"
+  "seriousRisk": "Grave",
+  "otherRisk": "Autre risque"
 }

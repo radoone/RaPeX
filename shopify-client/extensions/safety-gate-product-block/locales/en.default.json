@@ -23,5 +23,6 @@
   "waiting": "Waiting for supplier",
   "changed": "Changed since last check",
   "retry": "Retry check",
-  "seriousRisk": "Serious"
+  "seriousRisk": "Serious",
+  "otherRisk": "Other risk"
 }

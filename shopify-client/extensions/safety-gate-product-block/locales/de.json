@@ -23,5 +23,6 @@
   "waiting": "Warten auf Lieferanten",
   "changed": "Seit letzter Prüfung geändert",
   "retry": "Prüfung wiederholen",
-  "seriousRisk": "Ernst"
+  "seriousRisk": "Ernst",
+  "otherRisk": "Sonstiges Risiko"
 }

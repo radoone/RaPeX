@@ -26,5 +26,6 @@
   "retry": "Riprova verifica",
   "excluded": "Questo prodotto è stato escluso in base alle tue regole per le verifiche manuali.",
   "seriousRisk": "Grave",
-  "changed": "Modificato dall'ultima verifica"
+  "changed": "Modificato dall'ultima verifica",
+  "otherRisk": "Altro rischio"
 }

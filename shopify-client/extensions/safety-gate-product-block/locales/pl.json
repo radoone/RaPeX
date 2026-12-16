@@ -23,5 +23,6 @@
   "waiting": "Oczekiwanie na dostawcę",
   "changed": "Zmieniono od ostatniej kontroli",
   "retry": "Ponów kontrolę",
-  "seriousRisk": "Poważne"
+  "seriousRisk": "Poważne",
+  "otherRisk": "Inne ryzyko"
 }

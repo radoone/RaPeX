@@ -198,10 +198,21 @@ function Extension() {
   );
 }
 
+function formatRiskLevel(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed || ["unknown", "not specified", "n/a"].includes(trimmed.toLowerCase())) {
+    return null;
+  }
+  if (/serious/i.test(trimmed)) return translate("seriousRisk");
+  if (/other risk|^other$/i.test(trimmed)) return translate("otherRisk");
+  return trimmed;
+}
+
 function ResultDetails({ result }) {
   const status = result.status || {};
   const firstWarning = result.result?.warnings?.[0];
-  const riskLevel = [
+  const rawRiskLevel = [
     status.riskLevel,
     firstWarning?.riskLevel,
     firstWarning?.alertDetails?.fields?.level,
@@ -211,6 +222,7 @@ function ResultDetails({ result }) {
     if (typeof value !== "string" || !value.trim()) return false;
     return !["unknown", "not specified", "n/a"].includes(value.trim().toLowerCase());
   });
+  const riskLevel = formatRiskLevel(rawRiskLevel);
 
   const stateTone = status.state === "unsafe" || status.state === "needs-review"
     ? "warning"
@@ -222,7 +234,7 @@ function ResultDetails({ result }) {
     <s-stack direction="block" gap="small-200">
       <s-stack direction="inline" gap="small" alignItems="center">
         <s-badge tone={stateTone}>{labelForState(status.state)}</s-badge>
-        {riskLevel ? <s-badge tone={"warning"}>{`${translate("risk")}: ${/^serious$/i.test(riskLevel) ? translate("seriousRisk") : riskLevel}`}</s-badge> : null}
+        {riskLevel ? <s-badge tone={"warning"}>{`${translate("risk")}: ${riskLevel}`}</s-badge> : null}
       </s-stack>
       {status.checkedAt ? (
         <s-text color="subdued" fontSize="small">

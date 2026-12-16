@@ -26,5 +26,6 @@
   "retry": "Retry check",
   "excluded": "This product was skipped by your manual check exclusion rules.",
   "seriousRisk": "Serious",
-  "changed": "Changed since last check"
+  "changed": "Changed since last check",
+  "otherRisk": "Other risk"
 }

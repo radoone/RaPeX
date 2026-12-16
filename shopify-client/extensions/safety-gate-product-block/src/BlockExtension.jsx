@@ -153,14 +153,26 @@ function StatusBadge({ status }) {
   return <s-badge tone={tone}>{labelForState(status.state)}</s-badge>;
 }
 
+function formatRiskLevel(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed || ["unknown", "not specified", "n/a"].includes(trimmed.toLowerCase())) {
+    return null;
+  }
+  if (/serious/i.test(trimmed)) return translate("seriousRisk");
+  if (/other risk|^other$/i.test(trimmed)) return translate("otherRisk");
+  return trimmed;
+}
+
 function StatusDetails({ status }) {
+  const formattedRisk = formatRiskLevel(status.riskLevel);
   return (
     <s-stack direction="block" gap="small-200">
       {status.checkedAt ? (
         <s-text>{translate("checked")}: {shopify.i18n.formatDate(new Date(status.checkedAt), { dateStyle: "medium", timeStyle: "short" })}</s-text>
       ) : null}
       {status.state === "safe" ? <s-text>{translate("noMatchHelp")}</s-text> : null}
-      {status.riskLevel ? <s-text>{translate("risk")}: {status.riskLevel}</s-text> : null}
+      {formattedRisk ? <s-text>{translate("risk")}: {formattedRisk}</s-text> : null}
     </s-stack>
   );
 }

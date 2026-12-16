@@ -26,5 +26,6 @@
   "retry": "Ponów kontrolę",
   "excluded": "Ten produkt został pominięty zgodnie z regułami wykluczeń dla kontroli ręcznych.",
   "seriousRisk": "Poważne",
-  "changed": "Zmieniono od ostatniej kontroli"
+  "changed": "Zmieniono od ostatniej kontroli",
+  "otherRisk": "Inne ryzyko"
 }

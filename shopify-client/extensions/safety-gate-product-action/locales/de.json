@@ -26,5 +26,6 @@
   "retry": "Prüfung wiederholen",
   "excluded": "Dieses Produkt wurde durch Ihre Ausschlussregeln für manuelle Prüfungen übersprungen.",
   "seriousRisk": "Ernst",
-  "changed": "Seit letzter Prüfung geändert"
+  "changed": "Seit letzter Prüfung geändert",
+  "otherRisk": "Sonstiges Risiko"
 }

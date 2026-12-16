@@ -23,5 +23,6 @@
   "waiting": "In attesa del fornitore",
   "changed": "Modificato dall'ultima verifica",
   "retry": "Riprova verifica",
-  "seriousRisk": "Grave"
+  "seriousRisk": "Grave",
+  "otherRisk": "Altro rischio"
 }

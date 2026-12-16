@@ -26,5 +26,6 @@
   "retry": "Controle opnieuw proberen",
   "excluded": "Dit product is overgeslagen door uw uitsluitingsregels voor handmatige controles.",
   "seriousRisk": "Ernstig",
-  "changed": "Gewijzigd sinds laatste controle"
+  "changed": "Gewijzigd sinds laatste controle",
+  "otherRisk": "Overig risico"
 }

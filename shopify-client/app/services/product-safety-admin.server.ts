@@ -110,6 +110,15 @@ function getRiskLevelFromResult(result: SafetyCheckResult | null): string | null
   return result ? getRiskLevel(result) : null;
 }
 
+function knownRiskLevel(value?: string | null): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed || ["unknown", "not specified", "n/a"].includes(trimmed.toLowerCase())) {
+    return null;
+  }
+  return trimmed;
+}
+
 function parseCheckResult(checkResult: string | null | undefined): SafetyCheckResult | null {
   if (!checkResult) {
     return null;
@@ -166,7 +175,9 @@ function buildStatusPayload(input: {
       alertId: activeAlert.id,
       alertStatus: activeAlert.status,
       alertType: getAlertType(activeResult),
-      riskLevel: activeAlert.riskLevel || getRiskLevelFromResult(activeResult),
+      riskLevel:
+        knownRiskLevel(getRiskLevelFromResult(activeResult)) ||
+        knownRiskLevel(activeAlert.riskLevel),
       warningsCount: activeAlert.warningsCount,
       overallSimilarity: getOverallSimilarity(activeResult),
       recommendation: activeResult?.recommendation ?? null,
@@ -224,7 +235,9 @@ function buildStatusPayload(input: {
       alertId: latestAlert.id,
       alertStatus: latestAlert.status,
       alertType: getAlertType(latestAlertResult),
-      riskLevel: latestAlert.riskLevel || null,
+      riskLevel:
+        knownRiskLevel(getRiskLevelFromResult(latestAlertResult)) ||
+        knownRiskLevel(latestAlert.riskLevel),
       warningsCount: latestAlert.warningsCount,
       overallSimilarity: getOverallSimilarity(latestAlertResult),
       recommendation: latestAlertResult?.recommendation ?? null,

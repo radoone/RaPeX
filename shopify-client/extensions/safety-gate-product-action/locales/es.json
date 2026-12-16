@@ -26,5 +26,6 @@
   "retry": "Reintentar comprobación",
   "excluded": "Este producto se omitió según sus reglas de exclusión para comprobaciones manuales.",
   "seriousRisk": "Grave",
-  "changed": "Modificado desde la última comprobación"
+  "changed": "Modificado desde la última comprobación",
+  "otherRisk": "Otro riesgo"
 }

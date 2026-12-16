@@ -23,5 +23,6 @@
   "waiting": "Wachten op leverancier",
   "changed": "Gewijzigd sinds laatste controle",
   "retry": "Controle opnieuw proberen",
-  "seriousRisk": "Ernstig"
+  "seriousRisk": "Ernstig",
+  "otherRisk": "Overig risico"
 }

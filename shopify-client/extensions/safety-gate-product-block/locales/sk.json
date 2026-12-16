@@ -23,5 +23,6 @@
   "waiting": "Čaká na dodávateľa",
   "changed": "Zmenené od poslednej kontroly",
   "retry": "Zopakovať kontrolu",
-  "seriousRisk": "Vážne"
+  "seriousRisk": "Vážne",
+  "otherRisk": "Iné riziko"
 }
