@@ -1605,3 +1605,28 @@ body {
     min-width: 0;
   }
 }
+
+.audit-example-comparison {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.audit-example-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.audit-example-pair > div {
+  padding: 12px;
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #dedede;
+}
+.audit-example-pair strong { display: block; margin-bottom: 6px; }
+.audit-example-pair bdi { color: #15598a; font-weight: 650; }
+.audit-example-pair p + p { margin-top: 1px; }
+@media (max-width: 600px) {
+  .first-audit-example { flex-direction: column; align-items: flex-start; }
+  .audit-example-comparison { width: 100%; }
+}

@@ -8,17 +8,17 @@ const pendingBundles = new Map<string, Promise<Record<string, unknown> | null>>(
 const firstAuditCopy = {
   en: {
     notify: "Your first full scan is free. You can close Shopify. We’ll email you when the results are ready.",
-    exampleTitle: "Example match",
+    exampleTitle: "Example only · How to review a possible match",
     exampleProduct: "USB wall charger",
-    exampleEvidence: "ZeroRecall found the same barcode in an EU Safety Gate alert. Compare the model and affected batch before recording your decision.",
+    exampleEvidence: "The barcode and model match. The notice covers batch B24. Check the batch printed on the charger or packaging before deciding.",
     waitForImport: "Importing your Shopify products. Safety Gate checks start as soon as the import finishes.",
     addProduct: "Add products in Shopify",
   },
   sk: {
     notify: "Prvá kontrola celého katalógu je bezplatná. Shopify môžete zavrieť. Po dokončení vám pošleme výsledok e-mailom.",
-    exampleTitle: "Ukážka možnej zhody",
+    exampleTitle: "Príklad · Ako posúdiť možnú zhodu",
     exampleProduct: "USB nabíjačka do zásuvky",
-    exampleEvidence: "ZeroRecall našiel rovnaký čiarový kód v hlásení EU Safety Gate. Pred zaznamenaním rozhodnutia porovnajte model a dotknutú šaržu.",
+    exampleEvidence: "Čiarový kód aj model sa zhodujú. Hlásenie sa týka šarže B24. Pred rozhodnutím overte šaržu na nabíjačke alebo na obale.",
     waitForImport: "Importujeme produkty zo Shopify. Hneď potom ich začneme porovnávať s hláseniami Safety Gate.",
     addProduct: "Pridať produkty v Shopify",
   },

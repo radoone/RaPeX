@@ -1066,8 +1066,18 @@ function Overview({ data, sections, shopifyLocale }: {
           <s-section heading={t("firstAudit.exampleTitle")}>
             <div className="first-audit-example">
               <img src={exampleCharger} alt="" />
-              <div>
-                <p><strong>{t("firstAudit.exampleProduct")}</strong></p>
+              <div className="audit-example-comparison">
+                <strong>{t("firstAudit.exampleProduct")}</strong>
+                <div className="audit-example-pair">
+                  {(["yourProduct", "safetyGate"] as const).map((side) => (
+                    <div key={side}>
+                      <strong>{t(`analysis.reviewLayout.identifiers.${side}`)}</strong>
+                      <p>EAN <bdi>•••• 4821</bdi></p>
+                      <p>{t("analysis.reviewLayout.identifiers.model")} · USB-20</p>
+                      <p>{t("analysis.reviewLayout.identifiers.batch")} · {side === "yourProduct" ? "?" : "B24"}</p>
+                    </div>
+                  ))}
+                </div>
                 <p>{t("firstAudit.exampleEvidence")}</p>
               </div>
             </div>
