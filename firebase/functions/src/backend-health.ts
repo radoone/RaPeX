@@ -8,6 +8,20 @@ export function staleTimestamp(value: unknown, ageMs: number, now = Date.now()):
 
 const HOUR_MS = 3600_000;
 const FIRST_MONITOR_GRACE_MS = 36 * HOUR_MS;
+// The scheduled importer has a nine-minute timeout. Allow for shutdown and scheduling overhead.
+const IMPORT_RUN_GRACE_MS = 15 * 60_000;
+
+export function safetyGateImportNeedsAttention(
+  status: unknown,
+  lastRunStart: unknown,
+  lastRunEnd: unknown,
+  now: number,
+): boolean {
+  if (status === "IN_PROGRESS") {
+    return staleTimestamp(lastRunStart, IMPORT_RUN_GRACE_MS, now);
+  }
+  return status !== "SUCCESS" || staleTimestamp(lastRunEnd, 36 * HOUR_MS, now);
+}
 
 export function monitoringIsStale(
   lastRunEnd: unknown,
@@ -31,7 +45,12 @@ export async function checkBackendHealth(): Promise<{ problems: string[] }> {
   const problems: string[] = [];
   const now = Date.now();
   const loader = await db.doc("rapex_meta/loader_state").get();
-  if (loader.get("last_run_status") !== "SUCCESS" || staleTimestamp(loader.get("last_run_end"), 36 * 3600_000)) problems.push("safety_gate_import_failed_or_stale");
+  if (safetyGateImportNeedsAttention(
+    loader.get("last_run_status"),
+    loader.get("last_run_start"),
+    loader.get("last_run_end"),
+    now,
+  )) problems.push("safety_gate_import_failed_or_stale");
   if (staleTimestamp(loader.get("last_alert_date"), 14 * 24 * 3600_000)) problems.push("safety_gate_publications_stale");
   const scans = await db.collection("free_scan_requests").where("status", "in", ["queued", "processing", "scanning", "reporting"]).limit(100).get();
   if (scans.size === 100) problems.push("free_scan_backlog_limit_reached");

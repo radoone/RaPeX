@@ -1,10 +1,32 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Timestamp } from "firebase-admin/firestore";
-import { monitoringIsStale } from "../lib/backend-health.js";
+import { monitoringIsStale, safetyGateImportNeedsAttention } from "../lib/backend-health.js";
 
 const now = Date.parse("2026-11-18T11:00:00Z");
 const hoursAgo = (hours) => Timestamp.fromMillis(now - hours * 3_600_000);
+const minutesAgo = (minutes) => Timestamp.fromMillis(now - minutes * 60_000);
+
+test("a running Safety Gate import gets time to finish", () => {
+  assert.equal(safetyGateImportNeedsAttention("IN_PROGRESS", minutesAgo(4), hoursAgo(24), now), false);
+  assert.equal(safetyGateImportNeedsAttention("IN_PROGRESS", minutesAgo(15), undefined, now), false);
+});
+
+test("a stuck Safety Gate import or one with a missing start time needs attention", () => {
+  assert.equal(safetyGateImportNeedsAttention("IN_PROGRESS", minutesAgo(16), hoursAgo(24), now), true);
+  assert.equal(safetyGateImportNeedsAttention("IN_PROGRESS", undefined, hoursAgo(1), now), true);
+});
+
+test("a failed Safety Gate import needs attention even after a recent success", () => {
+  assert.equal(safetyGateImportNeedsAttention("FAILURE", minutesAgo(4), hoursAgo(24), now), true);
+  assert.equal(safetyGateImportNeedsAttention(undefined, undefined, hoursAgo(1), now), true);
+});
+
+test("a completed Safety Gate import keeps the 36-hour freshness threshold", () => {
+  assert.equal(safetyGateImportNeedsAttention("SUCCESS", undefined, hoursAgo(36), now), false);
+  assert.equal(safetyGateImportNeedsAttention("SUCCESS", undefined, hoursAgo(37), now), true);
+  assert.equal(safetyGateImportNeedsAttention("SUCCESS", undefined, undefined, now), true);
+});
 
 test("shops without a monitoring baseline are not flagged as stale", () => {
   assert.equal(monitoringIsStale(null, hoursAgo(48), hoursAgo(48), now, null), false);
