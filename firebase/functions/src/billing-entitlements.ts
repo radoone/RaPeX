@@ -2,6 +2,8 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import { db } from "./firebase-admin.js";
 
+const REFRESH_INTERVAL_MS = 50 * 60_000;
+
 type Subscription = { shop?: { id?: string }; currentBillingCycle?: { endTime?: string }; trialEndsAt?: string; cancelAtEndOfCycle?: boolean; items?: Array<{ handle?: string }> };
 export function parsePartnerEntitlement(subscription: Subscription | null, shopId: string, now = Date.now()) {
   if (subscription && subscription.shop?.id !== shopId) throw new Error("Subscription tenant mismatch");
@@ -43,8 +45,35 @@ export async function refreshShopifyEntitlements(): Promise<{ verified: number; 
           body: JSON.stringify({ query: "query($appId: ID!, $shopId: ID!) { activeSubscription(appId:$appId, shopId:$shopId) { shop { id } cancelAtEndOfCycle trialEndsAt currentBillingCycle { endTime } items { handle } } }", variables: { appId, shopId } }),
           signal: globalThis.AbortSignal.timeout(10_000),
         });
-        const payload = await response.json() as { data?: { activeSubscription?: Subscription | null }; errors?: unknown[] };
-        if (!response.ok || payload.errors?.length || !payload.data || !("activeSubscription" in payload.data)) throw new Error("Subscription verification failed");
+        const payload = await response.json() as { data?: { activeSubscription?: Subscription | null }; errors?: Array<{ message?: unknown }> };
+        const errorMessages = Array.isArray(payload.errors)
+          ? payload.errors.map(entry => (typeof entry?.message === "string" ? entry.message.trim() : "")).filter(Boolean)
+          : [];
+        const shopPurged = Boolean(
+          response.ok &&
+          errorMessages.length > 0 &&
+          errorMessages.every(msg => msg === "Shop has been purged") &&
+          (!payload.data || payload.data.activeSubscription == null),
+        );
+        if (shopPurged) {
+          await db.runTransaction(async transaction => {
+            const current = await transaction.get(merchant.ref);
+            if (!current.exists || current.get("shopifyShopId") !== shopId) return;
+            transaction.update(merchant.ref, {
+              ...parsePartnerEntitlement(null, shopId),
+              billingMonitoringFirstVerifiedAt: FieldValue.delete(),
+              billingVerifiedAt: FieldValue.serverTimestamp(),
+              billingRefreshAfter: FieldValue.delete(),
+              billingRefreshErrorCode: "shop_purged",
+            });
+          });
+          logger.warn("Scheduled subscription verification stopped: shop has been purged", { merchantId: merchant.id });
+          verified++;
+          return;
+        }
+        if (!response.ok || payload.errors?.length || !payload.data || !("activeSubscription" in payload.data)) {
+          throw new Error(`Subscription verification failed (HTTP ${response.status}${errorMessages.length ? `: ${errorMessages.join("; ").slice(0, 200)}` : ""})`);
+        }
         const entitlement = parsePartnerEntitlement(payload.data.activeSubscription || null, shopId);
         await db.runTransaction(async transaction => {
           const current = await transaction.get(merchant.ref);
@@ -60,12 +89,12 @@ export async function refreshShopifyEntitlements(): Promise<{ verified: number; 
             ...entitlement,
             billingMonitoringFirstVerifiedAt: entitlement.monitoringEntitled ? firstMonitoringVerification : FieldValue.delete(),
             billingVerifiedAt: FieldValue.serverTimestamp(),
-            billingRefreshAfter: Timestamp.fromMillis(Date.now() + 60 * 60_000),
+            billingRefreshAfter: Timestamp.fromMillis(Date.now() + REFRESH_INTERVAL_MS),
             billingRefreshErrorCode: FieldValue.delete(),
           });
         });
         verified++;
-      } catch {
+      } catch (error) {
         failed++;
         // Keep an already verified, finite cache during a temporary provider outage.
         // Move failures behind other due shops so they cannot starve verification.
@@ -73,7 +102,8 @@ export async function refreshShopifyEntitlements(): Promise<{ verified: number; 
           const current = await transaction.get(merchant.ref);
           if (current.exists) transaction.update(merchant.ref, { billingRefreshAfter: Timestamp.fromMillis(Date.now() + 5 * 60_000), billingRefreshErrorCode: "verification_failed" });
         });
-        logger.error("Scheduled subscription verification failed", { merchantId: merchant.id });
+        const reason = error instanceof Error ? error.message.slice(0, 200) : String(error).slice(0, 200);
+        logger.error("Scheduled subscription verification failed", { merchantId: merchant.id, reason });
       }
     }));
   }

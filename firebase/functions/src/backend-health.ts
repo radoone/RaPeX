@@ -8,6 +8,11 @@ export function staleTimestamp(value: unknown, ageMs: number, now = Date.now()):
 
 const HOUR_MS = 3600_000;
 const FIRST_MONITOR_GRACE_MS = 36 * HOUR_MS;
+const BILLING_REFRESH_GRACE_MS = 2 * HOUR_MS;
+
+export function entitlementIsExpired(validUntil: unknown, now = Date.now()): boolean {
+  return staleTimestamp(validUntil, BILLING_REFRESH_GRACE_MS, now);
+}
 
 export function monitoringIsStale(
   lastRunEnd: unknown,
@@ -40,7 +45,7 @@ export async function checkBackendHealth(): Promise<{ problems: string[] }> {
   for (const merchant of merchants.docs) {
     if (merchant.get("installationRetiredAt") || merchant.get("monitoringEntitled") !== true) continue;
     const validUntil = merchant.get("subscriptionValidUntil");
-    if (!(validUntil instanceof Timestamp) || validUntil.toMillis() <= now) {
+    if (entitlementIsExpired(validUntil, now)) {
       problems.push("billing_entitlement_expired");
       continue;
     }
