@@ -6,7 +6,7 @@ export const ProductInputSchema = functionsAi.defineSchema(
   z.object({
     name: z.string().max(500).describe("Product name"),
     category: z.string().max(200).describe("Product category (toys, electronics, etc.)"),
-    description: z.string().max(5000).describe("Product description"),
+    description: z.string().describe("Product description"),
     imageUrl: z.string().max(2048).optional().describe("URL to product image"),
     imageUrls: z.array(z.string().max(2048)).max(10).optional().describe("URLs to product images"),
     brand: z.string().max(300).optional().describe("Product brand"),
