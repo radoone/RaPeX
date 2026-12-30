@@ -1630,3 +1630,21 @@ body {
   .first-audit-example { flex-direction: column; align-items: flex-start; }
   .audit-example-comparison { width: 100%; }
 }
+
+.audit-example-gallery { display: grid; justify-items: center; gap: 10px; }
+.audit-example-gallery img { width: 144px; height: 144px; object-fit: contain; background: white; }
+.audit-example-gallery > div { display: flex; gap: 6px; }
+.audit-example-gallery button {
+  border-radius: 50%; width: 32px; height: 32px; cursor: pointer;
+  border: 1px solid #c9cdd1; background: white; color: #303030;
+}
+.audit-example-gallery button[aria-pressed="true"] { background: #15598a; border-color: #15598a; color: white; }
+.audit-example-comparison a { display: inline-block; margin-top: 8px; color: #15598a; }
+@media (max-width: 600px) {
+  .audit-example-gallery { display: flex; width: 100%; justify-content: space-between; }
+  .audit-example-gallery img { width: 90px; height: 90px; flex-basis: 90px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audit-example-gallery img { animation: audit-photo-in 300ms ease-out; }
+  @keyframes audit-photo-in { from { opacity: .35; } to { opacity: 1; } }
+}

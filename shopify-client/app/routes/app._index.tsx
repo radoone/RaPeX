@@ -1,5 +1,7 @@
 import { LocalDateTime, useHydrated } from "../components/LocalDateTime";
-import exampleCharger from "../example-charger.jpg";
+import charger from "../11234326.jpg";
+import alpaca from "../10975630.jpg";
+import ambulance from "../10113091.jpg";
 import { interfaceLanguageFromCookie, normalizeInterfaceLanguage, preferredInterfaceLanguage } from "../services/interface-language";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { randomUUID } from "node:crypto";
@@ -629,6 +631,60 @@ function OverviewLoadingFallback({ shopifyLocale }: { shopifyLocale?: string }) 
   );
 }
 
+// The store side is illustrative. The notice details and photos come from Safety Gate.
+const auditExamples = [
+  { image: charger, brand: "IBHDME, TPSTER", model: "J10", ean: "8588588656427", batch: "65642", reference: "SR/02510/26", id: "10118953" },
+  { image: alpaca, brand: "Inkari", model: "300000034088", ean: "8719324614627", batch: "AS#5.23", reference: "SR/03247/25", id: "10095903" },
+  { image: ambulance, brand: "RUIZHONGXING", model: "NO.89-2689B", ean: "5901271463462", batch: "R210421", reference: "A12/00577/24", id: "10012158" },
+];
+
+function AuditExamples({ language }: { language: string }) {
+  const { t } = useTranslation(undefined, { lng: language });
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  useEffect(() => {
+    if (paused || hovered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setIndex(current => (current + 1) % auditExamples.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [paused, hovered]);
+  const example = auditExamples[index];
+  return (
+    <div className="first-audit-example" onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)} onFocus={() => setPaused(true)}>
+      <div className="audit-example-gallery">
+        <img key={example.id} src={example.image} alt={example.brand + " " + example.model} />
+        <div>
+          {auditExamples.map((item, i) => (
+            <button type="button" key={item.id} aria-pressed={i === index}
+              aria-label={item.brand + " " + item.model}
+              onClick={() => { setPaused(true); setIndex(i); }}>{i + 1}</button>
+          ))}
+        </div>
+      </div>
+      <div className="audit-example-comparison">
+        <strong>{example.brand} · {example.model}</strong>
+        <div className="audit-example-pair">
+          {(["yourProduct", "safetyGate"] as const).map(side => (
+            <div key={side}>
+              <strong>{t(`analysis.reviewLayout.identifiers.${side}`)}</strong>
+              <p>EAN <bdi>{example.ean}</bdi></p>
+              <p>{t("analysis.reviewLayout.identifiers.model")} · {example.model}</p>
+              <p>{t("analysis.reviewLayout.identifiers.batch")} · {side === "yourProduct" ? "?" : example.batch}</p>
+            </div>
+          ))}
+        </div>
+        <p>{t("firstAudit.exampleEvidence")}</p>
+        <a target="_blank" rel="noopener noreferrer" href={`https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/${example.id}`}>
+          EU Safety Gate · {example.reference} ↗
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export default function Index() {
   const { summary, shopifyLocale, ...sections } = useLoaderData<typeof loader>();
   return (
@@ -1064,23 +1120,7 @@ function Overview({ data, sections, shopifyLocale }: {
             </s-section>
           )}
           <s-section heading={t("firstAudit.exampleTitle")}>
-            <div className="first-audit-example">
-              <img src={exampleCharger} alt="" />
-              <div className="audit-example-comparison">
-                <strong>{t("firstAudit.exampleProduct")}</strong>
-                <div className="audit-example-pair">
-                  {(["yourProduct", "safetyGate"] as const).map((side) => (
-                    <div key={side}>
-                      <strong>{t(`analysis.reviewLayout.identifiers.${side}`)}</strong>
-                      <p>EAN <bdi>•••• 4821</bdi></p>
-                      <p>{t("analysis.reviewLayout.identifiers.model")} · USB-20</p>
-                      <p>{t("analysis.reviewLayout.identifiers.batch")} · {side === "yourProduct" ? "?" : "B24"}</p>
-                    </div>
-                  ))}
-                </div>
-                <p>{t("firstAudit.exampleEvidence")}</p>
-              </div>
-            </div>
+            <AuditExamples language={language} />
           </s-section>
         </s-stack>
       </s-page>
