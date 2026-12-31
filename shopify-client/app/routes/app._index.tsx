@@ -1,4 +1,6 @@
 import { LocalDateTime, useHydrated } from "../components/LocalDateTime";
+import chargerBox from "../11234327.jpg";
+import ambulanceToy from "../10113092.jpg";
 import charger from "../11234326.jpg";
 import alpaca from "../10975630.jpg";
 import ambulance from "../10113091.jpg";
@@ -633,9 +635,9 @@ function OverviewLoadingFallback({ shopifyLocale }: { shopifyLocale?: string }) 
 
 // The store side is illustrative. The notice details and photos come from Safety Gate.
 const auditExamples = [
-  { image: charger, brand: "IBHDME, TPSTER", model: "J10", ean: "8588588656427", batch: "65642", reference: "SR/02510/26", id: "10118953" },
-  { image: alpaca, brand: "Inkari", model: "300000034088", ean: "8719324614627", batch: "AS#5.23", reference: "SR/03247/25", id: "10095903" },
-  { image: ambulance, brand: "RUIZHONGXING", model: "NO.89-2689B", ean: "5901271463462", batch: "R210421", reference: "A12/00577/24", id: "10012158" },
+  { productPhoto: charger, alertPhoto: chargerBox, brand: "IBHDME, TPSTER", model: "J10", ean: "8588588656427", batch: "65642", reference: "SR/02510/26", id: "10118953" },
+  { productPhoto: alpaca, alertPhoto: alpaca, brand: "Inkari", model: "300000034088", ean: "8719324614627", batch: "AS#5.23", reference: "SR/03247/25", id: "10095903" },
+  { productPhoto: ambulanceToy, alertPhoto: ambulance, brand: "RUIZHONGXING", model: "NO.89-2689B", ean: "5901271463462", batch: "R210421", reference: "A12/00577/24", id: "10012158" },
 ];
 
 function AuditExamples({ language }: { language: string }) {
@@ -654,22 +656,23 @@ function AuditExamples({ language }: { language: string }) {
   return (
     <div className="first-audit-example" onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)} onFocus={() => setPaused(true)}>
-      <div className="audit-example-gallery">
-        <img key={example.id} src={example.image} alt={example.brand + " " + example.model} />
-        <div>
-          {auditExamples.map((item, i) => (
-            <button type="button" key={item.id} aria-pressed={i === index}
-              aria-label={item.brand + " " + item.model}
-              onClick={() => { setPaused(true); setIndex(i); }}>{i + 1}</button>
-          ))}
-        </div>
-      </div>
       <div className="audit-example-comparison">
-        <strong>{example.brand} · {example.model}</strong>
+        <div className="audit-example-heading">
+          <strong>{example.brand} · {example.model}</strong>
+          <div className="audit-example-gallery">
+            {auditExamples.map((item, i) => (
+              <button type="button" key={item.id} aria-pressed={i === index}
+                aria-label={item.brand + " " + item.model}
+                onClick={() => { setPaused(true); setIndex(i); }}>{i + 1}</button>
+            ))}
+          </div>
+        </div>
         <div className="audit-example-pair">
           {(["yourProduct", "safetyGate"] as const).map(side => (
             <div key={side}>
               <strong>{t(`analysis.reviewLayout.identifiers.${side}`)}</strong>
+              <img key={example.id} src={side === "yourProduct" ? example.productPhoto : example.alertPhoto}
+                alt={example.brand + " " + example.model} width={148} height={108} />
               <p>EAN <bdi>{example.ean}</bdi></p>
               <p>{t("analysis.reviewLayout.identifiers.model")} · {example.model}</p>
               <p>{t("analysis.reviewLayout.identifiers.batch")} · {side === "yourProduct" ? "?" : example.batch}</p>

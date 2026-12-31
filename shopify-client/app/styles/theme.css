@@ -540,14 +540,6 @@ body {
   background: #f7f8fa;
 }
 
-.first-audit-example img {
-  width: 88px;
-  height: 88px;
-  flex: 0 0 88px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
 .first-audit-example p {
   margin: 0;
   line-height: 1.5;
@@ -556,18 +548,6 @@ body {
 .first-audit-example p + p {
   margin-top: 6px;
   color: #484f58;
-}
-
-@media (max-width: 480px) {
-  .first-audit-example {
-    align-items: flex-start;
-  }
-
-  .first-audit-example img {
-    width: 64px;
-    height: 64px;
-    flex-basis: 64px;
-  }
 }
 
 /* ===== Review Queue & Match Table ===== */
@@ -1613,7 +1593,7 @@ body {
 }
 .audit-example-pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin: 10px 0;
 }
@@ -1626,14 +1606,13 @@ body {
 .audit-example-pair strong { display: block; margin-bottom: 6px; }
 .audit-example-pair bdi { color: #15598a; font-weight: 650; }
 .audit-example-pair p + p { margin-top: 1px; }
-@media (max-width: 600px) {
-  .first-audit-example { flex-direction: column; align-items: flex-start; }
-  .audit-example-comparison { width: 100%; }
+.audit-example-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.audit-example-gallery { display: flex; gap: 6px; }
+.audit-example-pair > div:last-child { background: #fff9f5; }
+.audit-example-pair img {
+  display: block; width: 100%; height: 108px; object-fit: contain; background: white;
+  border: 1px solid #eee; box-sizing: border-box; border-radius: 6px; margin: 8px 0;
 }
-
-.audit-example-gallery { display: grid; justify-items: center; gap: 10px; }
-.audit-example-gallery img { width: 144px; height: 144px; object-fit: contain; background: white; }
-.audit-example-gallery > div { display: flex; gap: 6px; }
 .audit-example-gallery button {
   border-radius: 50%; width: 32px; height: 32px; cursor: pointer;
   border: 1px solid #c9cdd1; background: white; color: #303030;
@@ -1641,10 +1620,12 @@ body {
 .audit-example-gallery button[aria-pressed="true"] { background: #15598a; border-color: #15598a; color: white; }
 .audit-example-comparison a { display: inline-block; margin-top: 8px; color: #15598a; }
 @media (max-width: 600px) {
-  .audit-example-gallery { display: flex; width: 100%; justify-content: space-between; }
-  .audit-example-gallery img { width: 90px; height: 90px; flex-basis: 90px; }
+  .first-audit-example, .audit-example-pair > div { padding: 8px; }
+  .audit-example-pair { gap: 6px; font-size: 12px; }
+  .audit-example-pair strong { min-height: 3em; }
+  .audit-example-pair img { height: 90px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .audit-example-gallery img { animation: audit-photo-in 300ms ease-out; }
+  .audit-example-pair img { animation: audit-photo-in 300ms ease-out; }
   @keyframes audit-photo-in { from { opacity: .35; } to { opacity: 1; } }
 }
