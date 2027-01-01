@@ -3,7 +3,7 @@ FROM node:22.23.4-bookworm-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends openssl python3 make g++ \
   && rm -rf /var/lib/apt/lists/*
 
-RUN npm install --global npm@12.2.1
+RUN npm install --global npm@12.2.3
 
 WORKDIR /app
 COPY .npmrc ./
@@ -20,7 +20,7 @@ COPY . .
 RUN npm run build --workspace=shopify-client
 
 FROM node:22.23.4-bookworm-slim AS prod-deps
-RUN npm install --global npm@12.2.1
+RUN npm install --global npm@12.2.3
 
 WORKDIR /app
 COPY .npmrc ./

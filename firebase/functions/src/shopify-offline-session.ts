@@ -89,7 +89,13 @@ export async function ensureOfflineSession(db: Firestore, id: string, forceRefre
     });
     if (!response.ok) {
       const message = `Shopify offline token rotation failed (${response.status})`;
-      if (response.status === 400 || response.status === 401 || response.status === 403) {
+      if (response.status === 400 || response.status === 401 || response.status === 403 || response.status === 404) {
+        await db.runTransaction(async transaction => {
+          const current = await transaction.get(ref);
+          if (current.exists && current.get("offlineTokenLeaseId") === leaseId) {
+            transaction.update(ref, { offlineTokenLeaseId: null, offlineTokenLeaseUntil: 0 });
+          }
+        }).catch(() => undefined);
         throw new ShopifyOfflineReauthError(message);
       }
       throw new Error(message);

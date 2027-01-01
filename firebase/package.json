@@ -12,6 +12,6 @@
     "lint": "cd functions && npm run lint"
   },
   "devDependencies": {
-    "firebase-tools": "15.37.0"
+    "firebase-tools": "15.40.0"
   }
 }

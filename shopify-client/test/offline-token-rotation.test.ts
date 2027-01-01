@@ -79,13 +79,15 @@ describe("shared offline token rotation", () => {
     expect(err.message).toContain("reauthorization");
     expect(fetch).not.toHaveBeenCalled();
   });
-  it.each([400, 401, 403])("throws ShopifyOfflineReauthError on permanent rotation HTTP %i", async status => {
+  it.each([400, 401, 403, 404])("throws ShopifyOfflineReauthError and releases lease on permanent rotation HTTP %i", async status => {
     const db = new MemoryStore(session({ expires: new Date(0), refreshToken: encryptShopifyToken("old-refresh"), refreshTokenExpires: new Date(Date.now() + 86400_000) }));
     vi.mocked(fetch).mockResolvedValueOnce(new Response("unauthorized", { status }));
     const err = await loadOfflineAccessToken(db as never, shop).catch(e => e);
     expect(err).toBeInstanceOf(ShopifyOfflineReauthError);
     expect(isShopifyOfflineReauthError(err)).toBe(true);
     expect(err.message).toContain(`(${status})`);
+    expect(db.data?.offlineTokenLeaseId).toBeNull();
+    expect(db.data?.offlineTokenLeaseUntil).toBe(0);
   });
   it.each([429, 500, 503])("throws transient non-reauth Error on rotation HTTP %i", async status => {
     const db = new MemoryStore(session({ expires: new Date(0), refreshToken: encryptShopifyToken("old-refresh"), refreshTokenExpires: new Date(Date.now() + 86400_000) }));
@@ -95,6 +97,7 @@ describe("shared offline token rotation", () => {
     expect(err).not.toBeInstanceOf(ShopifyOfflineReauthError);
     expect(isShopifyOfflineReauthError(err)).toBe(false);
     expect(err.message).toContain(`(${status})`);
+    expect(db.data?.offlineTokenLeaseUntil).toBeGreaterThan(0);
   });
   it("rejects arbitrary domains before network access", async () => {
     await expect(loadOfflineAccessToken(new MemoryStore() as never, "example.com")).rejects.toThrow("Invalid");
