@@ -126,7 +126,7 @@ test('regrouping previously checked candidates invokes the model only for the ne
     readPairMatchResults: async (_db, _product, alerts) => alerts.filter(a => cached.has(a.id)).map(a => ({ alertId: a.id, result: cached.get(a.id) })),
     writePairMatchResults: async (_db, _product, alerts, value) => { for (const a of alerts) cached.set(a.id, value); },
     writeCachedMatchResult: async () => {}, buildComparisonPrompt: () => '',
-    analyzeProductMatches: async (_product, alerts) => { calls.push(alerts.map(a => a.id)); return { response: { text: '[]' }, analysis: result().analysis }; },
+    analyzeProductMatches: async (_product, alerts) => { calls.push(alerts.map(a => a.id)); return result(); },
     parseAnalysisMatches, buildSafetyCheckResult, mergeSafetyResults,
     checkProductAgainstAlerts: (...args) => check(...args),
   });

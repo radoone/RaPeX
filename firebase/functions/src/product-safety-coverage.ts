@@ -56,7 +56,7 @@ export async function withProductSafetyCoverage(
         if (!changes.empty) continue;
         let parsed;
         try { parsed = SafetyCheckResultSchema.safeParse(JSON.parse(portable.resultJson)); } catch { continue; }
-        if (!parsed.success) continue;
+        if (!parsed.success || parsed.data.analysis.photoCoverage === "partial") continue;
         if (!exactFacts) {
           transaction.set(ref, { lease, leaseExpiresAt: Timestamp.fromMillis(Date.now() + 10 * 60_000) }, { merge: true });
           return { installation, coveredThrough: portable.coveredThrough as Timestamp, publicBaseResult: parsed.data as SafetyCheckResult,
@@ -73,11 +73,13 @@ export async function withProductSafetyCoverage(
     return { installation, coveredThrough: stored.readTime };
   });
   if (claim.cached) {
-    console.info("Using stored full-product Safety Gate coverage", { shop: product.shop, productId: product.productId });
+    console.info("Using stored full-product Safety Gate coverage");
+    if (!claim.cached.analysis.photoCoverage) claim.cached.analysis.photoCoverage = "legacy";
     return claim.cached;
   }
   try {
     const result = claim.publicBaseResult ? await supplementIdentifiers!(claim.publicBaseResult) : await check();
+    if (result.analysis.photoCoverage === "partial") return result;
     const resultJson = JSON.stringify(result);
     if (Buffer.byteLength(resultJson) > 850_000) throw new Error("Safety coverage result exceeds document limit");
     await db.runTransaction(async transaction => {
@@ -88,7 +90,7 @@ export async function withProductSafetyCoverage(
       if (claim.importedFromPublicScan) transaction.set(ref, { importedFromPublicScan: claim.importedFromPublicScan }, { merge: true });
       if (current.exists) transaction.set(productRef, { safetyCoverage: coverage }, { merge: true });
     });
-    console.info("Stored full-product Safety Gate coverage", { shop: product.shop, productId: product.productId });
+    console.info("Stored full-product Safety Gate coverage");
     return result;
   } finally {
     await db.runTransaction(async transaction => {

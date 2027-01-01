@@ -1,3 +1,4 @@
+import { normalizePictures } from "./safety-gate-checker-media.js";
 import type { NormalizedAlert } from "./safety-gate-checker.types.js";
 
 export type MonitoringImage = { imageUrl: string; mediaUrl: string; vector: number[] };
@@ -20,6 +21,6 @@ export function selectMonitoringImages(pictures: string[], stored: StoredMonitor
 /** Clone transient analysis evidence; never mutate the stored official alert. */
 export function prioritizeMonitoringImages(alert: NormalizedAlert, matched: string[]): NormalizedAlert {
   if (!matched.length) return alert;
-  const pictures = [...new Set([...matched, ...(alert.fields.pictures || [])])];
+  const pictures = [...new Set([...matched, ...normalizePictures(alert.fields)])];
   return { ...alert, fields: { ...alert.fields, pictures, product_image: pictures[0], product_other_images: pictures.slice(1).join(",") } };
 }

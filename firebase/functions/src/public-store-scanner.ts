@@ -324,7 +324,7 @@ function shopifyRawToProductInput(raw: any, shop: string): ProductInput {
     category: category.toLowerCase(),
     description,
     imageUrl: images[0],
-    imageUrls: images.slice(0, 4),
+    imageUrls: [...new Set<string>(images)],
     brand,
     shop,
     productId: String(raw.id || raw.handle || ""),
@@ -693,7 +693,7 @@ export async function scanPublicCatalogProducts(domain: string, rawProducts: any
       if (Buffer.byteLength(resultJson) > 850_000) throw new Error("Public product coverage exceeds document limit");
       const imageVector = imageVectors[start + offset];
       batch.set(db.collection("rapex_leads").doc(encodeURIComponent(domain)).collection("products").doc(encodeURIComponent(product.productId!)), {
-        safetyCoverage: {
+        safetyCoverage: result.analysis?.photoCoverage === "partial" ? FieldValue.delete() : {
           policy: PUBLIC_SCAN_COVERAGE_POLICY, fingerprint: publicScanCoverageFingerprint(product),
           similarityFingerprint: publicScanCoverageFingerprint({ ...product, barcodes: [] }),
           identifierFree: productGtins(product.barcodes).length === 0,

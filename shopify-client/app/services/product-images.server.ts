@@ -2,10 +2,10 @@ import { imageUrls } from "./product-images";
 
 type Admin = { graphql: (query: string, options?: { variables?: Record<string, unknown> }) => Promise<Response> };
 
-export async function loadAllProductImages(admin: Admin, productId: string): Promise<string[] | null> {
+export async function loadAllProductImages(admin: Admin, productId: string, expectedVersion?: string): Promise<string[] | null> {
   const images: unknown[] = [], cursors = new Set<string>();
   let after: string | null = null;
-  let version: string | undefined;
+  let version = expectedVersion;
   do {
     const response = await admin.graphql(`#graphql
       query ReviewProductImages($id: ID!, $after: String) {

@@ -1,19 +1,22 @@
 import { downloadPublicImage } from "./public-image.js";
-import { AI_CONFIG } from "./safety-gate-config.js";
 import type { ProductInput } from "./safety-gate-checker.schemas.js";
 import type { EncodedImage } from "./safety-gate-checker.types.js";
 
 const IMAGE_TIMEOUT_MS = 10000;
-const MAX_PRODUCT_IMAGES = AI_CONFIG.maxProductImages;
-const MAX_ALERT_IMAGES = AI_CONFIG.maxAlertImages;
+
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB max
 
-function guessContentType(url: string): string | undefined {
-  const lower = url.toLowerCase();
-  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
-  if (lower.endsWith(".png")) return "image/png";
-  if (lower.endsWith(".webp")) return "image/webp";
-  if (lower.endsWith(".gif")) return "image/gif";
+// Do not accept HTML error pages, unsupported formats or truncated containers
+// merely because the remote URL or Content-Type claims to be an image.
+export function mediaType(data: Buffer): string | undefined {
+  if (data.length < 24 || data.length > MAX_IMAGE_BYTES) return;
+  if (data.readUInt16BE() === 0xffd8 && data[2] === 255 &&
+      data.readUInt16BE(data.length - 2) === 0xffd9) return "image/jpeg";
+  if (data.length >= 45 && data.subarray(0, 8).toString("hex") === "89504e470d0a1a0a" &&
+      data.toString("ascii", 12, 16) === "IHDR" && data.readUInt32BE(16) && data.readUInt32BE(20) &&
+      data.toString("ascii", data.length - 8, data.length - 4) === "IEND") return "image/png";
+  if (data.toString("ascii", 0, 4) === "RIFF" && data.readUInt32LE(4) + 8 === data.length &&
+      data.toString("ascii", 8, 15) === "WEBPVP8") return "image/webp";
   return undefined;
 }
 
@@ -43,23 +46,19 @@ export function normalizePictures(fields: any): string[] {
     ...(fields?.product_image ? [fields.product_image] : []),
     ...(typeof fields?.product_other_images === "string"
       ? fields.product_other_images.split(",")
-      : []),
+      : Array.isArray(fields?.product_other_images) ? fields.product_other_images : []),
   ]
-    .map((picture: any) => (typeof picture === "string" ? picture.trim() : picture))
+    .map((picture: unknown) => typeof picture === "string" ? picture.trim() : "")
     .filter(Boolean);
 }
 
-export function getProductImageUrls(product: ProductInput, maxImages: number = MAX_PRODUCT_IMAGES): string[] {
+export function getProductImageUrls(product: ProductInput, maxImages: number = Infinity): string[] {
   const candidates = [
     ...(Array.isArray(product.imageUrls) ? product.imageUrls : []),
     ...(product.imageUrl ? [product.imageUrl] : []),
   ];
 
   return [...new Set(candidates.map((image) => image.trim()).filter(Boolean))].slice(0, maxImages);
-}
-
-export function limitImageUrls(urls: string[], maxImages: number = MAX_ALERT_IMAGES): string[] {
-  return [...new Set(urls.map((image) => image.trim()).filter(Boolean))].slice(0, maxImages);
 }
 
 export async function prepareImageMedia(imageUrl: string): Promise<EncodedImage | null> {
@@ -72,44 +71,13 @@ export async function prepareImageMedia(imageUrl: string): Promise<EncodedImage 
   try {
     const response = await downloadPublicImage(trimmed, IMAGE_TIMEOUT_MS);
 
-    if (response.data && response.data.byteLength > MAX_IMAGE_BYTES) {
-      console.warn(`Skipping image exceeding 5MB: ${trimmed}`);
-      return null;
-    }
-
-    const base64 = (Buffer.isBuffer(response.data) ? response.data : Buffer.from(response.data, "binary")).toString("base64");
-    let contentType =
-      normalizeHeaderValue(response.headers["content-type"]) ||
-      guessContentType(trimmed) ||
-      "application/octet-stream";
-
-    if (contentType.startsWith("image/")) {
-      contentType = contentType.split(";")[0].trim();
-    }
-
-    return {
-      url: `data:${contentType};base64,${base64}`,
-      contentType,
-    };
-  } catch (error) {
-    console.warn(
-      `Failed to load image from ${trimmed}:`,
-      error instanceof Error ? error.message : String(error),
-    );
+    const bytes = Buffer.isBuffer(response.data) ? response.data : Buffer.from(response.data);
+    const contentType = mediaType(bytes);
+    if (!contentType) return null;
+    return { url: `data:${contentType};base64,${bytes.toString("base64")}`, contentType };
+  } catch {
     return null;
   }
-}
-
-function normalizeHeaderValue(value: unknown): string | undefined {
-  if (typeof value === "string") {
-    return value;
-  }
-
-  if (Array.isArray(value)) {
-    return value.find((item): item is string => typeof item === "string");
-  }
-
-  return undefined;
 }
 
 export function isUnsupportedMimeError(error: unknown): boolean {

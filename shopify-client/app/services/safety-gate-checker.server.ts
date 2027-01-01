@@ -52,6 +52,7 @@ export interface SafetyCheckResult {
   analysis: {
     mode: "text-only" | "with-image";
     scoringMode: "image-first" | "text-only";
+    photoCoverage?: "complete" | "partial" | "text-only" | "legacy";
     productImagesProvided: number;
     productImagesUsed: number;
     alertImagesUsed: number;
@@ -101,8 +102,8 @@ export function applySimilarityThreshold<T extends SafetyCheckResult>(result: T,
   return {
     ...result,
     warnings: filteredWarnings,
-    isSafe: filteredWarnings.length === 0 ? true : result.isSafe,
-    recommendation: buildRecommendationForWarnings(filteredWarnings),
+    isSafe: result.analysis?.photoCoverage !== "partial" && (filteredWarnings.length === 0 || result.isSafe),
+    recommendation: result.analysis?.photoCoverage === "partial" ? result.recommendation : buildRecommendationForWarnings(filteredWarnings),
   };
 }
 

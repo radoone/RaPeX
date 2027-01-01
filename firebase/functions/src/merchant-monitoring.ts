@@ -625,8 +625,8 @@ export async function upsertMerchantProduct(
     barcodeVersion: 1,
     updatedAt: FieldValue.serverTimestamp(),
     ...(input.productHandle ? { productHandle: input.productHandle } : {}),
-    ...(primaryImage ? { imageUrl: primaryImage } : {}),
-    ...(input.product.imageUrls?.length ? { imageUrls: input.product.imageUrls } : {}),
+    imageUrl: primaryImage || FieldValue.delete(),
+    imageUrls: input.product.imageUrls ?? [],
     ...(input.product.brand ? { brand: input.product.brand } : {}),
     ...(input.product.model ? { model: input.product.model } : {}),
     ...(input.sourceUpdatedAt ? { sourceUpdatedAt: input.sourceUpdatedAt } : {}),
@@ -757,8 +757,8 @@ export async function upsertMerchantProductsBatch(
       barcodeVersion: 1,
       updatedAt: FieldValue.serverTimestamp(),
       ...(item.input.productHandle ? { productHandle: item.input.productHandle } : {}),
-      ...(item.image ? { imageUrl: item.image } : {}),
-      ...(item.input.product.imageUrls?.length ? { imageUrls: item.input.product.imageUrls } : {}),
+      imageUrl: item.image || FieldValue.delete(),
+      imageUrls: item.input.product.imageUrls ?? [],
       ...(item.input.product.brand ? { brand: item.input.product.brand } : {}),
       ...(item.input.product.model ? { model: item.input.product.model } : {}),
       ...(item.input.sourceUpdatedAt ? { sourceUpdatedAt: item.input.sourceUpdatedAt } : {}),
@@ -1068,7 +1068,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
       const threshold = Number((merchantState as unknown as Record<string, unknown>).similarityThreshold || 0);
       if (threshold > 0) {
         result.warnings = result.warnings.filter((warning) => warning.matchBasis === "gtin" || warning.identityAssessment === "uncertain" || warning.overallSimilarity >= threshold);
-        result.isSafe = result.warnings.length === 0;
+        result.isSafe = result.analysis?.photoCoverage !== "partial" && result.warnings.length === 0;
       }
 
       const expireDate = new Date();
@@ -1602,7 +1602,10 @@ export async function handleShopifyProductChangeTask(
         await setJob({ status: "superseded", supersededByVersion: identifiers.sourceUpdatedAt, recoveryJobId: productChangeJobId(refreshedPayload), updatedAt: FieldValue.serverTimestamp() });
         return;
       }
-      payload.product = { ...payload.product, barcodes: identifiers.barcodes, barcodesComplete: true };
+      payload.product = {
+        ...payload.product, barcodes: identifiers.barcodes, barcodesComplete: true,
+        ...(identifiers.product ? { imageUrl: identifiers.product.imageUrl, imageUrls: identifiers.product.imageUrls } : {}),
+      };
     }
     await upsertMerchantProduct({
       shop,

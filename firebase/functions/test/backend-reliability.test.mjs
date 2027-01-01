@@ -1,3 +1,4 @@
+import { mergeSafetyResults } from "../lib/product-pair-cache.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -40,12 +41,12 @@ test('13 eligible alerts are all evaluated in batches no larger than 4', async (
   const sizes = [];
   let checker;
   checker = fn('safety-gate-checker', 'checkProductAgainstAlerts', {
-    mapBounded, memoizeBounded,
+    mapBounded, memoizeBounded, mergeSafetyResults,
     getProductImageUrls: () => [],
     prepareImageMedia: async () => null, readCachedMatchResult: async () => null,
     db: {}, capturePairCacheInstallation: async () => undefined, writePairMatchResults: async () => {}, readPairMatchResults: async () => [],
     buildComparisonPrompt: (_p, alerts) => { sizes.push(alerts.length); return ''; },
-    analyzeProductMatches: async () => ({ response: { text: '[]' }, analysis }),
+    analyzeProductMatches: async (product, alerts) => { sizes.push(alerts.length); return { warnings: [], isSafe: true, analysis }; },
     parseAnalysisMatches, buildSafetyCheckResult, writeCachedMatchResult: async () => {}, createUnavailableAnalysisResult,
     checkProductAgainstAlerts: (...args) => checker(...args),
   });

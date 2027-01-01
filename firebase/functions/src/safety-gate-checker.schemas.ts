@@ -8,7 +8,7 @@ export const ProductInputSchema = functionsAi.defineSchema(
     category: z.string().max(200).describe("Product category (toys, electronics, etc.)"),
     description: z.string().describe("Product description"),
     imageUrl: z.string().max(2048).optional().describe("URL to product image"),
-    imageUrls: z.array(z.string().max(2048)).max(10).optional().describe("URLs to product images"),
+    imageUrls: z.array(z.string().max(2048)).optional().describe("URLs to product images"),
     brand: z.string().max(300).optional().describe("Product brand"),
     model: z.string().max(300).optional().describe("Product model"),
     barcodes: z.array(z.object({
@@ -139,6 +139,9 @@ export const SafetyCheckResultSchema = functionsAi.defineSchema(
       productImagesUsed: z.number(),
       alertImagesUsed: z.number(),
       candidateAlertsConsidered: z.number(),
+      photoCoverage: z.enum(["complete", "partial", "text-only", "legacy"]).optional(),
+      photoBatches: z.number().optional(),
+      failedPhotos: z.number().optional(),
       comparedImageAlertIds: z.array(z.string()).optional(),
     }),
   }),

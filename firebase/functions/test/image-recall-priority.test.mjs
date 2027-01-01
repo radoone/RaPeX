@@ -1,8 +1,9 @@
+import { planPhotos, photoBatches, loadBatch } from "../lib/photo-batches.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sourceFunction as fn } from './helpers/isolated-source.mjs';
 import { prioritizeMonitoringImages } from '../lib/monitoring-images.js';
-import { normalizePictures, getProductImageUrls, limitImageUrls } from '../lib/safety-gate-checker-media.js';
+import { normalizePictures } from '../lib/safety-gate-checker-media.js';
 const merge = fn('safety-gate-checker-retrieval', 'mergeImageRecall');
 const prioritize = fn('safety-gate-checker-retrieval', 'prioritizeRetrievedImages', { normalizePictures, prioritizeMonitoringImages });
 const alert = (id, distance) => ({ id, meta: { recordid: id }, distance, fields: { category: 'Toys', brand: 'Midex', pictures: ['https://example.com/first.jpg', 'https://example.com/matched.jpg'] } });
@@ -15,9 +16,11 @@ test('a strong image duplicate reaches the bounded model image input instead of 
   assert.equal(candidates[0].id, '4');
   assert.equal(candidates[0].fields.brand, 'Midex');
   const hydrated = candidates.map(prioritize);
-  const build = fn('safety-gate-checker', 'buildPromptParts', { getProductImageUrls, limitImageUrls, normalizePictures, AI_CONFIG: { maxProductImages: 2, maxAlertImages: 4 }, prepareImageMedia: async () => null });
-  const input = await build({ imageUrl: 'https://example.com/product.jpg' }, hydrated, async url => ({ url, contentType: 'image/jpeg' }));
-  assert.equal(input.alertImages.length, 4);
+  const load = async url => ({url});
+  const plan = await planPhotos({imageUrl:'product'}, hydrated, load);
+  const input = await loadBatch([...photoBatches(plan,hydrated)][0],load);
+  assert.equal(plan.references.length, 2);
+  assert.equal(input.alertImages.length, 10); // two distinct photos shared by five sources
   assert.equal(input.alertImages[0].alertId, '4');
   assert.equal(input.alertImages[0].media.url, 'https://example.com/matched.jpg');
 });

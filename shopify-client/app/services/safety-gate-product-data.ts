@@ -39,7 +39,7 @@ function collectImageUrls(product: any, selectedVariant?: ProductVariant): strin
       : []),
   ];
 
-  return [...new Set(candidates.filter((url): url is string => Boolean(url)))].slice(0, 4);
+  return [...new Set(candidates.filter((url): url is string => Boolean(url)))];
 }
 
 function normalizeTags(tags: unknown): string[] {

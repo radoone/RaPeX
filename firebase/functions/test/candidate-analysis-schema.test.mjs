@@ -21,10 +21,10 @@ test('request schema permits only actual candidates, including empty no-match re
 
 test('matcher sends candidate-restricted output schema to the provider instead of the generic prompt schema', async () => {
   let calls = 0;
-  const analyze = sourceFunction('safety-gate-checker', 'analyzeProductMatches', {
+  const analyze = sourceFunction('safety-gate-checker', 'submitComparison', {
     createCandidateAnalysisSchema,
     AI_CONFIG: { primaryModel: 'flash', fallbackModel: 'lite' },
-    buildPromptParts: async () => ({ productImages: [], alertImages: [], analysis: { productImagesProvided: 0, productImagesUsed: 0, alertImagesUsed: 0 } }),
+    parseAnalysisMatches: r => JSON.parse(r.text), buildSafetyCheckResult: () => ({}),
     runAnalysisAttempts: async (attempts, work) => work(attempts[0], new AbortController().signal),
     productMatchAnalysisPrompt: { render: async () => ({ messages: [], output: { format: 'json', schema: 'generic-prompt-schema' } }) },
     vertexAI: { model: name => name },
@@ -38,6 +38,6 @@ test('matcher sends candidate-restricted output schema to the provider instead o
       return { text: '[]' };
     } },
   });
-  await analyze({ name: 'Alpaca' }, [{ id: realId }], 'comparison', async () => null);
+  await analyze({ name: 'Alpaca' }, { alerts:[{ id: realId }], products: [], sources: [] }, {stats:{productImagesProvided:0}}, 'comparison', {productImages:[],alertImages:[]}, 'batch', {submitted:async()=>{}});
   assert.equal(calls, 1);
 });

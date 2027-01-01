@@ -1,10 +1,10 @@
+import { planPhotos, photoBatches, loadBatch } from "../lib/photo-batches.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { selectMonitoringImages, prioritizeMonitoringImages } from '../lib/monitoring-images.js';
 import { recallWithinThreshold } from '../lib/vector-recall.js';
 import { createMonitoringProductCache } from '../lib/monitoring-product-cache.js';
-import { loadFirstSuccessful } from '../lib/matching-work.js';
 import { sourceFunction as fn } from './helpers/isolated-source.mjs';
 
 const vector = n => Array.from({ length: 1408 }, (_, index) => index ? 0 : n);
@@ -96,15 +96,12 @@ test('matching photo reaches analysis without changing source facts, and image o
 
 test('the real media preparation gives the matcher the secondary retrieval photo before the image cap', async () => {
   const source = alert('A', Array.from({ length: 7 }, (_, i) => picture(i + 1)));
-  const prepare = fn('safety-gate-checker', 'buildPromptParts', {
-    getProductImageUrls: () => [], normalizePictures,
-    limitImageUrls: (urls, limit) => [...new Set(urls)].slice(0, limit),
-    prepareImageMedia: async url => ({ url, contentType: 'image/jpeg' }), loadFirstSuccessful,
-    AI_CONFIG: { maxAlertImages: 4 },
-  });
-  const input = await prepare({}, [prioritizeMonitoringImages(source, [picture(7)])], async url => ({ url, contentType: 'image/jpeg' }));
+  const load = async url => ({url});
+  const alerts = [prioritizeMonitoringImages(source, [picture(7)])];
+  const plan = await planPhotos({imageUrl: 'product'}, alerts, load);
+  const input = await loadBatch([...photoBatches(plan, alerts)][0], load);
   assert.equal(input.alertImages[0].media.url, picture(7));
-  assert.equal(input.alertImages.length, 2);
+  assert.equal(input.alertImages.length, 7);
   assert.equal(source.fields.product_image, picture(1));
 });
 

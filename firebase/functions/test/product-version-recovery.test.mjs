@@ -71,6 +71,7 @@ test('variant hydration also returns authoritative title, images and description
   let query;
   const load = fn('merchant-catalog-audit', 'loadShopifyProductBarcodes', {
     loadOfflineAccessToken: async () => 'test-token', requestShopifyBarcodes: async (_shop, _token, q) => { query = q; return { data: { product: node } }; },
+    completeShopifyPhotos: async () => ({ nodes: [] }),
     completeShopifyBarcodes: async p => { assert.equal(p, node); return [{ barcode: '4006381333931' }]; },
     toProductInput: (p, tenant) => ({ shop: tenant, productId: '1', productTitle: p.title, product: { name: p.title, description: p.description, barcodes: p.barcodes } }),
   });

@@ -1,3 +1,4 @@
+import { completeShopifyPhotos } from "./shopify-photos.js";
 import { decryptShopifyToken, loadOfflineAccessToken as loadCurrentOfflineAccessToken } from "./shopify-offline-session.js";
 import { FieldValue, Timestamp, type DocumentReference } from "firebase-admin/firestore";
 import { getFunctions } from "firebase-admin/functions";
@@ -66,7 +67,7 @@ function toProductInput(node: Record<string, any>, shop: string): MerchantProduc
   const imageUrls = [...new Set([
     node.featuredImage?.url,
     ...(node.images?.nodes || []).map((image: any) => image?.url),
-  ].filter((url): url is string => typeof url === "string" && Boolean(url.trim())))].slice(0, 4);
+  ].filter((url): url is string => typeof url === "string" && Boolean(url.trim())))];
   const brandTag = tags.find((tag: string) => tag.toLowerCase().startsWith("brand:"));
   const product: ProductCheckInput = {
     name: String(node.title || "Untitled product"),
@@ -120,7 +121,7 @@ async function loadShopifyProductPage(shop: string, cursor: string | null): Prom
           nodes {
             id title handle vendor productType tags description descriptionHtml updatedAt
             featuredImage { url }
-            images(first: 4) { nodes { url } }
+            images(first: 4) { nodes { url } pageInfo { hasNextPage endCursor } }
             variants(first: 1) { nodes { id title barcode } pageInfo { hasNextPage endCursor } }
           }
         }
@@ -138,7 +139,7 @@ async function loadShopifyProductPage(shop: string, cursor: string | null): Prom
   const publicScanDomains = verifiedPublicScanDomains(shop, payload.data?.shop);
   const request = (query: string, variables: Record<string, unknown>) => requestShopifyBarcodes(shop, accessToken, query, variables);
   const products = await mapBounded(connection.nodes || [], 4, async (node: Record<string, any>) =>
-    toProductInput({ ...node, barcodes: await completeShopifyBarcodes(node, request) }, shop));
+    toProductInput({ ...node, images: await completeShopifyPhotos(node, request), barcodes: await completeShopifyBarcodes(node, request) }, shop));
   return {
     products,
     publicScanDomains,
@@ -175,7 +176,7 @@ export async function loadShopifyProductBarcodes(shop: string, productId: string
   const request = (query: string, variables: Record<string, unknown>) => requestShopifyBarcodes(shop, token, query, variables);
   const payload = await request(`query ProductBarcodes($id: ID!) {
     product(id: $id) { id title handle vendor productType tags description descriptionHtml updatedAt
-      featuredImage { url } images(first: 4) { nodes { url } }
+      featuredImage { url } images(first: 4) { nodes { url } pageInfo { hasNextPage endCursor } }
       variants(first: 250) {
       nodes { id title barcode } pageInfo { hasNextPage endCursor }
     } }
@@ -184,7 +185,7 @@ export async function loadShopifyProductBarcodes(shop: string, productId: string
   if (typeof payload.data.product.updatedAt !== "string" || !Number.isFinite(Date.parse(payload.data.product.updatedAt))) throw new Error("Shopify product version is unavailable");
   const barcodes = await completeShopifyBarcodes(payload.data.product, request);
   const sourceUpdatedAt = new Date(payload.data.product.updatedAt).toISOString();
-  return { ...toProductInput({ ...payload.data.product, updatedAt: sourceUpdatedAt, barcodes }, shop), barcodes, sourceUpdatedAt };
+  return { ...toProductInput({ ...payload.data.product, images: await completeShopifyPhotos(payload.data.product, request), updatedAt: sourceUpdatedAt, barcodes }, shop), barcodes, sourceUpdatedAt };
 }
 
 async function enqueue(payload: MerchantCatalogAuditTaskPayload): Promise<void> {

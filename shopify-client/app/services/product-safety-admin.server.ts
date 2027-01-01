@@ -1,3 +1,4 @@
+import { loadAllProductImages } from "./product-images.server";
 import db from "../merchant-db.server";
 import { checkCoversCurrentProductVersion } from "./catalog-coverage";
 import { isWaitingForSupplier } from "./review-evidence";
@@ -373,12 +374,12 @@ export async function runProductSafetyCheck(input: {
     data: {
       shop: input.shop,
       type: "manual",
-      action: safetyResult.isSafe ? "check" : "quarantine",
-      details: `Checked product "${input.productTitle}". Status: ${safetyResult.isSafe ? "Safe" : "Match Found (" + safetyResult.warnings.length + " warnings)"}`
+      action: safetyResult.warnings.length ? "quarantine" : "check",
+      details: `Checked product "${input.productTitle}". Status: ${safetyResult.warnings.length ? "Match Found (" + safetyResult.warnings.length + " warnings)" : safetyResult.isSafe ? "No match" : "Incomplete photo coverage"}`
     }
   });
 
-  if (!safetyResult.isSafe) {
+  if (!safetyResult.isSafe && safetyResult.warnings.length > 0) {
     // Run notification & auto-draft logic asynchronously
     handleAutoDraftAndNotifications(input.shop, productId, safetyResult).catch(err => {
       console.error("Failed handling notifications/quarantine:", err);
@@ -418,6 +419,7 @@ export async function runProductSafetyCheckForAdminProduct(input: {
             altText
           }
           images(first: 4) {
+            pageInfo { hasNextPage }
             nodes {
               url
               altText
@@ -451,6 +453,11 @@ export async function runProductSafetyCheckForAdminProduct(input: {
     throw new Error("Product not found in Shopify Admin API");
   }
 
+  if (product.images?.pageInfo?.hasNextPage) {
+    const urls = await loadAllProductImages(input.admin, product.id, product.updatedAt);
+    if (!urls) throw new Error("Product images unavailable");
+    product.images.nodes = urls.map(url => ({ url }));
+  }
   return runProductSafetyCheck({
     shop: input.shop,
     productId: product.id,

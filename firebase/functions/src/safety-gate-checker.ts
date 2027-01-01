@@ -1,7 +1,9 @@
-import { loadFirstSuccessful, mapBounded, memoizeBounded } from "./matching-work.js";
+import { digest, loadBatch, photoBatches, planPhotos, PHOTO_POLICY, type PhotoBatch, type PhotoPlan } from "./photo-batches.js";
+import { withReceipt, type Attempt } from "./comparison-receipts.js";
+import { mapBounded, memoizeBounded } from "./matching-work.js";
 import { createHash } from "node:crypto";
 import { withProductSafetyCoverage } from "./product-safety-coverage.js";
-import { capturePairCacheInstallation, readPairMatchResults, writePairMatchResults, mergeSafetyResults } from "./product-pair-cache.js";
+import { productPairCacheId, capturePairCacheInstallation, readPairMatchResults, writePairMatchResults, mergeSafetyResults } from "./product-pair-cache.js";
 import { findBarcodeMatches, normalizeProductBarcodes } from "./product-barcodes.js";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { vertexAI } from "@genkit-ai/google-genai";
@@ -22,7 +24,6 @@ import {
 import {
   getProductImageUrls,
   isUnsupportedMimeError,
-  limitImageUrls,
   normalizePictures,
   prepareImageMedia,
 } from "./safety-gate-checker-media.js";
@@ -34,7 +35,6 @@ import {
   buildComparisonPrompt,
   buildSafetyCheckResult,
   createNoAlertsResult,
-  createUnavailableAnalysisResult,
   parseAnalysisMatches,
 } from "./safety-gate-checker-results.js";
 import type { EncodedImage, NormalizedAlert, SafetyCheckAnalysis } from "./safety-gate-checker.types.js";
@@ -109,6 +109,8 @@ function buildMatchCacheKey(product: ProductInput, alerts: NormalizedAlert[]): {
   const alertSignature = buildAlertSignature(alerts);
   const docId = hashValue({
     reliabilityVersion: MATCHER_POLICY_VERSION,
+    photoPolicy: getProductImageUrls(product).length ? PHOTO_POLICY : undefined,
+    evidence: getProductImageUrls(product).length ? alerts.map(a => productPairCacheId(product, a)) : undefined,
     shop,
     productId,
     productFingerprint,
@@ -150,8 +152,6 @@ async function readCachedMatchResult(
   );
 
   console.log("Using cached Safety Gate AI match result", {
-    shop: product.shop,
-    productId: product.productId,
     alertCount: alerts.length,
     cacheDocId: key.docId,
   });
@@ -207,23 +207,17 @@ function appendMediaMessages(
   }
 
   const mediaContent: Part[] = [];
-
-  if (input.productImages.length > 0) {
-    mediaContent.push({ text: "Product reference images:" });
-    input.productImages.forEach((image, index) => {
-      mediaContent.push({ text: `Product image ${index + 1}:` });
-      mediaContent.push({ media: image });
-    });
-  }
-
-  if (input.alertImages.length > 0) {
-    mediaContent.push({
-      text: "Reference Safety Gate alert images (match them to the alert IDs above):",
-    });
-    for (const image of input.alertImages) {
-      mediaContent.push({ text: `Alert ${image.alertId} image:` });
-      mediaContent.push({ media: image.media });
-    }
+  const labels = new Map<string, { image: EncodedImage; roles: string[] }>();
+  const add = (image: EncodedImage, role: string) => {
+    const key = digest(image.url);
+    const item = labels.get(key) ?? { image, roles: [] };
+    item.roles.push(role);
+    labels.set(key, item);
+  };
+  input.productImages.forEach((image, i) => add(image, `Product image ${i + 1}`));
+  for (const { alertId, media } of input.alertImages) add(media, `Alert ${alertId} image`);
+  for (const { image, roles } of labels.values()) {
+    mediaContent.push({ text: roles.join(" / ") + ":" }, { media: image });
   }
 
   return [
@@ -235,40 +229,12 @@ function appendMediaMessages(
   ];
 }
 
-async function buildPromptParts(
-  product: ProductInput,
-  alerts: NormalizedAlert[],
-  loadMedia: (url: string) => Promise<EncodedImage | null> = prepareImageMedia,
-): Promise<
-  AnalysisPromptInput & {
-    analysis: Omit<SafetyCheckAnalysis, "mode" | "candidateAlertsConsidered" | "scoringMode">;
-  }
-> {
-  const productImageUrls = getProductImageUrls(product);
-  const productImages = (await loadFirstSuccessful(productImageUrls, AI_CONFIG.maxProductImages, 4, loadMedia))
-    .map((result) => result.value);
-  const imageCandidates = alerts.flatMap((alert) =>
-    limitImageUrls(normalizePictures(alert.fields), 2).map((url) => ({alertId: alert.id, url})),
-  );
-  const alertImages = (await loadFirstSuccessful(imageCandidates, AI_CONFIG.maxAlertImages, 4, (item) => loadMedia(item.url)))
-    .map(({item, value}) => ({alertId: item.alertId, media: value}));
-
-  return {
-    comparisonPrompt: "",
-    productImages,
-    alertImages,
-    analysis: {
-      productImagesProvided: productImageUrls.length,
-      productImagesUsed: productImages.length,
-      alertImagesUsed: alertImages.length,
-    },
-  };
-}
-
-async function analyzeProductMatches(product: ProductInput, alerts: NormalizedAlert[], comparisonPrompt: string, loadMedia: (url: string) => Promise<EncodedImage | null>) {
+async function submitComparison(product: ProductInput, batch: PhotoBatch, plan: PhotoPlan,
+  comparisonPrompt: string, media: Awaited<ReturnType<typeof loadBatch>>, key: string, lease: Attempt) {
+  const alerts = batch.alerts;
   const outputSchema = createCandidateAnalysisSchema(alerts.map(alert => alert.id));
-  const promptInput = await buildPromptParts(product, alerts, loadMedia);
-  promptInput.comparisonPrompt = comparisonPrompt;
+  const promptInput = { ...media, comparisonPrompt };
+  const visual = batch.products.length > 0;
   const attempts = [
     { model: AI_CONFIG.primaryModel, promptType: "multimodal", label: "3.1-flash-lite multimodal" },
     { model: AI_CONFIG.primaryModel, promptType: "text", label: "3.1-flash-lite text-only" },
@@ -276,7 +242,8 @@ async function analyzeProductMatches(product: ProductInput, alerts: NormalizedAl
     { model: AI_CONFIG.fallbackModel, promptType: "text", label: "3.5-flash-lite text-only" },
   ] as const;
 
-  return runAnalysisAttempts(attempts, async (attempt, abortSignal) => {
+  let submission = 0;
+  return runAnalysisAttempts(attempts.filter(a => visual === (a.promptType === "multimodal")), async (attempt, abortSignal) => {
     const input =
       attempt.promptType === "text"
         ? { ...promptInput, productImages: [], alertImages: [] }
@@ -284,9 +251,9 @@ async function analyzeProductMatches(product: ProductInput, alerts: NormalizedAl
     const analysis: SafetyCheckAnalysis = {
       mode: input.productImages.length + input.alertImages.length > 0 ? "with-image" : "text-only",
       scoringMode: attempt.promptType !== "text" && input.productImages.length > 0 && input.alertImages.length > 0 ? "image-first" : "text-only",
-      productImagesProvided: promptInput.analysis.productImagesProvided,
+      productImagesProvided: plan.stats.productImagesProvided,
       productImagesUsed: input.productImages.length,
-      alertImagesUsed: input.alertImages.length,
+      alertImagesUsed: batch.sources.length,
       candidateAlertsConsidered: alerts.length,
       comparedImageAlertIds: input.productImages.length > 0
         ? [...new Set(input.alertImages.map(image => image.alertId))]
@@ -298,23 +265,49 @@ async function analyzeProductMatches(product: ProductInput, alerts: NormalizedAl
     const renderedPrompt = await productMatchAnalysisPrompt.render(input, {
       model: vertexAI.model(attempt.model),
     });
-    const response = await functionsAi.generate({
-      ...renderedPrompt,
-      messages: attempt.promptType === "text" ? renderedPrompt.messages : appendMediaMessages(renderedPrompt.messages ?? [], input),
-      model: vertexAI.model(attempt.model),
-      config: { ...renderedPrompt.config, location: "global" },
-      abortSignal,
-      output: { format: "json", schema: outputSchema },
+    const messages = appendMediaMessages(renderedPrompt.messages ?? [], input);
+    // Avoid allocating another full copy of every base64 string just for metrics.
+    let encodedBytes = 0;
+    const envelope = JSON.stringify(messages, (field, value) => {
+      if (field !== "url" || typeof value !== "string" || !value.startsWith("data:")) return value;
+      encodedBytes += Buffer.byteLength(value);
+      return "";
     });
-    console.info("Safety Gate model usage", {
-      shop: product.shop || null,
-      model: attempt.model,
-      inputTokens: response.usage?.inputTokens ?? null,
-      outputTokens: response.usage?.outputTokens ?? null,
-      thoughtsTokens: response.usage?.thoughtsTokens ?? null,
-      cachedContentTokens: response.usage?.cachedContentTokens ?? null,
-    });
-    return { response, analysis };
+    const bytes = Buffer.byteLength(envelope) + encodedBytes;
+    if (bytes > 16 * 1024 ** 2) throw new Error("Safety Gate request exceeds payload budget");
+    const context = {
+      ...plan.stats, comparison: lease.comparison, submission: ++submission, batch: key, index: batch.index, total: batch.total, run: lease.token,
+      cacheHit: false, retry: lease.attempt - 1, model: attempt.model, estimatedPayloadBytes: bytes,
+      candidates: alerts.length, productImagesUsed: analysis.productImagesUsed,
+      alertImagesUsed: analysis.alertImagesUsed, scoringMode: analysis.scoringMode,
+      distinctImagesSent: new Set([...batch.products, ...batch.sources].map(p => p.digest)).size,
+    };
+    abortSignal.throwIfAborted();
+    await lease.submitted(attempt.model);
+    abortSignal.throwIfAborted();
+    console.info("Safety Gate attempt submitted", context);
+    let status = "unknown";
+    let usage;
+    try {
+      const response = await functionsAi.generate({
+        ...renderedPrompt, messages, model: vertexAI.model(attempt.model),
+        config: { ...renderedPrompt.config, location: "global" }, abortSignal,
+        output: { format: "json", schema: outputSchema },
+      });
+      usage = response.usage;
+      abortSignal.throwIfAborted();
+      if (response.finishReason && response.finishReason !== "stop") throw new Error("Unfinished model response");
+      const matches = outputSchema.parse(parseAnalysisMatches(response));
+      if (new Set(matches.map(m => m.alertId)).size !== matches.length) throw new Error("Duplicate model decision");
+      const result = buildSafetyCheckResult(matches, alerts, analysis, product);
+      status = "validated";
+      return result;
+    } finally {
+      console.info("Safety Gate model usage", {
+        ...context, status, inputTokens: usage?.inputTokens ?? null, outputTokens: usage?.outputTokens ?? null,
+        thoughtsTokens: usage?.thoughtsTokens ?? null, cachedContentTokens: usage?.cachedContentTokens ?? null,
+      });
+    }
   }, (attempt, error) => {
     const mimeIssue = isUnsupportedMimeError(error);
     console.error(
@@ -324,12 +317,63 @@ async function analyzeProductMatches(product: ProductInput, alerts: NormalizedAl
   });
 }
 
+async function analyzeProductMatches(product: ProductInput, alerts: NormalizedAlert[],
+  installation: string | undefined, loadMedia: (url: string) => Promise<EncodedImage | null>) {
+  const plan = await planPhotos(product, alerts, loadMedia);
+  let result: SafetyCheckResult | undefined;
+  let completed = 0;
+  for (const batch of photoBatches(plan, alerts)) {
+    const prompt = buildComparisonPrompt(product, batch.alerts);
+    // A conservative text ceiling even for multi-byte descriptions. Never truncate
+    // identification evidence to fit a request.
+    if (Buffer.byteLength(prompt) > 900000) throw new Error("Comparison text exceeds token budget");
+    const pairIds = new Map(batch.alerts.map(a => [a.id, productPairCacheId(product, a)]));
+    const evidence = {
+      policy: PHOTO_POLICY,
+      product: hashValue([installation, product.shop, product.productId, buildProductFingerprint(product)]),
+      pairs: [...pairIds.values()].sort(),
+      productPhotos: batch.products.map(p => p.digest),
+      sourcePhotos: batch.sources.map(p => ({ digest: p.digest, pairs: p.ids.map(id => pairIds.get(id)!).sort() })),
+    };
+    const key = hashValue({ evidence, matcher: MATCHER_POLICY_VERSION,
+      model: AI_CONFIG.primaryModel, fallback: AI_CONFIG.fallbackModel });
+    const part = await withReceipt(db, key, async lease => {
+      const media = await loadBatch(batch, loadMedia);
+      const value = await submitComparison(product, batch, plan, prompt, media, key, lease);
+      if (!value) throw new Error("Safety Gate comparison incomplete; retry the check");
+      return value;
+    }, evidence);
+    result = result ? mergeSafetyResults([result, part], alerts.length) : part;
+    completed++;
+  }
+  if (!result) throw new Error("No comparison batches");
+  const failed = plan.stats.productFailures + plan.stats.alertFailures;
+  const visual = plan.references.length > 0;
+  result.analysis = { ...result.analysis, photoBatches: completed, failedPhotos: failed,
+    photoCoverage: failed ? "partial" : visual ? "complete" : "text-only",
+    productImagesProvided: plan.stats.productImagesProvided,
+    productImagesUsed: visual ? plan.products.length : 0, alertImagesUsed: plan.references.length };
+  if (failed) result.isSafe = false;
+  if (!result.warnings.length && (failed || !visual)) {
+    result.recommendation = "No matches in the available evidence. Visual coverage is limited. This is not a safety certification.";
+  }
+  return result;
+}
+
 export async function checkProductAgainstAlerts(
   product: ProductInput,
   candidateAlerts: NormalizedAlert[],
   loadMedia: (url: string) => Promise<EncodedImage | null> = memoizeBounded(prepareImageMedia),
   chunkConcurrency = 2,
 ): Promise<SafetyCheckResult> {
+  // The same source can be retrieved through text, image and barcode channels.
+  const unique = new Map<string, NormalizedAlert>();
+  for (const alert of candidateAlerts) {
+    const prior = unique.get(alert.id);
+    unique.set(alert.id, prior ? { ...prior, fields: { ...prior.fields,
+      pictures: [...new Set([...normalizePictures(prior.fields), ...normalizePictures(alert.fields)])] } } : alert);
+  }
+  candidateAlerts = [...unique.values()];
   const exactAlerts = candidateAlerts.filter((alert) => findBarcodeMatches(product.barcodes, alert.fields).length > 0);
   if (exactAlerts.length) {
     const exactIds = new Set(exactAlerts.map((alert) => alert.id));
@@ -358,13 +402,7 @@ export async function checkProductAgainstAlerts(
     const chunks: NormalizedAlert[][] = [];
     for (let offset = 0; offset < candidateAlerts.length; offset += 4) chunks.push(candidateAlerts.slice(offset, offset + 4));
     const batches = await mapBounded(chunks, chunkConcurrency, (chunk) => checkProductAgainstAlerts(product, chunk, loadMedia, chunkConcurrency));
-    const warnings = batches.flatMap((result) => result.warnings);
-    return {
-      ...batches[0], warnings, isSafe: warnings.length === 0,
-      checkedAt: new Date().toISOString(),
-      analysis: { ...batches[0].analysis!, candidateAlertsConsidered: candidateAlerts.length,
-        comparedImageAlertIds: [...new Set(batches.flatMap(batch => batch.analysis.comparedImageAlertIds || []))] },
-    };
+    return mergeSafetyResults(batches, candidateAlerts.length);
   }
   const productImageCount = getProductImageUrls(product).length;
 
@@ -381,35 +419,16 @@ export async function checkProductAgainstAlerts(
 
   const pairHits = await readPairMatchResults(db, product, candidateAlerts, pairInstallation);
   if (pairHits.length) {
-    console.info("Using stored Safety Gate pair results", { shop: product.shop, productId: product.productId, pairs: pairHits.length });
+    console.info("Using stored Safety Gate pair results", { pairs: pairHits.length });
     const completed = new Set(pairHits.map(hit => hit.alertId));
     const missing = candidateAlerts.filter(alert => !completed.has(alert.id));
     const results = pairHits.map(hit => hit.result);
-    if (missing.length) results.push(await checkProductAgainstAlerts(product, missing, loadMedia));
+    if (missing.length) results.push(await checkProductAgainstAlerts(product, missing, loadMedia, chunkConcurrency));
     return mergeSafetyResults(results, candidateAlerts.length);
   }
 
-  const comparisonPrompt = buildComparisonPrompt(product, candidateAlerts);
-  const analysisResult = await analyzeProductMatches(product, candidateAlerts, comparisonPrompt, loadMedia);
-
-  if (!analysisResult) {
-    return createUnavailableAnalysisResult({
-      mode: "text-only",
-      scoringMode: "text-only",
-      productImagesProvided: productImageCount,
-      productImagesUsed: 0,
-      alertImagesUsed: 0,
-      candidateAlertsConsidered: candidateAlerts.length,
-    });
-  }
-
-  console.log("Gemini analysis completed", {
-    responseLength: analysisResult.response.text?.length ?? 0,
-    candidateCount: candidateAlerts.length,
-  });
-  console.log("Safety check analysis mode:", analysisResult.analysis);
-  const matches = parseAnalysisMatches(analysisResult.response);
-  const result = buildSafetyCheckResult(matches, candidateAlerts, analysisResult.analysis, product);
+  const result = await analyzeProductMatches(product, candidateAlerts, pairInstallation, loadMedia);
+  if (result.analysis.photoCoverage === "partial") return result;
   await writeCachedMatchResult(product, candidateAlerts, result);
   await writePairMatchResults(db, product, candidateAlerts, result, pairInstallation);
   return result;
@@ -422,7 +441,7 @@ export const checkProductSafety = functionsAi.defineFlow(
     outputSchema: SafetyCheckResultSchema,
   },
   async (product) => {
-    console.log("Checking product safety:", product.name);
+
     return withProductSafetyCoverage(db, product, async () => {
       const candidateAlerts = await retrieveAlertsWithRag(product);
       return checkProductAgainstAlerts(product, candidateAlerts);
