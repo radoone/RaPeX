@@ -30,7 +30,7 @@ function describeAlertSource(alert: NormalizedAlert): string {
     : "Source: recent time-filtered scan";
 }
 
-function sanitizePromptField(value: unknown, maxLength: number): string {
+function sanitizePromptField(value: unknown, maxLength?: number): string {
   if (value === null || value === undefined) return "";
   return String(value)
     .replace(/<\/?(?:merchant_product|candidate_alerts|system|instruction)[^>]*>/gi, "")
@@ -77,7 +77,7 @@ ${describeAlertSource(alert)}`;
 
   const safeName = sanitizePromptField(product.name, 300);
   const safeCategory = sanitizePromptField(product.category, 150);
-  const safeDescription = sanitizePromptField(product.description, 2500);
+  const safeDescription = sanitizePromptField(product.description);
   const safeBrand = sanitizePromptField(product.brand || "Not specified", 200);
   const safeModel = sanitizePromptField(explicitProductModel(product) || "Not specified", 200);
 
