@@ -6,6 +6,7 @@ export type MonitoringRunSummary = {
   scope?: "since-last-check" | "last-days" | "full-lookback";
   days?: number;
   updatedAt: string | null;
+  candidateProducts?: number;
   productsScanned: number | null;
   rapexAlertsScanned: number;
   alertsCreated: number | null;
@@ -73,6 +74,7 @@ export function summarizeMonitoringRun(id: string, data: Record<string, unknown>
   const result = data.result as Record<string, unknown> | undefined;
   const completedSummary = data.completedSummary as Record<string, unknown> | undefined;
   const hasMore = result?.hasMore ?? completedSummary?.hasMore;
+  const candidates = monitoringCount(data, "candidateProducts");
   const triggerMode = data.triggerMode;
   const window = (result?.window ?? completedSummary?.window) as Record<string, unknown> | undefined;
   const scope = window?.strategy ?? (triggerMode === "scheduled" && data.mode === "delta" ? "since-last-check" : undefined);
@@ -84,6 +86,9 @@ export function summarizeMonitoringRun(id: string, data: Record<string, unknown>
     status: typeof data.status === "string" ? data.status : "unknown",
     updatedAt: toIsoString((data.status === "completed" && data.completedAt) || data.updatedAt || data.queuedAt || data.createdAt),
     ...(typeof hasMore === "boolean" ? { hasMore } : {}),
+    ...(data.phase === "analyzing" && candidates && candidates > 0 &&
+      (data.status === "processing" || data.status === "retrying")
+      ? { candidateProducts: candidates } : {}),
     productsScanned: monitoringCount(data, "productsScanned"),
     rapexAlertsScanned: monitoringCount(data, "rapexAlertsScanned") ?? toCount(data.rapexAlertsScanned),
     alertsCreated: monitoringCount(data, "alertsCreated"),

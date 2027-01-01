@@ -156,7 +156,7 @@ const en = {
           delayed: "Check overdue",
         },
         monitoringHelp: {
-          processing: "The check is queued or running. Results appear when it completes.",
+          processing: "We compare selected products with Safety Gate alerts in batches. The bar shows the current batch.",
           unknown: "No completed automatic check is on record. If refreshing this status does not help, contact support.",
           preview: "Scheduled checks require a verified Shopify plan.",
           paused: "Choose an active Shopify plan to resume automatic checks.",

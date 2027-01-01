@@ -159,7 +159,7 @@ const sk = {
           delayed: "Kontrola mešká",
         },
         monitoringHelp: {
-          processing: "Kontrola čaká v rade alebo prebieha. Výsledky sa zobrazia po dokončení.",
+          processing: "Vybrané produkty porovnávame s upozorneniami Safety Gate po dávkach. Lišta ukazuje priebeh aktuálnej dávky.",
           unknown: "Zatiaľ nemáme záznam o dokončenej automatickej kontrole. Ak sa stav po obnovení nezmení, kontaktujte podporu.",
           preview: "Plánované kontroly vyžadujú overený plán Shopify.",
           paused: "Ak chcete obnoviť automatické kontroly, vyberte si aktívny plán Shopify.",

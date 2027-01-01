@@ -1524,7 +1524,7 @@
       "failed": "Ihre letzten erfolgreichen Ergebnisse sind weiterhin verfügbar. Wenn die nächste Überprüfung ebenfalls fehlschlägt, wenden Sie sich an den Support.",
       "paused": "Wählen Sie einen aktiven Shopify-Plan, um automatische Überprüfungen fortzusetzen.",
       "preview": "Geplante Überprüfungen erfordern einen verifizierten Shopify-Plan.",
-      "processing": "Die Überprüfung ist in der Warteschlange oder wird ausgeführt. Die Ergebnisse werden angezeigt, sobald sie abgeschlossen ist.",
+      "processing": "Wir gleichen ausgewählte Produkte gruppenweise mit Safety Gate-Warnungen ab. Der Balken zeigt den Fortschritt der aktuellen Gruppe.",
       "unknown": "Es ist keine abgeschlossene automatische Überprüfung registriert. Wenn das Aktualisieren dieses Status nicht hilft, wenden Sie sich an den Support.",
       "unverified": "Aktualisieren Sie, um Ihren Shopify-Plan zu verifizieren. Wenn der Status bestehen bleibt, wenden Sie sich an den Support."
     },

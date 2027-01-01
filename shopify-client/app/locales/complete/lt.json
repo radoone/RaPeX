@@ -1526,7 +1526,7 @@
       "failed": "Jūsų paskutiniai sėkmingi rezultatai vis dar pasiekiami. Jei kitas patikrinimas taip pat nepavyks, susisiekite su palaikymo komanda.",
       "paused": "Pasirinkite aktyvų Shopify planą, kad atnaujintumėte automatinius patikrinimus.",
       "preview": "Suplanuotiems patikrinimams reikalingas patvirtintas Shopify planas.",
-      "processing": "Patikrinimas yra eilėje arba vykdomas. Rezultatai bus rodomi, kai jis bus baigtas.",
+      "processing": "Atrinktus produktus grupėmis lyginame su „Safety Gate“ įspėjimais. Juosta rodo dabartinės grupės tikrinimo eigą.",
       "unknown": "Nėra įrašyto baigto automatinio patikrinimo. Jei šios būsenos atnaujinimas nepadeda, susisiekite su palaikymo komanda.",
       "unverified": "Atnaujinkite, kad patvirtintumėte savo Shopify planą. Jei būsena išlieka, susisiekite su palaikymo komanda."
     },

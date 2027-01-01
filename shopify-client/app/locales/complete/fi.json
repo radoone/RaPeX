@@ -1510,7 +1510,7 @@
       "failed": "Viimeisimmät onnistuneet tulokset ovat edelleen saatavilla. Jos seuraavakin tarkistus epäonnistuu, ota yhteyttä tukeen.",
       "paused": "Valitse aktiivinen Shopify-sopimus jatkaaksesi automaattisia tarkistuksia.",
       "preview": "Ajastetut tarkistukset edellyttävät vahvistettua Shopify-sopimusta.",
-      "processing": "Tarkistus on jonossa tai käynnissä. Tulokset näkyvät, kun se valmistuu.",
+      "processing": "Vertaamme valittuja tuotteita Safety Gate -ilmoituksiin ryhmittäin. Palkki näyttää nykyisen ryhmän tarkistuksen etenemisen.",
       "unknown": "Tietueissa ei ole yhtään suoritettua automaattista tarkistusta. Jos tilan päivittäminen ei auta, ota yhteyttä tukeen.",
       "unverified": "Päivitä vahvistaaksesi Shopify-sopimuksesi. Jos tila jatkuu, ota yhteyttä tukeen."
     },

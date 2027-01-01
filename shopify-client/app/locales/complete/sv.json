@@ -1510,7 +1510,7 @@
       "failed": "Dina senaste lyckade resultat är fortfarande tillgängliga. Om nästa kontroll också misslyckas, kontakta supporten.",
       "paused": "Välj en aktiv Shopify-plan för att återuppta automatiska kontroller.",
       "preview": "Schemalagda kontroller kräver en verifierad Shopify-plan.",
-      "processing": "Kontrollen står i kö eller körs. Resultaten visas när den är klar.",
+      "processing": "Vi jämför utvalda produkter med varningar från Safety Gate i grupper. Stapeln visar förloppet för den aktuella gruppen.",
       "unknown": "Ingen slutförd automatisk kontroll finns registrerad. Om uppdatering av denna status inte hjälper, kontakta supporten.",
       "unverified": "Uppdatera för att verifiera din Shopify-plan. Om statusen kvarstår, kontakta supporten."
     },

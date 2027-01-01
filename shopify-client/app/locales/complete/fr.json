@@ -1532,7 +1532,7 @@
       "failed": "Vos derniers résultats réussis sont toujours disponibles. Si la prochaine vérification échoue également, contactez le support.",
       "paused": "Choisissez un plan Shopify actif pour reprendre les vérifications automatiques.",
       "preview": "Les vérifications planifiées nécessitent un plan Shopify vérifié.",
-      "processing": "La vérification est en file d'attente ou en cours. Les résultats apparaissent une fois terminée.",
+      "processing": "Nous comparons les produits sélectionnés aux alertes Safety Gate par groupes. La barre indique la progression du groupe en cours.",
       "unknown": "Aucune vérification automatique terminée n'est enregistrée. Si l'actualisation de ce statut ne vous aide pas, contactez le support.",
       "unverified": "Actualisez pour vérifier votre plan Shopify. Si le statut persiste, contactez le support."
     },

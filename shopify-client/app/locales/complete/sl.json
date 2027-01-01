@@ -1538,7 +1538,7 @@
       "failed": "Vaši zadnji uspešni rezultati so še vedno na voljo. Če tudi naslednje preverjanje ne uspe, se obrnite na podporo.",
       "paused": "Izberite aktiven načrt Shopify, da nadaljujete samodejna preverjanja.",
       "preview": "Načrtovana preverjanja zahtevajo preverjen načrt Shopify.",
-      "processing": "Preverjanje je v čakalni vrsti ali v teku. Rezultati se prikažejo, ko je končano.",
+      "processing": "Izbrane izdelke po skupinah primerjamo z opozorili Safety Gate. Vrstica prikazuje napredek trenutne skupine.",
       "unknown": "Ni zabeleženega dokončanega samodejnega preverjanja. Če osvežitev tega stanja ne pomaga, se obrnite na podporo.",
       "unverified": "Osvežite, da preverite svoj načrt Shopify. Če stanje ostaja enako, se obrnite na podporo."
     },

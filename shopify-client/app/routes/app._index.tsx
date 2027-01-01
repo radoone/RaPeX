@@ -40,6 +40,7 @@ import {
 import { catalogCheckStates } from "../services/catalog-state";
 import { monitoringState } from "../services/monitoring-state";
 import { monitoringTimeZone, plannedMonitoringAt } from "../services/monitoring-schedule";
+import { MonitoringProgress } from "../components/MonitoringProgress";
 import { NextMonitoringCheck } from "../components/MonitoringStatus";
 import { getMonitoringActivity, getRecentMonitoringRuns, recordManualMonitoringRun } from "../services/monitoring-runs.server";
 import { recentlyCheckedProductCount, toIsoString } from "../services/monitoring-runs";
@@ -983,10 +984,7 @@ function Overview({ data, sections, shopifyLocale }: {
     </p>
   );
 
-  const monitorStatusText = t(automaticStatus === "processing" &&
-    (latestMonitoringStatus === "queued" || latestMonitoringStatus === "retrying")
-    ? `dashboard.admin.monitoringRunStatus.${latestMonitoringStatus}`
-    : `catalogOverview.monitoring.${automaticStatus}`);
+  const monitorStatusText = t(`catalogOverview.monitoring.${automaticStatus}`);
   const monitoringActive = automaticStatus === "enabled";
   const firstMonitoringOffer = automaticStatus === "paused" && Boolean(lastAuditAt) && !lastMonitoringAt;
   const neutralMonitor = automaticChecksExpected || firstMonitoringOffer;
@@ -1255,6 +1253,11 @@ function Overview({ data, sections, shopifyLocale }: {
                 monitorMetaLine
               ) : firstMonitoringOffer ? (
                 <p>{t("experience.valueBody")}</p>
+              ) : automaticStatus === "processing" ? (
+                <>
+                  <MonitoringProgress initial={recentMonitoringRuns[0]} language={language} />
+                  {verifiedPlanName && <p><strong>{verifiedPlanName}</strong></p>}
+                </>
               ) : automaticStatus === "starting" ? (
                 <>
                   <p>{t("billing.planActiveDescription")}</p>

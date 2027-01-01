@@ -1532,7 +1532,7 @@
       "failed": "Ultimele rezultate reușite sunt încă disponibile. Dacă și următoarea verificare eșuează, contactați asistența.",
       "paused": "Alegeți un plan Shopify activ pentru a relua verificările automate.",
       "preview": "Verificările programate necesită un plan Shopify verificat.",
-      "processing": "Verificarea este în așteptare sau în curs de desfășurare. Rezultatele apar la finalizare.",
+      "processing": "Comparăm produsele selectate cu alertele Safety Gate în grupuri. Bara indică progresul pentru grupul curent.",
       "unknown": "Nu există nicio verificare automată finalizată înregistrată. Dacă reîmprospătarea acestei stări nu ajută, contactați asistența.",
       "unverified": "Reîmprospătați pentru a vă verifica planul Shopify. Dacă starea persistă, contactați asistența."
     },

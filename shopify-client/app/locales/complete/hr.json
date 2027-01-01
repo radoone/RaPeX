@@ -1514,7 +1514,7 @@
       "failed": "Vaši posljednji uspješni rezultati i dalje su dostupni. Ako sljedeća provjera također ne uspije, obratite se podršci.",
       "paused": "Odaberite aktivni Shopify plan za nastavak automatskih provjera.",
       "preview": "Zakazane provjere zahtijevaju provjereni Shopify plan.",
-      "processing": "Provjera je u redu čekanja ili se izvodi. Rezultati se prikazuju kada završi.",
+      "processing": "Odabrane proizvode uspoređujemo s upozorenjima sustava Safety Gate u skupinama. Traka prikazuje napredak trenutačne skupine.",
       "unknown": "Nema zabilježene dovršene automatske provjere. Ako osvježavanje ovog statusa ne pomogne, obratite se podršci.",
       "unverified": "Osvježite za provjeru vašeg Shopify plana. Ako status potraje, obratite se podršci."
     },

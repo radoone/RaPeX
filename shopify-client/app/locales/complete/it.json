@@ -1514,7 +1514,7 @@
       "failed": "I tuoi ultimi risultati positivi sono ancora disponibili. Se anche il prossimo controllo fallisce, contatta l'assistenza.",
       "paused": "Scegli un piano Shopify attivo per riprendere i controlli automatici.",
       "preview": "I controlli programmati richiedono un piano Shopify verificato.",
-      "processing": "Il controllo è in coda o in esecuzione. I risultati appariranno al completamento.",
+      "processing": "Confrontiamo i prodotti selezionati con gli avvisi di Safety Gate a gruppi. La barra mostra lo stato di avanzamento del gruppo corrente.",
       "unknown": "Nessun controllo automatico completato è registrato. Se l'aggiornamento di questo stato non aiuta, contatta l'assistenza.",
       "unverified": "Aggiorna per verificare il tuo piano Shopify. Se lo stato persiste, contatta l'assistenza."
     },

@@ -1629,3 +1629,15 @@ body {
   .audit-example-pair img { animation: audit-photo-in 300ms ease-out; }
   @keyframes audit-photo-in { from { opacity: .35; } to { opacity: 1; } }
 }
+
+.monitoring-progress .live-scan-progress-heading {
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.monitoring-progress .live-scan-progress-bar[aria-valuenow]::after {
+  display: none;
+}
+.monitoring-progress .live-scan-progress-bar {
+  margin: 6px 0;
+}

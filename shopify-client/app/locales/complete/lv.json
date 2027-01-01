@@ -1536,7 +1536,7 @@
       "failed": "Jūsu pēdējie veiksmīgie rezultāti joprojām ir pieejami. Ja nākamā pārbaude arī neizdodas, sazinieties ar atbalsta dienestu.",
       "paused": "Izvēlieties aktīvu Shopify plānu, lai atsāktu automātiskās pārbaudes.",
       "preview": "Plānotajām pārbaudēm nepieciešams verificēts Shopify plāns.",
-      "processing": "Pārbaude ir rindā vai notiek. Rezultāti parādīsies, kad tā būs pabeigta.",
+      "processing": "Atlasītos produktus grupās salīdzinām ar Safety Gate brīdinājumiem. Josla rāda pašreizējās grupas pārbaudes gaitu.",
       "unknown": "Nav reģistrēta pabeigta automātiskā pārbaude. Ja šī statusa atsvaidzināšana nepalīdz, sazinieties ar atbalsta dienestu.",
       "unverified": "Atsvaidziniet, lai verificētu savu Shopify plānu. Ja statuss saglabājas, sazinieties ar atbalsta dienestu."
     },

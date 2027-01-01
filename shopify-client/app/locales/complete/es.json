@@ -1514,7 +1514,7 @@
       "failed": "Sus últimos resultados exitosos siguen disponibles. Si la próxima comprobación también falla, contacte con soporte.",
       "paused": "Elija un plan de Shopify activo para reanudar las comprobaciones automáticas.",
       "preview": "Las comprobaciones programadas requieren un plan de Shopify verificado.",
-      "processing": "La comprobación está en cola o en ejecución. Los resultados aparecerán cuando se complete.",
+      "processing": "Comparamos los productos seleccionados con las alertas de Safety Gate por grupos. La barra muestra el progreso del grupo actual.",
       "unknown": "No hay registro de comprobaciones automáticas completadas. Si actualizar este estado no ayuda, contacte con soporte.",
       "unverified": "Actualice para verificar su plan de Shopify. Si el estado persiste, contacte con soporte."
     },

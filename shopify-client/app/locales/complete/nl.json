@@ -1510,7 +1510,7 @@
       "failed": "Uw laatst succesvolle resultaten zijn nog steeds beschikbaar. Als de volgende controle ook mislukt, neem dan contact op met de ondersteuning.",
       "paused": "Kies een actief Shopify-abonnement om automatische controles te hervatten.",
       "preview": "Geplande controles vereisen een geverifieerd Shopify-abonnement.",
-      "processing": "De controle staat in de wachtrij of is bezig. Resultaten verschijnen wanneer deze is voltooid.",
+      "processing": "We vergelijken geselecteerde producten in groepen met Safety Gate-waarschuwingen. De balk toont de voortgang van de huidige groep.",
       "unknown": "Er is geen voltooide automatische controle geregistreerd. Als het vernieuwen van deze status niet helpt, neem dan contact op met de ondersteuning.",
       "unverified": "Vernieuw om uw Shopify-abonnement te verifiëren. Als de status aanhoudt, neem dan contact op met de ondersteuning."
     },

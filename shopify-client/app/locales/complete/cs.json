@@ -1518,7 +1518,7 @@
       "failed": "Vaše poslední úspěšné výsledky jsou stále k dispozici. Pokud i další kontrola selže, kontaktujte podporu.",
       "paused": "Vyberte aktivní plán Shopify pro obnovení automatických kontrol.",
       "preview": "Plánované kontroly vyžadují ověřený plán Shopify.",
-      "processing": "Kontrola je ve frontě nebo probíhá. Výsledky se zobrazí po jejím dokončení.",
+      "processing": "Vybrané produkty porovnáváme s upozorněními Safety Gate po dávkách. Ukazatel zobrazuje průběh aktuální dávky.",
       "unknown": "Není zaznamenána žádná dokončená automatická kontrola. Pokud obnovení tohoto stavu nepomůže, kontaktujte podporu.",
       "unverified": "Obnovte pro ověření vašeho plánu Shopify. Pokud stav přetrvává, kontaktujte podporu."
     },

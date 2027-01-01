@@ -1510,7 +1510,7 @@
       "failed": "Az utolsó sikeres eredmények továbbra is elérhetők. Ha a következő ellenőrzés is sikertelen, lépjen kapcsolatba az ügyfélszolgálattal.",
       "paused": "Válasszon aktív Shopify csomagot az automatikus ellenőrzések folytatásához.",
       "preview": "Az ütemezett ellenőrzésekhez ellenőrzött Shopify csomag szükséges.",
-      "processing": "Az ellenőrzés sorban áll vagy fut. Az eredmények a befejezés után jelennek meg.",
+      "processing": "A kiválasztott termékeket csoportonként vetjük össze a Safety Gate riasztásaival. A sáv az aktuális csoport ellenőrzésének állását mutatja.",
       "unknown": "Nincs rögzített befejezett automatikus ellenőrzés. Ha az állapot frissítése nem segít, lépjen kapcsolatba az ügyfélszolgálattal.",
       "unverified": "Frissítse a Shopify csomag ellenőrzéséhez. Ha az állapot továbbra is fennáll, lépjen kapcsolatba az ügyfélszolgálattal."
     },

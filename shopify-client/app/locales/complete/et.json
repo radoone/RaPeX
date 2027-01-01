@@ -1510,7 +1510,7 @@
       "failed": "Teie viimased edukad tulemused on endiselt saadaval. Kui ka järgmine kontroll ebaõnnestub, võtke ühendust toega.",
       "paused": "Automaatsete kontrollide jätkamiseks valige aktiivne Shopify plaan.",
       "preview": "Planeeritud kontrollid nõuavad kinnitatud Shopify plaani.",
-      "processing": "Kontroll on järjekorras või käib. Tulemused kuvatakse pärast selle lõppemist.",
+      "processing": "Võrdleme valitud tooteid Safety Gate’i hoiatustega rühmade kaupa. Riba näitab praeguse rühma kontrollimise edenemist.",
       "unknown": "Salvestatud automaatset kontrolli pole. Kui oleku värskendamine ei aita, võtke ühendust toega.",
       "unverified": "Värskendage oma Shopify plaani kinnitamiseks. Kui olek püsib, võtke ühendust toega."
     },
