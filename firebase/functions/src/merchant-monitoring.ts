@@ -1,3 +1,4 @@
+import { leaseBusy, leaseExpiry, monitoringLease, type MonitoringGuard } from "./monitoring-lease.js";
 import { FieldPath, FieldValue, Timestamp, type DocumentSnapshot, type DocumentReference } from "firebase-admin/firestore";
 import { getFunctions } from "firebase-admin/functions";
 import { createHash, randomUUID } from "node:crypto";
@@ -511,6 +512,7 @@ async function upsertAlertForProduct(params: {
   sourceUpdatedAt?: string;
   installation?: string;
   monitoringWorkKey?: string;
+  guard?: MonitoringGuard;
   warningsCount: number;
   riskLevel: string;
 }): Promise<number> {
@@ -529,6 +531,7 @@ async function upsertAlertForProduct(params: {
     const merchantRef = db.collection(FIRESTORE_COLLECTIONS.merchants).doc(encodeURIComponent(params.shop));
     const productRef = merchantRef.collection(FIRESTORE_COLLECTIONS.subProducts).doc(encodeURIComponent(params.productId));
     const wasCreated = await db.runTransaction(async (transaction) => {
+      await params.guard?.(transaction);
       const [merchant, product, current, legacy] = await Promise.all([
         transaction.get(merchantRef), transaction.get(productRef), transaction.get(ref),
         transaction.get(alertsCollection.where("productId", "==", params.productId)),
@@ -835,6 +838,7 @@ export async function runMerchantCatalogProductPage(shop: string, runId: string,
 
 export async function runMerchantDeltaMonitoringForShop(params: {
   shop: string;
+  guard?: MonitoringGuard;
   forceFullScan?: boolean;
   allHistory?: boolean;
   days?: number;
@@ -891,6 +895,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
   const setProgress = async (values: Record<string, unknown>) => {
     if (!runRef) return;
     await db.runTransaction(async transaction => {
+      await params.guard?.(transaction);
       const merchant = await transaction.get(monitorRef);
       if (!merchant.exists || installationKey(merchant.data() || {}) !== installationKey(merchantState as unknown as Record<string, unknown>)) throw new Error("Merchant installation changed during progress update");
       transaction.set(runRef, values, { merge: true });
@@ -906,6 +911,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
   }
 
   await db.runTransaction(async (transaction) => {
+    await params.guard?.(transaction);
     const current = await transaction.get(monitorRef);
     if (!current.exists || installationKey(current.data() || {}) !== installationKey(merchantState as unknown as Record<string, unknown>)) throw new Error("Merchant installation changed before monitoring");
     transaction.set(monitorRef, {
@@ -914,7 +920,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
     }, { merge: true });
   });
 
-  const workStore = runRef ? createMonitoringWorkStore(db, runRef, monitorRef, installationKey(merchantState as unknown as Record<string, unknown>)) : null;
+  const workStore = runRef ? createMonitoringWorkStore(db, runRef, monitorRef, installationKey(merchantState as unknown as Record<string, unknown>), params.guard) : null;
   try {
     const preparePage = async (): Promise<MonitoringPreparedPage> => {
     const retrievalStarted = Date.now();
@@ -1056,6 +1062,8 @@ export async function runMerchantDeltaMonitoringForShop(params: {
       const result = await checkProductAgainstAlerts(
         productInput,
         Array.from(candidate.alerts.values()),
+        // Two products already run in parallel. Serialize their image batches in queued jobs.
+        undefined, params.guard ? 1 : 2,
       );
       const threshold = Number((merchantState as unknown as Record<string, unknown>).similarityThreshold || 0);
       if (threshold > 0) {
@@ -1067,6 +1075,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
       expireDate.setDate(expireDate.getDate() + AI_CONFIG.checkHistoryTtlDays);
 
       const applied = await db.runTransaction(async (transaction) => {
+        await params.guard?.(transaction);
         const [product, merchant] = await Promise.all([transaction.get(productRef), transaction.get(monitorRef)]);
         if (!merchant.exists || installationKey(merchant.data() || {}) !== installationKey(merchantState as unknown as Record<string, unknown>)) throw new Error("Merchant installation changed during monitoring");
         if (!product.exists || product.get("deletedAt") || product.get("sourceUpdatedAt") !== candidate.product.data.sourceUpdatedAt) return false;
@@ -1096,6 +1105,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
           sourceUpdatedAt: coerceString(candidate.product.data.sourceUpdatedAt),
           installation: installationKey((currentState || {}) as unknown as Record<string, unknown>),
           monitoringWorkKey: candidate.workKey,
+          guard: params.guard,
           warningsCount: result.warnings.length,
           riskLevel:
             result.warnings[0]?.alertDetails?.fields?.alert_level ||
@@ -1133,6 +1143,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
         lastRapexAlertDocId: summary.checkpoint.lastRapexAlertDocId,
       } satisfies Partial<MerchantMonitorStateDocument>;
     await db.runTransaction(async (transaction) => {
+      await params.guard?.(transaction);
       const merchant = await transaction.get(monitorRef);
       const checkpoint = await transaction.get(checkpointRef);
       if (!merchant.exists || installationKey(merchant.data() || {}) !== installationKey(merchantState as unknown as Record<string, unknown>)) throw new Error("Merchant installation changed during monitoring");
@@ -1156,7 +1167,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
           status: params.monitoringRunCollection === "initial_catalog_monitoring_pages" ? "completed" : "page_processed",
           completedSummary: summary,
           completedAt: FieldValue.serverTimestamp(),
-          leaseExpiresAt: FieldValue.delete(),
+          ...(!params.guard ? { leaseExpiresAt: FieldValue.delete() } : {}),
           updatedAt: FieldValue.serverTimestamp(),
         }, { merge: true });
       }
@@ -1165,6 +1176,7 @@ export async function runMerchantDeltaMonitoringForShop(params: {
     return summary;
   } catch (error) {
     await db.runTransaction(async (transaction) => {
+      await params.guard?.(transaction);
       const merchant = await transaction.get(monitorRef);
       if (merchant.exists && installationKey(merchant.data() || {}) === installationKey(merchantState as unknown as Record<string, unknown>)) transaction.set(monitorRef, {
         updatedAt: FieldValue.serverTimestamp(),
@@ -1242,10 +1254,7 @@ export async function handleMerchantMonitoringTask(
   const merchantRef = db.collection(FIRESTORE_COLLECTIONS.merchants).doc(encodeURIComponent(shop));
   const merchantSnapshot = await merchantRef.get();
   if (!merchantSnapshot.exists || merchantSnapshot.get("installationRetiredAt") || (payload.installation && payload.installation !== installationKey(merchantSnapshot.data() || {}))) return;
-  const setRun = async (data: Record<string, unknown>) => db.runTransaction(async (transaction) => {
-    const merchant = await transaction.get(merchantRef);
-    if (merchant.exists && installationKey(merchant.data() || {}) === installationKey(merchantSnapshot.data() || {})) transaction.set(runRef, data, { merge: true });
-  });
+  const owner = randomUUID();
   const claim = await db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(runRef);
     const merchant = await transaction.get(merchantRef);
@@ -1253,18 +1262,14 @@ export async function handleMerchantMonitoringTask(
     if (!snapshot.exists) return "missing" as const;
     const status = snapshot.get("status");
     if (status === "completed" || status === "skipped_unentitled" || status === "cancelled") return "finished" as const;
-    const leaseExpiresAt = snapshot.get("leaseExpiresAt");
-    if (status === "processing" && leaseExpiresAt instanceof Timestamp && leaseExpiresAt.toMillis() > Date.now()) {
-      return "busy" as const;
-    }
-
-    const leaseExpires = Timestamp.fromMillis(Date.now() + 33 * 60 * 1000);
+    if (leaseBusy(snapshot)) return "busy" as const;
     transaction.set(runRef, {
+      leaseOwner: owner,
       status: "processing",
       attemptCount: retryCount + 1,
       startedAt: snapshot.get("startedAt") || FieldValue.serverTimestamp(),
       lastAttemptAt: FieldValue.serverTimestamp(),
-      leaseExpiresAt: leaseExpires,
+      leaseExpiresAt: leaseExpiry(),
       updatedAt: FieldValue.serverTimestamp(),
     }, { merge: true });
     return "claimed" as const;
@@ -1274,24 +1279,32 @@ export async function handleMerchantMonitoringTask(
   if (claim === "finished") return;
   if (claim === "busy") throw new Error("Merchant monitoring run is already being processed; retry after its lease expires");
 
-  if (!merchantSnapshot.exists || (payload.installation && payload.installation !== installationKey(merchantSnapshot.data() || {})) || !currentEntitlement(merchantSnapshot.data() || {})) {
-    await setRun({
-      status: "skipped_unentitled",
-      skippedAt: FieldValue.serverTimestamp(),
-      leaseExpiresAt: FieldValue.delete(),
-      updatedAt: FieldValue.serverTimestamp(),
-    });
-    return;
-  }
-
+  const lease = monitoringLease(db, runRef, owner);
+  const setRun = async (data: Record<string, unknown>) => db.runTransaction(async (transaction) => {
+    await lease.guard(transaction);
+    const merchant = await transaction.get(merchantRef);
+    if (merchant.exists && installationKey(merchant.data() || {}) === installationKey(merchantSnapshot.data() || {})) transaction.set(runRef, { ...data, leaseOwner: FieldValue.delete() }, { merge: true });
+  });
   try {
+    if (!merchantSnapshot.exists || (payload.installation && payload.installation !== installationKey(merchantSnapshot.data() || {})) || !currentEntitlement(merchantSnapshot.data() || {})) {
+      await setRun({
+        status: "skipped_unentitled",
+        skippedAt: FieldValue.serverTimestamp(),
+        leaseExpiresAt: FieldValue.delete(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      return;
+    }
+
     const result = await runMerchantDeltaMonitoringForShop({
       shop,
       triggerMode: payload.triggerMode,
       checkpointScope: payload.checkpointScope,
       runId,
+      guard: lease.guard,
     });
     if (result.hasMore) {
+      await db.runTransaction(lease.guard);
       const nextRunId = `continued-${monitoringTaskId(shop, JSON.stringify({ ...result.checkpoint, changes: (await merchantRef.get()).get("lastRapexChangeId") }))}`;
       await enqueueMerchantMonitoringTask({ shop, runId: nextRunId, triggerMode: payload.triggerMode, installation: installationKey(merchantSnapshot.data() || {}), ...(payload.checkpointScope ? { checkpointScope: payload.checkpointScope } : {}) });
     }
@@ -1312,6 +1325,9 @@ export async function handleMerchantMonitoringTask(
       updatedAt: FieldValue.serverTimestamp(),
     });
     throw error;
+  } finally {
+    await lease.stop();
+    logger.info("Monitoring worker memory", { peakRssKiB: process.resourceUsage().maxRSS, ...process.memoryUsage() });
   }
 }
 

@@ -48,7 +48,7 @@ export async function processMonitoringProducts<T>(items: T[], work: (item: T) =
 /** Immutable prepared page plus per-product commits, scoped below the run/installation.
  * Snapshot only facts and references: never duplicate search vectors or OAuth tokens.
  */
-export function createMonitoringWorkStore(db: Firestore, runRef: DocumentReference, merchantRef: DocumentReference, installation: string) {
+export function createMonitoringWorkStore(db: Firestore, runRef: DocumentReference, merchantRef: DocumentReference, installation: string, guard?: import("./monitoring-lease.js").MonitoringGuard) {
   const headRef = runRef.collection("monitoring_work_heads").doc("page");
   const assertInstallation = (merchant: { exists: boolean; get: (key: string) => unknown; data: () => Record<string, unknown> | undefined }) => {
     if (!merchant.exists || merchant.get("installationRetiredAt") || installationKey(merchant.data() || {}) !== installation) {
@@ -58,6 +58,7 @@ export function createMonitoringWorkStore(db: Firestore, runRef: DocumentReferen
   const write = async (rows: Array<{ ref: DocumentReference; data: Record<string, unknown> }>) => {
     for (let offset = 0; offset < rows.length; offset += 50) {
       await db.runTransaction(async transaction => {
+        await guard?.(transaction);
         assertInstallation(await transaction.get(merchantRef));
         for (const row of rows.slice(offset, offset + 50)) transaction.set(row.ref, row.data);
       });
@@ -135,6 +136,7 @@ export function createMonitoringWorkStore(db: Firestore, runRef: DocumentReferen
     async complete(item: MonitoringProductWork, completed: MonitoringCounts): Promise<void> {
       if (!item.workKey || !item.workKey.startsWith(runRef.path + "/monitoring_work_pages/")) throw new Error("Invalid monitoring work scope");
       await db.runTransaction(async transaction => {
+        await guard?.(transaction);
         assertInstallation(await transaction.get(merchantRef));
         transaction.set(db.doc(item.workKey!), { completed, completedAt: FieldValue.serverTimestamp() }, { merge: true });
       });

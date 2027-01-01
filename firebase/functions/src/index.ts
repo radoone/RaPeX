@@ -355,7 +355,8 @@ export const dailyMerchantDeltaMonitoring = onSchedule(
 export const merchantMonitoringTask = onTaskDispatched(
   {
     region: "europe-west1",
-    memory: "1GiB",
+    memory: "2GiB",
+    concurrency: 1,
     timeoutSeconds: 1800,
     maxInstances: 10,
     rateLimits: { maxConcurrentDispatches: 4, maxDispatchesPerSecond: 1 },

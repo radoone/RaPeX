@@ -328,13 +328,14 @@ export async function checkProductAgainstAlerts(
   product: ProductInput,
   candidateAlerts: NormalizedAlert[],
   loadMedia: (url: string) => Promise<EncodedImage | null> = memoizeBounded(prepareImageMedia),
+  chunkConcurrency = 2,
 ): Promise<SafetyCheckResult> {
   const exactAlerts = candidateAlerts.filter((alert) => findBarcodeMatches(product.barcodes, alert.fields).length > 0);
   if (exactAlerts.length) {
     const exactIds = new Set(exactAlerts.map((alert) => alert.id));
     const others = candidateAlerts.filter((alert) => !exactIds.has(alert.id));
     const base = others.length
-      ? await checkProductAgainstAlerts(product, others, loadMedia)
+      ? await checkProductAgainstAlerts(product, others, loadMedia, chunkConcurrency)
       : createNoAlertsResult(getProductImageUrls(product).length);
     const exactWarnings = exactAlerts.map((alert) => {
       const identifierMatches = findBarcodeMatches(product.barcodes, alert.fields);
@@ -356,7 +357,7 @@ export async function checkProductAgainstAlerts(
   if (candidateAlerts.length > 4) {
     const chunks: NormalizedAlert[][] = [];
     for (let offset = 0; offset < candidateAlerts.length; offset += 4) chunks.push(candidateAlerts.slice(offset, offset + 4));
-    const batches = await mapBounded(chunks, 2, (chunk) => checkProductAgainstAlerts(product, chunk, loadMedia));
+    const batches = await mapBounded(chunks, chunkConcurrency, (chunk) => checkProductAgainstAlerts(product, chunk, loadMedia, chunkConcurrency));
     const warnings = batches.flatMap((result) => result.warnings);
     return {
       ...batches[0], warnings, isSafe: warnings.length === 0,

@@ -77,7 +77,7 @@ export async function prepareImageMedia(imageUrl: string): Promise<EncodedImage 
       return null;
     }
 
-    const base64 = Buffer.from(response.data, "binary").toString("base64");
+    const base64 = (Buffer.isBuffer(response.data) ? response.data : Buffer.from(response.data, "binary")).toString("base64");
     let contentType =
       normalizeHeaderValue(response.headers["content-type"]) ||
       guessContentType(trimmed) ||
