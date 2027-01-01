@@ -87,6 +87,20 @@ const MONITOR_TEXT_CANDIDATE_LIMIT = 8;
 const MONITOR_IMAGE_CANDIDATE_LIMIT = 5;
 const MONITORING_RUNS = "monitoring_runs";
 const MAX_MONITORING_TASK_ATTEMPTS = 8;
+const SHOP_DOMAIN_RE = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
+const PRODUCT_ID_RE = /^[^/\s]{1,128}$/;
+
+function validShopDomain(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const normalized = value.trim().toLowerCase();
+  return SHOP_DOMAIN_RE.test(normalized) ? normalized : undefined;
+}
+
+function validProductId(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  return PRODUCT_ID_RE.test(trimmed) ? trimmed : undefined;
+}
 const MONITORING_TASK_QUEUE = getFunctions().taskQueue<MerchantMonitoringTaskPayload>(
   "locations/europe-west1/functions/merchantMonitoringTask",
 );
@@ -1417,8 +1431,8 @@ export async function handleStartShopifyProductChangeRequest(
 
   try {
     const body = request.body || {};
-    const shop = coerceString(body.shop);
-    const productId = coerceString(body.productId);
+    const shop = validShopDomain(coerceString(body.shop));
+    const productId = validProductId(coerceString(body.productId));
     const productTitle = coerceString(body.productTitle);
     const sourceVersion = coerceString(body.sourceUpdatedAt);
     const sourceUpdatedAt = sourceVersion && Number.isFinite(Date.parse(sourceVersion)) ? new Date(sourceVersion).toISOString() : sourceVersion;
@@ -1666,8 +1680,8 @@ function parseUpsertInput(body: Record<string, unknown> | undefined): MerchantPr
     throw new Error("Request body is required");
   }
 
-  const shop = coerceString(body.shop);
-  const productId = coerceString(body.productId);
+  const shop = validShopDomain(coerceString(body.shop));
+  const productId = validProductId(coerceString(body.productId));
   const productTitle = coerceString(body.productTitle);
   const product = body.product as ProductInput | undefined;
 
@@ -1709,9 +1723,10 @@ export async function handleUpsertMerchantProductRequest(
     const result = await upsertMerchantProduct(input);
     response.status(200).json({ success: true, result });
   } catch (error) {
+    logger.warn("Upsert merchant product rejected", { error });
     response.status(400).json({
       success: false,
-      error: error instanceof Error ? error.message : String(error),
+      error: "Invalid product payload",
     });
   }
 }
@@ -1736,9 +1751,9 @@ export async function handleRunMerchantDeltaMonitoringRequest(
   }
 
   try {
-    const shop = coerceString(request.body?.shop);
+    const shop = validShopDomain(coerceString(request.body?.shop));
     if (!shop) {
-      response.status(400).json({ success: false, error: "shop is required" });
+      response.status(400).json({ success: false, error: "A valid shop domain is required" });
       return;
     }
 
@@ -1777,9 +1792,10 @@ export async function handleRunMerchantDeltaMonitoringRequest(
     });
     response.status(200).json({ success: true, result });
   } catch (error) {
+    logger.error("Manual merchant delta monitoring failed", { error });
     response.status(500).json({
       success: false,
-      error: error instanceof Error ? error.message : String(error),
+      error: "Monitoring run failed",
     });
   }
 }

@@ -196,9 +196,10 @@ async function loadManualCheckPage(
   url: URL,
 ) {
   const billingStatus = await getBillingStatus(billing, session.shop, admin);
-  const search = url.searchParams.get("search")?.trim() || "";
+  const search = (url.searchParams.get("search") || "").trim().slice(0, 200);
   const coverageParam = url.searchParams.get("coverage");
-  const shopifyStatusParam = url.searchParams.get("shopifyStatus") || "all";
+  const rawShopifyStatus = (url.searchParams.get("shopifyStatus") || "all").toLowerCase();
+  const shopifyStatusParam = ["all", "active", "draft", "archived"].includes(rawShopifyStatus) ? rawShopifyStatus : "all";
   const after = url.searchParams.get("after");
   const before = url.searchParams.get("before");
   const page = Math.max(1, Number.parseInt(url.searchParams.get("page") || "1", 10) || 1);
@@ -233,8 +234,12 @@ async function loadManualCheckPage(
     };
   } else {
     const queryParts: string[] = [];
-    if (search) queryParts.push(search);
-    if (shopifyStatusParam !== "all") queryParts.push(`status:${shopifyStatusParam.toLowerCase()}`);
+    if (search) {
+      // Strip control characters and quotes so user input cannot inject Shopify search operators.
+      const safeSearch = Array.from(search).filter((ch) => ch.charCodeAt(0) >= 32 && ch.charCodeAt(0) !== 127 && ch !== '"' && ch !== "\\").join("").trim();
+      if (safeSearch) queryParts.push(`"${safeSearch}"`);
+    }
+    if (shopifyStatusParam !== "all") queryParts.push(`status:${shopifyStatusParam}`);
     const pageResult = await fetchCatalogProductsPage(admin, {
       after,
       before,
@@ -404,10 +409,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       if (error instanceof ProductCheckExcludedError) {
         return json({ success: false, excluded: true }, { status: 422 });
       }
+      console.error("Manual product check failed", { shop: session.shop, productId, error });
       return json({
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
-      });
+        error: "Could not complete product safety check",
+      }, { status: 500 });
     }
   }
 

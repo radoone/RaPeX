@@ -52,6 +52,8 @@
   "overrides": {
     "uuid": "14.0.3",
     "glob": "15.0.5",
-    "minimatch@>=9.0.0": "11.0.13"
+    "minimatch@>=9.0.0": "11.0.33",
+    "websocket-driver": "0.8.3",
+    "ws": "8.23.4"
   }
 }

@@ -1,10 +1,11 @@
-import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { URL } from "node:url";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import type { CloudEvent } from "firebase-functions/v2";
 import type { FirestoreEvent, QueryDocumentSnapshot } from "firebase-functions/v2/firestore";
 import type { Request } from "firebase-functions/v2/https";
+import { constantTimeSecretEquals } from "./api-auth.js";
 import { db } from "./firebase-admin.js";
 import { mapBounded } from "./matching-work.js";
 import { emailAttemptPolicy, emailIdempotencyKey, EMAIL_LEASE_MS, EMAIL_TERMINAL, EmailProviderRejection } from "./email-delivery.js";
@@ -476,10 +477,28 @@ function hasCurrentMonitoringEntitlement(data: Record<string, unknown>): boolean
   return expiry !== null && Number.isFinite(expiry) && expiry > Date.now();
 }
 
-function secureEquals(actual: string, expected: string): boolean {
-  const actualBuffer = Buffer.from(actual);
-  const expectedBuffer = Buffer.from(expected);
-  return actualBuffer.length === expectedBuffer.length && timingSafeEqual(actualBuffer, expectedBuffer);
+const SHOP_DOMAIN_RE = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
+const NOTIFICATION_ID_RE = /^[A-Za-z0-9._:-]{1,200}$/;
+
+function parseCustomWebhookIndex(rawHeader: unknown): { shop: string; notificationId: string } | undefined {
+  const customHeader = String(rawHeader || "");
+  if (!customHeader) return undefined;
+  const values = Object.fromEntries(customHeader.split("|").map((entry) => {
+    const separator = entry.indexOf(":");
+    return separator > 0 ? [entry.slice(0, separator), entry.slice(separator + 1)] : [entry, ""];
+  }));
+  if (!values.notification_id || !values.shop_key) return undefined;
+  let shop: string;
+  try {
+    shop = decodeURIComponent(values.shop_key).trim().toLowerCase();
+  } catch {
+    return undefined;
+  }
+  const notificationId = values.notification_id.trim();
+  if (!SHOP_DOMAIN_RE.test(shop) || !NOTIFICATION_ID_RE.test(notificationId)) {
+    return undefined;
+  }
+  return { shop, notificationId };
 }
 
 function webhookStatus(eventName: string): EmailNotificationStatus | null {
@@ -498,7 +517,7 @@ export async function handleBrevoWebhook(request: Request, response: ResponseSha
   const expectedSecret = (process.env.BREVO_WEBHOOK_SECRET || "").trim();
   const authHeader = String(request.headers.authorization || "");
   const providedSecret = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-  if (!expectedSecret || !providedSecret || !secureEquals(providedSecret, expectedSecret)) {
+  if (!expectedSecret || !providedSecret || !constantTimeSecretEquals(providedSecret, expectedSecret)) {
     response.status(401).json({ error: "Unauthorized" });
     return;
   }
@@ -514,17 +533,7 @@ export async function handleBrevoWebhook(request: Request, response: ResponseSha
     .doc(createHash("sha256").update(messageId).digest("hex")).get();
   let index = indexSnapshot.data() as { shop: string; notificationId: string } | undefined;
   if (!index) {
-    const customHeader = String(body["X-Mailin-custom"] || body["x-mailin-custom"] || "");
-    const values = Object.fromEntries(customHeader.split("|").map((entry) => {
-      const separator = entry.indexOf(":");
-      return separator > 0 ? [entry.slice(0, separator), entry.slice(separator + 1)] : [entry, ""];
-    }));
-    if (values.notification_id && values.shop_key) {
-      index = {
-        shop: decodeURIComponent(values.shop_key),
-        notificationId: values.notification_id,
-      };
-    }
+    index = parseCustomWebhookIndex(body["X-Mailin-custom"] || body["x-mailin-custom"]);
   }
   if (!index) {
     logger.warn("Brevo webhook did not match a notification", { messageId, event: body.event });
@@ -585,4 +594,5 @@ export const emailNotificationTestUtils = {
   buildWeeklyFindings,
   webhookStatus,
   hasCurrentMonitoringEntitlement,
+  parseCustomWebhookIndex,
 };

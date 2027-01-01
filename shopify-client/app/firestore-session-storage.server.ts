@@ -1,5 +1,10 @@
-import { ensureOfflineSession, isShopifyOfflineReauthError } from "../../firebase/functions/src/shopify-offline-session";
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import {
+  decryptShopifyToken,
+  encryptShopifyToken,
+  ensureOfflineSession,
+  hasSessionEncryptionKey,
+  isShopifyOfflineReauthError,
+} from "../../firebase/functions/src/shopify-offline-session";
 import { Session } from "@shopify/shopify-api";
 import type { SessionStorage } from "@shopify/shopify-app-session-storage";
 import type { Firestore } from "firebase-admin/firestore";
@@ -7,45 +12,23 @@ import type { Firestore } from "firebase-admin/firestore";
 const SESSION_COLLECTION = "shopify_sessions";
 const ENCRYPTED_TOKEN_PREFIX = "enc:v1:";
 
-function deriveSessionEncryptionKey(): Buffer | null {
-  const rawSecret = (
-    process.env.SHOPIFY_SESSION_ENCRYPTION_KEY ||
-    process.env.SAFETY_GATE_API_KEY ||
-    process.env.SHOPIFY_API_SECRET ||
-    ""
-  ).trim();
-  if (!rawSecret) return null;
-  return createHash("sha256").update(`zerorecall-session-v1:${rawSecret}`).digest();
-}
-
 export function encryptSessionAccessToken(token: unknown): unknown {
   if (typeof token !== "string" || !token || token.startsWith(ENCRYPTED_TOKEN_PREFIX)) {
     return token;
   }
-  const key = deriveSessionEncryptionKey();
-  if (!key) return token;
-  const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", key, iv);
-  const encrypted = Buffer.concat([cipher.update(token, "utf8"), cipher.final()]);
-  const authTag = cipher.getAuthTag();
-  return `${ENCRYPTED_TOKEN_PREFIX}${iv.toString("base64url")}.${authTag.toString("base64url")}.${encrypted.toString("base64url")}`;
+  if (!hasSessionEncryptionKey()) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Shopify session encryption key is required in production");
+    }
+    return token;
+  }
+  return encryptShopifyToken(token);
 }
 
 export function decryptSessionAccessToken(stored: unknown): string | undefined {
   if (typeof stored !== "string" || !stored) return undefined;
   if (!stored.startsWith(ENCRYPTED_TOKEN_PREFIX)) return stored;
-  const key = deriveSessionEncryptionKey();
-  if (!key) throw new Error("Cannot decrypt Shopify session token: encryption key is not configured");
-  const parts = stored.slice(ENCRYPTED_TOKEN_PREFIX.length).split(".");
-  if (parts.length !== 3) throw new Error("Invalid encrypted Shopify session token format");
-  const [ivB64, tagB64, ciphertextB64] = parts;
-  const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(ivB64, "base64url"));
-  decipher.setAuthTag(Buffer.from(tagB64, "base64url"));
-  const decrypted = Buffer.concat([
-    decipher.update(Buffer.from(ciphertextB64, "base64url")),
-    decipher.final(),
-  ]);
-  return decrypted.toString("utf8");
+  return decryptShopifyToken(stored);
 }
 
 function asDate(value: unknown): Date | undefined {

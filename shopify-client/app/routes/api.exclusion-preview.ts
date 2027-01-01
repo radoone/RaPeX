@@ -23,5 +23,5 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     total: catalog.length,
     excludedCount: excluded.length,
     sample: excluded.slice(0, 10).map(({ id, title }) => ({ id, title })),
-  });
+  }, { headers: { "Cache-Control": "private, no-store" } });
 };

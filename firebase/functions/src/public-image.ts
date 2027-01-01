@@ -8,9 +8,22 @@ const blocked = new BlockList();
 for (const [address, prefix] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.168.0.0", 16], ["192.0.0.0", 24], ["198.18.0.0", 15], ["224.0.0.0", 3]] as const) blocked.addSubnet(address, prefix, "ipv4");
 const globalV6 = new BlockList();
 globalV6.addSubnet("2000::", 3, "ipv6");
+const blockedV6 = new BlockList();
+for (const [address, prefix] of [
+  ["2001::", 32],
+  ["2001:2::", 48],
+  ["2001:10::", 28],
+  ["2001:20::", 28],
+  ["2001:db8::", 32],
+  ["2002::", 16],
+] as const) {
+  blockedV6.addSubnet(address, prefix, "ipv6");
+}
 export function publicImageAddress(address: string): boolean {
   const family = isIP(address);
-  return family === 4 ? !blocked.check(address, "ipv4") : family === 6 && globalV6.check(address, "ipv6") && !address.toLowerCase().startsWith("2002:") && !address.toLowerCase().startsWith("2001:db8:");
+  return family === 4
+    ? !blocked.check(address, "ipv4")
+    : family === 6 && globalV6.check(address, "ipv6") && !blockedV6.check(address, "ipv6");
 }
 export function validatePublicImageUrl(raw: string): URL {
   const url = new URL(raw);

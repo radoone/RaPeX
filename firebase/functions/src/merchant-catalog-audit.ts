@@ -1,5 +1,4 @@
-import { loadOfflineAccessToken as loadCurrentOfflineAccessToken } from "./shopify-offline-session.js";
-import { createDecipheriv, createHash } from "node:crypto";
+import { decryptShopifyToken, loadOfflineAccessToken as loadCurrentOfflineAccessToken } from "./shopify-offline-session.js";
 import { FieldValue, Timestamp, type DocumentReference } from "firebase-admin/firestore";
 import { getFunctions } from "firebase-admin/functions";
 import * as logger from "firebase-functions/logger";
@@ -91,38 +90,11 @@ function toProductInput(node: Record<string, any>, shop: string): MerchantProduc
   };
 }
 
-const ENCRYPTED_TOKEN_PREFIX = "enc:v1:";
-
 export function decryptStoredShopifyToken(stored: unknown): string {
   if (typeof stored !== "string" || !stored.trim()) {
     throw new Error("A durable offline Shopify session is not available for this shop");
   }
-  const trimmed = stored.trim();
-  if (!trimmed.startsWith(ENCRYPTED_TOKEN_PREFIX)) {
-    return trimmed;
-  }
-  const rawSecret = (
-    process.env.SHOPIFY_SESSION_ENCRYPTION_KEY ||
-    process.env.SAFETY_GATE_API_KEY ||
-    process.env.SHOPIFY_API_SECRET ||
-    ""
-  ).trim();
-  if (!rawSecret) {
-    throw new Error("Cannot decrypt Shopify session token: encryption key is not configured");
-  }
-  const key = createHash("sha256").update(`zerorecall-session-v1:${rawSecret}`).digest();
-  const parts = trimmed.slice(ENCRYPTED_TOKEN_PREFIX.length).split(".");
-  if (parts.length !== 3) {
-    throw new Error("Invalid encrypted Shopify session token format");
-  }
-  const [ivB64, tagB64, ciphertextB64] = parts;
-  const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(ivB64, "base64url"));
-  decipher.setAuthTag(Buffer.from(tagB64, "base64url"));
-  const decrypted = Buffer.concat([
-    decipher.update(Buffer.from(ciphertextB64, "base64url")),
-    decipher.final(),
-  ]);
-  return decrypted.toString("utf8");
+  return decryptShopifyToken(stored.trim());
 }
 
 async function loadOfflineAccessToken(shop: string): Promise<string> {

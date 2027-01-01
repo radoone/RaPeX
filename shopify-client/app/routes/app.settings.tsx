@@ -204,8 +204,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   if (emailNotifications && !notificationEmailPattern.test(notificationEmail)) {
     return json({ error: "invalid_notification_email" }, { status: 400 });
   }
-  const excludeVendors = (formData.get("excludeVendors") as string) || null;
-  const excludeTypes = (formData.get("excludeTypes") as string) || null;
+  const rawExcludeVendors = String(formData.get("excludeVendors") || "").trim();
+  const rawExcludeTypes = String(formData.get("excludeTypes") || "").trim();
+  if (rawExcludeVendors.length > 5000 || rawExcludeTypes.length > 5000) {
+    return json({ error: "exclusions_too_long" }, { status: 400 });
+  }
+  const excludeVendors = rawExcludeVendors || null;
+  const excludeTypes = rawExcludeTypes || null;
 
   await db.safetySetting.upsert({
     where: { shop: session.shop },

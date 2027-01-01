@@ -502,7 +502,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       return json(
         {
           success: false,
-          error: error instanceof Error ? error.message : "Bulk check failed",
+          error: "Bulk check failed",
         },
         { status: 500 },
       );
@@ -510,9 +510,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 
   if (actionType === "completeOnboarding") {
-    const similarityThreshold = Number(
-      formData.get("similarityThreshold") || 70,
-    );
+    const rawThreshold = Number(formData.get("similarityThreshold"));
+    const similarityThreshold = Number.isFinite(rawThreshold)
+      ? Math.min(Math.max(Math.round(rawThreshold), 0), 100)
+      : 70;
     const onboardingCompleted = formData.get("onboardingCompleted") === "true";
     const autoDraftHighRisk = formData.get("autoDraftHighRisk") === "true";
     try {

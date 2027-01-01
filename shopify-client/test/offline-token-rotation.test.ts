@@ -107,4 +107,11 @@ describe("shared offline token rotation", () => {
     expect(await ensureOfflineSession(new MemoryStore() as never, id)).toBeUndefined();
     expect(fetch).not.toHaveBeenCalled();
   });
+  it("decrypts existing tokens via the fallback key ring during encryption key rollout", () => {
+    vi.stubEnv("SHOPIFY_SESSION_ENCRYPTION_KEY", "");
+    vi.stubEnv("SAFETY_GATE_API_KEY", "old-safety-key");
+    const encrypted = encryptShopifyToken("shpat_ring_value");
+    vi.stubEnv("SHOPIFY_SESSION_ENCRYPTION_KEY", "new-session-key");
+    expect(decryptShopifyToken(encrypted)).toBe("shpat_ring_value");
+  });
 });

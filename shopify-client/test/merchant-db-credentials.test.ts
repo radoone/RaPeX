@@ -30,4 +30,8 @@ describe("merchant data credential failures", () => {
     await expect(db.safetyAlert.findMany({ where: { shop: "example.myshopify.com" } })).resolves.toEqual([]);
     expect(warning).toHaveBeenCalled();
   });
+  it("refuses unscoped cross-tenant queries and updates without a shop domain", async () => {
+    await expect(db.safetyAlert.findMany({})).rejects.toThrow("shop is required");
+    await expect(db.safetyAlert.update({ where: { id: "alert-1" }, data: { status: "resolved" } })).rejects.toThrow("shop is required");
+  });
 });

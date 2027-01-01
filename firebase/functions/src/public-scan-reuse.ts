@@ -1,8 +1,8 @@
-import { Timestamp } from "firebase-admin/firestore";
+import { Timestamp, type DocumentData } from "firebase-admin/firestore";
 import { SafetyCheckResultSchema, type ProductInput, type SafetyCheckResult } from "./safety-gate-checker.schemas.js";
 import { PUBLIC_SCAN_COVERAGE_POLICY, publicScanCoverageFingerprint } from "./public-scan-coverage.js";
 
-export async function reusablePublicResults(products: ProductInput[], records: Array<FirebaseFirestore.DocumentData | undefined>, hasChanges: (time: Timestamp) => Promise<boolean>): Promise<Map<string, SafetyCheckResult>> {
+export async function reusablePublicResults(products: ProductInput[], records: Array<DocumentData | undefined>, hasChanges: (time: Timestamp) => Promise<boolean>): Promise<Map<string, SafetyCheckResult>> {
   const result = new Map<string, SafetyCheckResult>();
   const checks = new Map<string, Promise<boolean>>();
   for (let i = 0; i < products.length; i++) {

@@ -1,9 +1,11 @@
 import axios from "axios";
 import { createHash, randomUUID } from "node:crypto";
+import { URL } from "node:url";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import { db } from "./firebase-admin.js";
 import { mapBounded } from "./matching-work.js";
+import { publicHttpsAgent } from "./public-image.js";
 import { FIRESTORE_COLLECTIONS } from "./safety-gate-config.js";
 import { buildEmbeddingText, embedImage, embedText } from "./safety-gate-embeddings.js";
 import {
@@ -28,6 +30,23 @@ const USER_AGENT =
 const WEEKLY_FETCH_TIMEOUT_MS = 60_000;
 const WEEKLY_FETCH_MAX_ATTEMPTS = 3;
 const WEEKLY_FETCH_BASE_DELAY_MS = 2_000;
+const WEEKLY_XML_MAX_BYTES = 25 * 1024 * 1024;
+
+export function validateSafetyGateXmlUrl(rawUrl: string): URL {
+  const parsed = new URL(rawUrl);
+  const hostname = parsed.hostname.toLowerCase();
+  const isOfficialHost = hostname === "ec.europa.eu" || hostname.endsWith(".ec.europa.eu");
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.username ||
+    parsed.password ||
+    (parsed.port && parsed.port !== "443") ||
+    !isOfficialHost
+  ) {
+    throw new Error("Safety Gate XML URL must use official ec.europa.eu HTTPS");
+  }
+  return parsed;
+}
 
 function isRetryableSafetyGateFetchError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
@@ -62,16 +81,28 @@ export async function fetchSafetyGateXmlWithRetry(
   url: string,
   options: SafetyGateXmlFetchOptions = {},
 ): Promise<string> {
+  const validatedUrl = validateSafetyGateXmlUrl(url);
   const timeoutMs = options.timeoutMs ?? WEEKLY_FETCH_TIMEOUT_MS;
   const maxAttempts = Math.max(1, options.maxAttempts ?? WEEKLY_FETCH_MAX_ATTEMPTS);
   const baseDelayMs = options.baseDelayMs ?? WEEKLY_FETCH_BASE_DELAY_MS;
   const fetcher = options.fetcher ?? (async (targetUrl: string, timeout: number) => {
-    const response = await axios.get<string>(targetUrl, {
+    const safeUrl = validateSafetyGateXmlUrl(targetUrl);
+    const response = await axios.get<string>(safeUrl.href, {
       headers: {
         "User-Agent": USER_AGENT,
         Accept: "application/xml, text/xml, */*",
       },
       timeout,
+      maxContentLength: WEEKLY_XML_MAX_BYTES,
+      maxBodyLength: WEEKLY_XML_MAX_BYTES,
+      maxRedirects: 2,
+      httpsAgent: publicHttpsAgent,
+      proxy: false,
+      beforeRedirect: (redirectOptions) => {
+        validateSafetyGateXmlUrl(
+          `${redirectOptions.protocol}//${redirectOptions.hostname}${redirectOptions.port ? `:${redirectOptions.port}` : ""}${redirectOptions.path || "/"}`,
+        );
+      },
     });
     return response.data;
   });
@@ -80,7 +111,7 @@ export async function fetchSafetyGateXmlWithRetry(
   let lastError: unknown;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      return await fetcher(url, timeoutMs);
+      return await fetcher(validatedUrl.href, timeoutMs);
     } catch (error) {
       lastError = error;
       const shouldRetry = attempt < maxAttempts && isRetryableSafetyGateFetchError(error);

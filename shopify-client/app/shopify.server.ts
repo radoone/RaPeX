@@ -27,7 +27,7 @@ export const SHOPIFY_PARTNER_API_TOKEN = process.env.SHOPIFY_PARTNER_API_TOKEN |
 export const SHOPIFY_APP_GID = process.env.SHOPIFY_APP_GID || "";
 export const SHOPIFY_PARTNER_API_VERSION = process.env.SHOPIFY_PARTNER_API_VERSION || "2026-07";
 export const SHOPIFY_BILLING_BYPASS =
-  process.env.NODE_ENV !== "production" && process.env.SHOPIFY_BILLING_BYPASS !== "false";
+  process.env.NODE_ENV !== "production" && process.env.SHOPIFY_BILLING_BYPASS === "true";
 
 const shopify = shopifyApp({
   polarisUrl: POLARIS_URL,
@@ -86,8 +86,19 @@ const shopify = shopifyApp({
 });
 
 const WEBHOOK_REGISTRATION_VERSION = "product-events-2026-07-v2";
+const MAX_VERIFIED_WEBHOOK_SHOPS = 1000;
 const pendingWebhookRegistrations = new Map<string, Promise<void>>();
 const verifiedWebhookShops = new Set<string>();
+
+function markWebhookShopVerified(shop: string): void {
+  verifiedWebhookShops.delete(shop);
+  verifiedWebhookShops.add(shop);
+  while (verifiedWebhookShops.size > MAX_VERIFIED_WEBHOOK_SHOPS) {
+    const oldest = verifiedWebhookShops.values().next().value;
+    if (oldest === undefined) break;
+    verifiedWebhookShops.delete(oldest);
+  }
+}
 
 export function invalidateWebhookRegistrationCache(shop?: string): void {
   if (shop) verifiedWebhookShops.delete(shop);
@@ -117,7 +128,7 @@ async function registerShopWebhooks(
   const merchantRef = firestore.collection("merchants").doc(encodeURIComponent(session.shop));
   const merchantSnapshot = await merchantRef.get();
   if (merchantSnapshot.get("webhookRegistrationVersion") === WEBHOOK_REGISTRATION_VERSION) {
-    verifiedWebhookShops.add(session.shop);
+    markWebhookShopVerified(session.shop);
     return;
   }
 
@@ -150,7 +161,7 @@ async function registerShopWebhooks(
     webhookRegistrationVersion: WEBHOOK_REGISTRATION_VERSION,
     webhooksRegisteredAt: FieldValue.serverTimestamp(),
   }, { merge: true });
-  verifiedWebhookShops.add(session.shop);
+  markWebhookShopVerified(session.shop);
 }
 
 const requestAdminAuth = new WeakMap<

@@ -10,6 +10,19 @@ export type AlertDecisionTransition = {
   notes: string | null;
 };
 
+const MAX_DECISION_NOTE_CHARS = 4000;
+const ALLOWED_RESOLUTION_TYPES = new Set([
+  "verified_safe",
+  "match_not_confirmed",
+  "match_confirmed",
+  "removed_from_sale",
+  "modified_product",
+  "contacted_supplier",
+  "false_positive",
+  "not_my_product",
+  "other",
+]);
+
 export function getAlertDecisionTransition(params: {
   action: AlertDecisionAction;
   resolutionType?: string | null;
@@ -18,13 +31,21 @@ export function getAlertDecisionTransition(params: {
   now?: Date;
 }): AlertDecisionTransition {
   const now = params.now || new Date();
-  const notes = params.notes?.trim() || null;
+  const rawNotes = params.notes?.trim() || null;
+  if (rawNotes && rawNotes.length > MAX_DECISION_NOTE_CHARS) {
+    throw new Error(`Decision notes must be at most ${MAX_DECISION_NOTE_CHARS} characters`);
+  }
+  const resolutionType = params.resolutionType?.trim() || null;
+  if (resolutionType && !ALLOWED_RESOLUTION_TYPES.has(resolutionType)) {
+    throw new Error("Invalid decision outcome");
+  }
+  const notes = rawNotes;
 
   if (params.action === "dismiss") {
     return {
       status: "dismissed",
       reviewState: "dismissed",
-      resolutionType: params.resolutionType || null,
+      resolutionType,
       resolvedAt: null,
       dismissedAt: now,
       dismissedBy: params.actorId,
@@ -44,12 +65,12 @@ export function getAlertDecisionTransition(params: {
     };
   }
 
-  if (params.resolutionType === "match_confirmed") {
+  if (resolutionType === "match_confirmed") {
     if (!notes) throw new Error("Evidence is required to confirm a product match");
     return {
       status: "active",
       reviewState: "needs_review",
-      resolutionType: params.resolutionType,
+      resolutionType,
       resolvedAt: null,
       dismissedAt: null,
       dismissedBy: null,
@@ -57,11 +78,11 @@ export function getAlertDecisionTransition(params: {
     };
   }
 
-  if (params.resolutionType === "contacted_supplier") {
+  if (resolutionType === "contacted_supplier") {
     return {
       status: "active",
       reviewState: "waiting_for_supplier",
-      resolutionType: params.resolutionType,
+      resolutionType,
       resolvedAt: null,
       dismissedAt: null,
       dismissedBy: null,
@@ -72,7 +93,7 @@ export function getAlertDecisionTransition(params: {
   return {
     status: "resolved",
     reviewState: "resolved",
-    resolutionType: params.resolutionType || null,
+    resolutionType,
     resolvedAt: now,
     dismissedAt: null,
     dismissedBy: null,

@@ -402,7 +402,10 @@ export async function checkProductAgainstAlerts(
     });
   }
 
-  console.log("Gemini analysis response:", analysisResult.response.text);
+  console.log("Gemini analysis completed", {
+    responseLength: analysisResult.response.text?.length ?? 0,
+    candidateCount: candidateAlerts.length,
+  });
   console.log("Safety check analysis mode:", analysisResult.analysis);
   const matches = parseAnalysisMatches(analysisResult.response);
   const result = buildSafetyCheckResult(matches, candidateAlerts, analysisResult.analysis, product);

@@ -52,5 +52,5 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       typeof data.initialScanFailureCode === "string"
         ? data.initialScanFailureCode
         : null,
-  });
+  }, { headers: { "Cache-Control": "private, no-store" } });
 };

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 
-const { freeScanTestUtils, handleFreeScanRequest, sendFreeScanReport } = await import("../lib/free-scan.js");
+const { freeScanTestUtils, handleFreeScanRequest, sendFreeScanReport, extractClientIp } = await import("../lib/free-scan.js");
 
 test("report submission retries accept only provider-confirmed idempotency duplicates", async () => {
   const originalFetch = global.fetch;
@@ -126,11 +126,15 @@ test("email links cannot queue a scan without a confirmation challenge for the s
 test("store preflight requires a nonempty public JSON product catalog", async () => {
   const originalFetch = global.fetch;
   try {
-    global.fetch = async () => ({
-      ok: true,
-      headers: { get: () => "application/json" },
-      json: async () => ({ products: [{ id: 123 }] }),
-    });
+    global.fetch = async (url, options) => {
+      assert.equal(options?.redirect, "error");
+      assert.match(String(url), /^https:\/\/example\.myshopify\.com\/products\.json\?limit=1$/);
+      return {
+        ok: true,
+        headers: { get: () => "application/json" },
+        json: async () => ({ products: [{ id: 123 }] }),
+      };
+    };
     assert.equal(await freeScanTestUtils.preflightStore("example.myshopify.com"), true);
     global.fetch = async () => ({
       ok: true,
@@ -138,7 +142,38 @@ test("store preflight requires a nonempty public JSON product catalog", async ()
       json: async () => ({ products: [{ id: 123 }] }),
     });
     assert.equal(await freeScanTestUtils.preflightStore("example.myshopify.com"), false);
+    let called = false;
+    global.fetch = async () => { called = true; throw new Error("should not fetch"); };
+    assert.equal(await freeScanTestUtils.preflightStore("127.0.0.1"), false);
+    assert.equal(await freeScanTestUtils.preflightStore("evil.example"), false);
+    assert.equal(called, false);
   } finally {
     global.fetch = originalFetch;
+  }
+});
+
+test("extractClientIp ignores spoofed cf-connecting-ip without matching origin secret", () => {
+  const oldSecret = process.env.CLOUDFLARE_ORIGIN_SECRET;
+  delete process.env.CLOUDFLARE_ORIGIN_SECRET;
+  try {
+    const req = {
+      method: "POST",
+      query: {},
+      ip: "203.0.113.10",
+      headers: {
+        "cf-connecting-ip": "198.51.100.99",
+        "x-forwarded-for": "192.0.2.1, 203.0.113.20",
+      },
+    };
+    assert.equal(extractClientIp(req), "203.0.113.10");
+    assert.equal(extractClientIp({ ...req, ip: undefined }), "203.0.113.20");
+
+    process.env.CLOUDFLARE_ORIGIN_SECRET = "verified-origin-secret";
+    assert.equal(extractClientIp(req), "203.0.113.10");
+    assert.equal(extractClientIp({ ...req, headers: { ...req.headers, "x-cloudflare-origin-secret": "wrong" } }), "203.0.113.10");
+    assert.equal(extractClientIp({ ...req, headers: { ...req.headers, "x-cloudflare-origin-secret": "verified-origin-secret" } }), "198.51.100.99");
+  } finally {
+    if (oldSecret === undefined) delete process.env.CLOUDFLARE_ORIGIN_SECRET;
+    else process.env.CLOUDFLARE_ORIGIN_SECRET = oldSecret;
   }
 });

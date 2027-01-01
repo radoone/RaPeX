@@ -47,5 +47,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     return cors(Response.json({ error: "Product version unavailable" }, { status: 502 }));
   }
   const status = await getProductSafetyStatus(session.shop, productId, updatedAt);
-  return cors(Response.json({ ...status, reviewUrl: productSafetyReviewUrl(session.shop, status.alertId, SHOPIFY_APP_HANDLE) }));
+  return cors(Response.json(
+    { ...status, reviewUrl: productSafetyReviewUrl(session.shop, status.alertId, SHOPIFY_APP_HANDLE) },
+    { headers: { "Cache-Control": "private, no-store" } },
+  ));
 };

@@ -55,11 +55,7 @@ export function isAuthorizedApiKey(
   request: HeaderSource,
   envVarName: "SAFETY_GATE_API_KEY" | "SAFETY_GATE_ADMIN_API_KEY" = "SAFETY_GATE_API_KEY",
 ): boolean {
-  const primaryExpected = (process.env[envVarName] ?? "").trim();
-  const fallbackExpected = envVarName === "SAFETY_GATE_ADMIN_API_KEY"
-    ? (process.env.SAFETY_GATE_API_KEY ?? "").trim()
-    : "";
-  const expected = primaryExpected || fallbackExpected;
+  const expected = (process.env[envVarName] ?? "").trim();
   const provided = extractApiKey(request);
   return constantTimeSecretEquals(provided, expected);
 }
@@ -69,9 +65,9 @@ export function requireOperationsKey(
   response: JsonErrorResponse,
   options?: { allowAdminKey?: boolean },
 ): boolean {
-  const adminKey = options?.allowAdminKey ? (process.env.SAFETY_GATE_ADMIN_API_KEY || "").trim() : "";
-  const standardKey = (process.env.SAFETY_GATE_API_KEY || "").trim();
-  const expected = adminKey || standardKey;
+  const expected = options?.allowAdminKey
+    ? (process.env.SAFETY_GATE_ADMIN_API_KEY || "").trim()
+    : (process.env.SAFETY_GATE_API_KEY || "").trim();
   const provided = extractApiKey(request);
 
   if (expected && constantTimeSecretEquals(provided, expected)) {

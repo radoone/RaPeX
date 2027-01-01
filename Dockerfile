@@ -40,12 +40,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl libstdc
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080
-COPY --from=prod-deps /app/package.json ./package.json
-COPY --from=prod-deps /app/node_modules ./node_modules
-COPY --from=prod-deps /app/shopify-client/package.json ./shopify-client/package.json
-COPY --from=prod-deps /app/shopify-client/node_modules ./shopify-client/node_modules
-COPY --from=build /app/shopify-client/build ./shopify-client/build
+COPY --chown=node:node --from=prod-deps /app/package.json ./package.json
+COPY --chown=node:node --from=prod-deps /app/node_modules ./node_modules
+COPY --chown=node:node --from=prod-deps /app/shopify-client/package.json ./shopify-client/package.json
+COPY --chown=node:node --from=prod-deps /app/shopify-client/node_modules ./shopify-client/node_modules
+COPY --chown=node:node --from=build /app/shopify-client/build ./shopify-client/build
 
+USER node
 WORKDIR /app/shopify-client
 EXPOSE 8080
 CMD ["node", "/app/node_modules/@react-router/serve/bin.js", "./build/server/index.js"]

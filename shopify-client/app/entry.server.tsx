@@ -17,6 +17,10 @@ export default async function handleRequest(
   routerContext: EntryContext
 ) {
   addDocumentResponseHeaders(request, responseHeaders);
+  responseHeaders.set("X-Content-Type-Options", "nosniff");
+  responseHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  responseHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  responseHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   const language =
     interfaceLanguageFromCookie(request.headers.get("Cookie")) ||
     normalizeInterfaceLanguage(new URL(request.url).searchParams.get("locale")) ||

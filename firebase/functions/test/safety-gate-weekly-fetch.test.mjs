@@ -85,3 +85,25 @@ test("fetchSafetyGateXmlWithRetry does not retry non-retryable HTTP 404", async 
   );
   assert.equal(attempts, 1);
 });
+
+test("fetchSafetyGateXmlWithRetry rejects non-HTTPS and non-official hosts before fetching", async () => {
+  let called = false;
+  for (const invalidUrl of [
+    "http://ec.europa.eu/safety-gate-alerts/test.xml",
+    "https://evil.example/test.xml",
+    "https://ec.europa.eu.evil.example/test.xml",
+    "https://user:pass@ec.europa.eu/test.xml",
+    "https://ec.europa.eu:8443/test.xml",
+  ]) {
+    await assert.rejects(
+      () => fetchSafetyGateXmlWithRetry(invalidUrl, {
+        fetcher: async () => {
+          called = true;
+          return "<xml />";
+        },
+      }),
+      /ec\.europa\.eu HTTPS/,
+    );
+  }
+  assert.equal(called, false);
+});

@@ -17,10 +17,12 @@ function mockResponse() {
   };
 }
 
-test("public store scanner fails closed when its API key is missing or invalid", async () => {
+test("public store scanner fails closed when its admin API key is missing, invalid, or only the standard key", async () => {
   const oldKey = process.env.SAFETY_GATE_API_KEY;
+  const oldAdminKey = process.env.SAFETY_GATE_ADMIN_API_KEY;
   try {
-    process.env.SAFETY_GATE_API_KEY = "configured-test-key";
+    process.env.SAFETY_GATE_API_KEY = "standard-app-key";
+    process.env.SAFETY_GATE_ADMIN_API_KEY = "configured-admin-key";
     const request = { method: "POST", body: { domain: "example.myshopify.com" }, headers: {}, query: {} };
     const missingKeyResponse = mockResponse();
     await handleScanPublicShopifyStoreRequest(request, missingKeyResponse);
@@ -33,13 +35,25 @@ test("public store scanner fails closed when its API key is missing or invalid",
     );
     assert.equal(invalidKeyResponse.statusCode, 401);
 
-    delete process.env.SAFETY_GATE_API_KEY;
-    const missingConfigurationResponse = mockResponse();
-    await handleScanPublicShopifyStoreRequest(request, missingConfigurationResponse);
-    assert.equal(missingConfigurationResponse.statusCode, 401);
+    const standardKeyResponse = mockResponse();
+    await handleScanPublicShopifyStoreRequest(
+      { ...request, headers: { "x-api-key": "standard-app-key" } },
+      standardKeyResponse,
+    );
+    assert.equal(standardKeyResponse.statusCode, 401);
+
+    delete process.env.SAFETY_GATE_ADMIN_API_KEY;
+    const missingAdminConfigurationResponse = mockResponse();
+    await handleScanPublicShopifyStoreRequest(
+      { ...request, headers: { "x-api-key": "standard-app-key" } },
+      missingAdminConfigurationResponse,
+    );
+    assert.equal(missingAdminConfigurationResponse.statusCode, 401);
   } finally {
     if (oldKey === undefined) delete process.env.SAFETY_GATE_API_KEY;
     else process.env.SAFETY_GATE_API_KEY = oldKey;
+    if (oldAdminKey === undefined) delete process.env.SAFETY_GATE_ADMIN_API_KEY;
+    else process.env.SAFETY_GATE_ADMIN_API_KEY = oldAdminKey;
   }
 });
 

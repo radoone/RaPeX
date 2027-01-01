@@ -244,8 +244,25 @@ export async function hasCurrentMonitoringEntitlement(
 }
 
 const BILLING_CACHE_TTL_MS = 30_000;
+const MAX_BILLING_CACHE_ENTRIES = 500;
 const billingStatusCache = new Map<string, { status: BillingStatus; expiresAt: number }>();
 const pendingBillingStatus = new Map<string, Promise<BillingStatus>>();
+
+function setBillingCacheEntry(shop: string, status: BillingStatus): void {
+  const now = Date.now();
+  if (billingStatusCache.size >= MAX_BILLING_CACHE_ENTRIES) {
+    for (const [key, entry] of billingStatusCache) {
+      if (entry.expiresAt <= now) billingStatusCache.delete(key);
+    }
+  }
+  billingStatusCache.delete(shop);
+  billingStatusCache.set(shop, { status, expiresAt: now + BILLING_CACHE_TTL_MS });
+  while (billingStatusCache.size > MAX_BILLING_CACHE_ENTRIES) {
+    const oldest = billingStatusCache.keys().next().value;
+    if (oldest === undefined) break;
+    billingStatusCache.delete(oldest);
+  }
+}
 
 export function invalidateBillingStatusCache(shop: string) {
   billingStatusCache.delete(shop);
@@ -270,10 +287,7 @@ export async function getBillingStatus(
         process.env.NODE_ENV === "production" &&
         (status.billingVerified || status.developmentBypass)
       ) {
-        billingStatusCache.set(shop, {
-          status,
-          expiresAt: Date.now() + BILLING_CACHE_TTL_MS,
-        });
+        setBillingCacheEntry(shop, status);
       }
       return status;
     })

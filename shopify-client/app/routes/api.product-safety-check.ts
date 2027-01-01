@@ -62,7 +62,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     if (error instanceof ProductCheckExcludedError) {
       return cors(Response.json({ excluded: true }, { status: 422 }));
     }
-    const message = error instanceof Error ? error.message : "Unknown error";
-    return cors(Response.json({ error: message }, { status: 500 }));
+    console.error("product-safety-check failed", { shop: session.shop, error });
+    return cors(Response.json({ error: "Product safety check failed" }, { status: 500 }));
   }
 };

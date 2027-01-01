@@ -114,6 +114,31 @@ describe("FirestoreSessionStorage", () => {
     }
   });
 
+  it("fails closed in production when no session encryption secret is configured", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("SHOPIFY_SESSION_ENCRYPTION_KEY", "");
+    vi.stubEnv("SAFETY_GATE_API_KEY", "");
+    vi.stubEnv("SHOPIFY_API_SECRET", "");
+    try {
+      expect(() => encryptSessionAccessToken("shpat_secret_prod")).toThrow("required in production");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("decrypts tokens encrypted under a fallback key after adding a dedicated encryption key", () => {
+    vi.stubEnv("SHOPIFY_SESSION_ENCRYPTION_KEY", "");
+    vi.stubEnv("SAFETY_GATE_API_KEY", "legacy-api-key");
+    vi.stubEnv("SHOPIFY_API_SECRET", "legacy-shopify-secret");
+    try {
+      const legacyEncrypted = encryptSessionAccessToken("shpat_rotate_me");
+      vi.stubEnv("SHOPIFY_SESSION_ENCRYPTION_KEY", "new-dedicated-encryption-key");
+      expect(decryptSessionAccessToken(legacyEncrypted)).toBe("shpat_rotate_me");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   describe("rotating offline loadSession recovery", () => {
     beforeEach(() => {
       vi.stubEnv("SHOPIFY_API_KEY", "test-client");

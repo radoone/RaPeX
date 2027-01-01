@@ -889,10 +889,10 @@ async function enrichLeadMatches(matches: any[], leadDomain?: string): Promise<a
     await updateScanProgress(domain, {
       stage: "error",
       percent: 0,
-      message: `Chyba: ${error instanceof Error ? error.message : "Skenovanie zlyhalo"}`,
+      message: "Skenovanie zlyhalo",
     });
     response.status(500).json({
-      error: error instanceof Error ? error.message : "Public store scan failed",
+      error: "Public store scan failed",
     });
   }
 }

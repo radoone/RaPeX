@@ -397,16 +397,29 @@
 
       let currentLeads = [];
 
-      const apiKeyInput = document.getElementById("api-key-input");
-      const savedKey = localStorage.getItem("rapex_scanner_api_key") || "";
-      if (savedKey) apiKeyInput.value = savedKey;
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
 
-      apiKeyInput.addEventListener("input", (e) => {
-        localStorage.setItem("rapex_scanner_api_key", e.target.value.trim());
-      });
+      function safeHttpsUrl(value) {
+        try {
+          const parsed = new URL(String(value ?? ""));
+          return parsed.protocol === "https:" && !parsed.username && !parsed.password ? parsed.href : "";
+        } catch {
+          return "";
+        }
+      }
+
+      const apiKeyInput = document.getElementById("api-key-input");
+      try { localStorage.removeItem("rapex_scanner_api_key"); } catch { /* ignore */ }
 
       function getAuthHeaders() {
-        const apiKey = apiKeyInput.value.trim() || localStorage.getItem("rapex_scanner_api_key") || "";
+        const apiKey = apiKeyInput.value.trim();
         const headers = { "Content-Type": "application/json" };
         if (apiKey) {
           headers["X-API-Key"] = apiKey;
@@ -430,10 +443,10 @@
             currentLeads = data.leads;
             renderLeads(currentLeads);
           } else {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 32px; color: #dc2626;">Chyba načítania: ${data.error || "Skontrolujte Admin API kľúč"}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 32px; color: #dc2626;">Chyba načítania: ${escapeHtml(data.error || "Skontrolujte Admin API kľúč")}</td></tr>`;
           }
         } catch (err) {
-          tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 32px; color: #dc2626;">Chyba spojenia s databázou: ${err.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 32px; color: #dc2626;">Chyba spojenia s databázou: ${escapeHtml(err.message)}</td></tr>`;
         }
       }
 
@@ -460,24 +473,26 @@
           const priorityBadge = lead.priorityLevel === "CRITICAL" ? "badge-critical" : lead.priorityLevel === "HIGH" ? "badge-warning" : "badge-safe";
           const formattedDate = lead.scannedAt ? new Date(lead.scannedAt).toLocaleDateString("sk-SK", { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : "Nedávno";
 
-          const matchesCount = lead.flaggedProductsCount || (lead.matches ? lead.matches.length : 0);
+          const matchesCount = Number(lead.flaggedProductsCount || (lead.matches ? lead.matches.length : 0)) || 0;
+          const leadScore = Number(lead.leadScore) || 0;
+          const totalProducts = Number(lead.totalProductsScanned) || 0;
 
           row.innerHTML = `
             <td>
-              <div style="font-weight: 700; font-size: 15px;">${lead.domain}</div>
-              <div style="font-size: 12px; color: #9ca3af;">${formattedDate}</div>
+              <div style="font-weight: 700; font-size: 15px;">${escapeHtml(lead.domain)}</div>
+              <div style="font-size: 12px; color: #9ca3af;">${escapeHtml(formattedDate)}</div>
             </td>
             <td>
-              <div style="color: #2563eb; font-weight: 600;">✉ ${lead.contactEmail || "Nenájdený"}</div>
+              <div style="color: #2563eb; font-weight: 600;">✉ ${escapeHtml(lead.contactEmail || "Nenájdený")}</div>
             </td>
             <td>
-              <div style="font-weight: 800; font-size: 16px; color: ${lead.leadScore >= 75 ? '#dc2626' : lead.leadScore >= 50 ? '#d97706' : '#16a34a'};">${lead.leadScore} / 100</div>
+              <div style="font-weight: 800; font-size: 16px; color: ${leadScore >= 75 ? '#dc2626' : leadScore >= 50 ? '#d97706' : '#16a34a'};">${escapeHtml(leadScore)} / 100</div>
             </td>
             <td>
-              <span class="badge ${priorityBadge}">${lead.priorityLevel}</span>
+              <span class="badge ${priorityBadge}">${escapeHtml(lead.priorityLevel)}</span>
             </td>
             <td>
-              <span style="font-weight: 700; font-size: 15px; color: ${matchesCount > 0 ? '#dc2626' : '#16a34a'}">${matchesCount}</span> / ${lead.totalProductsScanned?.toLocaleString('sk-SK') || '0'}
+              <span style="font-weight: 700; font-size: 15px; color: ${matchesCount > 0 ? '#dc2626' : '#16a34a'}">${escapeHtml(matchesCount)}</span> / ${escapeHtml(totalProducts.toLocaleString('sk-SK'))}
             </td>
             <td>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -519,29 +534,32 @@
 
         matches.forEach((m, i) => {
           const w = m.result?.warnings?.[0] || {};
-          const sim = w.overallSimilarity || 0;
-          const imageSim = w.imageSimilarity || 0;
+          const sim = Number(w.overallSimilarity) || 0;
+          const imageSim = Number(w.imageSimilarity) || 0;
           const riskLevel = m.alertDetails?.riskLevel || w.riskLevel || "Serious risk";
           const alertId = m.alertDetails?.alertId || w.alertId || "N/A";
           const alertNumber = m.alertDetails?.alertNumber || "";
-          const alertImage = m.alertDetails?.alertImage || "";
+          const alertImage = safeHttpsUrl(m.alertDetails?.alertImage || "");
+          const productImage = safeHttpsUrl(m.productImage || "");
 
           const isRapexUrlValid = m.alertDetails?.rapexUrl && !m.alertDetails.rapexUrl.includes("undefined") && !m.alertDetails.rapexUrl.includes(alertId);
-          const alertUrl = isRapexUrlValid
+          const rawAlertUrl = isRapexUrlValid
             ? m.alertDetails.rapexUrl
             : (alertNumber
                 ? `https://ec.europa.eu/safety-gate-alerts/screen/search?keywords=${encodeURIComponent(alertNumber)}`
                 : (m.alertDetails?.brand
                     ? `https://ec.europa.eu/safety-gate-alerts/screen/search?keywords=${encodeURIComponent(m.alertDetails.brand)}`
                     : `https://ec.europa.eu/safety-gate-alerts/screen/search?keywords=${encodeURIComponent(m.productTitle || "")}`));
+          const alertUrl = safeHttpsUrl(rawAlertUrl);
 
           const alertBrand = m.alertDetails?.brand || w.brand || "Neuvedená";
           const alertModel = m.alertDetails?.model || w.model || "";
 
           const isProductUrlValid = m.productUrl && !m.productUrl.includes("undefined") && !m.productUrl.endsWith("/products/") && !m.productUrl.endsWith("/products");
-          const productUrl = isProductUrlValid
+          const rawProductUrl = isProductUrlValid
             ? m.productUrl
             : `https://${lead.domain}/search?q=${encodeURIComponent(m.productTitle || "")}`;
+          const productUrl = safeHttpsUrl(rawProductUrl);
 
           const riskDesc = m.alertDetails?.riskDescription || w.riskLegalProvision || w.message || "Porušenie smernice o bezpečnosti výrobkov EÚ.";
 
@@ -553,19 +571,19 @@
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f3f4f6; padding-bottom: 12px; flex-wrap: wrap; gap: 10px;">
               <div style="display: flex; align-items: center; gap: 10px;">
                 <span style="font-size: 13px; font-weight: 800; background: #1f1d1a; color: #fff; padding: 3px 8px; border-radius: 6px;">#${i + 1}</span>
-                <span class="badge badge-critical">${riskLevel}</span>
-                ${alertNumber ? `<span style="font-size: 12px; color: #6b7280; font-weight: 600;">Číslo alertu: <strong>${alertNumber}</strong></span>` : ''}
+                <span class="badge badge-critical">${escapeHtml(riskLevel)}</span>
+                ${alertNumber ? `<span style="font-size: 12px; color: #6b7280; font-weight: 600;">Číslo alertu: <strong>${escapeHtml(alertNumber)}</strong></span>` : ''}
               </div>
 
               <div style="display: flex; gap: 12px; align-items: center;">
                 <div style="background: #fef2f2; border: 1px solid #fee2e2; padding: 4px 10px; border-radius: 8px; text-align: right;">
                   <span style="font-size: 11px; color: #991b1b; font-weight: 700; text-transform: uppercase;">Celková zhoda:</span>
-                  <span style="font-size: 16px; font-weight: 800; color: #dc2626; margin-left: 4px;">${sim}%</span>
+                  <span style="font-size: 16px; font-weight: 800; color: #dc2626; margin-left: 4px;">${escapeHtml(sim)}%</span>
                 </div>
                 ${imageSim > 0 ? `
                   <div style="background: #fffbeb; border: 1px solid #fef3c7; padding: 4px 10px; border-radius: 8px; text-align: right;">
                     <span style="font-size: 11px; color: #92400e; font-weight: 700; text-transform: uppercase;">Vizuálna zhoda:</span>
-                    <span style="font-size: 16px; font-weight: 800; color: #d97706; margin-left: 4px;">${imageSim}%</span>
+                    <span style="font-size: 16px; font-weight: 800; color: #d97706; margin-left: 4px;">${escapeHtml(imageSim)}%</span>
                   </div>
                 ` : ''}
               </div>
@@ -577,8 +595,8 @@
               <!-- LEFT: In Store -->
               <div style="background: #faf8f5; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; display: flex; gap: 14px;">
                 <div style="flex-shrink: 0;">
-                  ${m.productImage ? `
-                    <img src="${m.productImage}" alt="Produkt v e-shope" style="width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 1px solid #d1d5db; background: #fff;" />
+                  ${productImage ? `
+                    <img src="${escapeHtml(productImage)}" alt="Produkt v e-shope" style="width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 1px solid #d1d5db; background: #fff;" />
                   ` : `
                     <div style="width: 100px; height: 100px; background: #e5e7eb; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #9ca3af;">Bez fotky</div>
                   `}
@@ -586,19 +604,19 @@
                 <div style="display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1;">
                   <div>
                     <div style="font-size: 11px; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.05em;">
-                      🛒 V e-shope (${lead.domain})
+                      🛒 V e-shope (${escapeHtml(lead.domain)})
                     </div>
                     <h4 style="margin: 4px 0 6px; font-size: 14px; font-weight: 700; color: #111827; line-height: 1.3;">
-                      ${m.productTitle}
+                      ${escapeHtml(m.productTitle)}
                     </h4>
                     <div style="font-size: 12px; color: #4b5563;">
-                      Značka: <strong>${m.vendor || 'Neuvedená'}</strong>
+                      Značka: <strong>${escapeHtml(m.vendor || 'Neuvedená')}</strong>
                     </div>
                   </div>
                   <div style="margin-top: 8px;">
-                    <a href="${productUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #2563eb; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
+                    ${productUrl ? `<a href="${escapeHtml(productUrl)}" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #2563eb; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
                       🔗 Otvoriť v e-shope ↗
-                    </a>
+                    </a>` : ''}
                   </div>
                 </div>
               </div>
@@ -607,7 +625,7 @@
               <div style="background: #fff5f5; border: 1px solid #fed7d7; border-radius: 10px; padding: 14px; display: flex; gap: 14px;">
                 <div style="flex-shrink: 0;">
                   ${alertImage ? `
-                    <img src="${alertImage}" alt="Safety Gate Alert" style="width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 1px solid #feb2b2; background: #fff;" />
+                    <img src="${escapeHtml(alertImage)}" alt="Safety Gate Alert" style="width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 1px solid #feb2b2; background: #fff;" />
                   ` : `
                     <div style="width: 100px; height: 100px; background: #fed7d7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #c53030; text-align: center; padding: 4px;">🚨 Safety Gate</div>
                   `}
@@ -618,16 +636,16 @@
                       🚨 V databáze EU Safety Gate
                     </div>
                     <h4 style="margin: 4px 0 6px; font-size: 14px; font-weight: 700; color: #9b2c2c; line-height: 1.3;">
-                      ${alertBrand} ${alertModel ? `• ${alertModel}` : ''}
+                      ${escapeHtml(alertBrand)} ${alertModel ? `• ${escapeHtml(alertModel)}` : ''}
                     </h4>
                     <div style="font-size: 12px; color: #4b5563;">
-                      Kategória: <strong>${m.alertDetails?.category || w.category || 'Childcare / Toys'}</strong>
+                      Kategória: <strong>${escapeHtml(m.alertDetails?.category || w.category || 'Childcare / Toys')}</strong>
                     </div>
                   </div>
                   <div style="margin-top: 8px;">
-                    <a href="${alertUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #c53030; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
+                    ${alertUrl ? `<a href="${escapeHtml(alertUrl)}" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #c53030; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
                       🇪🇺 Oficiálne hlásenie EÚ ↗
-                    </a>
+                    </a>` : ''}
                   </div>
                 </div>
               </div>
@@ -637,11 +655,11 @@
             <!-- Risk details & AI Explanation -->
             <div style="background: #f9fafb; border: 1px solid #f3f4f6; border-radius: 8px; padding: 12px 14px;">
               <div style="font-size: 13px; color: #374151; line-height: 1.5; margin-bottom: 6px;">
-                <strong style="color: #991b1b;">⚠️ Popis bezpečnostného rizika / Norma:</strong> ${riskDesc}
+                <strong style="color: #991b1b;">⚠️ Popis bezpečnostného rizika / Norma:</strong> ${escapeHtml(riskDesc)}
               </div>
               ${w.reason ? `
                 <div style="font-size: 12px; color: #4b5563; line-height: 1.4; border-top: 1px solid #e5e7eb; padding-top: 6px; margin-top: 6px;">
-                  <strong>💡 AI Odôvodnenie zhody (Gemini 2.5 Flash):</strong> ${w.reason}
+                  <strong>💡 AI Odôvodnenie zhody (Gemini 2.5 Flash):</strong> ${escapeHtml(w.reason)}
                 </div>
               ` : ''}
             </div>

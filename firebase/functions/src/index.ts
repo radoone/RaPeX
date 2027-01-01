@@ -59,7 +59,7 @@ export const merchantCatalogReconciliationTask = onTaskDispatched({
   region: "europe-west1", memory: "512MiB", timeoutSeconds: 1200, maxInstances: 5,
   rateLimits: { maxConcurrentDispatches: 4, maxDispatchesPerSecond: 1 },
   retryConfig: { maxAttempts: 8, maxRetrySeconds: 24 * 60 * 60, minBackoffSeconds: 60, maxBackoffSeconds: 600, maxDoublings: 4 },
-  secrets: ["SAFETY_GATE_API_KEY", "SHOPIFY_API_SECRET"],
+  secrets: ["SAFETY_GATE_API_KEY", "SHOPIFY_API_SECRET", "SHOPIFY_SESSION_ENCRYPTION_KEY"],
 }, async request => { await handleCatalogReconciliationTask(request.data, request.context.retryCount); });
 
 // --- Scheduled Function ---
@@ -93,7 +93,8 @@ export const manualSafetyGateWeeklyLoader = onRequest(
     memory: "2GiB",
     maxInstances: 1,
     timeoutSeconds: 540,
-    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY"],
+    invoker: "private",
+    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_ADMIN_API_KEY"],
   },
   async (req, res) => {
     if (!requireOperationsKey(req, res, { allowAdminKey: true })) return;
@@ -122,7 +123,7 @@ export const manualSafetyGateWeeklyLoader = onRequest(
       logger.error("Safety Gate weekly loader failed", { error });
       res.status(500).json({
         success: false,
-        error: error instanceof Error ? error.message : String(error),
+        error: "Safety Gate weekly loader failed",
       });
     }
   },
@@ -134,7 +135,8 @@ export const manualRapexLoader = onRequest(
     region: "europe-west1",
     memory: "256MiB",
     maxInstances: 1,
-    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY"],
+    invoker: "private",
+    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_ADMIN_API_KEY"],
   },
   async (req, res) => {
     if (!requireOperationsKey(req, res, { allowAdminKey: true })) return;
@@ -153,7 +155,6 @@ export const manualRapexLoader = onRequest(
       res.status(500).json({
         success: false,
         message: "Safety Gate loader failed",
-        error: error instanceof Error ? error.message : String(error),
         timestamp: new Date().toISOString(),
       });
     }
@@ -166,7 +167,8 @@ export const backfillRecentRapexEmbeddings = onRequest(
     memory: "1GiB",
     maxInstances: 1,
     timeoutSeconds: 540,
-    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY"],
+    invoker: "private",
+    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_ADMIN_API_KEY"],
   },
   async (req, res) => {
     if (!requireOperationsKey(req, res, { allowAdminKey: true })) return;
@@ -198,7 +200,6 @@ export const backfillRecentRapexEmbeddings = onRequest(
       res.status(500).json({
         success: false,
         message: "Recent Safety Gate embedding backfill failed",
-        error: error instanceof Error ? error.message : String(error),
         timestamp: new Date().toISOString(),
       });
     }
@@ -211,7 +212,8 @@ export const backfillHistoricalRapexAlerts = onRequest(
     memory: "1GiB",
     maxInstances: 1,
     timeoutSeconds: 540,
-    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY"],
+    invoker: "private",
+    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_ADMIN_API_KEY"],
   },
   async (req, res) => {
     if (!requireOperationsKey(req, res, { allowAdminKey: true })) return;
@@ -246,7 +248,6 @@ export const backfillHistoricalRapexAlerts = onRequest(
       res.status(500).json({
         success: false,
         message: "Historical Safety Gate backfill failed",
-        error: error instanceof Error ? error.message : String(error),
         timestamp: new Date().toISOString(),
       });
     }
@@ -310,7 +311,7 @@ export const shopifyProductChangeTask = onTaskDispatched(
       maxBackoffSeconds: 600,
       maxDoublings: 4,
     },
-    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY", "SHOPIFY_API_SECRET"],
+    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY", "SHOPIFY_API_SECRET", "SHOPIFY_SESSION_ENCRYPTION_KEY"],
   },
   async (request) => {
     await handleShopifyProductChangeTask(request.data, request.context.retryCount);
@@ -331,7 +332,7 @@ export const merchantCatalogAuditTask = onTaskDispatched(
       maxBackoffSeconds: 600,
       maxDoublings: 4,
     },
-    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY", "SHOPIFY_API_SECRET"],
+    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY", "SHOPIFY_API_SECRET", "SHOPIFY_SESSION_ENCRYPTION_KEY"],
   },
   async (request) => {
     await handleMerchantCatalogAuditTask(request.data, request.context.retryCount);
@@ -442,7 +443,7 @@ export const scanPublicShopifyStoreAPI = onRequest(
     memory: "1GiB",
     maxInstances: 3,
     timeoutSeconds: 540,
-    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_API_KEY"],
+    secrets: ["GOOGLE_API_KEY", "SAFETY_GATE_ADMIN_API_KEY"],
   },
   handleScanPublicShopifyStoreRequest,
 );

@@ -37,13 +37,31 @@ describe("getAlertDecisionTransition", () => {
   it("marks a completed merchant decision resolved", () => {
     const transition = getAlertDecisionTransition({
       action: "resolve",
-      resolutionType: "removed_from_store",
+      resolutionType: "removed_from_sale",
       actorId: "session-1",
       now,
     });
     expect(transition.status).toBe("resolved");
     expect(transition.reviewState).toBe("resolved");
     expect(transition.resolvedAt).toBe(now);
+  });
+
+  it("rejects oversized decision notes and invalid outcomes", () => {
+    expect(() => getAlertDecisionTransition({
+      action: "resolve",
+      resolutionType: "other",
+      notes: "x".repeat(4001),
+      actorId: "session-1",
+      now,
+    })).toThrow("4000");
+
+    expect(() => getAlertDecisionTransition({
+      action: "resolve",
+      resolutionType: "arbitrary_outcome",
+      notes: "note",
+      actorId: "session-1",
+      now,
+    })).toThrow("Invalid decision outcome");
   });
 
   it("dismisses and reopens findings with explicit workflow states", () => {

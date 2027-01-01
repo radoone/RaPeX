@@ -10,6 +10,7 @@ const MAX_CATEGORY_CHARS = 120;
 const MAX_DESCRIPTION_CHARS = 4000;
 const MAX_BRAND_MODEL_CHARS = 200;
 const MAX_URL_CHARS = 2048;
+const SHOP_DOMAIN_RE = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
 
 type RequestShape = {
   method: string;
@@ -119,12 +120,25 @@ export async function handleCheckProductSafetyRequest(
       response.status(400).json({
         error: "Missing required fields",
         required: ["name", "category", "description"],
-        provided: productData,
       });
       return;
     }
+    if (productData.shop && !SHOP_DOMAIN_RE.test(productData.shop.toLowerCase())) {
+      response.status(400).json({ error: "Invalid shop domain" });
+      return;
+    }
+    if (productData.productId && productData.productId.includes("/")) {
+      response.status(400).json({ error: "Invalid product ID" });
+      return;
+    }
 
-    logger.info("Processing product safety check", { productData });
+    logger.info("Processing product safety check", {
+      shop: productData.shop ?? null,
+      productId: productData.productId ?? null,
+      category: productData.category,
+      imageCount: (productData.imageUrls?.length ?? 0) + (productData.imageUrl ? 1 : 0),
+      barcodeCount: productData.barcodes?.length ?? 0,
+    });
     const result = await checkProductSafety(productData);
 
     logger.info("Product safety check completed", {
@@ -141,7 +155,6 @@ export async function handleCheckProductSafetyRequest(
     logger.error("Product safety check API error", { error });
     response.status(500).json({
       error: "Internal server error",
-      message: error instanceof Error ? error.message : String(error),
       timestamp: new Date().toISOString(),
     });
   }

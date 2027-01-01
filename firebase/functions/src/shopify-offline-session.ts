@@ -17,10 +17,33 @@ export function isShopifyOfflineReauthError(error: unknown): error is ShopifyOff
   return error instanceof ShopifyOfflineReauthError ||
     (typeof error === "object" && error !== null && (error as { requiresReauth?: unknown }).requiresReauth === true);
 }
-function encryptionKey(): Buffer {
-  const secret = (process.env.SHOPIFY_SESSION_ENCRYPTION_KEY || process.env.SAFETY_GATE_API_KEY || process.env.SHOPIFY_API_SECRET || "").trim();
-  if (!secret) throw new Error("Shopify session encryption is not configured");
+function configuredSessionSecrets(): string[] {
+  const seen = new Set<string>();
+  const secrets: string[] = [];
+  for (const raw of [process.env.SHOPIFY_SESSION_ENCRYPTION_KEY, process.env.SAFETY_GATE_API_KEY, process.env.SHOPIFY_API_SECRET]) {
+    const clean = (raw || "").trim();
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      secrets.push(clean);
+    }
+  }
+  return secrets;
+}
+function deriveKeyFromSecret(secret: string): Buffer {
   return createHash("sha256").update(`zerorecall-session-v1:${secret}`).digest();
+}
+export function hasSessionEncryptionKey(): boolean {
+  return configuredSessionSecrets().length > 0;
+}
+function encryptionKey(): Buffer {
+  const secrets = configuredSessionSecrets();
+  if (!secrets.length) throw new Error("Shopify session encryption is not configured");
+  return deriveKeyFromSecret(secrets[0]);
+}
+function decryptionKeys(): Buffer[] {
+  const secrets = configuredSessionSecrets();
+  if (!secrets.length) throw new Error("Shopify session encryption is not configured");
+  return secrets.map(deriveKeyFromSecret);
 }
 export function encryptShopifyToken(token: string): string {
   const iv = randomBytes(12), cipher = createCipheriv("aes-256-gcm", encryptionKey(), iv);
@@ -32,9 +55,20 @@ export function decryptShopifyToken(value: unknown): string {
   if (!value.startsWith(PREFIX)) return value;
   const parts = value.slice(PREFIX.length).split(".");
   if (parts.length !== 3) throw new Error("Invalid encrypted Shopify token");
-  const decipher = createDecipheriv("aes-256-gcm", encryptionKey(), Buffer.from(parts[0], "base64url"));
-  decipher.setAuthTag(Buffer.from(parts[1], "base64url"));
-  return Buffer.concat([decipher.update(Buffer.from(parts[2], "base64url")), decipher.final()]).toString("utf8");
+  const iv = Buffer.from(parts[0], "base64url");
+  const authTag = Buffer.from(parts[1], "base64url");
+  const ciphertext = Buffer.from(parts[2], "base64url");
+  let lastError: unknown;
+  for (const key of decryptionKeys()) {
+    try {
+      const decipher = createDecipheriv("aes-256-gcm", key, iv);
+      decipher.setAuthTag(authTag);
+      return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("Could not decrypt Shopify token");
 }
 export function sessionDate(value: unknown): Date | undefined {
   if (value instanceof Date) return value;

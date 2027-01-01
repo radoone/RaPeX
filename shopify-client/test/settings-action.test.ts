@@ -69,4 +69,22 @@ describe("settings form validation", () => {
       update: expect.objectContaining({ notificationLanguage: "de", notificationLanguageSource: "app" }),
     }));
   });
+  it("rejects oversized exclusion lists without saving settings", async () => {
+    const oversized = new Request("https://example.com/app/settings", {
+      method: "POST",
+      body: new URLSearchParams({
+        notificationEmail: "owner@example.com",
+        immediateAlertEmails: "true",
+        weeklySummaryEmails: "false",
+        notificationLanguage: "en",
+        similarityThreshold: "70",
+        autoDraftHighRisk: "false",
+        excludeVendors: "a".repeat(5001),
+        excludeTypes: "",
+      }),
+    });
+    const result: any = await action({ request: oversized } as never);
+    expect(result.init.status).toBe(400);
+    expect(upsert).not.toHaveBeenCalled();
+  });
 });

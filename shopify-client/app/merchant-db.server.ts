@@ -128,7 +128,6 @@ export type SafetySettingRecord = {
   subscriptionPeriodEnd?: Date | null;
   shopifyShopId?: string;
   billingRefreshAfter?: Date | null;
-  slackWebhookUrl?: string | null;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -335,11 +334,12 @@ function convertActivityLog(id: string, data: Record<string, unknown>, fallbackS
 function buildBaseQuery(
   subcollectionName: string,
   where?: WhereClause,
-): { query: FirebaseFirestore.Query; shop?: string; inMemoryContains?: { field: string; value: string } } {
-  const shop = typeof where?.shop === "string" ? where.shop.trim() : undefined;
-  let baseQuery: FirebaseFirestore.Query = shop
-    ? getMerchantDocRef(shop).collection(subcollectionName)
-    : firestore.collectionGroup(subcollectionName);
+): { query: FirebaseFirestore.Query; shop: string; inMemoryContains?: { field: string; value: string } } {
+  const shop = typeof where?.shop === "string" ? where.shop.trim() : "";
+  if (!shop) {
+    throw new Error("shop is required for merchant queries");
+  }
+  let baseQuery: FirebaseFirestore.Query = getMerchantDocRef(shop).collection(subcollectionName);
 
   let inMemoryContains: { field: string; value: string } | undefined;
 
@@ -550,31 +550,20 @@ const safetyAlert = {
 
   async update(options: UpdateOptions<SafetyAlertRecord>): Promise<SafetyAlertRecord> {
     const shop = options.where.shop?.trim();
-    let docRef: FirebaseFirestore.DocumentReference | null = null;
-
-    if (shop) {
-      docRef = getMerchantDocRef(shop).collection(SUBCOLLECTIONS.alerts).doc(options.where.id);
-    } else {
-      const groupSnap = await withCredentialFallback(
-        () => firestore.collectionGroup(SUBCOLLECTIONS.alerts).where(FieldPath.documentId(), "==", options.where.id).limit(1).get(),
-        null as any,
-      );
-      if (groupSnap && !groupSnap.empty) {
-        docRef = groupSnap.docs[0].ref;
-      }
+    if (!shop) {
+      throw new Error("shop is required to update a safety alert");
     }
+    const docRef = getMerchantDocRef(shop).collection(SUBCOLLECTIONS.alerts).doc(options.where.id);
 
     const payload = sanitizeForFirestore({
       ...options.data,
       updatedAt: new Date(),
     }) as Record<string, unknown>;
 
-    if (docRef) {
-      await withCredentialFallback(() => docRef!.set(payload, { merge: true }), undefined);
-      const snapshot = await withCredentialFallback(() => docRef!.get(), null as any);
-      if (snapshot?.exists) {
-        return convertSafetyAlert(snapshot.id, snapshot.data() || {}, shop);
-      }
+    await withCredentialFallback(() => docRef.set(payload, { merge: true }), undefined);
+    const snapshot = await withCredentialFallback(() => docRef.get(), null as any);
+    if (snapshot?.exists) {
+      return convertSafetyAlert(snapshot.id, snapshot.data() || {}, shop);
     }
 
     return convertSafetyAlert(options.where.id, payload, shop);
@@ -868,7 +857,6 @@ export function safetySettingFromSnapshot(
     billingVerifiedAt: normalizeDate(data.billingVerifiedAt),
     subscriptionActivatedAt: normalizeDate(data.subscriptionActivatedAt),
     subscriptionValidUntil: normalizeDate(data.subscriptionValidUntil),
-    slackWebhookUrl: data.slackWebhookUrl !== undefined ? String(data.slackWebhookUrl || "") : undefined,
     createdAt: normalizeDate(data.createdAt) || new Date(0),
     updatedAt: normalizeDate(data.updatedAt) || new Date(0),
   };
@@ -924,7 +912,6 @@ const safetySetting = {
       billingVerifiedAt: normalizeDate(payload.billingVerifiedAt),
       subscriptionActivatedAt: normalizeDate(payload.subscriptionActivatedAt),
       subscriptionValidUntil: normalizeDate(payload.subscriptionValidUntil),
-      slackWebhookUrl: payload.slackWebhookUrl !== undefined ? String(payload.slackWebhookUrl || "") : undefined,
       createdAt: normalizeDate(payload.createdAt) || now,
       updatedAt: normalizeDate(payload.updatedAt) || now,
     };

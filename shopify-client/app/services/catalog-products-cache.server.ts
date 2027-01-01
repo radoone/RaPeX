@@ -14,10 +14,26 @@ type AdminGraphql = {
 };
 
 const CATALOG_CACHE_TTL_MS = 60_000;
+const MAX_CATALOG_CACHE_ENTRIES = 100;
 const catalogCache = new Map<
   string,
   { products: DashboardCatalogProduct[]; expiresAt: number }
 >();
+
+function setCatalogCacheEntry(shop: string, products: DashboardCatalogProduct[], expiresAt: number, now: number): void {
+  if (catalogCache.size >= MAX_CATALOG_CACHE_ENTRIES) {
+    for (const [key, entry] of catalogCache) {
+      if (entry.expiresAt <= now) catalogCache.delete(key);
+    }
+  }
+  catalogCache.delete(shop);
+  catalogCache.set(shop, { products, expiresAt });
+  while (catalogCache.size > MAX_CATALOG_CACHE_ENTRIES) {
+    const oldest = catalogCache.keys().next().value;
+    if (oldest === undefined) break;
+    catalogCache.delete(oldest);
+  }
+}
 const pendingCatalogFetches = new Map<
   string,
   Promise<DashboardCatalogProduct[]>
@@ -98,10 +114,8 @@ export async function getCachedCatalogProducts(
   const pending = fetchCurrentCatalogProductsFromShopify(admin)
     .then((products) => {
       if (pendingCatalogFetches.get(shop) === pending) {
-        catalogCache.set(shop, {
-          products,
-          expiresAt: now() + CATALOG_CACHE_TTL_MS,
-        });
+        const currentTime = now();
+        setCatalogCacheEntry(shop, products, currentTime + CATALOG_CACHE_TTL_MS, currentTime);
       }
       return products;
     })

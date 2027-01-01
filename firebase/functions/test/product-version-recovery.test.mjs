@@ -87,6 +87,8 @@ test('ingress gives equivalent REST and GraphQL versions the same durable task i
   const ingress = fn('merchant-monitoring', 'handleStartShopifyProductChangeRequest', {
     db: s.db, FIRESTORE_COLLECTIONS: collections, FieldValue, installationKey,
     requireAuthorizedRequest: () => true, coerceString: value => typeof value === 'string' ? value.trim() : undefined,
+    validShopDomain: value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(value.trim().toLowerCase()) ? value.trim().toLowerCase() : undefined,
+    validProductId: value => typeof value === 'string' && /^[^/\s]{1,128}$/.test(value.trim()) ? value.trim() : undefined,
     currentEntitlement: () => true, productChangeJobId: value => value.sourceUpdatedAt,
     productChangeJobRef: (_shop, id) => s.db.doc(`${s.merchantPath}/product_change_jobs/${id}`),
     PRODUCT_CHANGE_TASK_QUEUE: { enqueue: async (body, options) => { ids.push(options.id); bodies.push(body); } },

@@ -49,6 +49,9 @@
   "overrides": {
     "@opentelemetry/propagator-jaeger": "2.12.0",
     "uuid": "14.0.3",
-    "glob": "15.0.5"
+    "glob": "15.0.5",
+    "minimatch": "11.0.33",
+    "websocket-driver": "0.8.3",
+    "ws": "8.23.4"
   }
 }

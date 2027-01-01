@@ -76,7 +76,7 @@ export async function handleFreeScanCatalogTask(payload: FreeScanPage, retryCoun
         await db.runTransaction(async transaction => {
           const current = await transaction.get(ref);
           if (current.get("status") !== "reporting") return;
-          transaction.update(ref, { status: "completed", reportAcceptedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
+          transaction.update(ref, { status: "completed", reportAccessToken: FieldValue.delete(), reportAcceptedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
           transaction.set(db.collection("rapex_leads").doc(encodeURIComponent(data.domain)), {
             ...lead, matches: lead.matches, status: lead.flaggedProductsCount ? "review_needed" : "new",
             scannedAt: new Date().toISOString(), updatedAt: new Date().toISOString(),

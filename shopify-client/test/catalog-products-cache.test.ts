@@ -56,4 +56,20 @@ describe("per-shop catalog products cache", () => {
     await getCachedCatalogProducts(shop, admin, () => 1_500);
     expect(admin.graphql).toHaveBeenCalledTimes(2);
   });
+
+  it("evicts oldest entries once the per-shop cache reaches its bound", async () => {
+    const admin = makeAdmin();
+    for (let i = 0; i < 105; i += 1) {
+      await getCachedCatalogProducts(`shop-${i}.myshopify.com`, admin, () => 1_000 + i);
+    }
+    expect(admin.graphql).toHaveBeenCalledTimes(105);
+
+    // Most recent shop stays cached.
+    await getCachedCatalogProducts("shop-104.myshopify.com", admin, () => 2_000);
+    expect(admin.graphql).toHaveBeenCalledTimes(105);
+
+    // Oldest shop was evicted and triggers a fresh fetch.
+    await getCachedCatalogProducts("shop-0.myshopify.com", admin, () => 2_000);
+    expect(admin.graphql).toHaveBeenCalledTimes(106);
+  });
 });

@@ -5,6 +5,7 @@ import * as logger from "firebase-functions/logger";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { db } from "./firebase-admin.js";
 import { getFunctions } from "firebase-admin/functions";
+import { constantTimeSecretEquals } from "./api-auth.js";
 import { freeScanPageTaskId, type FreeScanPage } from "./free-scan-catalog.js";
 import { renderVerificationEmail, renderScanReportEmail } from "./email-templates.js";
 import { emailIdempotencyKey, EmailProviderRejection } from "./email-delivery.js";
@@ -58,9 +59,11 @@ const HOUR_MS = 60 * 60 * 1000;
 const VERIFY_MS = 30 * 60 * 1000;
 const DAILY_REQUEST_LIMIT = 50;
 const DAILY_SCAN_LIMIT = 20;
+const HOURLY_RESOLVE_LIMIT = 5;
 const TEST_TURNSTILE_SECRET = "1x0000000000000000000000000000000AA";
 const MARKETING_SITE_URL = (process.env.MARKETING_SITE_URL || "https://rapex-99a2c.web.app").replace(/\/$/, "");
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MYSHOPIFY_DOMAIN_RE = /^[a-z0-9][a-z0-9-]{1,60}\.myshopify\.com$/;
 
 function readHeader(request: HttpRequest, name: string): string {
   const raw = request.headers?.[name.toLowerCase()] ?? request.headers?.[name];
@@ -69,18 +72,23 @@ function readHeader(request: HttpRequest, name: string): string {
 }
 
 /**
- * Extract the real client IP behind Cloudflare / Google Cloud Load Balancer.
- * Uses `cf-connecting-ip` when present, or the rightmost untrusted hop in `x-forwarded-for`.
+ * Extract the real client IP behind Google Cloud Load Balancer / Firebase Hosting,
+ * trusting `cf-connecting-ip` only when verified via `CLOUDFLARE_ORIGIN_SECRET`.
  */
 export function extractClientIp(request: HttpRequest): string | undefined {
-  const cfIp = readHeader(request, "cf-connecting-ip");
-  if (cfIp) return cfIp;
+  const originSecret = (process.env.CLOUDFLARE_ORIGIN_SECRET || "").trim();
+  const providedOriginSecret = readHeader(request, "x-cloudflare-origin-secret");
+  if (originSecret && providedOriginSecret && constantTimeSecretEquals(providedOriginSecret, originSecret)) {
+    const cfIp = readHeader(request, "cf-connecting-ip");
+    if (cfIp) return cfIp;
+  }
+  if (request.ip) return request.ip;
   const xff = readHeader(request, "x-forwarded-for");
   if (xff) {
     const hops = xff.split(",").map((entry) => entry.trim()).filter(Boolean);
     if (hops.length > 0) return hops[hops.length - 1];
   }
-  return request.ip || undefined;
+  return undefined;
 }
 
 function applyFreeScanCors(request: HttpRequest, response: HttpResponse): void {
@@ -151,10 +159,12 @@ async function verifyTurnstile(token: unknown, ip: string | undefined, confirmat
 }
 
 async function preflightStore(domain: string): Promise<boolean> {
+  if (!MYSHOPIFY_DOMAIN_RE.test(domain)) return false;
   try {
     const response = await fetch(`https://${domain}/products.json?limit=1`, {
       headers: { Accept: "application/json" },
       signal: globalThis.AbortSignal.timeout(8000),
+      redirect: "error",
     });
     if (!response.ok || !response.headers.get("content-type")?.includes("json")) return false;
     const result = await response.json() as { products?: unknown };
@@ -249,15 +259,57 @@ export async function handleFreeScanRequest(request: HttpRequest, response: Http
     return;
   }
 
-  const domain = normalizedDomain(inputDomain) || await resolveShopDomain(inputDomain);
+  const ipKey = hash(clientIp || "unknown");
+  const ipLimitRef = db.collection(LIMITS).doc(`ip_${ipKey}`);
+  const precheckTime = Timestamp.now();
+  try {
+    const existingIpLimit = await ipLimitRef.get();
+    const ipLast = existingIpLimit.get("lastAt") as Timestamp | undefined;
+    if (ipLast && precheckTime.toMillis() - ipLast.toMillis() < HOUR_MS) {
+      response.status(429).json({ error: "A scan was requested recently. Please try again later." });
+      return;
+    }
+  } catch (error) {
+    logger.error("Could not verify free scan IP rate limit", error);
+    response.status(503).json({ error: "Could not start the scan. Please try again later." });
+    return;
+  }
+
+  let domain = normalizedDomain(inputDomain);
+  if (!domain) {
+    const resolveLimitRef = db.collection(LIMITS).doc(`resolve_${ipKey}`);
+    try {
+      await db.runTransaction(async (transaction) => {
+        const current = await transaction.get(resolveLimitRef);
+        const windowStart = current.get("windowStart") as Timestamp | undefined;
+        const inWindow = Boolean(windowStart && precheckTime.toMillis() - windowStart.toMillis() < HOUR_MS);
+        const count = inWindow ? Number(current.get("count") || 0) : 0;
+        if (count >= HOURLY_RESOLVE_LIMIT) {
+          throw new Error("RATE_LIMITED");
+        }
+        transaction.set(resolveLimitRef, {
+          windowStart: inWindow ? windowStart : precheckTime,
+          count: count + 1,
+          expireAt: Timestamp.fromMillis(precheckTime.toMillis() + 2 * HOUR_MS),
+        });
+      });
+    } catch (error) {
+      if (error instanceof Error && error.message === "RATE_LIMITED") {
+        response.status(429).json({ error: "A scan was requested recently. Please try again later." });
+        return;
+      }
+      logger.error("Could not enforce domain resolution rate limit", error);
+      response.status(503).json({ error: "Could not start the scan. Please try again later." });
+      return;
+    }
+    domain = await resolveShopDomain(inputDomain);
+  }
   if (!domain) {
     response.status(422).json({ error: "shop_domain_not_found" });
     return;
   }
 
-  const ipKey = hash(clientIp || "unknown");
   const domainLimitRef = db.collection(LIMITS).doc(`domain_${hash(domain)}`);
-  const ipLimitRef = db.collection(LIMITS).doc(`ip_${ipKey}`);
   const emailLimitRef = db.collection(LIMITS).doc(`email_${hash(email)}`);
   const dayKey = new Date().toISOString().slice(0, 10);
   const requestBudgetRef = db.collection(LIMITS).doc(`requests_${dayKey}`);

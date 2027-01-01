@@ -149,3 +149,15 @@ test("first result only notifies the current completed installation and reuses t
   assert.equal(sent[0].recipient, merchant.notificationEmail);
   assert.deepEqual(sent[0].content, { domain: shop, checked: 8, open: 2, url: shop + "/app" });
 });
+
+test("Brevo webhook X-Mailin-custom fallback rejects malformed encodings, invalid shops, and path traversal IDs", () => {
+  const { parseCustomWebhookIndex } = emailNotificationTestUtils;
+  assert.deepEqual(
+    parseCustomWebhookIndex("notification_id:immediate_alert__abc123|shop_key:demo.myshopify.com"),
+    { shop: "demo.myshopify.com", notificationId: "immediate_alert__abc123" },
+  );
+  assert.equal(parseCustomWebhookIndex("notification_id:ok|shop_key:%E0%A4%A"), undefined);
+  assert.equal(parseCustomWebhookIndex("notification_id:ok|shop_key:evil.example"), undefined);
+  assert.equal(parseCustomWebhookIndex("notification_id:../other|shop_key:demo.myshopify.com"), undefined);
+  assert.equal(parseCustomWebhookIndex("notification_id:a/b|shop_key:demo.myshopify.com"), undefined);
+});
